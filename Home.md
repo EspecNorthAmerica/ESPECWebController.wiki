@@ -2,9 +2,11 @@
 
 The following list provides operation manuals for the GL controller. Select a link below or on the right to view the corresponding manual.
 
+* [GL Operation Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GL-Operation-Manual)
+* [GL Communications Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GL-Communications-Manual)
 * [GL Service Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GL-Service-Manual)
 
-# ESPEC Web Controller User Manuals (Modern UI Version)  
+# ESPEC Web Controller: Modern UI Version
 
 The following list provides ESPEC Web Controller (EWC) operation manuals for ESPEC P300, SCP220, ES102, and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
 
