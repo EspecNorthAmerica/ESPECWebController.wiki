@@ -4,15 +4,15 @@ The following list provides operation manuals for the GL controller. Select a li
 
 * [GL Service Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GL-Service-Manual)
 
-# ESPEC Web Controller (EWC) User Manuals (Modern UI Version)  
+# ESPEC Web Controller User Manuals (Modern UI Version)  
 
-The following list provides EWC operation manuals for ESPEC P300, SCP220, ES102, and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
+The following list provides ESPEC Web Controller (EWC) operation manuals for ESPEC P300, SCP220, ES102, and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
 
 * [EWC v3.3 Manual for F4T](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4T)
 
-# ESPEC Web Controller and Qualmark T-Series Chambers
+# ESPEC Web Controller Version 3.3 (Legacy)
 
-The following list provides EWC operation manuals for ESPEC P300, SCP220, ES102, Qualmark T-series and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
+The following list provides ESPEC Web Controller (EWC) operation manuals for ESPEC P300, SCP220, ES102, Qualmark T-series and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
 
 * [EWC v3.3 Manual for F4T](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4T) 
 
