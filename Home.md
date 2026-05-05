@@ -8,9 +8,9 @@ The following list provides operation manuals for the GL controller. Select a li
 
 # ESPEC Web Controller: Modern UI Version
 
-The following list provides ESPEC Web Controller (EWC) operation manuals for ESPEC P300, SCP220, ES102, and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
+The following list provides ESPEC Web Controller (EWC) operation manuals for ESPEC P300, SCP220, ES102, Qualmark T-series and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
 
-* [EWC v3.3 Manual for F4T](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4T)
+* [EWC v3.3 Manual for F4T] (Under contrsuction...)
 
 # ESPEC Web Controller Version 3.3 (Legacy)
 
@@ -25,10 +25,10 @@ The following list provides ESPEC Web Controller (EWC) operation manuals for ESP
 * [Initial Setup for T-series with EWCv3.3](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Initial-Setup-for-T%E2%80%90series-with-EWCv3.3)
 * [Upgrade kit for T-series with EWCv3.3](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Upgrade-kit-for-T%E2%80%90series-with-EWCv3.3)
 
-# ChamberConnectLibrary Overview
+# ChamberConnectLibrary (Python 3) 
 This library is intended to be used to connect to and control ESPEC North America environmental chambers that include the follow controllers: ESPEC GL, P300, SCP220, ES102; Watlow F4, F4T. Please refer to the README file on the ChamberConenctLibrary page (at [ChamberConnectLibrary](https://github.com/EspecNorthAmerica/ChamberConnectLibrary/tree/glclib-py3)) for further details. 
 |                               |                               |
 |-------------------------------|-------------------------------|
-| [GL](https://espec.com/na/products/controllers/gl_controller) | ESPEC SCP220 (discontinued)  |
-| [Watlow F4T](http://www.watlow.com/products/Controllers/Integrated-Multi-Function-Controllers/F4T-Integrated-Controller) | Watlow F4 (discontinued) |
-| [Espec P300](http://www.espec.com/na/chamber_faq/answer/p-300/) | ESPEC ES102 (discontinued) |
+| [GL](https://espec.com/na/products/controllers/gl_controller) | ESPEC SCP220   |
+| [Watlow F4T](http://www.watlow.com/products/Controllers/Integrated-Multi-Function-Controllers/F4T-Integrated-Controller) | Watlow F4  |
+| [Espec P300](http://www.espec.com/na/chamber_faq/answer/p-300/) | ESPEC ES102  |
