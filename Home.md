@@ -22,8 +22,8 @@ The following list provides ESPEC Web Controller (EWC) operation manuals for ESP
 * [EWC v3.3 Manual for ES102](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-ES102) 
 * [EWC v3.3 Manual for F4T with MIMO Monitor](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4T-with-MIMO-Monitor) 
 * [EWC v3.3 Manual for T-series](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-T%E2%80%90series)
-* [Initial Setup for T-series with EWCv3.3](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Initial-Setup-for-T-series-with-EWCv3.3)
-* [Upgrade kit for T-series with EWCv3.3](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Upgrade-kit-for-T-series-with-EWCv3.3)
+* [Initial Setup for T-series with EWCv3.3](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Initial-Setup-for-T%E2%80%90series-with-EWCv3.3)
+* [Upgrade kit for T-series with EWCv3.3](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Upgrade-kit-for-T%E2%80%90series-with-EWCv3.3)
 
 # ChamberConnectLibrary Overview
 This library is intended to be used to connect to and control ESPEC North America environmental chambers that include the follow controllers: ESPEC GL, P300, SCP220, ES102; Watlow F4, F4T. Please refer to the README file on the ChamberConenctLibrary page (at [ChamberConnectLibrary](https://github.com/EspecNorthAmerica/ChamberConnectLibrary/tree/glclib-py3)) for further details. 
