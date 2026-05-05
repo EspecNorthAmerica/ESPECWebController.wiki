@@ -16,7 +16,7 @@ With Debian GNU/Linux periodically receiving security updates, our embedded syst
 
 To provide robustness in terms of stability and self-correct operation, EWC has a dual root partition structure. This configuration ensures that during a system update (or upgrade) at least one root partition is always in the stable operating state, should the firmware update fail. This feature thereby provides seamless updates and overall system management. In short, EWC is robust, secure, easy to manage and operate.
 
-This manual focuses on a chamber equipped with ESPEC P300 PLC.
+This manual focuses on a chamber equipped with ESPEC P300 controller.
 
 ## 1.1 How to Use this Manual
 
