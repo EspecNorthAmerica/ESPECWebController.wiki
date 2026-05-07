@@ -56,7 +56,7 @@ During its startup (i.e., during booting), if EWC detects a monitor connected di
 
 The following figure depicts a typical home page of EWC displaying the touchscreen menu bar designated and labeled as item **1**. Components and functionality of the touchscreen menu bar are described as follows: 
 
-![ESPEC Web Controller UI on its dedicated touchscreen monitor](https://bitbucket.org/repo/kMrjrgg/images/2776773528-main-touchscreen-001a.PNG)
+![ESPEC Web Controller UI on its dedicated touchscreen monitor](sftp://avclient01-1@2026.espec.com/home/avclient01/www/public_html/public/ewcimg/2776773528-main-touchscreen-001a.PNG)
 
 1. **Touchscreen Menu Bar**: EWC on its HMI has the touchscreen menu bar (at the top) to provide the touchscreen operation as shown above. It includes the URL that displays its current menu in the middle, three icons on the right (labeled as **Screen shot**, **Network Info** and **USB Device**) described as follows:    
 
