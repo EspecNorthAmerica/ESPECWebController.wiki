@@ -338,7 +338,6 @@ The Operation Manual for ESPEC Web Controller is available in two formats, embed
 
     ![The Manual](https://bitbucket.org/repo/kMrjrgg/images/3921625684-user-manual-f4t-001a.PNG)
 
-2.  <span>**<span>Online Wiki:</span>**</span> The EWC online wiki manual is freely available and accessible at:
+2.  <span>**<span>Online Wiki:</span>**</span> The EWC online wiki manual is freely available and accessible at GitHub:
 
-    -   Chamber w/ F4T:
-        <span><https://bitbucket.org/especnorthamerica/especweb/wiki/EWC_v3.3-F4T-manual></span>
+    -   [ESPEC Web Controller Manual for Watlow T](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4T)
