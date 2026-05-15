@@ -331,6 +331,5 @@ formats, embedded PDF and online wiki.
 
     ![Embedded Manual](https://bitbucket.org/repo/kMrjrgg/images/1775822699-embedded-manual-001a.PNG)
 
-2.  <span>**<span>Online Wiki:</span>**</span> The EWC online wiki
-    manual is freely available and accessible at:
-    <https://bitbucket.org/especnorthamerica/especweb/wiki/Web%20Controller%20V3%20User%20Manual%20for%20T-Series>
+2.  <span>**<span>Online Wiki:</span>**</span> The EWC v3.3 online wiki
+    manual for the T-series is freely available and accessible at: [EWC v3.3 User Manual for T-series](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-T%E2%80%90series)
