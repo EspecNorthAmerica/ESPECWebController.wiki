@@ -14,7 +14,7 @@ The following list provides ESPEC Web Controller (EWC) operation manuals for ESP
 * [EWC v3.3 Manual for ES102](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-ES102) 
 * [EWC v3.3 Manual for F4T with MIMO Monitor](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4T-with-MIMO-Monitor) 
 * [EWC v3.3 Firmware Upgrade Procedure](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Firmware-Upgrade-Procedure) 
-* [EWC v3.3 Universal Web Kit](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Firmware-Upgrade-Procedure) 
+* [EWC v3.3 Universal Web Kit](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Universal-Web-Kit) 
 * [EWC v3.3 Non-ESPEC F4T Setup Guide](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Non%E2%80%90ESPEC-F4T-Setup-Guide) 
 * [EWC v3.3 Manual for T-series](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-T%E2%80%90series)
 * [EWC v3.3 Initial Setup for T-series](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Initial-Setup-for-T%E2%80%90series)
