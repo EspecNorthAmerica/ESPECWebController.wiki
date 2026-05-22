@@ -15,10 +15,16 @@ The following list provides ESPEC Web Controller (EWC) operation manuals for ESP
 * [EWC v3.3 Manual for F4T with MIMO Monitor](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4T-with-MIMO-Monitor) 
 * [EWC v3.3 Firmware Upgrade Procedure](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Firmware-Upgrade-Procedure) 
 * [EWC v3.3 Universal Web Kit](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Firmware-Upgrade-Procedure) 
-* [EWC v3.3 Setup Kit for Non-ESPEC F4T](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Setup-Kit-for-Non%E2%80%90ESPEC-F4T) 
+* [EWC v3.3 Non-ESPEC F4T Setup Guide](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Non%E2%80%90ESPEC-F4T-Setup-Guide) 
 * [EWC v3.3 Manual for T-series](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-T%E2%80%90series)
-* [Initial Setup for T-series with EWCv3.3](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Initial-Setup-for-T%E2%80%90series-with-EWCv3.3)
-* [Upgrade kit for T-series with EWCv3.3](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Upgrade-kit-for-T%E2%80%90series-with-EWCv3.3)
+* [EWC v3.3 Initial Setup for T-series](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Initial-Setup-for-T%E2%80%90series)
+* [EWC v3.3 T-series Upgrade Procedrue](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-T%E2%80%90series-Upgrade-Procedure)
+
+# Release Notes: Web Controller Software
+
+The following is a list of release notes of ESPEC Web Controller from Version 1.0 to Version 3.2.5. Click the following link (or on the right) to view the release notes. 
+
+* [Release Notes](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Release-Notes)
 
 # ChamberConnectLibrary
 This library is intended to be used to connect to and control ESPEC North America environmental chambers and controllers that include: ESPEC GL, P300, SCP220, ES102; Watlow F4, F4T. Please refer to the README file on the ChamberConnectLibrary page (at [ChamberConnectLibrary](https://github.com/EspecNorthAmerica/ChamberConnectLibrary/tree/glclib-py3)) for further details. The following links provide direct access to the support page at ESPEC for the specified controller. The one without the link has been discontinued but Python library support is still available. 

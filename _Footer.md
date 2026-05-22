@@ -3,4 +3,5 @@
 **Need help?** Contact [ESPEC Support Page](https://espec.com/na/support/software)
 
 **Version:** v3.3 | **Last Updated:** May 2026  
-© 2026 ESPEC North America, Inc.
+© 2026 ESPEC North America, Inc.  
+Created & Maintained by Paul Nong-Laolam
