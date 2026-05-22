@@ -21,7 +21,7 @@ The following list provides ESPEC Web Controller (EWC) operation manuals for ESP
 * [Upgrade kit for T-series with EWCv3.3](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Upgrade-kit-for-T%E2%80%90series-with-EWCv3.3)
 
 # ChamberConnectLibrary
-This library is intended to be used to connect to and control ESPEC North America environmental chambers that include the follow controllers: ESPEC GL, P300, SCP220, ES102; Watlow F4, F4T. Please refer to the README file on the ChamberConnectLibrary page (at [ChamberConnectLibrary](https://github.com/EspecNorthAmerica/ChamberConnectLibrary/tree/glclib-py3)) for further details. The following links provide direct access to the support page at ESPEC for the specified controller. The one without the link has been discontinued but Python library support is still available. 
+This library is intended to be used to connect to and control ESPEC North America environmental chambers and controllers that include: ESPEC GL, P300, SCP220, ES102; Watlow F4, F4T. Please refer to the README file on the ChamberConnectLibrary page (at [ChamberConnectLibrary](https://github.com/EspecNorthAmerica/ChamberConnectLibrary/tree/glclib-py3)) for further details. The following links provide direct access to the support page at ESPEC for the specified controller. The one without the link has been discontinued but Python library support is still available. 
 |                               |                               |
 |-------------------------------|-------------------------------|
 | [GL](https://espec.com/na/products/controllers/gl_controller) | ESPEC SCP220   |
