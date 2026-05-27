@@ -1,3 +1,6 @@
+
+This guide provides instructions for configuring Termite to communicate with and control ESPEC chambers equipped with GL, P300, SCP220, and ES102 controllers using an RS-232C serial connection.
+
 # ESPEC Web Controller: Modern UI Version
 
 The following list provides ESPEC Web Controller (EWC) operation manuals for ESPEC P300, SCP220, ES102, Qualmark T-series and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
