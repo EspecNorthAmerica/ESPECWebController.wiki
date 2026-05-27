@@ -8,7 +8,7 @@ Communication between EWC V3 and the existing chamber is accomplished via TCP/IP
 
 The U-Web kit consists of the embedded computer in a black box, a DC power adapter, and an Ethernet cable and/or USB-to-Serial converter, as depicted in the following figure. In the setup process, the U-Web kit will be connected to your chamber using the TCP/IP or USB-to-Serial interface and the control PC via a DHCP or static network. The control PC will be used to access EWC via a Web browser to control and operate your chamber.
 
-![The EWC U-Web kit](https://bitbucket.org/repo/kMrjrgg/images/2489991415-ewc-kit-ETH-serial-001a.PNG)
+![The EWC U-Web kit](https://espec.com/ewcimg/ewc/figures/2489991415-ewc-kit-ETH-serial-001a.PNG)
 
 
 # 1 USB-to-Serial Connection
@@ -25,11 +25,11 @@ The setup involves four separate stages: (1) connecting the U-Web hardware (blac
 
 3. Connect the serial cable from the chamber to the USB-to-Serial interface, as depicted in the following figure. 
 
-   ![Connecting ports](https://bitbucket.org/repo/87eopek/images/3278292493-ewc-chamber-serial-n-network-conenct-001c.PNG)
+   ![Connecting ports](https://espec.com/ewcimg/ewc/figures/3278292493-ewc-chamber-serial-n-network-conenct-001c.PNG)
 
 4. Plug the USB cable into an open USB port on the U-Web box (marked USB0), as depicted in the following diagram.
 
-   ![USB-to-Serial connection between EWC and chamber](https://bitbucket.org/repo/87eopek/images/935341461-ewc-uweb-USB-to-Serial-001a.PNG)
+   ![USB-to-Serial connection between EWC and chamber](https://espec.com/ewcimg/ewc/figures/935341461-ewc-uweb-USB-to-Serial-001a.PNG)
 
 5. Proceed to Section 1.2, 1.3, 1.4 or 1.5 that applies to the controller in your chamber.
 
@@ -47,7 +47,7 @@ To establish communication between EWC and P300, the RS-232 interface must have 
 
 5.  Press **Set RS-232C Interface** (option 2). Note: It may require enabling the RS-232C port via the **Service** menu option, if RS-232C communication port option does not appear on the <span>**<span>Set Communication</span>**</span> menu as depicted in Figure \[fig:p300a\].
 
-    ![P300 RS-232C communication](https://bitbucket.org/repo/kMrjrgg/images/4185863315-p300-rs232-setting-001.PNG)
+    ![P300 RS-232C communication](https://espec.com/ewcimg/ewc/figures/4185863315-p300-rs232-setting-001.PNG)
 
     1.  Press **Chamber Setup**
 
@@ -67,7 +67,7 @@ To establish communication between EWC and P300, the RS-232 interface must have 
 
     9.  Press **Close** at the bottom of the screen; cycle power to the chamber.
 
-    ![RS-232C COMM setting options on P300](https://bitbucket.org/repo/kMrjrgg/images/1916761563-p300-RS232-setting.png)
+    ![RS-232C COMM setting options on P300](https://espec.com/ewcimg/ewc/figures/1916761563-p300-RS232-setting.png)
 
 6.  Confirm that the RS-232C settings are exactly as depicted in Figure \[fig:p300b\].
 
@@ -93,7 +93,7 @@ To establish communication between EWC and SCP220, the RS-232 interface must hav
 
 6.  Set Delimiters CR and LF to On; Transmission rate to 9600; Parity to none; Data bits to 8bit; Stop bits to 1bit; Protocol to STND. Refer to the following figure for detail.
 
-    ![SCP-220 RS-232 setting](https://bitbucket.org/repo/kMrjrgg/images/3636542381-scp220-rs232-setup-001.PNG)
+    ![SCP-220 RS-232 setting](https://espec.com/ewcimg/ewc/figures/3636542381-scp220-rs232-setup-001.PNG)
 
 7.  Press **Prev. Screen** to save setting and return to the Main Menu.
 
@@ -115,7 +115,7 @@ To establish communication between EWC and SCP220, the RS-232 interface must hav
 
 8.  Confirm that all Time Signals are turned on as depicted in the following figure. If number 9, 11 and 12 are not assigned to Time Signal #, leave settings on to keep current chamber operation.
 
-    ![SCP-220 Time Signals setting](https://bitbucket.org/repo/kMrjrgg/images/2354567146-scp220-image-002.PNG)
+    ![SCP-220 Time Signals setting](https://espec.com/ewcimg/ewc/figures/2354567146-scp220-image-002.PNG)
 
 9.  Press **Prev. Screen** to save setting and return to the Main Menu.
 
@@ -167,11 +167,11 @@ Complete the following steps to connect the EWC U-Web hardware (black box) to yo
 
 3. Plug the Ethernet cable (supplied with the kit) into the Ethernet port on your chamber (marked ETH-1), as depicted in the following figure.
 
-   ![Chamber and Web Controller Ethernet ports](https://bitbucket.org/repo/87eopek/images/321577434-ewc-chamber-ETH0-ETH1-network-001a.PNG)
+   ![Chamber and Web Controller Ethernet ports](https://espec.com/ewcimg/ewc/figures/321577434-ewc-chamber-ETH0-ETH1-network-001a.PNG)
 
 4. Plug the other end of the Ethernet cable into the Ethernet port on the EWC U-Web box (marked ETH-1), as depicted in the following diagram by matching the marked ports depicted in the above figure. 
 
-   ![Ethernet connection between Chamber and EWC](https://bitbucket.org/repo/87eopek/images/1722595528-uweb-f4t-connect-001a.PNG)
+   ![Ethernet connection between Chamber and EWC](https://espec.com/ewcimg/ewc/figures/1722595528-uweb-f4t-connect-001a.PNG)
 
 5. Proceed to Section 2.2 to configure the internal network on the F4T. 
 
@@ -189,13 +189,13 @@ Apply the following procedure to configure the F4T to use a static IP address to
 
 5.  Press **Ethernet** to access IP Address Block, as depicted in the following figure.
 
-    ![Accessing IP Address Mode](https://bitbucket.org/repo/87eopek/images/1469209763-fig4.png)
+    ![Accessing IP Address Mode](https://espec.com/ewcimg/ewc/figures/1469209763-fig4.png)
 
 6.  Press **DHCP**  in the IP Address Mode (depicted the above figure).
 
 7.  On the pop-up window, as depicted in the following figure, press **Fixed** to set the IP Address Mode from DHCP to Fixed. 
 
-    ![Setting a static IP address](https://bitbucket.org/repo/87eopek/images/4251131854-fig5.png)
+    ![Setting a static IP address](https://espec.com/ewcimg/ewc/figures/4251131854-fig5.png)
 
 8.  Swipe the screen upward to get to the IP Fixed Address block and enter the following numbers in Part 1-4, as depicted in the following figure.
 
@@ -204,7 +204,7 @@ Apply the following procedure to configure the F4T to use a static IP address to
     -   Part 3: 200
     -   Part 4: 242
     
-    ![Setting fixed IP address for F4T](https://bitbucket.org/repo/87eopek/images/3865332088-fig7.png)
+    ![Setting fixed IP address for F4T](https://espec.com/ewcimg/ewc/figures/3865332088-fig7.png)
 
 9.  Swipe the screen upward to get to the IP Fixed Subnet block and enter the following numbers in Part 1-4, as depicted in the following figure.
 
@@ -213,7 +213,7 @@ Apply the following procedure to configure the F4T to use a static IP address to
     -   Part 3: 255
     -   Part 4: 240
 
-     ![Setting fixed subnet block](https://bitbucket.org/repo/87eopek/images/970859933-fig8.png)
+     ![Setting fixed subnet block](https://espec.com/ewcimg/ewc/figures/970859933-fig8.png)
 
 10.  Swipe the screen upward to get to the IP Fixed Gateway block and enter the following numbers in Part 1-4, as depicted in the following figure.
 
@@ -222,11 +222,11 @@ Apply the following procedure to configure the F4T to use a static IP address to
      -  Part 3: 200
      -  Part 4: 216
     
-       ![Setting fixed gateway values](https://bitbucket.org/repo/87eopek/images/3194851381-fig9.png)
+       ![Setting fixed gateway values](https://espec.com/ewcimg/ewc/figures/3194851381-fig9.png)
 
 12.  Swipe the screen upward to the Modbus configuration section and set parameters as shown in the following figure.
 
-     ![Modbus setting on F4T](https://bitbucket.org/repo/87eopek/images/350460208-fig10-modbus-001.PNG)
+     ![Modbus setting on F4T](https://espec.com/ewcimg/ewc/figures/350460208-fig10-modbus-001.PNG)
 
 13.  Press **Save** to save the settings.
 
@@ -253,17 +253,17 @@ Complete the following steps to set up a static network between the EWC U-Web an
 
 2. Plug the Ethernet cable (supplied in the kit) to the Ethernet port on the EWC U-Web box (marked ETH-0), as depicted in the following diagram.
 
-    ![Static network connection using ETH-0](https://bitbucket.org/repo/87eopek/images/1868170335-uweb-f4t-static-network-002a.PNG)
+    ![Static network connection using ETH-0](https://espec.com/ewcimg/ewc/figures/1868170335-uweb-f4t-static-network-002a.PNG)
 
 3. Plug the other end of the Ethernet cable (from ETH-0) directly into the Ethernet port on your PC (marked ETH-A). This connection establishes a direct communication between EWC and your PC. Note: Modern devices can connect directly to each other with a standard CAT 5/6 cable without the need for a cross-over cable.
 
     - **USB-to-Serial**: The complete setup with static network and serial communication is depicted in the following diagram. 
 
-    ![Complete chamber/EWC and network setup](https://bitbucket.org/repo/87eopek/images/1874630894-ewc-chamber-serial-n-static-network-connect-001a.PNG)
+    ![Complete chamber/EWC and network setup](https://espec.com/ewcimg/ewc/figures/1874630894-ewc-chamber-serial-n-static-network-connect-001a.PNG)
 
     - **TCP/IP**: The complete setup with static network and TCP/IP communication is depicted in the following diagram. 
 
-    ![Complete static network setup between Chamber, EWC and PC](https://bitbucket.org/repo/87eopek/images/2616487936-uweb-f4t-static-network-001a.PNG)
+    ![Complete static network setup between Chamber, EWC and PC](https://espec.com/ewcimg/ewc/figures/2616487936-uweb-f4t-static-network-001a.PNG)
 
 4. Plug the barrel jack from the DC power adapter (supplied with the EWC kit) into the EWC black box labeled <span>**<span>Power</span>**</span> to boot EWC. Boot process will complete within 2-3 minutes.
 
@@ -299,7 +299,7 @@ Complete the following steps on MS Windows 8/10/11:
     Properties from the drop-down menu (see the following figure). Verify that the correct Ethernet
     port is selected, if your PC has multiple ports.
 
-    ![Selecting the right Local Area Connection](https://bitbucket.org/repo/kMrjrgg/images/3727941470-580270257-static-cfg-1a.PNG)
+    ![Selecting the right Local Area Connection](https://espec.com/ewcimg/ewc/figures/3727941470-580270257-static-cfg-1a.PNG)
 
 4.  In the “Local Area Connection Properties” window, confirm or place
     the check mark in front of “Internet Protocol Version
@@ -308,7 +308,7 @@ Complete the following steps on MS Windows 8/10/11:
 5.  Click to highlight “Internet Protocol Version 4 (TCP/IPv4)” and then
     click Properties in the lower-right corner.
 
-    ![Setting TCP/IPv4 properties](https://bitbucket.org/repo/kMrjrgg/images/569839155-926576811-static-cfg-2a.PNG)
+    ![Setting TCP/IPv4 properties](https://espec.com/ewcimg/ewc/figures/569839155-926576811-static-cfg-2a.PNG)
 
 6.  In the “Internet Protocol Version (TCP/IPv4) Properties” window,
     turn on the radio button for “Use the following IP address:” and
@@ -326,7 +326,7 @@ Complete the following steps on MS Windows 8/10/11:
                Alternate DNS server: 8.8.4.4
           
     ![The complete static IP config on the TCP/IPv4
-    connection](https://bitbucket.org/repo/kMrjrgg/images/2598798739-2137401444-static-cfg-3a.PNG)
+    connection](https://espec.com/ewcimg/ewc/figures/2598798739-2137401444-static-cfg-3a.PNG)
 
 8.  Turn on “Validate settings upon exit” with a check mark and click
     OK.
@@ -341,7 +341,7 @@ Complete the following steps on MS Windows 8/10/11:
 12. The user interface of EWC appears in the Web browser as depicted
     in the following figure.
 
-    ![Login prompt in the Setup Wizard page](https://bitbucket.org/repo/kMrjrgg/images/531833885-ewc-p300-login-001.PNG)
+    ![Login prompt in the Setup Wizard page](https://espec.com/ewcimg/ewc/figures/531833885-ewc-p300-login-001.PNG)
 
 13. Proceed to Section 4 to complete the initial setup of EWC and begin operating your chamber. 
 
@@ -354,23 +354,23 @@ This setup affords the benefit that EWC U-Web can be accessed from any computer 
 
 2. Plug the Ethernet cable (supplied in the kit) to the Ethernet port on the EWC U-Web box (marked ETH-0), as depicted in the following diagram.
 
-    ![DHCP network diagram for EWC](https://bitbucket.org/repo/87eopek/images/3685665631-uweb-dhcp-network-001a.PNG)
+    ![DHCP network diagram for EWC](https://espec.com/ewcimg/ewc/figures/3685665631-uweb-dhcp-network-001a.PNG)
 
 3. Plug the other end of the Ethernet cable (from ETH-0) into an open port on the main network router, as depicted in the following figure. This Ethernet cable can be plugged directly into the Ethernet port on a PC (marked ETH-A) for a direct communication via a static network protocol.
 
     - **USB-to-Serial**: The complete setup with DHCP network and serial communication is depicted in the following diagram. 
     
-    ![Complete chamber/EWC USB-to-Serial connection and network setting](https://bitbucket.org/repo/87eopek/images/3305610641-ewc-chamber-serial-n-network-connect-003a.PNG)
+    ![Complete chamber/EWC USB-to-Serial connection and network setting](https://espec.com/ewcimg/ewc/figures/3305610641-ewc-chamber-serial-n-network-connect-003a.PNG)
 
     - **TCP/IP**: The complete setup with DHCP network and TCP/IP communication is depicted in the following diagram. 
 
-    ![Complete chamber/EWC TCP/IP connection and network setting](https://bitbucket.org/repo/87eopek/images/1029428674-uweb-kit-network-002a.PNG)
+    ![Complete chamber/EWC TCP/IP connection and network setting](https://espec.com/ewcimg/ewc/figures/1029428674-uweb-kit-network-002a.PNG)
 
 4. Plug the barrel jack from the DC power adapter (supplied with the EWC kit) into the EWC black box labeled <span>**<span>Power</span>**</span> to boot EWC. Boot process will complete within 2-3 minutes.
 
 5.  Launch a Web browser on the control PC (or any PC on the network) and navigate to <span><http://especSN#.local/></span> to access EWC, where SN\# is the chamber serial number (see the following figure).
 
-    ![Serial number of the chamber](https://bitbucket.org/repo/kMrjrgg/images/3615624186-791792137-serial-tag-002.PNG)
+    ![Serial number of the chamber](https://espec.com/ewcimg/ewc/figures/3615624186-791792137-serial-tag-002.PNG)
 
     Example: <span><http://espec1700015835.local/></span>
 
@@ -380,7 +380,7 @@ This setup affords the benefit that EWC U-Web can be accessed from any computer 
 
 6. The user interface of EWC appears in the Web browser, as depicted in the following figure.
 
-    ![Login prompt in the Setup Wizard page.](https://bitbucket.org/repo/kMrjrgg/images/1481983447-tseries-touchscreen-login-001wiki.PNG)
+    ![Login prompt in the Setup Wizard page.](https://espec.com/ewcimg/ewc/figures/1481983447-tseries-touchscreen-login-001wiki.PNG)
 
 7. Proceed to Section 4 to complete the initial setup of EWC and begin operating your chamber.
 
@@ -404,23 +404,23 @@ Enter username and password:
 
 and click to log in.
 
-![Login prompt in the Setup Wizard page](https://bitbucket.org/repo/kMrjrgg/images/531833885-ewc-p300-login-001.PNG)
+![Login prompt in the Setup Wizard page](https://espec.com/ewcimg/ewc/figures/531833885-ewc-p300-login-001.PNG)
 
 ## 4.2 Terms of Service
 
 Apply the scroll bar to read through the **Terms of Service**, then click to accept the terms.
 
 ![Terms of service and
-agreement](https://bitbucket.org/repo/kMrjrgg/images/1047029204-2702957807-terms-of-service.png)
+agreement](https://espec.com/ewcimg/ewc/figures/1047029204-2702957807-terms-of-service.png)
 
 ![Accepting the Terms of
-service](https://bitbucket.org/repo/kMrjrgg/images/4013504997-2867914027-terms-of-service2.png)
+service](https://espec.com/ewcimg/ewc/figures/4013504997-2867914027-terms-of-service2.png)
 
 ## 4.3 Chamber Configuration and Confirmation
 
 Chamber configuration status may display communication error in the <span>**<span>Email settings</span>**</span> page as shown in the following figure. If the <span>**<span>Email settings</span>**</span> page displays the chamber status without any errors, proceed to the next section. Otherwise, click the button to return to the <span>**<span>Chamber Setup</span>**</span> page to confirm or reconnect the chamber with the correct model, type and options. Proceed to configure the chamber interface with the following steps using the following figure as a reference. Example is shown for a Mechanical HALT chamber with P300.
 
-![Chamber communication error](https://bitbucket.org/repo/kMrjrgg/images/980430854-ewc-p300-initial-setup-error-001.PNG)
+![Chamber communication error](https://espec.com/ewcimg/ewc/figures/980430854-ewc-p300-initial-setup-error-001.PNG)
 
 1.  Confirm or select <span>**<span>EQ: Mechanical HALT
     Chamber</span>**</span> under the Chamber Category.
@@ -440,7 +440,7 @@ Chamber configuration status may display communication error in the <span>**<spa
 6.  Click APPLY DEFAULTS in the pop-up window.
 
 ![Selecting the correct chamber type and optional
-features](https://bitbucket.org/repo/kMrjrgg/images/947105813-ewc-p300-initial-setup-halt-001a.PNG)
+features](https://espec.com/ewcimg/ewc/figures/947105813-ewc-p300-initial-setup-halt-001a.PNG)
 
 Once chamber connection has been established, the Setup Wizard returns (i.e., forwards) to the <span>**<span>Email Setting</span>**</span> page as depicted in following figure.
 
@@ -451,7 +451,7 @@ For a standalone system, this setup page can be left with its default setting. C
 For a networked system, and if this system has access to the Internet, alert e-mail and account recovery
 e-mail can be configured at this time. However, these settings can be configured later using the **Settings** menu. This setup page can be left with its default setting. Click ACCEPT in the Figure to continue.
 
-![E-mail alert and password recovery settings](https://bitbucket.org/repo/kMrjrgg/images/1374011531-ewc-p300-initial-setup-halt-001c.PNG)
+![E-mail alert and password recovery settings](https://espec.com/ewcimg/ewc/figures/1374011531-ewc-p300-initial-setup-halt-001c.PNG)
 
 ## 4.5 User Settings
 
@@ -463,17 +463,17 @@ It is imperative that the admin password be changed to something secure to prote
 
 3.  Click ACCEPT.
 
-![Changing the administrator’s password](https://bitbucket.org/repo/kMrjrgg/images/1458439307-ewc-p300-admin-passwd-001.PNG)
+![Changing the administrator’s password](https://espec.com/ewcimg/ewc/figures/1458439307-ewc-p300-admin-passwd-001.PNG)
 
 **NOTE**: An error message, as depicted in Figure below, will be displayed if the admin password has not been reset. You can still use the factory password but you will put your system at high risks of security breach. This admin password can be reset later via the <span>**<span>Settings</span>**</span> menu.
 
-![Error message for skipping admin password](https://bitbucket.org/repo/kMrjrgg/images/2564475439-ewc-p300-no-passwd-set-error-001.PNG)
+![Error message for skipping admin password](https://espec.com/ewcimg/ewc/figures/2564475439-ewc-p300-no-passwd-set-error-001.PNG)
 
 ## 4.6 Network Settings
 
 The Network Settings page displays hostname and network protocol (DHCP or static) and fallback static IP settings assigned to the ETH-0 port of EWC (called eth0), as depicted in the following figure.
 
-![Network Settings page displaying network information](https://bitbucket.org/repo/kMrjrgg/images/1565088745-ewc-p300-network-setting-001.PNG)
+![Network Settings page displaying network information](https://espec.com/ewcimg/ewc/figures/1565088745-ewc-p300-network-setting-001.PNG)
 
 The DHCP box is checked by default such that EWC is ready to use DHCP when it detects one. The IP address leased by a DHCP server to EWC can be found under the Network Settings submenu (under <span>**<span>Settings</span>**</span> in the menu bar). If DHCP is not detected (or not available), EWC uses its fallback static IP address (192.168.0.83) as shown in \[network-info\]. The DHCP box is still checked when EWC uses its fallback static IP settings.
 
@@ -511,7 +511,7 @@ Complete the following steps:
 
 9.  Open a new Web browser and navigate to EWC with the new IP address.
 
-![Example of a static network configuration](https://bitbucket.org/repo/kMrjrgg/images/1592769248-ewc-p300-static-network-001.PNG)
+![Example of a static network configuration](https://espec.com/ewcimg/ewc/figures/1592769248-ewc-p300-static-network-001.PNG)
 
 <span>**<span>Warning!</span>**</span> To revert EWC to use DHCP protocol and its preconfigured static network setting, you must check the DHCP box and also enter <span>[192.168.0.83](192.168.0.83)</span> in the IP address field (and save the settings) before you reboot and connect EWC back to a DHCP or Class C static network. If you failed to
 apply these settings, EWC will still be using the custom static IP address as its fallback static network protocol.
@@ -522,7 +522,7 @@ The Operation Manual for ESPEC Web Controller is available in two formats, embed
 
 1.  **Embedded PDF**: The embedded PDF is accessible from the MANUAL tab under the **About** menu, as depicted in the following figure. To view the PDF manual, access the buttons according to the numbered labels in the figure.
 
-    ![The Manual](https://bitbucket.org/repo/kMrjrgg/images/2107944248-manual-001a.PNG)
+    ![The Manual](https://espec.com/ewcimg/ewc/figures/2107944248-manual-001a.PNG)
 
 2.  <span>**<span>Online Wiki:</span>**</span> The EWC online wiki manual is freely available and accessible at:
 

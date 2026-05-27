@@ -39,7 +39,7 @@ a PC.
 1.  Plug an RJ-45 Ethernet cable into the Ethernet port on the chamber
     (as depicted below).
 
-    ![Network port on chambers with the following models: EP, EGN, EWP, EWS, EN](https://bitbucket.org/repo/kMrjrgg/images/3705855409-2278582225-p300optionpanel.PNG)
+    ![Network port on chambers with the following models: EP, EGN, EWP, EWS, EN](https://espec.com/ewcimg/ewc/figures/3705855409-2278582225-p300optionpanel.PNG)
 
 2.  Plug the other end of the cable into an Ethernet port on the main
     network with DHCP server.
@@ -47,7 +47,7 @@ a PC.
 3.  Verify that the PC (or a handheld device) is also on the same
     network as depicted in the diagram.
 
-    ![Network connection on a DHCP setup](https://bitbucket.org/repo/kMrjrgg/images/335436088-dhcp-setup-01a.PNG)
+    ![Network connection on a DHCP setup](https://espec.com/ewcimg/ewc/figures/335436088-dhcp-setup-01a.PNG)
 
 4.  Apply the main switch to turn on the chamber.
 
@@ -64,7 +64,7 @@ a PC.
     -   Press **Set LAN**. The figure below depicts a typical IP address
         on the P300 Set LAN screen.
 
-    ![EWC IP address on P300 HMI](https://bitbucket.org/repo/kMrjrgg/images/2300679-1931917153-P300Network.PNG)
+    ![EWC IP address on P300 HMI](https://espec.com/ewcimg/ewc/figures/2300679-1931917153-P300Network.PNG)
 
     To return to the P300 main screen: (1) press Quit, (2) Press
     Yes, (3) Press Close, (3) Press Close, and (4) Press the Monitor button.
@@ -80,7 +80,7 @@ a PC.
     -   (b) Press the tab. Figure depicts a typical
         hostname and IP address.
 
-    ![Watlow F4T message screen](https://bitbucket.org/repo/kMrjrgg/images/4219323111-f4t-hostname-ip-addr-001.PNG)
+    ![Watlow F4T message screen](https://espec.com/ewcimg/ewc/figures/4219323111-f4t-hostname-ip-addr-001.PNG)
 
 7.  On the PC that is dedicated for accessing EWC, launch a Web browser.
 
@@ -93,7 +93,7 @@ a PC.
 9.  The user interface of EWC appears in the Web browser as depicted
     in the following figure.
 
-    ![Login prompt in the Setup Wizard page](https://bitbucket.org/repo/kMrjrgg/images/531833885-ewc-p300-login-001.PNG)
+    ![Login prompt in the Setup Wizard page](https://espec.com/ewcimg/ewc/figures/531833885-ewc-p300-login-001.PNG)
 
 10. Proceed to Section 3 to complete EWC initial setup and begin using your chamber.
 
@@ -106,14 +106,14 @@ chamber serial with the following format:
 <span>*<span>SN</span>*</span> is the serial number of the chamber, as
 depicted in the following figure.
 
-![Serial number of the chamber](https://bitbucket.org/repo/kMrjrgg/images/3615624186-791792137-serial-tag-002.PNG)
+![Serial number of the chamber](https://espec.com/ewcimg/ewc/figures/3615624186-791792137-serial-tag-002.PNG)
 
 Complete the following steps:
 
 1.  Plug an RJ-45 Ethernet cable into the Ethernet port on the chamber
     (see Figure below).
 
-    ![Network port on chambers with the following models: EP, EGN, EWP, EWS, EN](https://bitbucket.org/repo/kMrjrgg/images/3705855409-2278582225-p300optionpanel.PNG)
+    ![Network port on chambers with the following models: EP, EGN, EWP, EWS, EN](https://espec.com/ewcimg/ewc/figures/3705855409-2278582225-p300optionpanel.PNG)
 
 2.  Plug the other end of the cable into an Ethernet port on the main
     network with DHCP server.
@@ -121,7 +121,7 @@ Complete the following steps:
 3.  Verify that the PC (or a handheld device) is also on the same
     network (see Figure below).
 
-    ![Network connection on a DHCP setup](https://bitbucket.org/repo/kMrjrgg/images/335436088-dhcp-setup-01a.PNG)
+    ![Network connection on a DHCP setup](https://espec.com/ewcimg/ewc/figures/335436088-dhcp-setup-01a.PNG)
 
 4.  Apply the main switch to turn on the chamber.
 
@@ -134,7 +134,7 @@ Complete the following steps:
 7.  The user interface of EWC appears in the Web browser as depicted
     in the following figure.
 
-    ![Login prompt in the Setup Wizard page](https://bitbucket.org/repo/kMrjrgg/images/531833885-ewc-p300-login-001.PNG)
+    ![Login prompt in the Setup Wizard page](https://espec.com/ewcimg/ewc/figures/531833885-ewc-p300-login-001.PNG)
 
 8.  Proceed to Section 3 to complete EWC
     initial setup and begin using your chamber.
@@ -161,12 +161,12 @@ network.
 1.  Plug an RJ-45 Ethernet cable into the Ethernet port on the chamber
     (as depicted below).
 
-    ![Network port on chambers with the following models: EP, EGN, EWP, EWS, EN](https://bitbucket.org/repo/kMrjrgg/images/3705855409-2278582225-p300optionpanel.PNG)
+    ![Network port on chambers with the following models: EP, EGN, EWP, EWS, EN](https://espec.com/ewcimg/ewc/figures/3705855409-2278582225-p300optionpanel.PNG)
 
 2.  Plug the other end of the cable into the PC Ethernet port or a
     network hub (see Figure below).
 
-    ![Network connection on a static setup](https://bitbucket.org/repo/kMrjrgg/images/3979193242-1598130484-static-setup-figure.PNG)
+    ![Network connection on a static setup](https://espec.com/ewcimg/ewc/figures/3979193242-1598130484-static-setup-figure.PNG)
 
 3.  Proceed to Section 2.2 (below) to complete the static IP
     setting on the PC.
@@ -194,7 +194,7 @@ Complete the following steps on MS Windows 8/10/11:
     Properties from the drop-down menu (see the following figure). Verify that the correct Ethernet
     port is selected, if your PC has multiple ports.
 
-    ![Selecting the right Local Area Connection](https://bitbucket.org/repo/kMrjrgg/images/3727941470-580270257-static-cfg-1a.PNG)
+    ![Selecting the right Local Area Connection](https://espec.com/ewcimg/ewc/figures/3727941470-580270257-static-cfg-1a.PNG)
 
 4.  In the “Local Area Connection Properties” window, confirm or place
     the check mark in front of “Internet Protocol Version
@@ -203,7 +203,7 @@ Complete the following steps on MS Windows 8/10/11:
 5.  Click to highlight “Internet Protocol Version 4 (TCP/IPv4)” and then
     click Properties in the lower-right corner.
 
-    ![Setting TCP/IPv4 properties](https://bitbucket.org/repo/kMrjrgg/images/569839155-926576811-static-cfg-2a.PNG)
+    ![Setting TCP/IPv4 properties](https://espec.com/ewcimg/ewc/figures/569839155-926576811-static-cfg-2a.PNG)
 
 6.  In the “Internet Protocol Version (TCP/IPv4) Properties” window,
     turn on the radio button for “Use the following IP address:” and
@@ -221,7 +221,7 @@ Complete the following steps on MS Windows 8/10/11:
                Alternate DNS server: 8.8.4.4
           
     ![The complete static IP config on the TCP/IPv4
-    connection](https://bitbucket.org/repo/kMrjrgg/images/2598798739-2137401444-static-cfg-3a.PNG)
+    connection](https://espec.com/ewcimg/ewc/figures/2598798739-2137401444-static-cfg-3a.PNG)
 
 8.  Turn on “Validate settings upon exit” with a check mark and click
     OK.
@@ -236,7 +236,7 @@ Complete the following steps on MS Windows 8/10/11:
 12. The user interface of EWC appears in the Web browser as depicted
     in the following figure.
 
-    ![Login prompt in the Setup Wizard page](https://bitbucket.org/repo/kMrjrgg/images/531833885-ewc-p300-login-001.PNG)
+    ![Login prompt in the Setup Wizard page](https://espec.com/ewcimg/ewc/figures/531833885-ewc-p300-login-001.PNG)
 
 13. Proceed to Section 3 to complete
     EWC initial setup and begin using your chamber.
@@ -267,7 +267,7 @@ Enter username and password:
 
 and click to log in.
 
-![Login prompt in the Setup Wizard page](https://bitbucket.org/repo/kMrjrgg/images/531833885-ewc-p300-login-001.PNG)
+![Login prompt in the Setup Wizard page](https://espec.com/ewcimg/ewc/figures/531833885-ewc-p300-login-001.PNG)
 
 ## 3.2 Terms of Service
 
@@ -275,10 +275,10 @@ Apply the scroll bar to read through the **Terms of Service**, then
 click to accept the terms.
 
 ![Terms of service and
-agreement](https://bitbucket.org/repo/kMrjrgg/images/1047029204-2702957807-terms-of-service.png)
+agreement](https://espec.com/ewcimg/ewc/figures/1047029204-2702957807-terms-of-service.png)
 
 ![Accepting the Terms of
-service](https://bitbucket.org/repo/kMrjrgg/images/4013504997-2867914027-terms-of-service2.png)
+service](https://espec.com/ewcimg/ewc/figures/4013504997-2867914027-terms-of-service2.png)
 
 ## 3.3 Chamber Configuration and Confirmation
 
@@ -294,7 +294,7 @@ chamber interface with the following steps using the following figure
 as a reference. Example is shown for a Mechanical HALT chamber with
 P300.
 
-![Chamber communication error](https://bitbucket.org/repo/kMrjrgg/images/980430854-ewc-p300-initial-setup-error-001.PNG)
+![Chamber communication error](https://espec.com/ewcimg/ewc/figures/980430854-ewc-p300-initial-setup-error-001.PNG)
 
 1.  Confirm or select <span>**<span>EQ: Mechanical HALT
     Chamber</span>**</span> under the Chamber Category.
@@ -314,7 +314,7 @@ P300.
 6.  Click APPLY DEFAULTS in the pop-up window.
 
 ![Selecting the correct chamber type and optional
-features](https://bitbucket.org/repo/kMrjrgg/images/947105813-ewc-p300-initial-setup-halt-001a.PNG)
+features](https://espec.com/ewcimg/ewc/figures/947105813-ewc-p300-initial-setup-halt-001a.PNG)
 
 Once chamber connection has been established, the Setup Wizard returns
 (i.e., forwards) to the <span>**<span>Email Setting</span>**</span> page
@@ -332,7 +332,7 @@ configured later using the **Settings** menu. This setup page can be
 left with its default setting. Click ACCEPT in the Figure to
 continue.
 
-![E-mail alert and password recovery settings](https://bitbucket.org/repo/kMrjrgg/images/1374011531-ewc-p300-initial-setup-halt-001c.PNG)
+![E-mail alert and password recovery settings](https://espec.com/ewcimg/ewc/figures/1374011531-ewc-p300-initial-setup-halt-001c.PNG)
 
 ## 3.5 User Settings
 
@@ -346,7 +346,7 @@ first chance to reset the admin password.
 
 3.  Click ACCEPT.
 
-![Changing the administrator’s password](https://bitbucket.org/repo/kMrjrgg/images/1458439307-ewc-p300-admin-passwd-001.PNG)
+![Changing the administrator’s password](https://espec.com/ewcimg/ewc/figures/1458439307-ewc-p300-admin-passwd-001.PNG)
 
 **NOTE**: An error message, as depicted in Figure below,
 will be displayed if the admin password has not been reset. You can
@@ -354,7 +354,7 @@ still use the factory password but you will put your system at high
 risks of security breach. This admin password can be reset later via the
 <span>**<span>Settings</span>**</span> menu.
 
-![Error message for skipping admin password](https://bitbucket.org/repo/kMrjrgg/images/2564475439-ewc-p300-no-passwd-set-error-001.PNG)
+![Error message for skipping admin password](https://espec.com/ewcimg/ewc/figures/2564475439-ewc-p300-no-passwd-set-error-001.PNG)
 
 ## 3.6 Network Settings
 
@@ -362,7 +362,7 @@ The Network Settings page displays hostname and network protocol (DHCP
 or static) and fallback static IP settings assigned to the ETH-0 port of
 EWC (called eth0), as depicted in the following figure.
 
-![Network Settings page displaying network information](https://bitbucket.org/repo/kMrjrgg/images/1565088745-ewc-p300-network-setting-001.PNG)
+![Network Settings page displaying network information](https://espec.com/ewcimg/ewc/figures/1565088745-ewc-p300-network-setting-001.PNG)
 
 The DHCP box is checked by default such that EWC is ready to use DHCP
 when it detects one. The IP address leased by a DHCP server to EWC can
@@ -422,7 +422,7 @@ Complete the following steps:
 
 9.  Open a new Web browser and navigate to EWC with the new IP address.
 
-![Example of a static network configuration](https://bitbucket.org/repo/kMrjrgg/images/1592769248-ewc-p300-static-network-001.PNG)
+![Example of a static network configuration](https://espec.com/ewcimg/ewc/figures/1592769248-ewc-p300-static-network-001.PNG)
 
 <span>**<span>Warning!</span>**</span> To revert EWC to use DHCP
 protocol and its preconfigured static network setting, you must check
@@ -440,7 +440,7 @@ formats, embedded PDF and online wiki.
 1.  **Embedded PDF**: The embedded PDF is accessible from the MANUAL tab under the **About** menu, as depicted
     in Figure. To view the PDF manual, access the buttons according to the numbered labels in the figure.
 
-    ![The Manual](https://bitbucket.org/repo/kMrjrgg/images/2107944248-manual-001a.PNG)
+    ![The Manual](https://espec.com/ewcimg/ewc/figures/2107944248-manual-001a.PNG)
 
 2.  <span>**<span>Online Wiki:</span>**</span> The EWC online wiki
     manual is freely available and accessible at:

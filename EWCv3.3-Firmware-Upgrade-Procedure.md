@@ -20,21 +20,21 @@ Several items must be collected from the existing Web Controller before proceedi
 3. Click the **Hostname** and **Network Configuration** tab to record the
   IP address.
 
-    ![Hostname and IP address of Web Controller V2.5.x](https://bitbucket.org/repo/kMrjrgg/images/1336586427-ewc2_x_upgrade_ip-hostname.PNG)
+    ![Hostname and IP address of Web Controller V2.5.x](https://espec.com/ewcimg/ewc/figures/1336586427-ewc2_x_upgrade_ip-hostname.PNG)
 
 4. Click the **Macro Editor** tab to check for any custom configuration
   files. Click to download the files if you don't have them on the local computer. The figure below shows no **Macro Editor** files.
 
-    ![Check for Macro editor files](https://bitbucket.org/repo/kMrjrgg/images/2590395244-ewc2_x_upgrade_macro_editor.PNG)
+    ![Check for Macro editor files](https://espec.com/ewcimg/ewc/figures/2590395244-ewc2_x_upgrade_macro_editor.PNG)
 
 5. Click the **External Source Editor** tab to check for any custom
   configuration files. Click to download the files if you don't have them on the local computer. The figure below shows no **External Source Editor** files.
 
-    ![Check for external editor config files](https://bitbucket.org/repo/kMrjrgg/images/3318436392-ewc2_x_upgrade_external_editor.PNG)
+    ![Check for external editor config files](https://espec.com/ewcimg/ewc/figures/3318436392-ewc2_x_upgrade_external_editor.PNG)
 
 6. Click the **Chamber Interface Configuration** tab and take screenshots of the setting on this page (to be used for reference in Section 2). 
 
-    ![Record chamber interface communication settings](https://bitbucket.org/repo/kMrjrgg/images/3010443595-ewc2_x_upgrade_chamber-interface.PNG)
+    ![Record chamber interface communication settings](https://espec.com/ewcimg/ewc/figures/3010443595-ewc2_x_upgrade_chamber-interface.PNG)
 
 7. Proceed to Section 2.
 
@@ -49,49 +49,49 @@ Complete the following steps to upload the package and perform the upgrade.
 
 1. Click **Firmware Update** submenu
 
-    ![Firmware update menu](https://bitbucket.org/repo/kMrjrgg/images/3989818075-ewc2_x_upgrade_firmware-01.PNG)
+    ![Firmware update menu](https://espec.com/ewcimg/ewc/figures/3989818075-ewc2_x_upgrade_firmware-01.PNG)
 
 2. Click **Upload Firmware** tab to search and select the upgrade package, click **Submit** to perform the upgrade.
 
-    ![Search and select the update package on local PC](https://bitbucket.org/repo/kMrjrgg/images/3482498426-ewc2_x_upgrade_firmware-03.PNG)
+    ![Search and select the update package on local PC](https://espec.com/ewcimg/ewc/figures/3482498426-ewc2_x_upgrade_firmware-03.PNG)
 
 3. When the **Success** window appears, click **Yes** to reboot the system. Wait for 2 minutes for the system to restart. 
 
-    ![Upgrade successful](https://bitbucket.org/repo/kMrjrgg/images/2806112114-ewc2_x_upgrade_firmware-04-success.PNG)
+    ![Upgrade successful](https://espec.com/ewcimg/ewc/figures/2806112114-ewc2_x_upgrade_firmware-04-success.PNG)
 
 4. ``Server is Offline'' appears in the window. Click the refresh button on the Web browser (cycle button). 
 
-    ![Server offline error](https://bitbucket.org/repo/kMrjrgg/images/323300974-upgrade-reboot-001.PNG)
+    ![Server offline error](https://espec.com/ewcimg/ewc/figures/323300974-upgrade-reboot-001.PNG)
 
 5. The 404 Not Found should appear. Edit the address in the URL field by removing the ``setup'' word and press Enter.
 
-    ![404 reboot error to remove setup](https://bitbucket.org/repo/kMrjrgg/images/1219612592-reboot-error-404.PNG)
+    ![404 reboot error to remove setup](https://espec.com/ewcimg/ewc/figures/1219612592-reboot-error-404.PNG)
 
 6. A new home page of EWC V3.3 should now appear. Click the ``Clear'' on the lower right; then click **ACCEPT**. 
 
-    ![EWC V3.3 home page](https://bitbucket.org/repo/kMrjrgg/images/3503544040-ewc-v33-setup-wizard-001.PNG)
+    ![EWC V3.3 home page](https://espec.com/ewcimg/ewc/figures/3503544040-ewc-v33-setup-wizard-001.PNG)
  
 7. Confirm the chamber communication interface and click **ACCEPT**. 
 
-    ![Confirm correct chamber interface configuration](https://bitbucket.org/repo/kMrjrgg/images/2156497306-ewc-v33-setup-wizard-002.PNG)
+    ![Confirm correct chamber interface configuration](https://espec.com/ewcimg/ewc/figures/2156497306-ewc-v33-setup-wizard-002.PNG)
 
 8. The registration windows appears briefly to reset the communication, as shown below.
 
-    ![Chamber reset with registration window](https://bitbucket.org/repo/kMrjrgg/images/3817379398-chamber-cfg-server-reset.PNG)
+    ![Chamber reset with registration window](https://espec.com/ewcimg/ewc/figures/3817379398-chamber-cfg-server-reset.PNG)
 
 9. The chamber is now connected to the new Web Controller, EWC, with its Setup Wizard as shown.
 
-    ![Chamber connect successful](https://bitbucket.org/repo/kMrjrgg/images/1385111007-chamber-connect-successful-001.PNG)
+    ![Chamber connect successful](https://espec.com/ewcimg/ewc/figures/1385111007-chamber-connect-successful-001.PNG)
 
 10. Click **ACCEPT** 
 
 11. The Device Registration and Verification appears again to complete the registration. 
 
-    ![Chamber registration with serial number](https://bitbucket.org/repo/kMrjrgg/images/1193335030-ewc-registration-001.PNG)
+    ![Chamber registration with serial number](https://espec.com/ewcimg/ewc/figures/1193335030-ewc-registration-001.PNG)
 
 12. Enter the chamber Serial Number and Customer Name (optional) as shown; do not click **REGISTER**. Click the checkmark on the "Chamber Registration" line and Click **ACCEPT**. 
 
-    ![Register and accept](https://bitbucket.org/repo/kMrjrgg/images/3012262985-ewc-v33-setup-wizard-004.PNG) 
+    ![Register and accept](https://espec.com/ewcimg/ewc/figures/3012262985-ewc-v33-setup-wizard-004.PNG) 
 
 13. Upgrade is now complete. EWC can now be operated. Refer to Section 3 for detail on the Operation Manual of EWC. 
 
@@ -108,41 +108,41 @@ Complete the following steps:
 
 3. The 404 Not Found should appear. Edit the address in the URL field by removing the ``setup'' word and press Enter.
 
-    ![Reload the URL without the setup](https://bitbucket.org/repo/kMrjrgg/images/3210685884-reload-URL-001.PNG)
+    ![Reload the URL without the setup](https://espec.com/ewcimg/ewc/figures/3210685884-reload-URL-001.PNG)
 
 4. A new home page of EWC V3.3 should now appear. Click the ``Clear'' on the lower right; then click **ACCEPT**. 
 
-    ![EWC V3.3 home page](https://bitbucket.org/repo/kMrjrgg/images/2053430359-ewc_v3.3-home-page-001.PNG)    
+    ![EWC V3.3 home page](https://espec.com/ewcimg/ewc/figures/2053430359-ewc_v3.3-home-page-001.PNG)    
  
 5. Confirm the chamber communication interface and click **ACCEPT**. 
 
-    ![Confirm chamber configuration](https://bitbucket.org/repo/kMrjrgg/images/3691205410-ewc_v3.3-chamber-connect-001.PNG)
+    ![Confirm chamber configuration](https://espec.com/ewcimg/ewc/figures/3691205410-ewc_v3.3-chamber-connect-001.PNG)
 
 6. Observe the registration window appears briefly to reset the communication and restart EWC.
 
 7. The chamber is now connected to the new Web Controller, EWC, with its Setup Wizard as shown.
 
-    ![ewc_v3.3-overview-001.PNG](https://bitbucket.org/repo/kMrjrgg/images/2759488178-ewc_v3.3-overview-001.PNG)
+    ![ewc_v3.3-overview-001.PNG](https://espec.com/ewcimg/ewc/figures/2759488178-ewc_v3.3-overview-001.PNG)
     
 8. Click **ACCEPT** 
 
 9. The Device Registration and Verification window appears again to complete the registration, as depicted below.
 
-    ![Device registration and verification](https://bitbucket.org/repo/87eopek/images/457054815-registration-window-001.png)
+    ![Device registration and verification](https://espec.com/ewcimg/ewc/figures/457054815-registration-window-001.png)
 
 10. Click **Serial Number** field and enter chamber serial number (optional for customer name in its appropriate field) for registration; EWC displays the QR code, as shown. **Warning!** Do not click **Register** or the system will access a non-existing server and you will be brought to a blank screen. 
 
-    ![EWC V3.3 QR code for manual registration](https://bitbucket.org/repo/kMrjrgg/images/1715066582-ewc-v3.3-QR-001a.PNG)
+    ![EWC V3.3 QR code for manual registration](https://espec.com/ewcimg/ewc/figures/1715066582-ewc-v3.3-QR-001a.PNG)
 
 11. Write down the MAC addresses (of EWC) found under the Serial Number field. 
 
 12. Scroll down and click the check mark on the fourth item (yellow circle, Chamber registration), as shown in the figure; and click **ACCEPT**. If the registration window is still open, click X to close out the registration window. Contact ESPEC customer support team and provide them your chamber serial number and EWC MAC addresses to complete the manual registration. 
 
-    ![Accept the registration](https://bitbucket.org/repo/87eopek/images/1462785219-registration-window-accept-001.png)
+    ![Accept the registration](https://espec.com/ewcimg/ewc/figures/1462785219-registration-window-accept-001.png)
 
 13. You may now use your EWC, even without the registration. Refer to Section 3 for detail on the Operation Manual of EWC. 
 
-    ![EWC is ready for use](https://bitbucket.org/repo/87eopek/images/3172360115-ewc-completed-001.png)
+    ![EWC is ready for use](https://espec.com/ewcimg/ewc/figures/3172360115-ewc-completed-001.png)
 
 # 3 EWC Operation Manual
 
@@ -150,7 +150,7 @@ The Operation Manual for ESPEC Web Controller is available in two formats: (1) E
 
 1. **Embedded PDF**: The embedded PDF is accessible from the MANUAL tab under the **About** menu. To view the PDF manual, access the buttons according to the numbered labels in the figure. 
 
-    ![EWC User's Manual](https://bitbucket.org/repo/kMrjrgg/images/38376478-manual-001a.PNG)
+    ![EWC User's Manual](https://espec.com/ewcimg/ewc/figures/38376478-manual-001a.PNG)
 
 2. **Online Wiki**: The EWC online wiki manual is freely available and accessible at: 
 

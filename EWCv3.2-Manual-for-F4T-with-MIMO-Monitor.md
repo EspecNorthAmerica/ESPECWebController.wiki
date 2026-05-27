@@ -164,7 +164,7 @@ When you turn on your chamber for the first time, it presents a Setup Wizard to 
 
     **NOTE**: An error message, as depicted in the following figure, will be displayed if a new password is not entered. 
 
-    ![Error message for skipping admin password](https://bitbucket.org/repo/87eopek/images/511877544-admin-passwd-001-empty-error-001.PNG)
+    ![Error message for skipping admin password](https://espec.com/ewcimg/ewc/figures/511877544-admin-passwd-001-empty-error-001.PNG)
 
 5. **Network Settings**: For a standalone system, network configuration is empty, as there is no connection to the outside world. Touch **ACCEPT** to continue. 
 
@@ -2179,8 +2179,8 @@ By default, the menu opens and displays the **LEGAL** tab that provides an overv
 
 The **MANUAL** tab as depicted in the above figure (item 2) offers an online operation manual of EWC. This User's Manual covers all aspects of ESPEC chambers. When EWC is accessed via a Web browser, the operator can use the Tables of Content on the left, as depicted in the following figure, to navigate through the manual for a specific type of chamber and PLC (indicated by the arrow).  
 
-![Online User's Manual](https://bitbucket.org/repo/87eopek/images/3854470419-about-online-manual-002a.PNG)
+![Online User's Manual](https://espec.com/ewcimg/ewc/figures/3854470419-about-online-manual-002a.PNG)
 
 If you have a T-series or custom F4T chamber, on the touchscreen, the manual can be navigated to a specific chamber via the PDF menu properties on the right as shown in the figure by the arrows. 
 
-![Online User's Manual on touchscreen](https://bitbucket.org/repo/87eopek/images/1571185126-about-online-manual-touchscreen-002.PNG)
+![Online User's Manual on touchscreen](https://espec.com/ewcimg/ewc/figures/1571185126-about-online-manual-touchscreen-002.PNG)

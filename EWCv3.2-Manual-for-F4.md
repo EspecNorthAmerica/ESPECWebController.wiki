@@ -30,13 +30,13 @@ Our EWC supports the following Web browsers: Chromium, Google-Chrome, Mozilla Fi
 
 The following figure depicts the home page of EWC, displayed using the Google Chrome Web browser. EWC can be accessed via its IP address or its hostname. As depicted in the figure, EWC was accessed via its IP address (<http://10.30.200.253/>). Chapter 2 provides detail how to access EWC via its IP address or its hostname from your local computer.
 
-![Home page of EWC](https://bitbucket.org/repo/kMrjrgg/images/3409589962-preview-001.PNG)
+![Home page of EWC](https://espec.com/ewcimg/ewc/figures/3409589962-preview-001.PNG)
 
 The home page of EWC consists of the main operation menus grouped together in the menu bar which remains fixed on the left. Their descriptive names associated with their icons on the left identify their functionality. 
 
 The home page of EWC is essentially the **Overview** menu. Every time EWC starts, its home page is presented as an **Overview** page. Three display areas make up the EWC page, as depicted in the following figure. They are outlined and described as follows: 
 
-![Overview page for users with full access privilege](https://bitbucket.org/repo/kMrjrgg/images/1491198496-preview-002a.PNG)
+![Overview page for users with full access privilege](https://espec.com/ewcimg/ewc/figures/1491198496-preview-002a.PNG)
 
    1. **Menu bar**: The menu bar provides the main operation menu of EWC which remains fixed on the left throughout the operation. The contents of each menu are displayed in the main display area (Item 3 below). **Settings** and **Program** menus contain submenus to offer further control of EWC and operation of the chamber. Access permission to these menus is managed by the admin user. The **User Settings** submenu (under the **Settings** menu) allows the admin user to control access to the menu bar. Different types of access privilege are described in Section 1.5.
 
@@ -50,11 +50,11 @@ During its startup (i.e., during booting), if EWC detects a monitor connected di
 
 The following figure depicts a typical home page of EWC displaying the touchscreen menu bar designated and labeled as item **1**. Components and functionality of the touchscreen menu bar are described as follows: 
 
-![ESPEC Web Controller UI on its dedicated touchscreen monitor](https://bitbucket.org/repo/kMrjrgg/images/2776773528-main-touchscreen-001a.PNG)
+![ESPEC Web Controller UI on its dedicated touchscreen monitor](https://espec.com/ewcimg/ewc/figures/2776773528-main-touchscreen-001a.PNG)
 
 1. **Touchscreen Menu Bar**: EWC on its HMI has the touchscreen menu bar (at the top) to provide the touchscreen operation as shown above. It includes the URL that displays its current menu in the middle, three icons on the right (labeled as **Screen shot**, **Network Info** and **USB Device**) described as follows:    
 
-    ![Touchscreen operational options](https://bitbucket.org/repo/kMrjrgg/images/184221221-main-touchscreen-menu-bar-001c.PNG)
+    ![Touchscreen operational options](https://espec.com/ewcimg/ewc/figures/184221221-main-touchscreen-menu-bar-001c.PNG)
 
     * **URL/Menu**: To access the URL menu bar, touch the middle area of the touchscreen menu bar indicated by the arrow. This URL displays the current menu of EWC. It provides an extended operation of EWC menu navigation, such as backward or forward menu, refresh the UI page, or access a new menu. It is probably easier to access a different menu via the menu bar (on the left via the touch operation), but the URL field accepts input of a new menu by entering its name and pressing the right arrow. 
 
@@ -74,13 +74,13 @@ The following figure depicts a typical home page of EWC displaying the touchscre
 
 The **Overview** page automatically handles and renders the display based on the Web browser window or the monitor resolution. The menu bar will collapse to display only its icons if **Overview** cannot fit in the display window, as shown in the following figure. In order to maintain full display, the browser window has to be expanded (or maximized).
 
-![Overview page in a smaller display screen](https://bitbucket.org/repo/kMrjrgg/images/3206642340-preview-collapse-001.PNG)
+![Overview page in a smaller display screen](https://espec.com/ewcimg/ewc/figures/3206642340-preview-collapse-001.PNG)
 
 ### 1.4.3 EWC on Handheld Device
 
 EWC can also be controlled wirelessly via a handheld device, such as a tablet PC or a smartphone, provided the device is part of the main network that EWC is connected to. Typical display of EWC **Overview** page on a handheld device is depicted in the following figure.
 
-![Overview page on a handheld device](https://bitbucket.org/repo/kMrjrgg/images/3741992025-preview-handheld-001a.PNG)
+![Overview page on a handheld device](https://espec.com/ewcimg/ewc/figures/3741992025-preview-handheld-001a.PNG)
 
    1. **Tab bar**: The menu bar is relocated to the bottom of the page, called tab bar. As depicted in the above figure, three main menus are displayed. The rest of the menus can be accessed by tabbing on the **More** button. This action causes the menu to display in vertical bar. To close the vertical bar, tab on the down-arrow icon. 
    2. **Main Display**: The main display area provides a tab-up or tab-down action to access and control the chamber according to each selected (or active) menu.
@@ -102,7 +102,7 @@ where **NA**, **RO** or **RW** under each menu has the following meaning:
 
 * **NA** stands for No Access.  Users with **NA** privilege cannot access the EWC menu in any form. Any menu associated with **NA** is grayed out; it is thus inaccessible to the user, as depicted in the following figure. Any attempt to access the grayed-out menu (by clicking on it), the user will be prompted to login.  
 
-    ![Overview page for users with limited access privilege](https://bitbucket.org/repo/kMrjrgg/images/3547402830-account-type-002.PNG)
+    ![Overview page for users with limited access privilege](https://espec.com/ewcimg/ewc/figures/3547402830-account-type-002.PNG)
 
 
 * **RO** stands for Read-Only access. Users with **RO** privilege may view the contents of any page (or menu). All clickable contents or links are disabled. 
@@ -137,12 +137,12 @@ To connect the chamber (and EWC) to a DHCP main network, complete the following 
 
       | EP/EGN/EWP/EWS/EN Chambers                                                                  |
       |---------------------------------------------------------------------------------------------|
-      | ![ESPEC chambers](https://bitbucket.org/repo/kMrjrgg/images/2278582225-p300optionpanel.PNG) |
+      | ![ESPEC chambers](https://espec.com/ewcimg/ewc/figures/2278582225-p300optionpanel.PNG) |
 
    2. Plug the other end of the cable into an Ethernet port (or a router) that connects to the main network.
    3. Your computer (PC or laptop) must also join the main network as shown in the following diagram.     
 
-       ![Network connection on a DHCP setup](https://bitbucket.org/repo/kMrjrgg/images/405407627-dhcp-setup-01.PNG)
+       ![Network connection on a DHCP setup](https://espec.com/ewcimg/ewc/figures/405407627-dhcp-setup-01.PNG)
 
 To access and use EWC wirelessly from a laptop (or a handheld device), that laptop (or handheld device) must also join the main network through a wireless connection.
 
@@ -164,7 +164,7 @@ To use a Class C static network on EWC, complete the following steps:
    2. Plug the other end of the cable into the Ethernet port of your PC or a network hub. If a network hub is used, your PC must also connect to it via an Ethernet cable. 
    3. Your computer should be connected to the chamber directly or via a network hub as pictured below.
 
-       ![Network connection on a static setup](https://bitbucket.org/repo/kMrjrgg/images/1598130484-static-setup-figure.PNG)
+       ![Network connection on a static setup](https://espec.com/ewcimg/ewc/figures/1598130484-static-setup-figure.PNG)
 
 ### 2.2.2 Static IP on your PC
 Your computer must also use a Class C network protocol with the following recommendation:  
@@ -181,11 +181,11 @@ The following procedure applies to a PC running MS Windows 8/10/11:
    2. In the Run dialog box, enter **ncpa.cpl** into the Open box field and press **Enter**.
    3. Point and Right-Click the "Local Area Connection" icon, then click Properties from the drop-down menu (as illustrated in the following figure). NOTE: The Local Area Connection icon is the one connected to a hub (or EWC via a straight-through or crossover Ethernet cable). It is important to access the correct icon in case your computer has multiple Ethernet ports or devices.
 
-       ![Selecting the right Local Area Connection](https://bitbucket.org/repo/kMrjrgg/images/580270257-static-cfg-1a.PNG)
+       ![Selecting the right Local Area Connection](https://espec.com/ewcimg/ewc/figures/580270257-static-cfg-1a.PNG)
 
    4. In the "Local Area Connection Properties" window, confirm that there is a check mark placed in front of "Internet Protocol Version 4 (TCP/IPv4)", as illustrated in the following figure. If not, check it. Click to highlight "Internet Protocol Version 4 (TCP/IPv4)" and then click Properties in the lower-right corner.
 
-       ![Setting TCP/IPv4 properties](https://bitbucket.org/repo/kMrjrgg/images/926576811-static-cfg-2a.PNG)
+       ![Setting TCP/IPv4 properties](https://espec.com/ewcimg/ewc/figures/926576811-static-cfg-2a.PNG)
 
    5. In the "Internet Protocol Version (TCP/IPv4) Properties" window, turn on the radio button for "Use the following IP address:" and enter these settings (see the figure below):
 
@@ -199,7 +199,7 @@ The following procedure applies to a PC running MS Windows 8/10/11:
 
    7. Turn on "Validate settings upon exit" with a check mark and click OK, as illustrated in the following figure.
 
-       ![The complete static IP config on the TCP/IPv4 connection](https://bitbucket.org/repo/kMrjrgg/images/2137401444-static-cfg-3a.PNG)
+       ![The complete static IP config on the TCP/IPv4 connection](https://espec.com/ewcimg/ewc/figures/2137401444-static-cfg-3a.PNG)
 
    8. Click OK to close "Local Area Connection Properties" window.
    9. Close out the Network window. 
@@ -209,7 +209,7 @@ The following procedure applies to a PC running MS Windows 8/10/11:
 
 EWC can be accessed via its hostname on either a DHCP network or a static network. The default hostname is **especSN#**, where **SN#** is the serial number of the chamber, as depicted in the following figure.  
 
-![Serial number of the chamber](https://bitbucket.org/repo/kMrjrgg/images/791792137-serial-tag-002.PNG)
+![Serial number of the chamber](https://espec.com/ewcimg/ewc/figures/791792137-serial-tag-002.PNG)
 
 ### 2.3.1 EWC via Its Hostname
 
@@ -239,17 +239,17 @@ With ESPEC P300 or Watlow F4T, the IP address of EWC can be located via the PLC'
 
 1. **P300 HMI**: When EWC starts and is in communication with the chamber, it posts its hostname and IP address on the chamber's controller. On the P300, the IP address is displayed on the **Set LAN** screen. The following figure illustrates detailed steps to access and view EWC's IP address on the P300 HMI.
 
-    ![The "Set LAN" screen on the P300](https://bitbucket.org/repo/kMrjrgg/images/1931917153-P300Network.PNG)
+    ![The "Set LAN" screen on the P300](https://espec.com/ewcimg/ewc/figures/1931917153-P300Network.PNG)
 
 2. **F4T HMI**: When EWC starts and is in communication with the chamber, it posts its hostname and IP address on the chamber's controller. With Watlow F4T, this information is displayed on the **Message** tab via  the **Controller Status** button, as depicted in the right image of the following figure.  
 
-    ![The Watlow F4T message screen](https://bitbucket.org/repo/kMrjrgg/images/4075569819-f4t-message-screen-network.PNG)
+    ![The Watlow F4T message screen](https://espec.com/ewcimg/ewc/figures/4075569819-f4t-message-screen-network.PNG)
 
 ### 2.3.4 EWC via ESPEC Locator Utility
 
 Another method exists for locating EWC on the local network via the ESPEC Locator utility. This utility software is MS Windows-based and is executable on Windows 7/8/10. From a security standpoint, its practical use is dictated by the customer's IT department. Once executed, the utility scans for EWC (ver. 2.0 and higher) on the local network. It then displays each detected EWC via its hostname, IP address and firmware version, as depicted in the following figure. To access EWC, click on its hostname/IP address link, as indicated by the arrow in the following figure. 
 
-![EWC Locator Utility](https://bitbucket.org/repo/kMrjrgg/images/3419248354-espec-web-ctrl-locator-a.PNG)
+![EWC Locator Utility](https://espec.com/ewcimg/ewc/figures/3419248354-espec-web-ctrl-locator-a.PNG)
 
 ## 2.4 Setup Wizard of EWC on a Network
 
@@ -257,33 +257,33 @@ Before EWC can be used for the first time, you must complete the **Setup Wizard*
 
 1. **Login**: When prompted, log in using the administrator account credentials (specified in Section 1.5), as depicted in the following figure.  
 
-    ![Login prompt in the Setup Wizard page](https://bitbucket.org/repo/87eopek/images/1406307576-ewc-login-002.PNG)
+    ![Login prompt in the Setup Wizard page](https://espec.com/ewcimg/ewc/figures/1406307576-ewc-login-002.PNG)
 
 
 2. **Terms of Service**: Scroll down the page to read and accept ESPEC terms of service in order to use the product.
 
-    ![Terms of service and agreement](https://bitbucket.org/repo/kMrjrgg/images/2702957807-terms-of-service.png)      
+    ![Terms of service and agreement](https://espec.com/ewcimg/ewc/figures/2702957807-terms-of-service.png)      
 
-    ![Accepting the Terms of service](https://bitbucket.org/repo/kMrjrgg/images/2867914027-terms-of-service2.png)
+    ![Accepting the Terms of service](https://espec.com/ewcimg/ewc/figures/2867914027-terms-of-service2.png)
 
     If EWC registration page appears as depicted in the following figure, contact ESPEC customer service for detail about your registration. 
 
-    ![EWC Registration](https://bitbucket.org/repo/kMrjrgg/images/367760319-setup-01.PNG)
+    ![EWC Registration](https://espec.com/ewcimg/ewc/figures/367760319-setup-01.PNG)
     
 3. **E-mail Settings**: This page allows the administrator to set up an e-mail for password recovery and e-mail alert of chamber conditions. If your EWC does not have access to the Internet, this setting be skipped for now by clicking on the **ACCEPT** button. Such information can be entered later via the **Settings** menu. 
-        ![Setting e-mail alerts](https://bitbucket.org/repo/87eopek/images/1898285946-e-mail-settings-002.PNG)
+        ![Setting e-mail alerts](https://espec.com/ewcimg/ewc/figures/1898285946-e-mail-settings-002.PNG)
 
 4. **User Settings**: It is imperative that the administrator account password be changed to something more secure than the one given in the manual. Enter the current administrator's password, then enter the new secure password twice and click **ACCEPT** to apply the new password setting. 
 
-    ![Changing the administrator's password](https://bitbucket.org/repo/87eopek/images/1932273093-admin-passwd-001a.PNG)
+    ![Changing the administrator's password](https://espec.com/ewcimg/ewc/figures/1932273093-admin-passwd-001a.PNG)
 
     **NOTE**: An error message, as depicted in the following figure, will be displayed if a new password is not entered. 
 
-    ![Error message for skipping admin password](https://bitbucket.org/repo/87eopek/images/511877544-admin-passwd-001-empty-error-001.PNG)
+    ![Error message for skipping admin password](https://espec.com/ewcimg/ewc/figures/511877544-admin-passwd-001-empty-error-001.PNG)
 
 5. **Network Settings**: Make note of the hostname and IP address of EWC, as shown in the figure, and click **ACCEPT** to continue. It is recommended to use the default setting during the initial setup. The EWC hostname or IP address may be changed later via the **Settings** menu. 
 
-    ![Networking configuration--DHCP or Static](https://bitbucket.org/repo/87eopek/images/190118396-network-setting-001.PNG)
+    ![Networking configuration--DHCP or Static](https://espec.com/ewcimg/ewc/figures/190118396-network-setting-001.PNG)
 
 **IMPORTANT NOTE**: If you click **SKIP** on any of the above **Setup Wizard** pages, they will reappear every time you log into EWC.    
 
@@ -296,11 +296,11 @@ This chapter explains how users log into EWC to control and operate the chamber.
 
 To log into a specific account, click the **User** menu in the menu bar and enter account name and password, and click **SUBMIT** as depicted in the following figure.  
 
-![Log into EWC](https://bitbucket.org/repo/kMrjrgg/images/3659083785-general-login-prompt-001.PNG)
+![Log into EWC](https://espec.com/ewcimg/ewc/figures/3659083785-general-login-prompt-001.PNG)
 
 To log into a specific account on EWC via its HMI (touchscreen), such as T-series or custom F4T chambers, use the touchscreen keyboard as shown below. 
 
-![Log into EWC via HMI](https://bitbucket.org/repo/kMrjrgg/images/2756890753-onscreen-login-001a.PNG)
+![Log into EWC via HMI](https://espec.com/ewcimg/ewc/figures/2756890753-onscreen-login-001a.PNG)
 
 If the login fails, an **Invalid username or password** message pops up at the lower right corner. Click the **Close** button and re-enter username and password. 
 
@@ -311,7 +311,7 @@ To log into a different account, click the **User** menu (which now displays the
 ## 3.2 Logout
 To end EWC session and logout your account, click the **User** menu in the menu bar, which now displays your username, and click **LOGOUT**, as depicted in the following figure.
 
-![Logout and login using a different username](https://bitbucket.org/repo/kMrjrgg/images/2854040132-general-logout-prompt-001.PNG)
+![Logout and login using a different username](https://espec.com/ewcimg/ewc/figures/2854040132-general-logout-prompt-001.PNG)
 
 EWC reverts all its navigation links to Read-Only mode with only **User**, **Overview**, **Trend**, **History** and **About** visible and accessible as depicted in the figure in Section 3.1.    
 
@@ -330,7 +330,7 @@ There are two ways to set or change a user's password:
 
 2. **Administrator Setting**: A user account password can be reset by the administrator via the **User Settings** submenu.
 
-    ![Resetting password via User Settings submenu](https://bitbucket.org/repo/kMrjrgg/images/3795970754-user-setting-001.PNG)
+    ![Resetting password via User Settings submenu](https://espec.com/ewcimg/ewc/figures/3795970754-user-setting-001.PNG)
 
     This method will be discussed in detail under a separate chapter on the **Settings** menu. 
 
@@ -338,11 +338,11 @@ There are two ways to set or change a user's password:
 
 The **Overview** page displays the current status of the chamber and its operating mode. A user is brought to this page after successfully logging into EWC. The following figure depicts **Overview** showing the chamber in Standby mode, as indicated in the status tab and its extension bar. The extension bar of the status tab is only available in the **Overview** menu.  
 
-![Overview page with chamber in Constant mode](https://bitbucket.org/repo/kMrjrgg/images/4204044924-preview-002.PNG)
+![Overview page with chamber in Constant mode](https://espec.com/ewcimg/ewc/figures/4204044924-preview-002.PNG)
 
 The following figure depicts **Overview** showing the chamber in Program mode. Detailed information about the program, including what step is being executed, is listed in the extension bar (of the status tab). This feature provides the operator with useful information about the status of the chamber and the program.
 
-![Overview page with chamber in Program mode](https://bitbucket.org/repo/kMrjrgg/images/3866338675-preview-program-mode-001.PNG)
+![Overview page with chamber in Program mode](https://espec.com/ewcimg/ewc/figures/3866338675-preview-program-mode-001.PNG)
 
 Only users with read-write privilege can control the chamber operation mode from within this page. Supported operation modes are **Constant** and **Program**. Each tab in the status bar may be accessed to apply new settings at any time. This feature enables the operator to control the chamber without having to access the **Start Stop** menu in the menu bar. The following sections detail a step-by-step procedure how to control the chamber's operating mode via the **Overview** menu for users with read-write privilege.
 
@@ -352,11 +352,11 @@ Operating mode can be switched from **Program** to **Constant** or vice versa. F
 
    1. Click the status tab in the status bar (as shown in the figure). 
 
-      ![Constant mode setting](https://bitbucket.org/repo/kMrjrgg/images/389990062-status-bar-progmode-001a.PNG)
+      ![Constant mode setting](https://espec.com/ewcimg/ewc/figures/389990062-status-bar-progmode-001a.PNG)
 
       Or, click the extension bar, as shown in the figure. 
 
-      ![Constant mode setting vis extension bar](https://bitbucket.org/repo/kMrjrgg/images/1773883661-progmode-001a.PNG)
+      ![Constant mode setting vis extension bar](https://espec.com/ewcimg/ewc/figures/1773883661-progmode-001a.PNG)
 
    2. Click the **RUN CONSTANT MODE** button in the constant tab. EWC immediately moves to apply the operating mode to the chamber. 
 
@@ -373,11 +373,11 @@ To set the chamber in **Program** mode means a profile (i.e., program) is loaded
    1. Click the status tab in the status bar or the extension bar of the status tab.
    2. Click the radio button in the program tab to access the program list (see the figure below).
        
-       ![Select program to start chamber in Program mode](https://bitbucket.org/repo/kMrjrgg/images/948161714-const-t0-prog-mode-001a.PNG)
+       ![Select program to start chamber in Program mode](https://espec.com/ewcimg/ewc/figures/948161714-const-t0-prog-mode-001a.PNG)
 
        If no program is available for loading, the list contains slot numbers without programs, as depicted in the following figure. A program must be created first before it can be loaded for execution. Chapter 8 discusses how to create a program to control the chamber. 
 
-       ![No program available for execution](https://bitbucket.org/repo/kMrjrgg/images/857237464-const-t0-prog-mode-001ab.PNG)
+       ![No program available for execution](https://espec.com/ewcimg/ewc/figures/857237464-const-t0-prog-mode-001ab.PNG)
 
    3. Click to select a program from the list. Apply the scroll bar, if necessary, to select the desired program. 
    4. Enter a desired step number in the step field for program to start. Default start step is 1. 
@@ -389,11 +389,11 @@ To set the chamber in **Program** mode means a profile (i.e., program) is loaded
 
 When EWC detects an alarm in the chamber, it also sets itself in an alert state by displaying a list of active alarms and fault names in the red window to require an immediate action from the operator, as depicted in the following figure. 
 
-![Chamber in alarm state](https://bitbucket.org/repo/kMrjrgg/images/3957743908-alarm-p300-001.PNG)
+![Chamber in alarm state](https://espec.com/ewcimg/ewc/figures/3957743908-alarm-p300-001.PNG)
 
 A repeating beep on the local computer is also tripped to get the operator's attention. The **SILENCE** button can be used to turn off the beep. This alert window can be closed by clicking the **CLOSE** button or the X button. However, the alarm state still remains to be resolved as indicated by the **Status** tab in the following figure. To redisplay or expand the alarm list, click the red dot in the lower-right corner.  
  
-![Alarm state in overview page](https://bitbucket.org/repo/kMrjrgg/images/2123469568-alarm-p300-003.PNG)
+![Alarm state in overview page](https://espec.com/ewcimg/ewc/figures/2123469568-alarm-p300-003.PNG)
 
 In an alarm state, operation is halted until all alarms triggered by chamber are resolved before EWC (and the chamber) can resume the normal operation. Once all alarms are cleared, EWC will also clear all alert messages and resume normal operation by switching the chamber to a **Standby** mode.  
 
@@ -401,7 +401,7 @@ In an alarm state, operation is halted until all alarms triggered by chamber are
 
 On the **Overview** page, settings of temperature, humidity, time signals or refrigeration can be controlled via the dedicated tabs in the status bar or the dedicated panes in the main display area, as depicted in the following figure. 
 
-![Parameter settings via control panes](https://bitbucket.org/repo/kMrjrgg/images/1668846425-main-overview-002a.PNG)
+![Parameter settings via control panes](https://espec.com/ewcimg/ewc/figures/1668846425-main-overview-002a.PNG)
 
 ### 4.5.1 Settings via the Status Bar
 
@@ -410,7 +410,7 @@ To set temperature with a new set value, complete the following steps:
    1. Click the Temp tab in the status bar.  
    2. In the drop-down pane, click the box to **Enable** temperature, and enter new value in the Set Value field or apply the up/down arrow to adjust the value (shown in the figure).
       
-      ![Setting new temperature value via the temp tab](https://bitbucket.org/repo/kMrjrgg/images/3642399190-temp-tab-setting-001a.PNG)
+      ![Setting new temperature value via the temp tab](https://espec.com/ewcimg/ewc/figures/3642399190-temp-tab-setting-001a.PNG)
       
    3. Click **APPLY** to apply the new setting. 
    4. To cancel the setting, click the **CLOSE** button (or the Temp tab in the task bar).
@@ -420,7 +420,7 @@ To turn on time signal 1 (TS1), complete the following steps. Repeat the same pr
    1. Click the TS1 tab in the status bar. 
    2. Check the box to enable TS1 (shown in the figure).
 
-       ![Enable or disable time signal setting](https://bitbucket.org/repo/kMrjrgg/images/2602479632-TS-tab-setting-001a.PNG)
+       ![Enable or disable time signal setting](https://espec.com/ewcimg/ewc/figures/2602479632-TS-tab-setting-001a.PNG)
 
    3. Click **APPLY**. 
    4. To cancel the setting, click **CLOSE** (instead of **APPLY**) or click the TS1 tab itself in the status bar. 
@@ -440,7 +440,7 @@ To apply a new setting to temperature, complete the following steps:
 
    1. Click the Temperature pane to access the input pane (shown in figure below). 
 
-      ![Setting new temperature value via the temperature (CTA) pane](https://bitbucket.org/repo/kMrjrgg/images/253519563-temp-panel-0012a.PNG)
+      ![Setting new temperature value via the temperature (CTA) pane](https://espec.com/ewcimg/ewc/figures/253519563-temp-panel-0012a.PNG)
 
    2. In the input pane, click and enter new value in the Set Value field or apply the up/down arrow to adjust the value.
 
@@ -452,7 +452,7 @@ The above procedure can also be applied to parameters.
 
 EWC can communicate with each other on the same network. The hostname (with E logo) in the upper-left corner acts as a link that, when clicked, provides a list of any chamber with EWC detected on the network, as depicted in the following figure. 
 
-![List of ESPEC Web Controller on the local network](https://bitbucket.org/repo/kMrjrgg/images/1452432048-overview-network-link-001a.PNG)
+![List of ESPEC Web Controller on the local network](https://espec.com/ewcimg/ewc/figures/1452432048-overview-network-link-001a.PNG)
 
 This list can be opened from within any menus (not just in the **Overview** menu) by just clicking on the EWC hostname. Any chamber and EWC on the list can be accessed by clicking on its hostname.  
 
@@ -460,13 +460,13 @@ This list can be opened from within any menus (not just in the **Overview** menu
 
 Data points from the chamber's operation accumulated in the data log are displayed as a trend graph under the **Trend** menu, depicted in the following figure. By default, this graph provides an overview of the chamber’s operation in the last one hour. Data can be downloaded in whole or in portion (refer to Item 4 below). 
 
-![Trend graph showing plots of current data from the chamber](https://bitbucket.org/repo/kMrjrgg/images/1309423907-trend-001a.PNG)
+![Trend graph showing plots of current data from the chamber](https://espec.com/ewcimg/ewc/figures/1309423907-trend-001a.PNG)
 
 The main display area of the **Trend** menu is categorized into seven different groups with labels from 1 through 7. Detailed descriptions of these categories are outlined as follows: 
 
 1. **Time Frame**: This menu button shows or hides the time frame of the data points being plotted in the trend graph. As shown in the following figure, the trend graph is plotted for data points collected between 2:29 PM and 3:29 PM. That time frame is also displayed at the bottom of the trend graph, with grids at an interval of 5 minutes. This graph will continue to update and propagate through the progression of time in a 5-minute interval. To hide this time frame, click the menu button again. 
 
-     ![Detailed data of the Trend graph](https://bitbucket.org/repo/kMrjrgg/images/3717970558-P300-trend-graph-004a.PNG)
+     ![Detailed data of the Trend graph](https://espec.com/ewcimg/ewc/figures/3717970558-P300-trend-graph-004a.PNG)
 
 2. **Trend Graph**: Data points collected from the chamber are rendered and displayed as a trend graph based on a scatter plot methodology. These data points represent product temperature, air temperature and/or vibration; they are plotted as a function of time. The vertical (Y) axis represents the scale of their values. Temperature is displayed in degree Celsius; vibration is displayed in root-mean-square of acceleration (Grms or G). The horizontal (X) axis represents the time scale with unit measured in a 1-second scale. Based on the default configuration, the Typhoon chamber logs data points in a 1-second interval. The scaling of the grid will change according to the Pan/Zoom Controls buttons application (see item 3 below). To reset the trend graph, click the **Zoom Extents** button (in the following figure), select **Last Hour** from the drop-down menu, then click the **Auto Refresh** button.
 
@@ -474,7 +474,7 @@ The main display area of the **Trend** menu is categorized into seven different 
 
 4. **Trend Graph Manipulation Buttons**: Four buttons are available to help manipulate and control the trend. This group of buttons is detailed in the following figure; their functions are described as follows:
 
-    ![Manipulation buttons of the Trend graph](https://bitbucket.org/repo/kMrjrgg/images/1923389383-trend-graph-manip-04.PNG)
+    ![Manipulation buttons of the Trend graph](https://espec.com/ewcimg/ewc/figures/1923389383-trend-graph-manip-04.PNG)
 
     * **Auto Refresh**: This Auto Refresh button refreshes the trend graph; it thereby reconstructs the graph using the most recent data points which have been accumulated up to the current time.  
     * **Pan/Zoom Controls**: The Pan/Zoom Controls button allows the operator to control and adjust the viewable section in the trend graph. This button presents six operation buttons to manipulate and display the trend graph as follows:  
@@ -516,30 +516,30 @@ Data points collected from the chamber are stored in CSV format (as described in
 
 The **History** page displays operation history of the chamber, its operating modes and statistics. Any alarms or alerts that were triggered during the chamber's operation are logged and displayed here. By default, history log of the chamber's operating modes, alarms or statistics from the previous week will be displayed, as depicted in the following figure. There are five important components in the **History** main display area. They are labeled and described as follows: 
 
-![Operation history of the chamber](https://bitbucket.org/repo/kMrjrgg/images/3263070958-P300-history-001a.PNG)
+![Operation history of the chamber](https://espec.com/ewcimg/ewc/figures/3263070958-P300-history-001a.PNG)
 
    1. **History Interval**: Display options of the operating history are: one week, two weeks, one month, three months, six months, one year or the entire period of the chamber's operation. To access the history interval, click the radio button to select the period from the list.    
 
-       ![History interval and display selection](https://bitbucket.org/repo/kMrjrgg/images/900239787-P300-hist-interval-001a.PNG)
+       ![History interval and display selection](https://espec.com/ewcimg/ewc/figures/900239787-P300-hist-interval-001a.PNG)
 
    2. **Alarm or Statistics Submenus**: 
        * **Alarm Log**: By default, alarm logs will be displayed in the main display area. The logs indicate which alarm had occurred and when they were resolved (cleared). Most recent events are listed at the top. To view detail of each log, click on its name (with its log date and time). 
        
-          ![History of alarm](https://bitbucket.org/repo/kMrjrgg/images/1555221654-P300-hist-alarm-log-001.PNG)
+          ![History of alarm](https://espec.com/ewcimg/ewc/figures/1555221654-P300-hist-alarm-log-001.PNG)
   
        * **Usage Statistics**: To display the operation statistics, click on this submenu. Percentage of each operation mode based on the selection period in the **History Interval** is displayed as shown in the following figure: 
      
-          ![History of operation statistics](https://bitbucket.org/repo/kMrjrgg/images/2895956601-P300-hist-stats-log-001.PNG)
+          ![History of operation statistics](https://espec.com/ewcimg/ewc/figures/2895956601-P300-hist-stats-log-001.PNG)
 
        Such information provides the operator a good idea of the overall performance of the chamber by identifying when and how much time it was in a certain operating mode. 
    
    3. **Operating Mode History**: A list of operating modes of the chamber is displayed here based on the option selected under the **History Interval**. Default listing is based on a one-week interval. A trend graph, identical to that produced in the **Trend** menu, based on the data points collected during the operating mode can be produced by clicking on the particular operating mode on this list, as illustrated in the following figure.  
 
-       ![Trend graph of operating mode history](https://bitbucket.org/repo/kMrjrgg/images/91888105-P300-op-mode-hist-001.PNG)
+       ![Trend graph of operating mode history](https://espec.com/ewcimg/ewc/figures/91888105-P300-op-mode-hist-001.PNG)
 
    4. **Show/Hide Submenu**: To provide a larger real estate for the main display area, this Show/Hide button can be used to show or hide the **History** submenu. The following figure shows how the submenu is hidden and the main display area is expanded. 
 
-       ![The show/hide button of the main display of the History page](https://bitbucket.org/repo/kMrjrgg/images/3645094901-P300-hist-expannded-001.PNG)
+       ![The show/hide button of the main display of the History page](https://espec.com/ewcimg/ewc/figures/3645094901-P300-hist-expannded-001.PNG)
 
    5. **Main Display**: The content of the submenu page of **Alarm Log** and **Usage Statistics** is displayed here (refer to item 2, above).  
 
@@ -547,7 +547,7 @@ The **History** page displays operation history of the chamber, its operating mo
 
 The existence of the EWC **Constant** page is such that all features and their parameters are collected and displayed in one place to control their constant mode settings. The main display of **Constant** consists of three separate CTA panes, displayed as **Temperature**, **Humidity** (or **Vibration**) and **Outputs**, as depicted in the following figure. These CTA panes provide input options to adjust the settings directly. The Humidity Range Chart is a two-dimensional graph of the current temperature-humidity relationship, displayed below these CTA panes.
 
-![The Constant menu and its components](https://bitbucket.org/repo/kMrjrgg/images/1504256992-const-002.PNG)
+![The Constant menu and its components](https://espec.com/ewcimg/ewc/figures/1504256992-const-002.PNG)
 
 The following sections describe how to configure and control each of these parameters.
 
@@ -560,11 +560,11 @@ Complete the following steps to turn on or modify temperature setting:
 
    3. Adjust the plus/minus deviation in the appropriate fields.
 
-      ![Apply new constant setting on temperature](https://bitbucket.org/repo/kMrjrgg/images/1054181472-const-setting-001a.PNG)
+      ![Apply new constant setting on temperature](https://espec.com/ewcimg/ewc/figures/1054181472-const-setting-001a.PNG)
 
    4. Click the **APPLY** button or the **Save** icon (indicated by the arrows) to apply and save the setting. The red dot next to the **Save** icon indicates that the new setting has not been saved. If you exit this pane by accessing a different menu in the menu bar, a warning message will appear (shown in figure).
 
-      ![New setting must be save before exiting the pane](https://bitbucket.org/repo/kMrjrgg/images/235526585-const-temp-setting-f4t-warning-00.PNG) 
+      ![New setting must be save before exiting the pane](https://espec.com/ewcimg/ewc/figures/235526585-const-temp-setting-f4t-warning-00.PNG) 
 
    5. To cancel the setting, click **CLEAR**. 
 
@@ -600,13 +600,13 @@ Here are some of the benefits of the **Program** menu:
 
 Only authorized users with read-write privilege can access and utilize the **Program** menu. The user must log into their account to access the **Program** menu based on their read-write privilege, as depicted in the following figure. 
 
-![User with read-write privilege is required to operate the Program menu](https://bitbucket.org/repo/kMrjrgg/images/3659083785-general-login-prompt-001.PNG)
+![User with read-write privilege is required to operate the Program menu](https://espec.com/ewcimg/ewc/figures/3659083785-general-login-prompt-001.PNG)
 
 ## 8.1 List Programs 
 
 The following figure depicts a typical layout of the **Program** page with its submenu hidden. This is the default display of program list when the **Program** menu is accessed for the first time. Its UI components are numbered and explained as follows: 
 
-![Program listing page with submenu hidden](https://bitbucket.org/repo/kMrjrgg/images/1307305536-P300-program-list-001a.PNG)
+![Program listing page with submenu hidden](https://espec.com/ewcimg/ewc/figures/1307305536-P300-program-list-001a.PNG)
 
    1. **Submenu Show/Hide**: This button toggles between the ``show and hide submenu'' to allow the program editor utilize the entire main display area (see above figure). 
    2. **ID**: EWC identifies each program by its slot number stored in the PLC register. This list reflects the actual list of programs read from the PLC register. A total of 40 program slots are available, numbered from 1 to 40. Only slots 1 through 20 can be used to store profiles. The system uses a program identification code (ID) to identify each program. 
@@ -619,7 +619,7 @@ The following figure depicts a typical layout of the **Program** page with its s
 
 The following figure displays the **Program** page with its submenu unhidden.  The submenu (item 2) has two operation buttons: (i) List Programs and (ii) Create New (program). 
 
-![Program listing page with submenu unhidden](https://bitbucket.org/repo/kMrjrgg/images/4234824450-P300-program-list-002a.PNG)
+![Program listing page with submenu unhidden](https://espec.com/ewcimg/ewc/figures/4234824450-P300-program-list-002a.PNG)
 
    1. **Show/Hide**: The **Show/Hide** button can be used to hide or unhide the **Program** submenu (item 2 below). 
 
@@ -633,29 +633,29 @@ The following figure displays the **Program** page with its submenu unhidden.  T
 
 A new program can be created via one of the following buttons as depicted in the following figure.
 
-![Different methods to creating a new program](https://bitbucket.org/repo/kMrjrgg/images/4242623825-P300-create-prog1-001a.PNG)
+![Different methods to creating a new program](https://espec.com/ewcimg/ewc/figures/4242623825-P300-create-prog1-001a.PNG)
 
 Each of these buttons follows a different pattern to complete the task. 
 
    1. **Create New**: Click the **Create New** button in the submenu or under the **List Programs** in the main display to launch the program editor. An empty template is opened for a new program, as depicted in the following figure. 
   
-      ![Empty template for a new program](https://bitbucket.org/repo/kMrjrgg/images/316854690-new-prog-editor-002.PNG)
+      ![Empty template for a new program](https://espec.com/ewcimg/ewc/figures/316854690-new-prog-editor-002.PNG)
 
       The new program being constructed does not yet have a predefined location (i.e., slot number). The program editor therefore has only the **Save As** option to save the program in a specific or a desired slot number, as depicted in the following figure. 
       
-      ![Selecting slot # to save new program](https://bitbucket.org/repo/kMrjrgg/images/2966281342-new-prog-save-option-001.PNG)
+      ![Selecting slot # to save new program](https://espec.com/ewcimg/ewc/figures/2966281342-new-prog-save-option-001.PNG)
  
       However, no matter what slot being chosen, Watlow F4 will dictate the location and it will store the program in the next vacant slot. Once saved, the new program will appear in the program list, occupying the next empty slot. 
  
    2. **EMPTY**: A new program can be created via the **EMPTY** button under the program list (in the submenu) or the name list in the main display. An empty template is opened for a new program, as depicted in the following figure.
 
-      ![Empty template for a new program](https://bitbucket.org/repo/kMrjrgg/images/1419464239-new-prog-editor-003.PNG)
+      ![Empty template for a new program](https://espec.com/ewcimg/ewc/figures/1419464239-new-prog-editor-003.PNG)
 
       The program editor has both **Save As** and **Save** buttons to manage the program file. However, again, Watlow F4 dictates the location of the program; no matter what slot number is chosen to store the program, F4 always stores the program in the next empty slot via the **Save As** or **Save** buttons. 
      
 The following figure depicts the general layout of the empty template for a new program. The first step has been added to illustrate its components. 
 
-![Program listing page with submenu unhidden](https://bitbucket.org/repo/kMrjrgg/images/657360110-new-prog-editor-006a.PNG)
+![Program listing page with submenu unhidden](https://espec.com/ewcimg/ewc/figures/657360110-new-prog-editor-006a.PNG)
 
 The UI and components of the program editor (pictured above) are numbered and described as follows: 
 
@@ -690,13 +690,13 @@ The UI and components of the program editor (pictured above) are numbered and de
    7. **File Manipulation**: Five different buttons (icons) are available for file manipulation. Their action can be previewed by hovering the mouse pointer over them. They are described from left to right as follows. 
        * **Delete**: Click on the trash bin icon to delete the current program. This action will delete the program in the program editor and the PLC. A pop-up warning (shown in the figure) appears to reaffirm the action.  
 
-          ![File deletion confirmation](https://bitbucket.org/repo/kMrjrgg/images/2737845114-unsaved-changes-lost.PNG)
+          ![File deletion confirmation](https://espec.com/ewcimg/ewc/figures/2737845114-unsaved-changes-lost.PNG)
 
        * **Open Program**: This button imports a program file from the local computer into the program editor. EWC only accepts a program in JSON format. To ensure compatibility, the program structure should be based on the one downloaded from EWC itself (see **Download Program** below). The program is not yet saved until the **Save As** or **Save** button is applied. 
        * **Download Program**: This button downloads the current program file and stores it on the local computer. The program is saved in JSON format; filename is based on the hostname and slot number (e.g., hostnmae_program_9.json). 
        * **Save As**: This buttons stores the current program in the PLC. The action brings up a program list, as depicted in the following figure, to select a new slot to hold the current program. However, F4 will ignore the selected slot number save the program using the next empty slot available on its register regardless of what slot number has been chosen. To cancel this action, click the **CLOSE** button. **WARNING!**: A vacant slot should be selected to save the program. Otherwise, the current program will overwrite the existing one in the slot without prompting for reaffirmation, thus, destroying the program previously in that slot. The current program in a new slot still uses the same program name. To make it unique, edit item 4 (above) with a new name and apply the **Save** button (see below) to resave the program.  
 
-          ![Save program to a new slot](https://bitbucket.org/repo/kMrjrgg/images/2791656755-program-save-as-to-slot.PNG)
+          ![Save program to a new slot](https://espec.com/ewcimg/ewc/figures/2791656755-program-save-as-to-slot.PNG)
 
        * **Save**: This button saves the current program in the next available slot number on the F4.   
   
@@ -721,39 +721,39 @@ The following example illustrates how to create a new program using step types R
 
        * **Events**: Leave TS1 box unchecked.
 
-           ![Step 1 in program](https://bitbucket.org/repo/kMrjrgg/images/1928953535-prog2test-001.PNG)
+           ![Step 1 in program](https://espec.com/ewcimg/ewc/figures/1928953535-prog2test-001.PNG)
 	      
    6. **Step 2**: Click number 1 in the circle at the beginning of step 1 (shown in the figure below). Select **Insert After** from the drop-down menu and edit the fields with the following parameters:
 
-       ![Inserting a program step](https://bitbucket.org/repo/kMrjrgg/images/2074758776-prog2test-001a.PNG)
+       ![Inserting a program step](https://espec.com/ewcimg/ewc/figures/2074758776-prog2test-001a.PNG)
 
        * **Step Type**: Click the down arrow to select Soak from the list. The rest of the parameters will be set as default. 
 
-           ![Step 1 in program](https://bitbucket.org/repo/kMrjrgg/images/1878640083-prog2test-step2-001.PNG)
+           ![Step 1 in program](https://espec.com/ewcimg/ewc/figures/1878640083-prog2test-step2-001.PNG)
 
    7. **Step 3**: Apply the **Insert After** button again to add Step 3 below Step 2, using Ramp Time as step type with duration of 1 minute (0:01:00), Wait For feature is disabled, with Temperature set at 93 and TS1 turned on. 
 
    8. **Step 4**: Apply the same procedure as step 3, but with Temperature set value at 95. Both steps 3 and 4 as illustrated below. 
 
-       ![Constructing Ramp Time steps 3 and 4](https://bitbucket.org/repo/kMrjrgg/images/3701800112-prog2test-step3-4-001.PNG)
+       ![Constructing Ramp Time steps 3 and 4](https://espec.com/ewcimg/ewc/figures/3701800112-prog2test-step3-4-001.PNG)
 
    9. **step 5**: Apply the same procedure to add the next step using Soak as step type. Then add two additional steps using Ramp Time to decrease temperature set values to 89 and 85, respectively, with TS1 turned on for for both steps.  
 	      
    10. **Step 8**: We apply the **Go to Step** feature to jump to step 1 to repeat the process for three times. The End Action will be set to Hold. The complete program is illustrated as follows: 
 
-       ![Complete program](https://bitbucket.org/repo/kMrjrgg/images/680491753-prog2test-complete-prog-001.PNG)
+       ![Complete program](https://espec.com/ewcimg/ewc/figures/680491753-prog2test-complete-prog-001.PNG)
 
    11. **Save Program**: Click the **Save** icon indicated by the arrow (shown in the figure) to save the program in slot number 2. The PLC will dictate the location of the program; it will place the program in the next available slot, in this case, slot 2. 
 
-       ![Save current program](https://bitbucket.org/repo/kMrjrgg/images/3222252402-prog2test-complete-save-prog-001a.PNG)
+       ![Save current program](https://espec.com/ewcimg/ewc/figures/3222252402-prog2test-complete-save-prog-001a.PNG)
 
        Navigating out of the editor without saving the program will trigger the following warning prompt: 
       
-       ![Confirm the save or discard update](https://bitbucket.org/repo/kMrjrgg/images/3600223191-program-save-update-00Capture.PNG)
+       ![Confirm the save or discard update](https://espec.com/ewcimg/ewc/figures/3600223191-program-save-update-00Capture.PNG)
 
    12. **Preview**: Click the **PREVIEW PLOT** button to preview the output of the current program (see figure below). Click the **EDITOR** button to toggle back to the editor mode. Program cannot be saved while in the preview mode. In order to save the program, navigate back to the program editor to apply the **Save** or **Save As** button. 
 
-       ![Program in preview mode](https://bitbucket.org/repo/kMrjrgg/images/61982236-prog2test-preview-001a.PNG)
+       ![Program in preview mode](https://espec.com/ewcimg/ewc/figures/61982236-prog2test-preview-001a.PNG)
 
 ## 8.3 View, Edit, Save Program
 
@@ -763,11 +763,11 @@ This section describes how to open an existing program for viewing and editing. 
 
 To open a program for viewing or editing, click on its name under the Name list, as depicted in the following figure. Program **PROG2TEST** (indicated by the arrow) will be used for illustration. The **Download** (or **Delete**) button is only available if any slot under the Name list has a program in it, such as slot 1 and 2.
 
-![Opening a program profile](https://bitbucket.org/repo/kMrjrgg/images/1820891997-P300-proglist-load-001a.PNG)
+![Opening a program profile](https://espec.com/ewcimg/ewc/figures/1820891997-P300-proglist-load-001a.PNG)
 
 Once open, the program is placed in the program editor for editing. The file manipulation buttons (**Delete**, **Open Program**, **Download Program**, **Save As** and **Save**) offer different options to handle the program file or manipulate the program editor. These buttons will be explained in detail in the following sections.
 
-![File manipulation buttons](https://bitbucket.org/repo/kMrjrgg/images/3296271208-prog2test-editing-001a.PNG)
+![File manipulation buttons](https://espec.com/ewcimg/ewc/figures/3296271208-prog2test-editing-001a.PNG)
 
 ### 8.3.2 Editing Program: Programming Example
 
@@ -777,7 +777,7 @@ The editing process is as follows:
 
    1. **Step 1**: Click number 1 in the circle of Step 1 and select **Insert Before** to insert a new step above Step 1. Select **Auto Start** for Step Type; pick the future date and time to set the autostart feature as shown in the figure. 
 
-       ![Configure autostart date and time](https://bitbucket.org/repo/kMrjrgg/images/27798867-prog2test-edit-autostart-001.PNG)
+       ![Configure autostart date and time](https://espec.com/ewcimg/ewc/figures/27798867-prog2test-edit-autostart-001.PNG)
        
 
    2.  **Save Program**: This modified program can be saved back in its current slot with the **Save** button, or in the next available slot under a different name with the **Save As** button. Again, if the **Save As** button is selected, the slot list will be displayed for slot selection; however, the PLC dictates the location and it will save the new program in the next available slot. The following section describes how to utilize the file manipulation buttons in detail. 
@@ -786,7 +786,7 @@ The editing process is as follows:
 
 This section describes how to apply the five file manipulation options available in the program editor (upper-right corner), as depicted in the following figure. 
 
-![File manipulation options](https://bitbucket.org/repo/kMrjrgg/images/891557090-P300-file-manip-001a.PNG)
+![File manipulation options](https://espec.com/ewcimg/ewc/figures/891557090-P300-file-manip-001a.PNG)
 
 They are described as follows: 
 
@@ -798,32 +798,32 @@ They are described as follows:
    
    4. **Save As**: Program in the program editor can be saved in a different slot, under a different name. To make the program name unique, the Name field may be edited with a new program name. This procedure thus requires a two-step process indicated by the arrows in the following figure. First, edit the program name; second, click the **Save** button and select a new slot from the drop-down list. 
 
-       ![Save current program as a new file](https://bitbucket.org/repo/kMrjrgg/images/2594786540-prog2test-complete-save-prog-002a.PNG)
+       ![Save current program as a new file](https://espec.com/ewcimg/ewc/figures/2594786540-prog2test-complete-save-prog-002a.PNG)
        
 
    5. **Save**: Apply this button to update the program file. To help check the editing status of the program, the program editor utilizes a red dot placed above the **Save** or **Save As** button to indicate an update yet to be saved.
 
-      ![Update indicator](https://bitbucket.org/repo/kMrjrgg/images/22974231-progEdit-update-unsaved-00.PNG)
+      ![Update indicator](https://espec.com/ewcimg/ewc/figures/22974231-progEdit-update-unsaved-00.PNG)
 
       Navigating out of the editor without saving the update will trigger a warning prompt, as depicted in the following figure. 
       
-      ![Confirm the save or discard update](https://bitbucket.org/repo/kMrjrgg/images/3600223191-program-save-update-00Capture.PNG)
+      ![Confirm the save or discard update](https://espec.com/ewcimg/ewc/figures/3600223191-program-save-update-00Capture.PNG)
 
 ### 8.3.4 Managing Program File via the Name List
 
 This section describes how to apply the three file manipulation options on the Name list, as depicted in the following figure. 
 
-![Manage programs on the Name list](https://bitbucket.org/repo/kMrjrgg/images/3151476637-P300-progList-001a.PNG)
+![Manage programs on the Name list](https://espec.com/ewcimg/ewc/figures/3151476637-P300-progList-001a.PNG)
 
 These three options are listed and described as follows: 
 
    1. **Delete**: To delete **PROG2TEST** from the Name list (and the PLC register), click the trash bin icon indicated by the arrow (see figure below). As a safety measure, the system will prompt to confirm the action with a pop-up warning with a Yes/No option to proceed with the action. It may be necessary to apply the refresh button of the Web browser after deleting the program file from the Name list.
 
-      ![Deleting program from the Name list](https://bitbucket.org/repo/kMrjrgg/images/2493230529-P300-progList-002.PNG)
+      ![Deleting program from the Name list](https://espec.com/ewcimg/ewc/figures/2493230529-P300-progList-002.PNG)
 
    2. **Upload Program**: This button can be used to import a program from the local computer directly into a program slot on the Name list and the PLC register. To upload a program into slot 3, click on the **Upload** button, as indicated by the arrow in the figure. Navigate to locate the desired file on the local computer and double-click it to complete the process. 
 
-      ![Importing a program](https://bitbucket.org/repo/kMrjrgg/images/3435416416-P300-progList-003.PNG)
+      ![Importing a program](https://espec.com/ewcimg/ewc/figures/3435416416-P300-progList-003.PNG)
 
    3. **Download Program**:  To download a program **PROG2TEST** on slot 2, click on the **Download** button (on the same row). By default, the program file will be stored in the **Downloads** folder on the local computer; filename naming convention is hostname_program2_json. 
  
@@ -831,7 +831,7 @@ These three options are listed and described as follows:
 
 This menu allows the operator with read-write privilege to control or manage the chamber with the following operation modes: **Standby**, **Constant** and **Program**. The following figure depicts these modes displayed in the main display area as individual tabs. 
 
-![The Start/Stop menu with a Status Bar](https://bitbucket.org/repo/kMrjrgg/images/689803500-startstop-001.PNG)
+![The Start/Stop menu with a Status Bar](https://espec.com/ewcimg/ewc/figures/689803500-startstop-001.PNG)
 
 The **Status** tab in the status bar also provides access to these modes for control and operation. Refer to the **Overview** menu for detail on how to control the chamber operating modes.
 
@@ -844,7 +844,7 @@ In a constant mode, the chamber operates using the constant configuration. Autho
 
 Its status tab displays **Constant**. This status is confirmed by the check mark in the **Constant** tab, as depicted in the following figure.
 
-![Setting a Constant mode](https://bitbucket.org/repo/kMrjrgg/images/3904340073-startstop-002.PNG)
+![Setting a Constant mode](https://espec.com/ewcimg/ewc/figures/3904340073-startstop-002.PNG)
 
 To terminate the **CONSTANT** mode, activation of a new mode is necessary. For instance, to switch the chamber from its **Constant** mode to **Standby** mode, click the **STOP OPERATION** button in the **Standby** tab. EWC immediately moves to apply the operating mode to the chamber.
 
@@ -861,13 +861,13 @@ A program mode can be switched from standby or constant. To load and execute a p
    1. Click the **StartStop** menu.
    2. Click the radio button in the **Program** tab to select a program from the list (scroll down, if necessary), as depicted in the following figure. 
 
-       ![Executing a program from the Program List](https://bitbucket.org/repo/kMrjrgg/images/3416401439-startstop-001a.PNG)
+       ![Executing a program from the Program List](https://espec.com/ewcimg/ewc/figures/3416401439-startstop-001a.PNG)
 
    3. Click to select the desired program name. 
    4. To start this program at a certain step, enter the step number in the **Step** field. Default setting is 1. 
    5. Click the **RUN PROGRAM** button to execute the program. EWC immediately moves to apply the operating mode to the chamber. The status tab and status bar now display the program being executed, as depicted in the following figure. 
 
-      ![Setting a Constant mode](https://bitbucket.org/repo/kMrjrgg/images/885090265-startstop-003.PNG)
+      ![Setting a Constant mode](https://espec.com/ewcimg/ewc/figures/885090265-startstop-003.PNG)
 
 The **Overview** page maybe accessed to display the detail of the program being executed.
 
@@ -881,7 +881,7 @@ To resume the operation and continue program execution, click the **RESUME** but
 
 Without having to wait for each step in the program to complete its tasks for the entire duration in the instruction, an operator may step through the program to study the effects of the instructions in a certain step. While the program is being executed, click the **NEXT STEP** button to execute the next step in the program. This action may be repeated until the last step in the program is reached. The **Overview** page in combination with the extended tab maybe accessed to display the detail of the program being executed and its steps being stepped through. The following figure depicts program **TempVib1** being stepped through to executing step 4. 
 
-![Stepping through a program](https://bitbucket.org/repo/kMrjrgg/images/442215277-startstop-004.PNG)
+![Stepping through a program](https://espec.com/ewcimg/ewc/figures/442215277-startstop-004.PNG)
 
 # 10 Settings 
 
@@ -889,7 +889,7 @@ The **Settings** menu in the menu bar is the administration page where different
 
 The **Settings** menu has thirteen (13) different submenus listed in the submenu bar, each with its own link to its page. To access each submenu, click **Settings** in the menu bar to bring up the submenu bar. When the **Settings** menu is accessed for the first time, it displays its submenu bar underneath the **Show/Hide** button, as depicted in the following figure.
 
-![The Settings menu and its submenus](https://bitbucket.org/repo/kMrjrgg/images/37424955-settings-menu-001a.PNG)
+![The Settings menu and its submenus](https://espec.com/ewcimg/ewc/figures/37424955-settings-menu-001a.PNG)
 
 The items associated with the UI of the **Settings** menu are described as follows: 
 
@@ -905,7 +905,7 @@ The following subsections discuss each of these submenus in detail.
 
 Available only for the T-series chambers, the **Running Time Meters** page provides a list of the operating condition of the hardware components or devices installed inside the chamber. The following figure depicts the **Running Time Meters** submenu with the submenu bar hidden by applying the **Show/Hide** button (item 2 in the previous figure).
 
-![The running time meters of hardware devices in the chamber](https://bitbucket.org/repo/kMrjrgg/images/3050858736-run-time-meter-001a.PNG)
+![The running time meters of hardware devices in the chamber](https://espec.com/ewcimg/ewc/figures/3050858736-run-time-meter-001a.PNG)
 
 By analogy, the list shows the odometer of all the devices. It shows how long each device has been in operation (i.e., running) listed under the **Total Time** column. It shows the recommended maintenance when each device has reached its recommended total runtime. It also shows the history of maintenance or service on each device, as well as its past due maintenance interval. Such information serves to provide the life expectancy of each device.  
 
@@ -915,15 +915,15 @@ To reset the total runtime for each device after service or maintenance, click t
 
 The **Network Settings** page allows the administrator to manage network settings on EWC. The following figure depicts the network settings of EWC (being part of a network), showing its hostname, IP address and the type of network configuration it uses. By default, EWC applies DHCP protocol, indicated by the checked box, to join the network. This is the default configuration at the factory. 
 
-![The network configuration page](https://bitbucket.org/repo/kMrjrgg/images/3119806850-ewc-netwokr-cfg-001.PNG)
+![The network configuration page](https://espec.com/ewcimg/ewc/figures/3119806850-ewc-netwokr-cfg-001.PNG)
 
 The hardware of EWC has two Ethernet ports designated as **eth0** and **eth1**, each with a unique function, where **eth0** is preconfigured to join the main network and **eth1** is reserved for an internal network connection between a T-series or F4T chamber and EWC.
 
-![Network setting on EWC hardware](https://bitbucket.org/repo/kMrjrgg/images/2766349884-ewc-netwokr-cfg-002.PNG)
+![Network setting on EWC hardware](https://espec.com/ewcimg/ewc/figures/2766349884-ewc-netwokr-cfg-002.PNG)
 
 For a standalone system, such as T-series and custom F4T chamber, the **Network Settings** page is empty as depicted in the following figure. For such a system, no network setting is required. The system can readily join a network as soon as it detects a DHCP server, immediately after connecting the Ethernet cable. 
 
-![No network setting for a standalone system](https://bitbucket.org/repo/kMrjrgg/images/2810350729-ewcv3-no-network-001a.PNG)
+![No network setting for a standalone system](https://espec.com/ewcimg/ewc/figures/2810350729-ewcv3-no-network-001a.PNG)
 
 The following subsections illustrate how to set a new hostname or IP address on EWC on the local network.
 
@@ -936,11 +936,11 @@ A unique and descriptive hostname for EWC may be configured by editing the **Hos
    3. Enter a desired hostname (using alphanumeric).
    4. Click the **Save** button as shown in the following figure.
 
-       ![Changing a hostname on EWC](https://bitbucket.org/repo/kMrjrgg/images/2745497533-ewc-netwokr-cfg-003b.PNG)
+       ![Changing a hostname on EWC](https://espec.com/ewcimg/ewc/figures/2745497533-ewc-netwokr-cfg-003b.PNG)
 
 The setting will take effect immediately after the **Save** button is applied. It will then try to resolve and refresh the Web page. However, if EWC was accessed via its now old hostname, it may not be able to resolve and refresh the Web page. If the **Server is Offline** message (shown in the figure) took more than several minutes, a new Web browser (or tab) is required to access EWC via its new hostname.  
 
-![Apply static network setting](https://bitbucket.org/repo/kMrjrgg/images/876214323-settings-static-setting-00.PNG)
+![Apply static network setting](https://espec.com/ewcimg/ewc/figures/876214323-settings-static-setting-00.PNG)
 
 ### 10.2.2 Set Static Network 
 
@@ -969,7 +969,7 @@ This configuration will ensure two things: 1. When EWC connects to a DHCP networ
  
 If EWC has been configured to use a static IP address, as shown in the following figure, it is possible to revert the setting back to DHCP. 
 
-![Reverting static network setting to DHCP](https://bitbucket.org/repo/kMrjrgg/images/3968758155-network-part1-001.PNG)
+![Reverting static network setting to DHCP](https://espec.com/ewcimg/ewc/figures/3968758155-network-part1-001.PNG)
 
 Complete the following steps:
 
@@ -992,19 +992,19 @@ However, if your EWC has been configured to use a static IP address, as describe
 
 The **Email Settings** submenu provides a few practical features. It includes setting email encryption, password authentication, administrator's account recovery and alert via email about the operating condition(s) of the chamber. By default, the mail server is configured without a password authentication or encryption. 
 
-![Options of e-mail settings page](https://bitbucket.org/repo/kMrjrgg/images/306185648-setting-email-000.PNG)
+![Options of e-mail settings page](https://espec.com/ewcimg/ewc/figures/306185648-setting-email-000.PNG)
 
 ### 10.3.1 Mail Sever Encryption and Password Authentication
 
 To set up the mail server connection with encryption, place a check mark in the **Require SSL/TLS** box and apply the **Save** button (indicated by the arrow). To set up a password authentication for the mail server, enter the password in the **Password** field and apply the **Save** button again. 
 
-![Configure encryption and password authentication](https://bitbucket.org/repo/kMrjrgg/images/3331694065-setting-email-001a.PNG)
+![Configure encryption and password authentication](https://espec.com/ewcimg/ewc/figures/3331694065-setting-email-001a.PNG)
 
 ### 10.3.2 Account Recovery Email
 
 To set up the administrator's account recovery, enter the e-mail address in the **Account Recovery E-Mail** field and apply the **Save** button (indicated by the arrow). A one-time password will be sent to this e-mail address to recover the administrator's account.  
 
-![Configure administrator's account recovery](https://bitbucket.org/repo/kMrjrgg/images/3954183586-setting-email-002a.PNG)
+![Configure administrator's account recovery](https://espec.com/ewcimg/ewc/figures/3954183586-setting-email-002a.PNG)
 
 ### 10.3.3 Setting Email Alert
 To set up e-mail alert to receive notification of the operating conditions of the chamber, complete the following steps:
@@ -1012,7 +1012,7 @@ To set up e-mail alert to receive notification of the operating conditions of th
    1. Enter the recipient's e-mail address in the **Recipients** box (indicated by the arrow). Multiple e-mails can be used in the **Recipients** box with one e-mail address per line. 
    2. To test an e-mail notification, click the **Test Email** button (shown in the following figure). **Note**: EWC uses SMTP Office 365 for the e-mail protocol and therefore it must have access the Internet in order for the e-mail notification to operate.
 
-       ![Setting up email alert for single or multiple recipients](https://bitbucket.org/repo/kMrjrgg/images/1328442067-setting-email-00aa.PNG)
+       ![Setting up email alert for single or multiple recipients](https://espec.com/ewcimg/ewc/figures/1328442067-setting-email-00aa.PNG)
 
    3. To save the settings, click the **Save** button in the upper-right corner (as shown in the above figure).
 
@@ -1020,7 +1020,7 @@ To set up e-mail alert to receive notification of the operating conditions of th
 
 EWC, Version 3, is very customizable. Its UI can be configured with features and color decorations to meet the operator's personal preferences. The following figure depicts the UI and its current setting that displays a list of the operating mode, its name and color in the top pane, input/output display setting in the bottom pane. The current operating mode is **Program**, as depicted in the **Status** tab, with the color based on the one defined on the Operating Status Display Settings list. The input/output **TS1** signal in the **Status** bar is also based on the color defined on the list in the bottom pane.  
 
-![Customizable UI](https://bitbucket.org/repo/kMrjrgg/images/3508317456-user-settings-003.PNG)
+![Customizable UI](https://espec.com/ewcimg/ewc/figures/3508317456-user-settings-003.PNG)
 
 With the **User Interface Settings** submenu, the operator can manage the operating status color and input/output text description. Different display color can be adjusted or removed completely using the trash bin icon under the **Actions** list (last column). Any undefined color will get a default color of forest green. 
 
@@ -1042,7 +1042,7 @@ To define a new color for a specific operating status, complete the following st
    3. To apply the current setting, click the **Save** button in the upper-right corner. 
    4. Repeat the process for a different UI and apply the **Save** button again. 
 
-![Personalize the Operating Status for the user interface](https://bitbucket.org/repo/kMrjrgg/images/1960395196-ui-002a.PNG)
+![Personalize the Operating Status for the user interface](https://espec.com/ewcimg/ewc/figures/1960395196-ui-002a.PNG)
 
 Note: There are only five predefined operating status modes: **Standby**, **Constant**, **Program**, **Alarm** and **Off**. The ID code for them are standby, constant, program, alarm and off, respectively.  
 
@@ -1050,7 +1050,7 @@ Note: There are only five predefined operating status modes: **Standby**, **Cons
 
 The available input/output status names (particularly, the time signals) are based on the chamber configuration. According to the following figure, **TS1** in the status bar uses the color defined under the format column.   
 
-![Personalize the input/output of the user interface](https://bitbucket.org/repo/kMrjrgg/images/2780023744-ui-input-output-001.PNG)
+![Personalize the input/output of the user interface](https://espec.com/ewcimg/ewc/figures/2780023744-ui-input-output-001.PNG)
 
 The default on/off colors for the time signal are green/black, respectively. These on/off colors can be customized by selecting a desired color from the color panel. The name of the time signal can also be customized to something more descriptive by editing the Custom Name field both for Full or Short. The short name is used and displayed in the status bar. New settings require the **Save** button be applied to take effect. The **Restore Defaults** button (trash bin icon) reverts the configuration to its default setting. 
 
@@ -1068,7 +1068,7 @@ EWC has the ability to collect and store data points (collected from the chamber
   
        2. **When Chamber is on**: Data points are collected and stored in a file only when the chamber is on (i.e., when a profile is being executed).   
 
-![Options of data log setting](https://bitbucket.org/repo/kMrjrgg/images/3306939861-data-logging-001.PNG)
+![Options of data log setting](https://espec.com/ewcimg/ewc/figures/3306939861-data-logging-001.PNG)
 
 Two operation buttons (in the upper-right corner) are available to manage data logging and configuration: 
 
@@ -1084,7 +1084,7 @@ To configure a new data logging interval and select different data types for the
    1. Enter the frequency number in the field of **Logging Period** or apply the up/down arrow next to the **Seconds** mark, as depicted in the following figure, to adjust the frequency number.
    2. Click and select **Always** or **When Chamber is on** option from the drop-down menu under the **Log data when**. Default setting is **Always**. 
 
-       ![Configure data log setting](https://bitbucket.org/repo/kMrjrgg/images/666236389-data-logging-001a.PNG)
+       ![Configure data log setting](https://espec.com/ewcimg/ewc/figures/666236389-data-logging-001a.PNG)
 
    3. Enable any data series and type under the **Enabled** box list. 
    4. Click the color picker to select a desired color for each data type. 
@@ -1096,11 +1096,11 @@ To configure a new data logging interval and select different data types for the
 
 It may be necessary to start a new data log. Click the **Trash bin** to clear the current log. A warning dialog box appears to reconfirm the action with a Yes/No option to proceed.
 
-![Confirm to delete current data log](https://bitbucket.org/repo/kMrjrgg/images/456497475-clear-data-log-001.PNG)
+![Confirm to delete current data log](https://espec.com/ewcimg/ewc/figures/456497475-clear-data-log-001.PNG)
 
 The structure of data log will be deleted from the data file immediately after confirmation. EWC moves to prepare a new data log in the file with another pop-up warning (depicted in the following figure). 
 
-![deleting-data-log-file-001.PNG](https://bitbucket.org/repo/kMrjrgg/images/34729594-deleting-data-log-file-001.PNG)
+![deleting-data-log-file-001.PNG](https://espec.com/ewcimg/ewc/figures/34729594-deleting-data-log-file-001.PNG)
 
 Once data begins to accumulate, a trend graph can be produced. Refer to the **Trend** menu in the menu bar for detail on the trend graph.  
 
@@ -1128,11 +1128,11 @@ As described previously in the **Trend** menu, data points collected from the ch
 
 To keep an accurate data log, it is important to have the correct date and time on EWC and the chamber, since this is where data is being collected and logged. By default, the date/time on EWC is configured to synchronize using the Network Time Protocol (NTP) server provided by the Debian network time pool (shown in the following figure). 
 
-![Using a different Network Time Protocol (NTP)](https://bitbucket.org/repo/kMrjrgg/images/994601910-date-time-000a.PNG)
+![Using a different Network Time Protocol (NTP)](https://espec.com/ewcimg/ewc/figures/994601910-date-time-000a.PNG)
 
 If EWC does not have access to the Internet, the NTP server of the Debian network time pool does not work; and its date/time will be out of sync. If your network (isolated from the Internet) has its own NTP, EWC can instructed to use that NTP server. If your network does not have an NTP server, you may synchronize the date/time with that of the local device (your PC or laptop), as depicted in the following figure. 
 
-![Date/time setting on EWC](https://bitbucket.org/repo/kMrjrgg/images/1206084223-date-time-002.PNG)
+![Date/time setting on EWC](https://espec.com/ewcimg/ewc/figures/1206084223-date-time-002.PNG)
 
 This **Date/Time Settings** page offers two ways to synchronize the date/time of EWC and the chamber. If your network allows access to the Internet, EWC should then be using the right date/time matched to your local time.
 
@@ -1142,7 +1142,7 @@ To set up EWC to use a local NTP server or NTP server other than the default Deb
    2. Confirm that the first (top) line begins with 0.IP-address or 0.hostname. Refer to the existing format in the figure. If the desired NTP server is listed at the top, it may not be necessary to delete the rest of the lines. They can be used as a reference.
    3. Click the **Save** button in the upper-right corner to save the current settings. 
 
-       ![Editing the NTP for custom setting](https://bitbucket.org/repo/kMrjrgg/images/3776251149-date-time-001a.PNG)
+       ![Editing the NTP for custom setting](https://espec.com/ewcimg/ewc/figures/3776251149-date-time-001a.PNG)
 
 If the NTP server is not available, the date/time of EWC can be configured to synchronize with the local date/time of the PC/laptop. This synchronization will take place automatically by the Web browser that was used to access EWC from the PC/laptop.
    
@@ -1156,19 +1156,19 @@ The date/time of EWC can also be configured manually. Complete the following ste
 
 To synchronize the date/time of EWC with that of the local device (i.e., PC/laptop), click on the **APPLY** button on the right of the **Device Date/Time** field.   
   
-![Apply date/time setting on EWC](https://bitbucket.org/repo/kMrjrgg/images/1960154069-date-time-002a.PNG)
+![Apply date/time setting on EWC](https://espec.com/ewcimg/ewc/figures/1960154069-date-time-002a.PNG)
 
 ## 10.7 User Settings 
 
 The **User Settings** submenu allows the system administrator to manage user accounts and access privileges on EWC. The layout of the **User Settings** is depicted in the following figure. 
 
-![The nomenclature of the User Settings submenu](https://bitbucket.org/repo/kMrjrgg/images/3674956196-user-settings-001a.PNG)
+![The nomenclature of the User Settings submenu](https://espec.com/ewcimg/ewc/figures/3674956196-user-settings-001a.PNG)
 
 The UI and nomenclature of the **User Settings** are described as follows: 
 
    1. **Show/Hide**: The Show/Hide button can be used to show or hide the **Settings** submenu. As illustrated in the above figure, the **Settings** submenu is hidden. Click this button to show the submenu in order to access other submenus from the list, as depicted in the following figure.
 
-       ![The UI of the User Settings submenu with Show/Hide button activated](https://bitbucket.org/repo/kMrjrgg/images/3760622654-user-settings-002.PNG)
+       ![The UI of the User Settings submenu with Show/Hide button activated](https://espec.com/ewcimg/ewc/figures/3760622654-user-settings-002.PNG)
 
    2. **Username**: All accounts with username on EWC are listed here.    
    3. **Password**: The password field(s) can be used to reset a password or create a password for a new account (to be explained below). 
@@ -1181,7 +1181,7 @@ The UI and nomenclature of the **User Settings** are described as follows:
 
 Complete the following steps to create/add a new user account. Refer to the following pictorial diagram for detail. 
 
-![Creating or Adding a new user account](https://bitbucket.org/repo/kMrjrgg/images/1720299604-user-setting-add-user-00a.PNG)
+![Creating or Adding a new user account](https://espec.com/ewcimg/ewc/figures/1720299604-user-setting-add-user-00a.PNG)
 
 
    1. **ADD**: Click the **ADD** button (shown in the above figure).  
@@ -1198,7 +1198,7 @@ Frequently used tasks can be automated by creating and running macros. Macros ar
 
 The following figure depicts the **Macros** setup page with a default scripted action called **Alarm Emails**. The lock symbol indicates that the contents of the **Alarm Emails** script cannot be modified, since it was generated by EWC. 
 
-![Macros main display page](https://bitbucket.org/repo/kMrjrgg/images/3517169944-macros-main-page-001a.PNG)
+![Macros main display page](https://espec.com/ewcimg/ewc/figures/3517169944-macros-main-page-001a.PNG)
 
 The submenu of **Macros** consists of four main operation buttons for managing and manipulating the macro scripted profiles: 
 
@@ -1213,7 +1213,7 @@ The submenu of **Macros** consists of four main operation buttons for managing a
 
 A macro script can be created to contain various trigger options. The **Create New** button, when clicked, launches the macro editor, within which the operator can compose the macro scripts to set different alert and trigger options. The components of the macro editor are listed as follows: 
 
-![Macro trigger modes/options](https://bitbucket.org/repo/kMrjrgg/images/3811481287-P300-macro-editor-trigger-type-001a.PNG)
+![Macro trigger modes/options](https://espec.com/ewcimg/ewc/figures/3811481287-P300-macro-editor-trigger-type-001a.PNG)
 
 1. **Name**: A macro has a unique name to identify its action or task. 
 
@@ -1223,15 +1223,15 @@ A macro script can be created to contain various trigger options. The **Create N
 
     * **Always**: The macro will run every time. This type of trigger is not recommended.
 
-         ![Trigger mode with always option](https://bitbucket.org/repo/kMrjrgg/images/81948110-P300-trigger-always-001.PNG)
+         ![Trigger mode with always option](https://espec.com/ewcimg/ewc/figures/81948110-P300-trigger-always-001.PNG)
 
     * **Never (Manual Only)**: The macro must be manually triggered by an authorized operator or an API request.
 
-         ![Trigger mode with manual](https://bitbucket.org/repo/kMrjrgg/images/3306130436-P300-macro-manual-trigger-001.PNG)
+         ![Trigger mode with manual](https://espec.com/ewcimg/ewc/figures/3306130436-P300-macro-manual-trigger-001.PNG)
 
     * **Program State**: The macro script will run when an execution state in the selected program has changed based on the parameters listed in the following figure.
 
-         ![P300-macro-prog-state-001a.PNG](https://bitbucket.org/repo/kMrjrgg/images/2155600691-P300-macro-prog-state-001a.PNG)
+         ![P300-macro-prog-state-001a.PNG](https://espec.com/ewcimg/ewc/figures/2155600691-P300-macro-prog-state-001a.PNG)
 
          * **Program State**: Under the Program State options (drop-down menu in the above figure), a trigger alert can happen when there is a change in the program execution (designated as Program Changed), when a program has started or stopped (Program Started, Program Stopped); or a step within the executed program has changed (Step Changed), or a step has started or stopped (Step Started, Step Stopped). All of these options can be incorporated into the Program State trigger type. 
          * **Program**: A specific program may be selected to trigger the effect if the condition is met. If **Any** (default setting) is selected, any program will cause the trigger effect if the trigger condition during execution is met. 
@@ -1239,22 +1239,22 @@ A macro script can be created to contain various trigger options. The **Create N
 
     * **Alarm State**: The macro will run when the state of an alarm has changed. The parameters that specify the alarm state are listed in the drop-down menu shown in the following figure. The alarm list is chamber and PLC dependent. 
 
-         ![Trigger alarm options](https://bitbucket.org/repo/kMrjrgg/images/2246722414-P300-trigger-alarm-state-001a.PNG)
+         ![Trigger alarm options](https://espec.com/ewcimg/ewc/figures/2246722414-P300-trigger-alarm-state-001a.PNG)
    
     * **Date/Time Trigger**: The macro will run at a specified time or date and time with periodic operation. When the date/time matches the configured "Month", "Day of the Month", "Year", "Day of the Week", "Hour", "Minute", and "Second" the macro will fire. This operation can be configured for a one-time trigger or a periodic trigger, as depicted in the following figures. 
 
-         ![One-shot trigger based on date/time settings](https://bitbucket.org/repo/kMrjrgg/images/4216476246-P300-macro-date-time-trigger-one-shot-002.PNG)
-         ![Periodic trigger based on date/time settings](https://bitbucket.org/repo/kMrjrgg/images/3675414021-P300-trigger-datetime-periodic-001.PNG)
+         ![One-shot trigger based on date/time settings](https://espec.com/ewcimg/ewc/figures/4216476246-P300-macro-date-time-trigger-one-shot-002.PNG)
+         ![Periodic trigger based on date/time settings](https://espec.com/ewcimg/ewc/figures/3675414021-P300-trigger-datetime-periodic-001.PNG)
 
     * Additional trigger types can be selected from the trigger list that include time signals, loop temperature, custom expression and logical operations. All of which have the same programming or scripting paradigm based on specific parameters and trigger conditions. A single macro script can be created to monitor a list of programs, their status or conditions, using a set of complex logical operations selected from the list of trigger types (such as, **and**, **or**, **not**). 
 
 4. **Multiple Trigger Types**: Additional trigger types can be added via the (+/-) button, with options to insert additional trigger type using **Insert Before** or **Insert After** buttons. Trigger type can be removed from the list via the **Delete** button.
 
-    ![Three trigger types in macro script](https://bitbucket.org/repo/kMrjrgg/images/3590729099-P300-macro-3-trigger-001.PNG)
+    ![Three trigger types in macro script](https://espec.com/ewcimg/ewc/figures/3590729099-P300-macro-3-trigger-001.PNG)
 
 5. **APPEND**: The action or actions of the trigger (item 3, above) can be implemented in the body of the **Operations** template. The **APPEND** button can be applied to add and compose the trigger operations. The components of the trigger operations are outlined as follows: 
 
-    ![Components of trigger oeprations](https://bitbucket.org/repo/kMrjrgg/images/4157574869-P300-macro-operations-002a.PNG)
+    ![Components of trigger oeprations](https://espec.com/ewcimg/ewc/figures/4157574869-P300-macro-operations-002a.PNG)
 
      a. **Conditional Statement**: The conditional statements of trigger operations consist of **If**, **Else If**, **Else** and **Wait For**. These conditional statements can be used to check the type(s) of trigger operation.
 
@@ -1276,19 +1276,19 @@ A macro script can be created to contain various trigger options. The **Create N
 
 6. **Operations**: Components of the trigger **Operations** are outlined in the previous and the following figure. The default operation type is **E-Mail: Send a custom email**. Different operation types can be selected from the list. Each selected type is used in the conditional statement to trip the operation. Multiple types can be implemented by applying the (+/-) button. The operation type thus consists of three fields: (1) who to send the alert, (2) subject of the alert, (3) message of the alert.  Multiple operations can be added using the **APPEND** button to create additional or multiple operations. 
 
-    ![Options of trigger components](https://bitbucket.org/repo/kMrjrgg/images/2901991376-P300-macro-operation-001c.PNG)
+    ![Options of trigger components](https://espec.com/ewcimg/ewc/figures/2901991376-P300-macro-operation-001c.PNG)
 
 7. **File Manipulation**: Three file manipulation options are available in the main macro editor when the **Create New** option is applied. These are **Export to local file**, **Import from local file** and **Save**. 
 
-    ![File manipulation buttons](https://bitbucket.org/repo/kMrjrgg/images/4293313447-P300-macro-file-buttons-001.PNG)
+    ![File manipulation buttons](https://espec.com/ewcimg/ewc/figures/4293313447-P300-macro-file-buttons-001.PNG)
 
     After the macro script has been composed and saved, additional options are available as follows: 
 
-    ![File manipulation options for macro editing](https://bitbucket.org/repo/kMrjrgg/images/2811041385-P300-macro-file-buttons-002.PNG)
+    ![File manipulation options for macro editing](https://espec.com/ewcimg/ewc/figures/2811041385-P300-macro-file-buttons-002.PNG)
 
     The current macro script can be deleted from the macro editor with the **Delete** button (trash bin). A warning appears to reconfirm the action. 
 
-    ![Reconfirm the deletion of macro script](https://bitbucket.org/repo/kMrjrgg/images/2949811339-macro-delete-001.PNG)
+    ![Reconfirm the deletion of macro script](https://espec.com/ewcimg/ewc/figures/2949811339-macro-delete-001.PNG)
 
     This script can be invoked to test its operation by applying the **person** icon. If the macro operation involves sending out an alert e-mail, the recipient on the e-mail list will immediately receive the e-mail alert. EWC can send out e-mail alerts only if it has access to the Internet because, by default, it uses SMTP Office 365 for the email protocol. 
 
@@ -1301,15 +1301,15 @@ The following example illustrates a simple macro script to send out an e-mail al
 3. Click the Name field in the macro editor, enter **ALARM01** for the macro name. Confirm that the trigger is enabled (with its box checked). 
 4. Click the type field under the **Trigger** type and select **Alarm State** from the list (as shown).
 
-    ![Select Alarm State type from the list](https://bitbucket.org/repo/kMrjrgg/images/3382272209-P300-alarm-state-type-001.PNG)
+    ![Select Alarm State type from the list](https://espec.com/ewcimg/ewc/figures/3382272209-P300-alarm-state-type-001.PNG)
 
 5. Click the **Alarm State** field and select **Tripped** from the drop-down list as its parameter (as shown). 
 
-    ![Set trip parameter for the Alarm State](https://bitbucket.org/repo/kMrjrgg/images/1086519463-P300-alarm-state-type-002.PNG)
+    ![Set trip parameter for the Alarm State](https://espec.com/ewcimg/ewc/figures/1086519463-P300-alarm-state-type-002.PNG)
 
 6. Confirm that **Any** is selected under the Alarms option. The complete selection type, state and alarms options is depicted below.  
 
-    ![Parameters of alarm trigger type](https://bitbucket.org/repo/kMrjrgg/images/3946241683-P300-alarm-state-type-003.PNG)
+    ![Parameters of alarm trigger type](https://espec.com/ewcimg/ewc/figures/3946241683-P300-alarm-state-type-003.PNG)
 
 7. Click **APPEND** to add the operations instructions. 
 8. Confirm that the logic **If** is selected by default to check the condition, and the condition type **Always** is select. This is to ensure that an alert will be sent out whenever an alarm is tripped.
@@ -1319,13 +1319,13 @@ The following example illustrates a simple macro script to send out an e-mail al
 12. Enter the message to be included in the e-mail in the **Message body** box. 
 13. Click the **Save** button. The macro list now has the macro script listed by its file name. If you attempt to exit the macro editor (by clicking on other submenus or menus), a warning message will appear (as shown below).
 
-    ![Macro script must be save before exiting the pane](https://bitbucket.org/repo/kMrjrgg/images/235526585-const-temp-setting-f4t-warning-00.PNG)
+    ![Macro script must be save before exiting the pane](https://espec.com/ewcimg/ewc/figures/235526585-const-temp-setting-f4t-warning-00.PNG)
 
 14. To test the macro script, click the **person** icon. The operator should receive an e-mail alert from EWC. 
 
 The complete macro script is depicted in the following figure. 
 
-![Macro profile with Alarm alert](https://bitbucket.org/repo/kMrjrgg/images/2534645778-P300-macro-operation-002a.PNG)
+![Macro profile with Alarm alert](https://espec.com/ewcimg/ewc/figures/2534645778-P300-macro-operation-002a.PNG)
 
 ### 10.8.3 Example: Macro Script with Program State and Alarm Alert
 
@@ -1346,7 +1346,7 @@ To construct the macro script, proceed as follows:
     * The last option on step number is set as default for the trigger to apply at any step. 
     * Click the (+/-) and select **Insert After** to add a new trigger type, as shown in the figure. 
 
-        ![Inserting additional trigger type](https://bitbucket.org/repo/kMrjrgg/images/1688259577-macro-example-002a.PNG)
+        ![Inserting additional trigger type](https://espec.com/ewcimg/ewc/figures/1688259577-macro-example-002a.PNG)
 
     * Click the Type field and select **Or** from the drop-down list.
     * Click the Type field and select **Program State** from the drop-down list.
@@ -1355,7 +1355,7 @@ To construct the macro script, proceed as follows:
     * The last option on step number is set as default for the trigger to apply at any step.
     * Apply the (+/-) button to add two more trigger type steps to contain the logical **Or** and **Alarm State** as depicted in the following figure which depicts the complete configuration of the conditional statements in the trigger logic:
 
-        ![Trigger setup logic](https://bitbucket.org/repo/kMrjrgg/images/1707337315-macro-example-003.PNG)
+        ![Trigger setup logic](https://espec.com/ewcimg/ewc/figures/1707337315-macro-example-003.PNG)
 
 5. Click **APPEND** under the **Operations** block to create the first step of the trigger operation. 
     * Confirm that **If** condition is selected (by default).
@@ -1365,11 +1365,11 @@ To construct the macro script, proceed as follows:
     * Enter subject title in the Subject block.
     * Enter a brief message in the Message Body block. The complete configuration is illustrated as follows:
 
-        ![Conditions for trigger actions](https://bitbucket.org/repo/kMrjrgg/images/2572712087-macro-example-step2-002.PNG)
+        ![Conditions for trigger actions](https://espec.com/ewcimg/ewc/figures/2572712087-macro-example-step2-002.PNG)
     
 6.  Click the operation step number (number 1 in the circle, as shown below) and select **Insert After** to add a new step to the trigger operation.  
 
-    ![Inserting additional step of trigger operation](https://bitbucket.org/repo/kMrjrgg/images/786399888-macro-example-step2-003a.PNG)
+    ![Inserting additional step of trigger operation](https://espec.com/ewcimg/ewc/figures/786399888-macro-example-step2-003a.PNG)
 
     * Confirm that **If** condition is selected (by default).
     * Click the Type field and select **Alarm State** from the list.
@@ -1380,18 +1380,18 @@ To construct the macro script, proceed as follows:
     * Enter subject title in the Subject block.
     * Enter a brief message in the Message Body block to indicate alarm has been tripped. The complete configuration is illustrated as follows:
 
-    ![Conditions for step trigger operation](https://bitbucket.org/repo/kMrjrgg/images/3090880437-macro-example-step2-003.PNG)
+    ![Conditions for step trigger operation](https://espec.com/ewcimg/ewc/figures/3090880437-macro-example-step2-003.PNG)
     
 7. Click **Save** to save this macro scripted profile. 
 8. **Testing the Macro Script**: Click the **person** icon to test and run the macro script. 
 
     * If the run is successful (that is, no errors are found in the script), a **Successful** message appears and an e-mail alert is sent to the recipient(s) listed in the Recipients block.
 
-        ![A macro script ran successfully](https://bitbucket.org/repo/kMrjrgg/images/4092544407-run-macro-003.PNG)
+        ![A macro script ran successfully](https://espec.com/ewcimg/ewc/figures/4092544407-run-macro-003.PNG)
 
     * If the run failed, an error message appears as shown below. The macro script does not work.  
 
-        ![A macro script failed, errors found in the script](https://bitbucket.org/repo/kMrjrgg/images/349251575-run-macro-error-003.PNG)
+        ![A macro script failed, errors found in the script](https://espec.com/ewcimg/ewc/figures/349251575-run-macro-error-003.PNG)
 
 
 ## 10.9 Controller Settings 
@@ -1402,7 +1402,7 @@ The **Controller Settings** submenu is only available for chambers equipped with
 
 The **Controller Settings** submenu allows the operator to set different parameters of the chamber's control features. This submenu divides into four separate tabs: **General**, **Calibrate Thermocouples**, **Calibrate Accelerometers**, and **Diagnostics**, as depicted in the following figure. The **General** tab is displayed by default, when this submenu is accessed. 
 
-![Controller settings for T-Series chambers](https://bitbucket.org/repo/kMrjrgg/images/696725987-t-series-controller-setting-001.PNG)
+![Controller settings for T-Series chambers](https://espec.com/ewcimg/ewc/figures/696725987-t-series-controller-setting-001.PNG)
 
 Under the **General** tab, different settings are available for **Temperature Settings**, **Vibration Settings** and **Misc Settings**; all of which can be browsed and configured by scrolling through Web page. 
 
@@ -1412,13 +1412,13 @@ The current configuration of the chamber can be downloaded as a backup via the *
 
 The **General** tab lists the general specifications of the chamber, such as **Temperature**, **Vibration** and other miscellaneous items. Each item is listed with description of its operation and features. With this tab, an operator can directly control and reconfigure the specifications of the chamber. As depicted in the following figure, if a user sets a temperature value higher than the specified parameter, EWC will flag the user to apply the setting below the threshold value.
 
-![A list of the general specifications of the chamber](https://bitbucket.org/repo/kMrjrgg/images/3861658870-general-setting-001a.PNG)
+![A list of the general specifications of the chamber](https://espec.com/ewcimg/ewc/figures/3861658870-general-setting-001a.PNG)
 
 To apply a new configuration, perform the following steps. 
 
    1. Click the **Export to local file** button (item 1, indicated by the arrow) to download the current configuration as a backup. The configuration file will be stored in the **Downloads** folder on the local computer under the name TyphoonV1.json. This practice is a precaution measure to safeguard the original configuration in case the chamber's general configuration needs to be restored.
 
-       ![Setting options of the chamber general specification](https://bitbucket.org/repo/kMrjrgg/images/3706418927-t-series-controller-setting-001a.PNG)
+       ![Setting options of the chamber general specification](https://espec.com/ewcimg/ewc/figures/3706418927-t-series-controller-setting-001a.PNG)
 
    2. Enter a new set value or click the up/down button on each line next to the parameter unit (in the middle column) to adjust the value, as shown in the above figure. 
    3. Scroll down the tab to apply settings to the rest of the parameters. 
@@ -1430,13 +1430,13 @@ To load a configuration from a backup file, click the **Import** button (item 2,
 
 To calibrate different thermocouples settings, click the up/down button of the **Offset** and/or **Scale** columns to adjust the value. 
 
-![The thermocouple calibration submenu](https://bitbucket.org/repo/kMrjrgg/images/4202352292-calibrate-setting-001.PNG)
+![The thermocouple calibration submenu](https://espec.com/ewcimg/ewc/figures/4202352292-calibrate-setting-001.PNG)
 
 ### 10.9.3 Accelerometer Calibration
 
 To calibrate different accelerometer settings, click the up/down button of the **Offset** and/or **Scale** columns, **Sensitivity** and **User Sensitivity** columns to adjust the value. 
 
-![The accelerometer calibration submenu](https://bitbucket.org/repo/kMrjrgg/images/3866097771-calibrate-setting-002.PNG)
+![The accelerometer calibration submenu](https://espec.com/ewcimg/ewc/figures/3866097771-calibrate-setting-002.PNG)
 
 ### 10.9.4 Diagnostic
 
@@ -1444,15 +1444,15 @@ It may be necessary to perform a diagnostic test on the chamber after a maintena
 
    1. Turn on the Diagnostic Mode (indicated by the arrow). This action will enable the **START** button.
 
-       ![The diagnostic submenu](https://bitbucket.org/repo/kMrjrgg/images/606083273-diagnostic-001a.PNG)
+       ![The diagnostic submenu](https://espec.com/ewcimg/ewc/figures/606083273-diagnostic-001a.PNG)
 
    2. Click the **START** button (indicated by the arrow) to update the diagnostic mode. A message box pops up (in the lower corner) to indicate diagnostic update process.
 
-       ![Configure a diagnostic test](https://bitbucket.org/repo/kMrjrgg/images/998791477-diagnostic-002a.PNG)
+       ![Configure a diagnostic test](https://espec.com/ewcimg/ewc/figures/998791477-diagnostic-002a.PNG)
 
    3. Click the **START** button (Again) to initiate the diagnostic test. The **Chamber On** button (under the Run Status tab) should turn from gray to green. Diagnostic is being performed; changes on values of different parameters will be displayed under **Temperature**, **Vibration** and **User Relays**.
 
-       ![Start/stop a diagnostic test](https://bitbucket.org/repo/kMrjrgg/images/3568711501-diagnostic-003a.PNG)
+       ![Start/stop a diagnostic test](https://espec.com/ewcimg/ewc/figures/3568711501-diagnostic-003a.PNG)
 
    5. To terminate the diagnostic test, click the **Stop** button. The chamber will be turned off and switched back to the **Standby** mode. 
    6. Turn off the Diagnostic Mode (see Step 1). 
@@ -1463,24 +1463,24 @@ The **Chamber Interface** submenu plays a crucial role in the configuration of E
 
 1. **TCP/IP Interface**: TCP/IP protocol is the default communication interface for a T-series chamber or a chamber equipped with Watlow F4T. The following figures depict a typical configuration of the T-Series and F4T chambers.
 
-    ![Chamber configuration and communication protocol](https://bitbucket.org/repo/kMrjrgg/images/3753349744-t-series-chamber-interface-001.PNG)
+    ![Chamber configuration and communication protocol](https://espec.com/ewcimg/ewc/figures/3753349744-t-series-chamber-interface-001.PNG)
 	
-    ![Chamber configuration and communication protocol](https://bitbucket.org/repo/kMrjrgg/images/477404869-chamber-interface-main-00a.PNG)
+    ![Chamber configuration and communication protocol](https://espec.com/ewcimg/ewc/figures/477404869-chamber-interface-main-00a.PNG)
 
 
 2. **Serial Interface**: For a chamber equipped with ESPEC SCP220, ES102 or Watlow F4, default communication interface is the serial RS-232; default communication interface for ESPEC P300 is RS-485, but RS232C can also be used for communication. The following figures depict a typical configuration for a chamber equipped with ESPEC SCP220, ES102 or Watlow F4 via the serial RS-232 interface and RS485 for P300. 
 
-    ![Chamber configuration and communication protocol](https://bitbucket.org/repo/kMrjrgg/images/978798461-chamber-inerface-001.PNG)
+    ![Chamber configuration and communication protocol](https://espec.com/ewcimg/ewc/figures/978798461-chamber-inerface-001.PNG)
 
-    ![Chamber configuration and communication protocol](https://bitbucket.org/repo/kMrjrgg/images/1431306269-f4-chamber-interface-001.PNG)
+    ![Chamber configuration and communication protocol](https://espec.com/ewcimg/ewc/figures/1431306269-f4-chamber-interface-001.PNG)
 	
-    ![Chamber configuration and communication protocol](https://bitbucket.org/repo/kMrjrgg/images/1262304400-chamberinterface-001.PNG)
+    ![Chamber configuration and communication protocol](https://espec.com/ewcimg/ewc/figures/1262304400-chamberinterface-001.PNG)
 
-    ![Chamber configuration and communication protocol](https://bitbucket.org/repo/kMrjrgg/images/3845661117-es102-chamber-interface-001.PNG)
+    ![Chamber configuration and communication protocol](https://espec.com/ewcimg/ewc/figures/3845661117-es102-chamber-interface-001.PNG)
 	
     The following figure depicts a configuration for an F4T chamber via a serial interface. 
 
-    ![Configuration via serial interface](https://bitbucket.org/repo/kMrjrgg/images/332843367-chamber-interface-main-f4t-serial-00.PNG)
+    ![Configuration via serial interface](https://espec.com/ewcimg/ewc/figures/332843367-chamber-interface-main-f4t-serial-00.PNG)
 
 Two options are available for interface configuration: **Simple** and **Expert**. The settings depicted in the above figure are based on the **Simple** option; they were completed at the facility during testing. This configuration can be confirmed during the **Setup Wizard** procedure (as outlined in Section 2.4) when EWC operates for the first time with the chamber. For this reason, there is generally no need to configure the settings, unless a new setting is required. 
 
@@ -1490,21 +1490,21 @@ The following subsections outline the different configuration procedure for all 
 
 Under the **Simple** option, communication between the chamber and EWC is configured through three predetermined parameters: (1) Chamber Category, (2) Chamber Model and Controller, (3) Communication Interface. They are depicted in the following figure. 
 
-![Configuration parameters](https://bitbucket.org/repo/kMrjrgg/images/2886048862-t-series-chamber-interface-001a.PNG)
+![Configuration parameters](https://espec.com/ewcimg/ewc/figures/2886048862-t-series-chamber-interface-001a.PNG)
 
 Refer to your documentations that were shipped with the chamber to obtain information for these parameters. They are required to successfully configure EWC to control your chamber. 
 
    1. **Chamber Category**: Click the text field under **Chamber Category** to access a drop-down list,  as depicted in the following figure. Select your chamber category from the list that matches the one described in your chamber manual. 
 
-       ![Chamber category selection](https://bitbucket.org/repo/kMrjrgg/images/1294523816-t-series-chamber-interface-002a.PNG)
+       ![Chamber category selection](https://espec.com/ewcimg/ewc/figures/1294523816-t-series-chamber-interface-002a.PNG)
 
    2. **Model Selection**: Click the text field under **Model** to access a drop-down list, as depicted in the following figure. Select your chamber model from the list that matches the one described in your chamber manual.  
 
-       ![Model type and controller configuration](https://bitbucket.org/repo/kMrjrgg/images/3685215140-t-series-chamber-interface-003a.PNG)
+       ![Model type and controller configuration](https://espec.com/ewcimg/ewc/figures/3685215140-t-series-chamber-interface-003a.PNG)
 
    3. **Communication Interface**: By default, EWC applies TCP/IP to communicate with the T-Series chamber using a set of predefined network parameters, as shown in the following figure. An internal network (based on 121.165.141.0/24) was set up for this communication with an IP address of 121.165.141.156 assigned to EWC and 121.165.141.61 to the Allen Bradley PLC. 
 
-       ![Predefined network parameers](https://bitbucket.org/repo/kMrjrgg/images/2408995582-t-series-chamber-interface-004a.PNG)
+       ![Predefined network parameers](https://espec.com/ewcimg/ewc/figures/2408995582-t-series-chamber-interface-004a.PNG)
 
        The predefined parameters of the chamber communication interface, based on the above figure, are described as follows: 
       
@@ -1516,15 +1516,15 @@ Refer to your documentations that were shipped with the chamber to obtain inform
 
        EWC hardware has two Ethernet ports; each is predefined and configured for a specific network connection, as depicted in the following figure. **eth1** is preconfigured for internal network between EWC and PLC; **eth0** is preconfigured to connect EWC to the main network. Thus, during network troubleshooting, these two ports must have the correct cables plugged into them. To help identify **eth0** (when the EWC hardware is enclosed in a box), use the HDMI port as a reference; **eth0** is adjacent to it. 
 
-       ![Ethernet ports on EWC hardware](https://bitbucket.org/repo/kMrjrgg/images/2318944356-tseries-up2-002a.PNG)
+       ![Ethernet ports on EWC hardware](https://espec.com/ewcimg/ewc/figures/2318944356-tseries-up2-002a.PNG)
 
        The following figure depicts the two IP addresses used by EWC for the two Ethernet ports designated in the above figure. 
 
-       ![Ethernet ports of EWC](https://bitbucket.org/repo/kMrjrgg/images/1286204745-web-controller-network-ports-001.PNG)
+       ![Ethernet ports of EWC](https://espec.com/ewcimg/ewc/figures/1286204745-web-controller-network-ports-001.PNG)
 
    4. **Save Settings**: There are three options to manage the chamber interface configuration (shown in the figure). 
 
-       ![Manipulating interface settings](https://bitbucket.org/repo/kMrjrgg/images/4225214807-chamber-interface-tseries-001a.PNG)
+       ![Manipulating interface settings](https://espec.com/ewcimg/ewc/figures/4225214807-chamber-interface-tseries-001a.PNG)
 
        - **Export to Local File**: Click the down-arrow button to download the current settings for backup. The configuration file (in yaml) will be stored on the local computer with filename: chamber_interface_1.yaml.  
        - **Import from Local File**: Click the up-arrow button to import a configuration file from the local computer. To apply the new settings from this file, click the **Save** button. 
@@ -1534,29 +1534,29 @@ Refer to your documentations that were shipped with the chamber to obtain inform
 
 Under the **Simple** option, communication between the chamber and EWC is configured through three predetermined parameters: (1) Chamber Category, (2) Chamber Model and Controller, (3) Communication Interface. They are depicted in the following figure. 
 
-![Configuration parameters](https://bitbucket.org/repo/kMrjrgg/images/4201517429-chamberinterface-002.PNG)
+![Configuration parameters](https://espec.com/ewcimg/ewc/figures/4201517429-chamberinterface-002.PNG)
 
 Refer to your documentations that were shipped with the chamber to obtain information for these parameters. They are required to successfully configure EWC to control your chamber. 
 
    1. **Chamber Category**: Click the text field under **Chamber Category** to access a drop-down list,  as depicted in the following figure. Select your chamber category from the list that matches the one described in your chamber manual. 
 
-       ![Chamber category selection](https://bitbucket.org/repo/kMrjrgg/images/1317453618-P300-chamber-category-001a.PNG)
+       ![Chamber category selection](https://espec.com/ewcimg/ewc/figures/1317453618-P300-chamber-category-001a.PNG)
 
    2. **Model Selection**: Click the text field under **Model** to access a drop-down list, as depicted in the following figure. Select your chamber model from the list that matches the one described in your chamber manual.  
 
-       ![Model type and controller configuration](https://bitbucket.org/repo/kMrjrgg/images/4144461099-P300-chamber-controller-type-001a.PNG)
+       ![Model type and controller configuration](https://espec.com/ewcimg/ewc/figures/4144461099-P300-chamber-controller-type-001a.PNG)
 
    3. **Communication Interface**: Default communication protocol between EWC and SCP220 PLC is RS232 via Serial interface (as depicted in the following figure). The only predefined parameter for this protocol is the serial baud rate at 9600. 
 
-       ![Predefined serial comm. parameers](https://bitbucket.org/repo/kMrjrgg/images/2983216121-serial-interface-001.PNG)
+       ![Predefined serial comm. parameers](https://espec.com/ewcimg/ewc/figures/2983216121-serial-interface-001.PNG)
       
        EWC will automatically select and configure a serial port designated as **/dev/ttyUSB0** (or **/dev/ttyUSB1**) for its interface.
 
-       ![RS232 via Serial interface](https://bitbucket.org/repo/kMrjrgg/images/2704268447-up2board-io-label-002d.PNG)
+       ![RS232 via Serial interface](https://espec.com/ewcimg/ewc/figures/2704268447-up2board-io-label-002d.PNG)
 
    4. **Save Settings**: Three options are available for managing the chamber interface configuration. These are **Export to local file**, **Import from local file** and **Save**, as depicted in the figure.
 
-       ![Manipulating interface settings](https://bitbucket.org/repo/kMrjrgg/images/1621500421-chamberinterface-save-settings-001a.PNG)
+       ![Manipulating interface settings](https://espec.com/ewcimg/ewc/figures/1621500421-chamberinterface-save-settings-001a.PNG)
 
        - **Export to Local File**: Click the down-arrow button to download the current settings for backup. The configuration file (in yaml) will be stored on the local computer with filename: chamber_interface_1.yaml.  
        - **Import from Local File**: Click the up-arrow button to import a configuration file from the local computer. To apply the new settings from this file, click the **Save** button. 
@@ -1566,29 +1566,29 @@ Refer to your documentations that were shipped with the chamber to obtain inform
 
 Under the **Simple** option, communication between the chamber and EWC is configured through three predetermined parameters: (1) Chamber Category, (2) Chamber Model and Controller, (3) Communication Interface. They are depicted in the following figure. 
 
-![Configuration parameters](https://bitbucket.org/repo/kMrjrgg/images/1508384021-P300-chamber-interface-002a.PNG)
+![Configuration parameters](https://espec.com/ewcimg/ewc/figures/1508384021-P300-chamber-interface-002a.PNG)
 
 Refer to your documentations that were shipped with the chamber to obtain information for these parameters. They are required to successfully configure EWC to control your chamber. 
 
    1. **Chamber Category**: Click the text field under **Chamber Category** to access a drop-down list,  as depicted in the following figure. Select your chamber category from the list that matches the one described in your chamber manual. 
 
-       ![Chamber category selection](https://bitbucket.org/repo/kMrjrgg/images/1317453618-P300-chamber-category-001a.PNG)
+       ![Chamber category selection](https://espec.com/ewcimg/ewc/figures/1317453618-P300-chamber-category-001a.PNG)
 
    2. **Model Selection**: Click the text field under **Model** to access a drop-down list, as depicted in the following figure. Select your chamber model from the list that matches the one described in your chamber manual.  
 
-       ![Model type and controller configuration](https://bitbucket.org/repo/kMrjrgg/images/4144461099-P300-chamber-controller-type-001a.PNG)
+       ![Model type and controller configuration](https://espec.com/ewcimg/ewc/figures/4144461099-P300-chamber-controller-type-001a.PNG)
 
    3. **Communication Interface**: Default communication protocol between EWC and P300 PLC is RS485 via Serial interface. The only predefined parameter for this protocol is the serial baud rate at 19200. 
 
-       ![Predefined serial comm. parameers](https://bitbucket.org/repo/kMrjrgg/images/3562723242-P300-chamber-comm-interface-001.PNG)
+       ![Predefined serial comm. parameers](https://espec.com/ewcimg/ewc/figures/3562723242-P300-chamber-comm-interface-001.PNG)
       
        EWC will automatically select and configure a serial port designated as **/dev/ttyUSB0** (or **/dev/ttyUSB1**) for its interface.
 
-       ![RS485 via Serial interface](https://bitbucket.org/repo/kMrjrgg/images/2704268447-up2board-io-label-002d.PNG)
+       ![RS485 via Serial interface](https://espec.com/ewcimg/ewc/figures/2704268447-up2board-io-label-002d.PNG)
 
    4. **Save Settings**: Three options are available for managing the chamber interface configuration. These are **Export to local file**, **Import from local file** and **Save**, as depicted in the figure.
 
-       ![Manipulating interface settings](https://bitbucket.org/repo/kMrjrgg/images/1752371456-P300-chamber-interface-settings-011a.PNG)
+       ![Manipulating interface settings](https://espec.com/ewcimg/ewc/figures/1752371456-P300-chamber-interface-settings-011a.PNG)
 
        - **Export to Local File**: Click the down-arrow button to download the current settings for backup. The configuration file (in yaml) will be stored on the local computer with filename: chamber_interface_1.yaml.  
        - **Import from Local File**: Click the up-arrow button to import a configuration file from the local computer. To apply the new settings from this file, click the **Save** button. 
@@ -1598,27 +1598,27 @@ Refer to your documentations that were shipped with the chamber to obtain inform
 
 Under the **Simple** option, communication between the chamber and EWC is configured through three predetermined parameters: (1) Chamber Category, (2) Chamber Model and Controller, (3) Communication Interface. They are depicted in the following figure. 
 
-![Configuration parameters](https://bitbucket.org/repo/kMrjrgg/images/2116533967-es102-chamber-interface-gen-001a.PNG)
+![Configuration parameters](https://espec.com/ewcimg/ewc/figures/2116533967-es102-chamber-interface-gen-001a.PNG)
 
 Refer to your documentations that were shipped with the chamber to obtain information for these parameters. They are required to successfully configure EWC to control your chamber. 
 
    1. **Chamber Category**: Click the text field under **Chamber Category** to access a drop-down list,  as depicted in the following figure. Select your chamber category from the list that matches the one described in your chamber manual. 
 
-       ![Chamber category selection](https://bitbucket.org/repo/kMrjrgg/images/749161145-es102-chamber-interface-001a.PNG)
+       ![Chamber category selection](https://espec.com/ewcimg/ewc/figures/749161145-es102-chamber-interface-001a.PNG)
 
    2. **Model Selection**: Click the text field under **Model** to access a drop-down list, as depicted in the following figure. Select your chamber model from the list that matches the one described in your chamber manual.  
 
-       ![Model type and controller configuration](https://bitbucket.org/repo/kMrjrgg/images/284416077-es102-chamber-interface-002a.PNG)
+       ![Model type and controller configuration](https://espec.com/ewcimg/ewc/figures/284416077-es102-chamber-interface-002a.PNG)
 
    3. **Communication Interface**:  Default communication protocol between EWC and ES102 PLC is RS232 via Serial interface (as depicted in the previous figure). The only predefined parameter for this protocol is the serial baud rate at 9600.  
 
-       ![Predefined serial comm. parameers](https://bitbucket.org/repo/kMrjrgg/images/2983216121-serial-interface-001.PNG)
+       ![Predefined serial comm. parameers](https://espec.com/ewcimg/ewc/figures/2983216121-serial-interface-001.PNG)
       
        EWC will automatically select and configure a serial port designated as **/dev/ttyUSB0** (or **/dev/ttyUSB1**) for its interface.
 
    4. **Save Settings**: Three options are available for managing the chamber interface configuration. These are **Export to local file**, **Import from local file** and **Save**, as depicted in the figure.
 
-       ![Manipulating interface settings](https://bitbucket.org/repo/kMrjrgg/images/1604526239-es102-chamber-interface-001a1a.PNG)
+       ![Manipulating interface settings](https://espec.com/ewcimg/ewc/figures/1604526239-es102-chamber-interface-001a1a.PNG)
 
        - **Export to Local File**: Click the down-arrow button to download the current settings for backup. The configuration file (in yaml) will be stored on the local computer with filename: chamber_interface_1.yaml.  
        - **Import from Local File**: Click the up-arrow button to import a configuration file from the local computer. To apply the new settings from this file, click the **Save** button. 
@@ -1629,35 +1629,35 @@ Refer to your documentations that were shipped with the chamber to obtain inform
 
 Under the **Simple** option, communication between the chamber and EWC is configured through three predetermined parameters: (1) Chamber Category, (2) Chamber Model and Controller, (3) Communication Interface. They are depicted in the following figure. 
 
-![Configuration parameters](https://bitbucket.org/repo/kMrjrgg/images/1362608978-chamber-config-param-00.PNG)
+![Configuration parameters](https://espec.com/ewcimg/ewc/figures/1362608978-chamber-config-param-00.PNG)
 
 Refer to your documentations that were shipped with the chamber to obtain information for these parameters. They are required to successfully configure EWC to control your chamber. 
 
    1. **Chamber Category**: Click the text field under **Chamber Category** to access a drop-down list,  as depicted in the following figure. Select your chamber category from the list that matches the one described in your chamber manual. 
 
-       ![Chamber category selection](https://bitbucket.org/repo/kMrjrgg/images/60984780-chamber-category-00.PNG)
+       ![Chamber category selection](https://espec.com/ewcimg/ewc/figures/60984780-chamber-category-00.PNG)
 
    2. **Model Selection**: 
        - **Type**: Click the text field under **Type** to access a drop-down list, as depicted in the following figure. Select your chamber type from the list that matches the one described in your chamber manual. 
        - **Controller**: Click the text field under **Controller** to access a drop-down list, as depicted in the following figure. Select your controller type from the list that matches the one described in your chamber manual. 
 
-          ![Model type and controller configuration](https://bitbucket.org/repo/kMrjrgg/images/692613221-chamber-model-00a.PNG)
+          ![Model type and controller configuration](https://espec.com/ewcimg/ewc/figures/692613221-chamber-model-00a.PNG)
 
    3. **Communication Interface**: Default communication between EWC and F4T PLC is TCP/IP connected via port **eth1** as depicted in the following figure. This internal network was set up for this communication with 10.30.200.241 as IP address assigned to EWC and 10.30.200.242 to the F4T. 
 
-       ![Predefined network parameers](https://bitbucket.org/repo/kMrjrgg/images/2966527384-comm-interface-00aa.PNG)
+       ![Predefined network parameers](https://espec.com/ewcimg/ewc/figures/2966527384-comm-interface-00aa.PNG)
 
        EWC hardware has two Ethernet ports; each is predefined and configured for a specific network connection, as depicted in the following figure. **eth1** is preconfigured for internal network between EWC and PLC; **eth0** is preconfigured to connect EWC to the main network. Thus, during network troubleshooting, these two ports must have the correct cables plugged into them. To help identify **eth0** (when the EWC hardware is enclosed in a box), use the HDMI port as a reference; **eth0** is adjacent to it. 
 
-       ![Ethernet ports on EWC hardware](https://bitbucket.org/repo/kMrjrgg/images/230108320-up2board-io-label-002c.PNG)
+       ![Ethernet ports on EWC hardware](https://espec.com/ewcimg/ewc/figures/230108320-up2board-io-label-002c.PNG)
 
        The following figure depicts the two IP addresses used by EWC for the two Ethernet ports designated in the above figure. 
 
-       ![Ethernet ports of EWC](https://bitbucket.org/repo/kMrjrgg/images/3788442714-settings-network-00a.PNG)
+       ![Ethernet ports of EWC](https://espec.com/ewcimg/ewc/figures/3788442714-settings-network-00a.PNG)
 
        - **Interface Type**: It is to be emphasized that TCP/IP is the default communication protocol. There is no need to make any selection for the interface type, except to confirm that TCP/IP has been selected. If your chamber uses a serial interface for communication with EWC, and the chamber manual specifies such information, then make sure to select **Serial** from the drop-down list. Confirm also that the F4T has the right settings for ModbusRTU protocol (via Settings, Network and Modbus).  
    
-          ![Communication interface configuration](https://bitbucket.org/repo/kMrjrgg/images/2451754175-chamber-interface-comm-interface-00a.PNG)
+          ![Communication interface configuration](https://espec.com/ewcimg/ewc/figures/2451754175-chamber-interface-comm-interface-00a.PNG)
 
         - **Network Interface**: If EWC uses TCP/IP as the default communication, then LAN is the default selection. The WAN option is a configuration where the internal network does not exist between EWC and the F4T. This option requires a reconfiguration of the network setup with both EWC and F4T part of the (customer's) main network. This setup may require assistance from ESPEC customer support. 
 
@@ -1670,27 +1670,27 @@ Refer to your documentations that were shipped with the chamber to obtain inform
 
 Under the **Simple** option, communication between the chamber and EWC is configured through three predetermined parameters: (1) Chamber Category, (2) Chamber Model and Controller, (3) Communication Interface. They are depicted in the following figure. 
 
-![Configuration parameters](https://bitbucket.org/repo/kMrjrgg/images/2583062019-f4-chamber-interface-001a.PNG)
+![Configuration parameters](https://espec.com/ewcimg/ewc/figures/2583062019-f4-chamber-interface-001a.PNG)
 
 Refer to your documentations that were shipped with the chamber to obtain information for these parameters. They are required to successfully configure EWC to control your chamber. 
 
    1. **Chamber Category**: Click the text field under **Chamber Category** to access a drop-down list,  as depicted in the following figure. Select your chamber category from the list that matches the one described in your chamber manual. 
 
-       ![Chamber category selection](https://bitbucket.org/repo/kMrjrgg/images/1317453618-P300-chamber-category-001a.PNG)
+       ![Chamber category selection](https://espec.com/ewcimg/ewc/figures/1317453618-P300-chamber-category-001a.PNG)
 
    2. **Model Selection**: Click the text field under **Model** to access a drop-down list, as depicted in the following figure. Select your chamber model from the list that matches the one described in your chamber manual.  Under **Controller**, select Watlow F4. 
 
-       ![Model type and controller configuration](https://bitbucket.org/repo/kMrjrgg/images/4144461099-P300-chamber-controller-type-001a.PNG)
+       ![Model type and controller configuration](https://espec.com/ewcimg/ewc/figures/4144461099-P300-chamber-controller-type-001a.PNG)
 
    3. **Communication Interface**: Serial interface is the default communication protocol between EWC and F4 PLC. The only predefined parameter for this protocol is the baud rate, setting at 19200. 
 
-       ![Predefined serial comm. parameers](https://bitbucket.org/repo/kMrjrgg/images/3562723242-P300-chamber-comm-interface-001.PNG)
+       ![Predefined serial comm. parameers](https://espec.com/ewcimg/ewc/figures/3562723242-P300-chamber-comm-interface-001.PNG)
       
        EWC will automatically select and configure a serial port designated as **/dev/ttyUSB0** (or **/dev/ttyUSB1**) for its interface.
 
    4. **Save Settings**: Three options are available for managing the chamber interface configuration. These are **Export to local file**, **Import from local file** and **Save**, as depicted in the figure.
 
-       ![Manipulating interface settings](https://bitbucket.org/repo/kMrjrgg/images/3577986349-f4-chamber-interface-002a.PNG)
+       ![Manipulating interface settings](https://espec.com/ewcimg/ewc/figures/3577986349-f4-chamber-interface-002a.PNG)
 
        - **Export to Local File**: Click the down-arrow button to download the current settings for backup. The configuration file (in yaml) will be stored on the local computer with filename: chamber_interface_1.yaml.  
        - **Import from Local File**: Click the up-arrow button to import a configuration file from the local computer. To apply the new settings from this file, click the **Save** button. 
@@ -1704,23 +1704,23 @@ Refer to the specific item that applies to your chamber and PLC.
 
 1. **T-Series**: The following figure illustrates the **Expert** configuration of a T-series chamber. 
 
-    ![Configuration file of Expert setting option](https://bitbucket.org/repo/kMrjrgg/images/4126146792-chamber-interface-export-001a.PNG)
+    ![Configuration file of Expert setting option](https://espec.com/ewcimg/ewc/figures/4126146792-chamber-interface-export-001a.PNG)
 
 2. **Watlow F4T**: The following figure illustrates the **Expert** configuration of an F4T chamber. 
 
-    ![Configuration file of Expert setting option](https://bitbucket.org/repo/kMrjrgg/images/2914509653-settings-chamber-setting-expert-01a.PNG)
+    ![Configuration file of Expert setting option](https://espec.com/ewcimg/ewc/figures/2914509653-settings-chamber-setting-expert-01a.PNG)
 
 3. **Watlow F4**: The following figure illustrates the **Expert** configuration of an F4 chamber. 
 
-    ![Configuration file of Expert setting option](https://bitbucket.org/repo/kMrjrgg/images/3074664251-f4-chamber-interface-expert-001a.PNG)
+    ![Configuration file of Expert setting option](https://espec.com/ewcimg/ewc/figures/3074664251-f4-chamber-interface-expert-001a.PNG)
 
 4. **ESPEC P300**: The following figure illustrates the **Expert** configuration of a P300 chamber. 
 
-    ![Configuration file of Expert setting option](https://bitbucket.org/repo/kMrjrgg/images/2168920108-P300-expert-setting-001a.PNG)
+    ![Configuration file of Expert setting option](https://espec.com/ewcimg/ewc/figures/2168920108-P300-expert-setting-001a.PNG)
 
 5. **ESPEC SCP220**: The following figure illustrates the **Expert** configuration of an SCP220 chamber. 
 
-    ![Configuration file of Expert setting option](https://bitbucket.org/repo/kMrjrgg/images/896290797-expert-001a.PNG)
+    ![Configuration file of Expert setting option](https://espec.com/ewcimg/ewc/figures/896290797-expert-001a.PNG)
 
 
 The contents in this yaml file begins with the sample rate configuration and the type of interface used for communication, indicated by the arrow. The list continues with all the available features and specifications of the chamber that include temperature, humidity and vibration range. 
@@ -1737,7 +1737,7 @@ It is important to have a backup of the original yaml file listed on this page. 
 
 EWC is designed with the ability to continually receive improvements in the form of a Firmware Update to provide bug fixes and software upgrade with new features. Firmware update follows one of two approaches: (1) Automatic Firmware Updates, (2) Offline (Manual) Firmware Updates.
 
-![Firmware update options](https://bitbucket.org/repo/kMrjrgg/images/2150135706-firmware-update-001a.PNG)
+![Firmware update options](https://espec.com/ewcimg/ewc/figures/2150135706-firmware-update-001a.PNG)
 
 EWC has been carefully designed to be robust and stable. It incorporates a mechanism that prevents interruption to the work flow during a software update. Technically, the system keeps two versions of the software: 
 
@@ -1750,7 +1750,7 @@ If, for some reasons, firmware update failed, the system reverts to using its pr
 
 Each EWC has a unique registration number based on the chamber serial number. It is used to identify each EWC for an automatic firmware update through the cloud service provider called Mender. The process is to provide for cloud (remote) service support with risk tolerant and efficient over-the-air updates. EWC is shipped with the automatic firmware update (i.e., Mender) feature enabled and remote management service (i.e., ESPEC service) disabled. 
 
-![Automatic update configuration](https://bitbucket.org/repo/kMrjrgg/images/3268301930-firmware-update-auto-001a.PNG)
+![Automatic update configuration](https://espec.com/ewcimg/ewc/figures/3268301930-firmware-update-auto-001a.PNG)
 
 The remote management service feature, when enabled, allows ESPEC software engineering team to access your EWC to troubleshoot any issues remotely. Customer and their IT department have complete control and freedom to dictate the use of Mender cloud service and remote management service. Should they decide to use the service, they must enable it as follows:
 
@@ -1765,7 +1765,7 @@ The remote management service feature, when enabled, allows ESPEC software engin
 
 For a standalone system, such as T-series and Custom F4T chamber, which is disconnected from the Internet (as depicted in the figure), automatic update via the cloud service cannot be completed. 
 
-![Firmware update on an isolated system](https://bitbucket.org/repo/kMrjrgg/images/714565910-tseries-ewc-touchscreen-001.png)
+![Firmware update on an isolated system](https://espec.com/ewcimg/ewc/figures/714565910-tseries-ewc-touchscreen-001.png)
 
 Complete the following steps to apply firmware update on your standalone system via its touchscreen: 
 
@@ -1775,16 +1775,16 @@ Complete the following steps to apply firmware update on your standalone system 
    4. Select the **Settings** menu, then select **Firmware** submenu. 
    5. Touch the blue bar with "SELECT UPDATE FILE", as indicated by the arrow in the figure.
 
-       ![Update package via the blue bar](https://bitbucket.org/repo/kMrjrgg/images/2573896170-cust-f4t-firmware-001a.PNG)
+       ![Update package via the blue bar](https://espec.com/ewcimg/ewc/figures/2573896170-cust-f4t-firmware-001a.PNG)
 
    6. A list of files on the USB device is displayed. Locate and select the Update package (with mender extension, as indicated by the arrow), then apply the update using the OPEN button. 
 
-       ![Select and proceed to apply firmware update](https://bitbucket.org/repo/kMrjrgg/images/1962152208-cust-f4t-firmware-select-001a.PNG)
+       ![Select and proceed to apply firmware update](https://espec.com/ewcimg/ewc/figures/1962152208-cust-f4t-firmware-select-001a.PNG)
 
    7. The system begins to upload the update file which will take several minutes. 
    8. When update is complete (as depicted in the following figure), reboot the system with the **REBOOT** button.   
 
-       ![firmware update is complete](https://bitbucket.org/repo/kMrjrgg/images/298843462-firmware-update-completed-001.png)
+       ![firmware update is complete](https://espec.com/ewcimg/ewc/figures/298843462-firmware-update-completed-001.png)
 
    9. Your EWC has been updated. Its new firmware version can be found under the **About** menu. 
 
@@ -1792,7 +1792,7 @@ Complete the following steps to apply firmware update on your standalone system 
 
 Apply the following procedure to perform firmware update if your chamber is part of a local network where EWC is accessible by a PC on the network, as depicted in the following figure. 
 
-![Manual firmware update from a PC](https://bitbucket.org/repo/kMrjrgg/images/686517191-dhcp-setup-02a.PNG)
+![Manual firmware update from a PC](https://espec.com/ewcimg/ewc/figures/686517191-dhcp-setup-02a.PNG)
 
 Complete the following steps to apply the manual firmware update: 
 
@@ -1802,21 +1802,21 @@ Complete the following steps to apply the manual firmware update:
    4. Click **Firmware** in the submenu.
    5. Drag-and-drop the package in the white box as shown in the following figure. Or, click the **Upload a file to start Upgrade** and select the Firmware Update package on the local computer.
 
-       ![Manual update configuration](https://bitbucket.org/repo/kMrjrgg/images/1760791433-firmware-update-001b.png)
+       ![Manual update configuration](https://espec.com/ewcimg/ewc/figures/1760791433-firmware-update-001b.png)
 
    6. Once an update package has been loaded, the system begins to install the new firmware, as shown in the following figure. 
 
-       ![System moves to perform firmware update](https://bitbucket.org/repo/kMrjrgg/images/560545122-firmware-update-manual-003.PNG)
+       ![System moves to perform firmware update](https://espec.com/ewcimg/ewc/figures/560545122-firmware-update-manual-003.PNG)
 
    7. Click **REBOOT**, as indicated in the figure, to restart the system.
 
-       ![Firmware update is complete](https://bitbucket.org/repo/kMrjrgg/images/1919695065-firmware-update-manual-004.PNG)    
+       ![Firmware update is complete](https://espec.com/ewcimg/ewc/figures/1919695065-firmware-update-manual-004.PNG)    
 
 ### 10.11.4 Rollback Firmware 
 
 EWC can rollback its firmware to the previous stable state by clicking on the **ROLLBACK** button as depicted in the following figure. 
 
-![Rollback a firmware update](https://bitbucket.org/repo/kMrjrgg/images/1532009817-firmware-rollback-00a.PNG)
+![Rollback a firmware update](https://espec.com/ewcimg/ewc/figures/1532009817-firmware-rollback-00a.PNG)
 
 ## 10.12 Programming Interface via API Settings
 
@@ -1824,11 +1824,11 @@ EWC offers several interfaces for other application software to read or write th
 
 With the GENERAL setting, RESTful API can be quickly configured via the authentication mode and a direct controller access, using the **No Authentication** and **Enable** settings, respectively. Default communication priority level is 6.  
 
-![api-general-settings-001a.PNG](https://bitbucket.org/repo/kMrjrgg/images/1998854337-api-general-settings-001a.PNG)
+![api-general-settings-001a.PNG](https://espec.com/ewcimg/ewc/figures/1998854337-api-general-settings-001a.PNG)
 
 The **DELIMITED ASCII** configuration supports the text command application based on ASCII commands. Different rules and syntax settings apply to provide the correct ASCII commands, as depicted in the following figure. 
 
-![api-delimitier-001.PNG](https://bitbucket.org/repo/kMrjrgg/images/2748109408-api-delimitier-001.PNG)
+![api-delimitier-001.PNG](https://espec.com/ewcimg/ewc/figures/2748109408-api-delimitier-001.PNG)
 
 ### 10.12.1 Communication Protocol for ESPEC P300, SCP220, ES102
 
@@ -1862,7 +1862,7 @@ The following procedure illustrates how to launch and set up PuTTY (installed on
    3. Click the **API Settings** submenu under the **Settings** menu. 
    4. Enable the **Direct Controller Access** by checking the box (indicated by the arrow in the figure below).
 
-       ![Enable direct access for raw communication](https://bitbucket.org/repo/kMrjrgg/images/2186335616-scp220-set-TCP-raw-001a.PNG)
+       ![Enable direct access for raw communication](https://espec.com/ewcimg/ewc/figures/2186335616-scp220-set-TCP-raw-001a.PNG)
 
    5. Apply the **Save** button.
    6. Reboot EWC (refer to the ``Server Settings'' section on how to reboot the system). 
@@ -1876,7 +1876,7 @@ The following procedure illustrates how to launch and set up PuTTY (installed on
 
       4. Click **Open** to initiate communication. 
 
-         ![PuTTY setup for raw TCP communication](https://bitbucket.org/repo/kMrjrgg/images/457670766-es102-PuTTY-API-001a.PNG)
+         ![PuTTY setup for raw TCP communication](https://espec.com/ewcimg/ewc/figures/457670766-es102-PuTTY-API-001a.PNG)
 
 
 ### 10.12.3 Examples of Command and Response Data
@@ -1885,15 +1885,15 @@ The following examples illustrate the use of a command data issued on ESPEC P300
 
 1. **ESPEC P300**: The following figure illustrates five command data issued sequentially at the PuTTY terminal to read values from the P300. All command data are followed by the question mark (?). These command data are: ROM?, MON?,PRGM MON?, PRGM SET? and PRGM DATA? The MON? and PRGM DATA? commands were issued with their appropriate options and parameters (as indicated in the command line).
 
-     ![Command data and response data on P300](https://bitbucket.org/repo/kMrjrgg/images/460167143-p300-PuTTY-001.PNG)
+     ![Command data and response data on P300](https://espec.com/ewcimg/ewc/figures/460167143-p300-PuTTY-001.PNG)
 
 2. **ESPEC SCP220**: The following figure illustrates six command data issued sequentially at the PuTTY terminal to read values from the SCP220. All command data are followed by the question mark (?). These command data are: ROM?, MON?, TEMP?, PRGM MON?, PRGM DATA? and RUN PRGM MON? The PRGM DATA? commands was issued with its appropriate parameters (as indicated in the command line). 
 
-     ![Command data and response data on SCP220](https://bitbucket.org/repo/kMrjrgg/images/3375966981-scp220-puTTY-001.PNG)
+     ![Command data and response data on SCP220](https://espec.com/ewcimg/ewc/figures/3375966981-scp220-puTTY-001.PNG)
 
 3. **ESPEC ES102**: The following figure illustrates five command data issued sequentially at the PuTTY terminal to read values from the ES102. All command data are followed by the question mark (?). These command data are: ROM?, CONSTANT SET?, RUN PRGM?, and PRGM DATA? The CONSTANT SET? and PRGM DATA? commands were issued with their appropriate options and parameters (as indicated in the command line).   
 
-     ![Command data and response data on ES102](https://bitbucket.org/repo/kMrjrgg/images/45184147-es102-PuTTY-001.PNG)
+     ![Command data and response data on ES102](https://espec.com/ewcimg/ewc/figures/45184147-es102-PuTTY-001.PNG)
 
 ### 10.12.4 Communication Protocol for the Watlow F4T
 
@@ -1911,27 +1911,27 @@ Launch PuTTY and enter the following parameters in the appropriate fields illust
 
    4. Click **Open** to initiate communication. 
 
-      ![PuTTY setup for raw TCP communication](https://bitbucket.org/repo/kMrjrgg/images/1326807573-PuTTY-f4t-connect-02.PNG)
+      ![PuTTY setup for raw TCP communication](https://espec.com/ewcimg/ewc/figures/1326807573-PuTTY-f4t-connect-02.PNG)
          
 The following figure illustrates four command data issued sequentially at the PuTTY terminal to read values from Watlow F4T and one command to set a value (or parameter) on Watlow F4T. All query commands are followed by the question mark (?). They are: *IDN?, :SOURCE:CLOOP1:PVALUE?, :OUTPUT1? and set command :OUTPUT1 PARAM (that is, :OUTPUT1 ON). For details on the use of SCPI and its raw commands, visit Watlow.com website. 
 
-![Six SCPI commands issued to F4T](https://bitbucket.org/repo/kMrjrgg/images/3226653060-putty-f4t-cmd-01.PNG)
+![Six SCPI commands issued to F4T](https://espec.com/ewcimg/ewc/figures/3226653060-putty-f4t-cmd-01.PNG)
 
 ## 10.13 Server Settings 
 
 The **Server Settings** page is the ``flight control center'' for EWC, where the entire set of operations and system processes can be monitored, managed and controlled. This page contains a long list of different groups of services to support EWC maintain a smooth operation. Different services are categorized and grouped as tabs in the service bar, as shown in the following figure.  
 
-   ![Server settings control center](https://bitbucket.org/repo/kMrjrgg/images/3271489977-server-setting-main-000aa.PNG)
+   ![Server settings control center](https://espec.com/ewcimg/ewc/figures/3271489977-server-setting-main-000aa.PNG)
 
 By default, the **Server Settings** page displays the utilization status of the server's (that is, EWC) hardware resources that include CPU, primary storage (RAM) and secondary storage (disk), as depicted in the following figure. A list of different services (i.e., processes) is displayed under the **Processes** window. These processes can be browsed through via the scroll bar.
  
-![Server settings main display page](https://bitbucket.org/repo/kMrjrgg/images/2651881485-server-settings-main-000a.PNG)
+![Server settings main display page](https://espec.com/ewcimg/ewc/figures/2651881485-server-settings-main-000a.PNG)
 
 As mentioned in Chapter 1 (**Introduction**), EWC is powered by a Debian GNU/Linux distribution as its operating system. The system applies two separate root partitions to provide a convenient update of the firmware. The table under **Storage** (in the above figure) lists the partitions and their current usage. The system is kept secured with the root partition (called /) mounted as read-only, designated as **RO**. Depicted in the table is the first root partition with **/dev/mmcblk0p2** as its device name. The second root partition (inactive and thus not listed) uses **/dev/mmcblk0p3** as its device name; the partition will be used to perform a system update (as discussed in the previous section under **Firmware**). Data collected from the chamber will be stored on a separate storage device with 8GB of storage capacity mounted as **/appdata**. An operator can use this information to determine when the logged data will use up all the available storage space and when it should be deleted to free up storage space. EWC also monitors the size of the data file to ensure there is always enough storage space for it. 
 
 The processes listed under the **Processes** window are those currently running to support EWC and its operations. The following figure depicts a specific service under the **SERVICE INIT** tab. It is a service responsible for initiating and maintaining connection with the chamber and EWC API (application programming interface), as indicated by the arrow. The rest of the services (designated by tabs) in the service bar each have their job to perform; their role can be viewed by clicking the specific tab.
 
-![Initialization service](https://bitbucket.org/repo/kMrjrgg/images/886441187-server-setting-init-001a.PNG)
+![Initialization service](https://espec.com/ewcimg/ewc/figures/886441187-server-setting-init-001a.PNG)
 
 Over time, disruption by various conditions may affect these services. Sometimes, a certain set of services (called daemons) running in the background may get interrupted or hung and must be restarted to bring them back to normal operation. Individual services that hang can also be restarted. To help manage these services, the **Server Settings** page has three buttons (indicated by the arrow in the upper-right corner) labeled and described as follows:  
 
@@ -1945,19 +1945,19 @@ EWC has a list of different services or daemons running in the background to man
 
 When an error has occurred, EWC flags that error message in the status bar and a pop-up error message at the bottom of the main display, as depicted in the following figure. 
 
-![Operation error on EWC](https://bitbucket.org/repo/kMrjrgg/images/4063945127-service-broker-000.PNG)
+![Operation error on EWC](https://espec.com/ewcimg/ewc/figures/4063945127-service-broker-000.PNG)
 
 The pop-up error message can be expanded (via the + button) to reveal detail of the actual error, as depicted in the following figure; it indicated that EWC has lost communication with the chamber, and thus, this error must be resolved before EWC can resume its operation.  
 
-![Expanded view of detailed error messages](https://bitbucket.org/repo/kMrjrgg/images/4203497473-service-broker-000a.PNG)
+![Expanded view of detailed error messages](https://espec.com/ewcimg/ewc/figures/4203497473-service-broker-000a.PNG)
 
 The **Server Settings** page is the place to look for the culprit. A list of different services are displayed in the service bar. The **Service Broker**, whose job is to monitor the communication status between EWC and the chamber, has reported a communication error, as depicted in the following figure. 
 
-![Communication error between EWC and chamber](https://bitbucket.org/repo/kMrjrgg/images/3030993831-service-broker-001a.PNG)
+![Communication error between EWC and chamber](https://espec.com/ewcimg/ewc/figures/3030993831-service-broker-001a.PNG)
 
 This error causes a chain reaction on other daemons, such as **Service Profiler**, **Service Init**, **Service Sampler**, **Service Macros**.  It prevents EWC from "controlling" the chamber. The **Service Network** tab shows that network connection has become **inactive** (or dead), as depicted in the following figure. 
 
-![Network communication was disconnected](https://bitbucket.org/repo/kMrjrgg/images/53583223-service-network-001a.PNG)
+![Network communication was disconnected](https://espec.com/ewcimg/ewc/figures/53583223-service-network-001a.PNG)
 
 The issue illustrated here is caused by a loss of network connection. To re-establish network connection between EWC and the chamber, complete the following steps:  
 
@@ -1965,7 +1965,7 @@ The issue illustrated here is caused by a loss of network connection. To re-esta
 
    2. EWC will reestablish connection with the chamber automatically, as depicted in the following figure. 
 
-      ![Network connection reestablished](https://bitbucket.org/repo/kMrjrgg/images/3172470597-service-broker-008.PNG)
+      ![Network connection reestablished](https://espec.com/ewcimg/ewc/figures/3172470597-service-broker-008.PNG)
        
       EWC now resumes its operation, as indicated by the status bar as **Standby**. 
 
@@ -1974,13 +1974,13 @@ The issue illustrated here is caused by a loss of network connection. To re-esta
    1. Click the **SERVICE INIT** tab in the service bar. 
    2. Click the **Restart Services** button indicated by the arrow. 
 
-      ![Restarting network service](https://bitbucket.org/repo/kMrjrgg/images/1712084860-restart-services-001a.PNG)
+      ![Restarting network service](https://espec.com/ewcimg/ewc/figures/1712084860-restart-services-001a.PNG)
 
    3. The **SERVICE INIT** is the **especapi-init.service** (i.e., initialization service) responsible for setting up a service available for bridging the chamber with the Application Programming Interface (especAPI) and chamber initialization. It also reinitializes other daemons, such as **Service Profiler**, **Service Sampler**, **Service Macros**. The new message appeared under each tab indicates that the daemon has been started and chamber initialization process is complete. Communication between EWC and chamber has been established, as depicted in the following figures. 
 
-      ![Initialization service completed](https://bitbucket.org/repo/kMrjrgg/images/147422260-restart-services-002.PNG)
+      ![Initialization service completed](https://espec.com/ewcimg/ewc/figures/147422260-restart-services-002.PNG)
 
-      ![Macros service also restarted](https://bitbucket.org/repo/kMrjrgg/images/1235179487-macros-service-success-001.PNG)
+      ![Macros service also restarted](https://espec.com/ewcimg/ewc/figures/1235179487-macros-service-success-001.PNG)
 
       
    4. Network communication has been established. EWC can now resume its operation.
@@ -1995,21 +1995,21 @@ Complete the following steps to reboot EWC:
 
    1. Click the **Reboot Server** button and click Yes.
 
-      ![Rebooting EWC](https://bitbucket.org/repo/kMrjrgg/images/4038350276-service-broker-004a.PNG)
+      ![Rebooting EWC](https://espec.com/ewcimg/ewc/figures/4038350276-service-broker-004a.PNG)
 
    2. Reboot action will commence as depicted in the following figure.
 
-      ![Reboot the EWC](https://bitbucket.org/repo/kMrjrgg/images/425147800-server-setting-rebooting-server-00.PNG)
+      ![Reboot the EWC](https://espec.com/ewcimg/ewc/figures/425147800-server-setting-rebooting-server-00.PNG)
 
    3. If EWC is not back online, after 3-5 minutes, refresh the Web page or open a new Web browser to access EWC on the new page. Upon refreshing the Web page, EWC is back online. 
 
-      ![Service broker in normal operation](https://bitbucket.org/repo/kMrjrgg/images/247459491-service-broker-010.PNG)
+      ![Service broker in normal operation](https://espec.com/ewcimg/ewc/figures/247459491-service-broker-010.PNG)
 
 ## 10.14 HMI Settings
 
 The **HMI Settings** submenu is available only when EWC detects a monitor (touchscreen or non-touchscreen) directly connected to its HDMI or video display port during its startup (i.e., during booting). The following figure depicts the **HMI Settings** submenu displayed on the detected touchscreen. This submenu is not visible on the **Settings** submenu when accessed via a Web browser on a local computer (on the local network).  
 
-![HMI setting options](https://bitbucket.org/repo/kMrjrgg/images/1892194865-HMI-settings-003a.PNG)
+![HMI setting options](https://espec.com/ewcimg/ewc/figures/1892194865-HMI-settings-003a.PNG)
 
 The **HMI Settings** submenu has three manipulation buttons or options on the upper-right corner, described as follows:  
 
@@ -2026,7 +2026,7 @@ Four different HMI setting options are available for configuration:
 
 These four options have specific description to support their functionality. as depicted in the following figure, via the drop-down menu and via the on-screen keyboard. 
 
-![Using on-screen keyboard](https://bitbucket.org/repo/kMrjrgg/images/241898559-touchscreen-keyboard-001.png)
+![Using on-screen keyboard](https://espec.com/ewcimg/ewc/figures/241898559-touchscreen-keyboard-001.png)
 
 
 # 11 About
@@ -2037,7 +2037,7 @@ The last menu of EWC in the menu bar is the **About** page. It provides informat
 
 By default, the menu opens and displays the **LEGAL** tab that provides an overview of the software license, its legal aspect, and its practical application and usage that all end-users must acknowledge and abide to in order to use the product. Important notes are outlined as follows:
 
-![Terms of service of EWC](https://bitbucket.org/repo/kMrjrgg/images/3890858115-about-001a.PNG)
+![Terms of service of EWC](https://espec.com/ewcimg/ewc/figures/3890858115-about-001a.PNG)
 
 1. **Terms of Service**: The **LEGAL** tab consists of a one-page view containing complete information of EWC software, its usage and license. The bottom portion of this page contains a list of different modules and functions used in EWC software which are governed by various license terms. End-users are encouraged to view this page in its entirety, including the respective licenses applied to each of them. This page implies that, by using this software (i.e., EWC), end-users have read, understood and accepted all the terms outlined herein.
 
@@ -2046,7 +2046,7 @@ By default, the menu opens and displays the **LEGAL** tab that provides an overv
 3. **EWC Version**: This firmware version number can be used to check against the current release of EWC by ESPEC to ensure your system is current and up to date. This firmware can also be used to check against the original version shipped with the chamber. 
 
 4. **Support and Download Page**: If your EWC has access to the Internet, this link points to ESPEC website that provides support of software download and other requests.
-    ![espec-web-page.PNG](https://bitbucket.org/repo/kMrjrgg/images/1813428130-espec-web-page.PNG)
+    ![espec-web-page.PNG](https://espec.com/ewcimg/ewc/figures/1813428130-espec-web-page.PNG)
 
 5. **Chamber Serial Number**: The serial number of your chamber can also be found here. Chamber serial number is important for requesting customer or software upgrade. 
 
@@ -2060,8 +2060,8 @@ By default, the menu opens and displays the **LEGAL** tab that provides an overv
 
 The **MANUAL** tab as depicted in the above figure (item 2) offers an online operation manual of EWC. This User's Manual covers all aspects of ESPEC chambers. When EWC is accessed via a Web browser, the operator can use the Tables of Content on the left, as depicted in the following figure, to navigate through the manual for a specific type of chamber and PLC (indicated by the arrow).  
 
-![Online User's Manual](https://bitbucket.org/repo/87eopek/images/3854470419-about-online-manual-002a.PNG)
+![Online User's Manual](https://espec.com/ewcimg/ewc/figures/3854470419-about-online-manual-002a.PNG)
 
 If you have a T-series or custom F4T chamber, on the touchscreen, the manual can be navigated to a specific chamber via the PDF menu properties on the right as shown in the figure by the arrows. 
 
-![Online User's Manual on touchscreen](https://bitbucket.org/repo/87eopek/images/1571185126-about-online-manual-touchscreen-002.PNG)
+![Online User's Manual on touchscreen](https://espec.com/ewcimg/ewc/figures/1571185126-about-online-manual-touchscreen-002.PNG)

@@ -15,11 +15,11 @@ Communication interface between F4T and EWC is TCP/IP. Perform the following ste
 
 1.  Plug the Ethernet cable into the Ethernet port labeled **F4T**, as shown in the following figure.
 
-    ![Up2board I/O ports](https://bitbucket.org/repo/kMrjrgg/images/2479295629-up2board-io-001aa.PNG)
+    ![Up2board I/O ports](https://espec.com/ewcimg/ewc/figures/2479295629-up2board-io-001aa.PNG)
 
 2.  Plug the other end of the cable into the F4T Ethernet port (see diagram below).
 
-    ![EWC and F4T connection](https://bitbucket.org/repo/kMrjrgg/images/477098872-up2board-to-F4Taa.PNG)
+    ![EWC and F4T connection](https://espec.com/ewcimg/ewc/figures/477098872-up2board-to-F4Taa.PNG)
 
 3.  **Configure F4T Internal Network**: Web Controller and F4T use internal network protocol for communication. Set the F4T network to a static configuration as follows. **Note:** This procedure is similar to our previous settings for our previous Web Controller.
 
@@ -31,15 +31,15 @@ Communication interface between F4T and EWC is TCP/IP. Perform the following ste
 
     4.  Set the IP Fixed Address Part 1-4 as shown:
 
-        ![IP address on F4T](https://bitbucket.org/repo/kMrjrgg/images/2613030910-f4t-ip-addr-aa.png)
+        ![IP address on F4T](https://espec.com/ewcimg/ewc/figures/2613030910-f4t-ip-addr-aa.png)
 
     5.  Set the IP Fixed Subnet Part 1-4 as shown:
 
-        ![Setting subnet IP on F4T](https://bitbucket.org/repo/kMrjrgg/images/1130407173-f4t-subnet-ip-aa.png)
+        ![Setting subnet IP on F4T](https://espec.com/ewcimg/ewc/figures/1130407173-f4t-subnet-ip-aa.png)
 
     6.  Set the IP Fixed Gateway Part 1-4 as shown:
 
-        ![Setting gateway on F4T](https://bitbucket.org/repo/kMrjrgg/images/1602807649-f4t-gateway-aa.png)
+        ![Setting gateway on F4T](https://espec.com/ewcimg/ewc/figures/1602807649-f4t-gateway-aa.png)
 
         **NOTE:** The Gateway IP setting can be left blank. The above configuration ensures that the internal gateway exists with a specific range between the Web Controller and F4T, starting with 216.
 
@@ -58,11 +58,11 @@ Communication interface between ESPEC Web Controller and P300, SCP220, ES102 and
 
 1.  **Jumper PIN Configuration for P300**: Set the jumper on the serial card of Up2board for RS-485 as shown below.
 
-    ![RS485 Jumper PIN configuration for P300](https://bitbucket.org/repo/kMrjrgg/images/4119984749-new-p300-jumper-setting-0a-aa.PNG)
+    ![RS485 Jumper PIN configuration for P300](https://espec.com/ewcimg/ewc/figures/4119984749-new-p300-jumper-setting-0a-aa.PNG)
 
 2.  **Jumper PIN configuration for SCP220, ES102, F4**: Set the jumper on the serial card of Up2board for RS-232 as shown below.
 
-    ![RS-232C Jumper PIN configuration for SCP220, ES102, F4 and F4T with ModbusRTU](https://bitbucket.org/repo/kMrjrgg/images/1658977470-new-SCP220-jumper-setting-0a-aa.PNG)
+    ![RS-232C Jumper PIN configuration for SCP220, ES102, F4 and F4T with ModbusRTU](https://espec.com/ewcimg/ewc/figures/1658977470-new-SCP220-jumper-setting-0a-aa.PNG)
 
 3.  Proceed to Section 2 (**Flashing Firmware**)
 
@@ -71,7 +71,7 @@ Communication interface between ESPEC Web Controller and P300, SCP220, ES102 and
 
 The USB-to-Serial interface is the standard communication interface used on the U-Web kit. RS-232/RS-485 will be connected via the USB-to-serial, as depicted in the following figure.
 
-![USB-to-Serial connect on U-Web kit](https://bitbucket.org/repo/kMrjrgg/images/3217618347-u-web-kit-up2board-001-aa.PNG)
+![USB-to-Serial connect on U-Web kit](https://espec.com/ewcimg/ewc/figures/3217618347-u-web-kit-up2board-001-aa.PNG)
 
 1.  Connect the USB-to-serial cable using any open USB port on the Up2board
 
@@ -88,11 +88,11 @@ The EWC firmware can be flashed onto the Up2board using the provided bootable US
 
 2.  Plug in the USB thumb drive into an open USB port on the Up2board.
 
-    ![Firmware on USB](https://bitbucket.org/repo/kMrjrgg/images/4044236716-Firmware-USB-drive-aa.png)
+    ![Firmware on USB](https://espec.com/ewcimg/ewc/figures/4044236716-Firmware-USB-drive-aa.png)
 
 3.  Apply power to the Up2board by plugging in the barrel jack. The blue LED (indicated by the arrow in the figure) will light up to indicate the Up2board is powered on. The system will boot from the USB and apply the firmware flashing.
 
-    ![Power LED on Up2board](https://bitbucket.org/repo/kMrjrgg/images/742387657-up2_power_LED-aa.png)
+    ![Power LED on Up2board](https://espec.com/ewcimg/ewc/figures/742387657-up2_power_LED-aa.png)
     
 4.  Wait for the blue LED to turn off, which should take approximately five (5) minutes. If after 15 minutes the LED still remains on, there is likely a problem with the firmware flashing. Contact software engineering for assistance.
 
@@ -100,7 +100,7 @@ The EWC firmware can be flashed onto the Up2board using the provided bootable US
 
 6.  Remove the USB thumb drive and plug in the USB dongle (see figure below). 
 
-    ![Setting Up2board's BIOS via USB dongle](https://bitbucket.org/repo/kMrjrgg/images/509632748-usb-dongle-02a.PNG)
+    ![Setting Up2board's BIOS via USB dongle](https://espec.com/ewcimg/ewc/figures/509632748-usb-dongle-02a.PNG)
 
 7.  Apply power to the Up2board by plugging in the barrel jack. 
 
@@ -132,7 +132,7 @@ This is the most direct method to access EWC via its default hostname.
 
 2. If successful, EWC displays its Setup Wizard as shown below: 
 
-    ![Initial Setup home page of EWC](https://bitbucket.org/repo/kMrjrgg/images/4079782738-ewc-setup-wizard-001.PNG) 
+    ![Initial Setup home page of EWC](https://espec.com/ewcimg/ewc/figures/4079782738-ewc-setup-wizard-001.PNG) 
 
 3. If the web page displays an overview of EWC showing the status of the chamber, different from the above figure, then this EWC has already been configured by someone else (on the production floor). 
 
@@ -150,7 +150,7 @@ This is the most direct method to access EWC via its default hostname.
 
 When EWC starts up and joins the main network, its IP address gets picked up by the Locator Utility within a few minutes. The following figure depicts a typical list of all EWC found by Web Controller Locator Utility. 
 
-![Web Controller Locator Utility](https://bitbucket.org/repo/kMrjrgg/images/358425313-weblocator3a.PNG)
+![Web Controller Locator Utility](https://espec.com/ewcimg/ewc/figures/358425313-weblocator3a.PNG)
 
 1.  Launch Web Controller Locator Utility on your PC
 
@@ -166,7 +166,7 @@ This method provides a means to access EWC via its fallback IP address (192.168.
 
 Once EWC is on the main network, you can access it via its hostname ``http://especSN.local/'' (where SN is the chamber serial number) to complete the registration.
 
-![Peer-to-peer network](https://bitbucket.org/repo/kMrjrgg/images/992079943-ewc-pc-static-network.PNG)
+![Peer-to-peer network](https://espec.com/ewcimg/ewc/figures/992079943-ewc-pc-static-network.PNG)
 
 ### 3.3.1 Phase 1
 
@@ -182,29 +182,29 @@ Once EWC is on the main network, you can access it via its hostname ``http://esp
 
     The **Setup Wizard** of EWC appears as depicted in the figure below. Note: Ignore the error message at the bottom of the page.
   
-    ![ewc-first-page-001.png](https://bitbucket.org/repo/87eopek/images/3524117923-ewc-first-page-001.png)
+    ![ewc-first-page-001.png](https://espec.com/ewcimg/ewc/figures/3524117923-ewc-first-page-001.png)
 
 5. **Log in**: Log in using admin/admin 
 
-    ![Logging into EWC for the first time](https://bitbucket.org/repo/87eopek/images/1055182928-login-001.png)
+    ![Logging into EWC for the first time](https://espec.com/ewcimg/ewc/figures/1055182928-login-001.png)
 
 6. **Terms of Services**: Click **ACCEPT** to continue. 
 
-    ![Accept the Terms of Service](https://bitbucket.org/repo/87eopek/images/26908884-terms-of-service-001.png)
+    ![Accept the Terms of Service](https://espec.com/ewcimg/ewc/figures/26908884-terms-of-service-001.png)
 
 7. **Chamber Setup**: Perform chamber configuration based on the job description. Benchtop with Watlow F4T configuration is depicted as an example. Click **ACCEPT** to continue. 
 
-    ![Example of Benchtop chamber configuration](https://bitbucket.org/repo/87eopek/images/2438681348-chamber-cfg-f4t-001.png)
+    ![Example of Benchtop chamber configuration](https://espec.com/ewcimg/ewc/figures/2438681348-chamber-cfg-f4t-001.png)
 
 8. **Serial Number and Registration**: Click the Serial Number field and enter the chamber serial number (see Figure). Customer name (optional) can be entered as well. Click **REGISTER** to continue (see Figure). 
 
-    ![Registering Chamber serial number](https://bitbucket.org/repo/87eopek/images/1242749013-device-reg-veri-001a.PNG)
+    ![Registering Chamber serial number](https://espec.com/ewcimg/ewc/figures/1242749013-device-reg-veri-001a.PNG)
 
-    ![Entering the registration](https://bitbucket.org/repo/87eopek/images/2953054066-device-reg-veri-002.png)
+    ![Entering the registration](https://espec.com/ewcimg/ewc/figures/2953054066-device-reg-veri-002.png)
 
 9. At this point, EWC tries to access our registration server (opened in the second tab, see Figure below) to register itself, but it fails because this is a static private network setup. This is the last step in this Phase 1.  
 
-    ![Unable to register...](https://bitbucket.org/repo/87eopek/images/1161199761-access-to-database-failed.png)
+    ![Unable to register...](https://espec.com/ewcimg/ewc/figures/1161199761-access-to-database-failed.png)
 
 10. Power down the Web Controller and chamber, then proceed to Phase 2 (below).
 
@@ -272,7 +272,7 @@ Registration of EWC must be completed before EWC leaves the factory.
 
 The **Device Registration and Verification** pop-up window (in the Figure below) indicates that chamber configuration is complete but it has not yet been registered (with serial number not yet entered). All four check marks must be completed.   
 
-![Acceptance of Terms of Service](https://bitbucket.org/repo/87eopek/images/242403246-device-reg-v333-001.PNG)
+![Acceptance of Terms of Service](https://espec.com/ewcimg/ewc/figures/242403246-device-reg-v333-001.PNG)
 
 1. If you have only the last check mark to complete (as depicted in Figure above), proceed to Section 4.4.3 to complete the registration. 
 
@@ -334,29 +334,29 @@ This section continues from Section 4.4.1 or Section 3.3.2 (Phase 2, Step 7) to 
 
 1.  **Serial Number and Customer (Optional)**: Click the Serial Number field (shown by the arrow) and enter the chamber serial number. Click the Customer field (if required) and enter customer's name, and click **REGISTER**. 
 
-    ![Serial number and registration](https://bitbucket.org/repo/87eopek/images/1446927843-device-reg-v333-002b.PNG)
+    ![Serial number and registration](https://espec.com/ewcimg/ewc/figures/1446927843-device-reg-v333-002b.PNG)
 
 2.  EWC accesses our registration server (opened in a new tab, see Figure below) to register itself. Click **Submit** to complete the registration. **Note:** The database server will give a warning and rejects the registration if it found a duplicate on serial number.  
 
-    ![Device registration and verification on Database Server](https://bitbucket.org/repo/87eopek/images/126491187-device-reg-v333-002c.PNG)
+    ![Device registration and verification on Database Server](https://espec.com/ewcimg/ewc/figures/126491187-device-reg-v333-002c.PNG)
 
-    ![Device registration is complete](https://bitbucket.org/repo/87eopek/images/2019331605-device-reg-v333-002c1.PNG)
+    ![Device registration is complete](https://espec.com/ewcimg/ewc/figures/2019331605-device-reg-v333-002c1.PNG)
 
 3.  Click the EWC tab as shown by the arrow (see Figure) or close out the **Web Controller Utilities** tab. 
 
-    ![Accessing the EWC Setup Wizard page](https://bitbucket.org/repo/87eopek/images/2162025201-device-reg-v333-002c1a.PNG)
+    ![Accessing the EWC Setup Wizard page](https://espec.com/ewcimg/ewc/figures/2162025201-device-reg-v333-002c1a.PNG)
 
 4. Click the check mark of **Chamber Registration** (indicated by the arrow) and click **ACCEPT** (indicated by the arrow).
 
-    ![Apply the check mark to confirm registration](https://bitbucket.org/repo/87eopek/images/1724837441-click-checkmark-001.PNG)
+    ![Apply the check mark to confirm registration](https://espec.com/ewcimg/ewc/figures/1724837441-click-checkmark-001.PNG)
 
-    ![Accept the registration](https://bitbucket.org/repo/87eopek/images/2763341858-device-reg-v333-003a.PNG)
+    ![Accept the registration](https://espec.com/ewcimg/ewc/figures/2763341858-device-reg-v333-003a.PNG)
 
 5. EWC and chamber registration is complete.  
 
 6. **IMPORTANT**: Every time you restart EWC and after logging in, click **ACCEPT** in the **Setup Wizard**. Then click X (indicated by the arrow) to close out the **Setup Wizard** page when you get to the **Email Settings** page. **Note:** Email, User and Network Settings pages are for the customer to complete.  
 
-    ![Exit the Setup Wizard](https://bitbucket.org/repo/87eopek/images/670288777-setup-wizard-001a.PNG)
+    ![Exit the Setup Wizard](https://espec.com/ewcimg/ewc/figures/670288777-setup-wizard-001a.PNG)
 
 # Appendix A: Manual Firmware Flash
 
@@ -373,22 +373,22 @@ Procedure used for flashing the web controller with a bootable USB drive, this r
 
 4.  Once the system fully boots you will be presented with the following menu:
 
-    ![Firmware image](https://bitbucket.org/repo/kMrjrgg/images/966392005-main.jpg)    
+    ![Firmware image](https://espec.com/ewcimg/ewc/figures/966392005-main.jpg)    
 
 5.  Select the “Write Firmware to /dev/mmcblk0 option and press OK.
 
 6.  Now select the newest firmware (It will be pre-selected), and press OK.
 
-    ![Manually select firmware image](https://bitbucket.org/repo/kMrjrgg/images/1449042179-image_select.jpg)
+    ![Manually select firmware image](https://espec.com/ewcimg/ewc/figures/1449042179-image_select.jpg)
     
 
 7.  The firmware will now be installed to the system.
 
-    ![Manually flashing firmware image](https://bitbucket.org/repo/kMrjrgg/images/4153792474-flashing.jpg)
+    ![Manually flashing firmware image](https://espec.com/ewcimg/ewc/figures/4153792474-flashing.jpg)
 
 8.  Once the firmware is installed, select yes to shut down the system.
 
-    ![Firmware flashing completed](https://bitbucket.org/repo/kMrjrgg/images/92253098-shutdown.jpg)
+    ![Firmware flashing completed](https://espec.com/ewcimg/ewc/figures/92253098-shutdown.jpg)
     
 9.  Remove the firmware USB drive.
 
@@ -457,7 +457,7 @@ Complete the following steps on MS Windows 8/10/11:
     Properties from the drop-down menu (see the following figure). Verify that the correct Ethernet
     port is selected, if your PC has multiple ports.
 
-    ![Selecting the right Local Area Connection](https://bitbucket.org/repo/kMrjrgg/images/3727941470-580270257-static-cfg-1a.PNG)
+    ![Selecting the right Local Area Connection](https://espec.com/ewcimg/ewc/figures/3727941470-580270257-static-cfg-1a.PNG)
 
 4.  In the “Local Area Connection Properties” window, confirm or place
     the check mark in front of “Internet Protocol Version
@@ -466,7 +466,7 @@ Complete the following steps on MS Windows 8/10/11:
 5.  Click to highlight “Internet Protocol Version 4 (TCP/IPv4)” and then
     click Properties in the lower-right corner.
 
-    ![Setting TCP/IPv4 properties](https://bitbucket.org/repo/kMrjrgg/images/569839155-926576811-static-cfg-2a.PNG)
+    ![Setting TCP/IPv4 properties](https://espec.com/ewcimg/ewc/figures/569839155-926576811-static-cfg-2a.PNG)
 
 6.  In the “Internet Protocol Version (TCP/IPv4) Properties” window,
     turn on the radio button for “Use the following IP address:” and
@@ -484,7 +484,7 @@ Complete the following steps on MS Windows 8/10/11:
                Alternate DNS server: 8.8.4.4
           
     ![The complete static IP config on the TCP/IPv4
-    connection](https://bitbucket.org/repo/kMrjrgg/images/2598798739-2137401444-static-cfg-3a.PNG)
+    connection](https://espec.com/ewcimg/ewc/figures/2598798739-2137401444-static-cfg-3a.PNG)
 
 8.  Turn on “Validate settings upon exit” with a check mark and click
     OK.
