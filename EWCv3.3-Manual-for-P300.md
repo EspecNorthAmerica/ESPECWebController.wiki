@@ -1,5 +1,3 @@
-[TOC]
-
 # 1 Introduction
 
 This manual provides information for the use of ESPEC Web Controller (EWC), Version 3.3. EWC is capable of communicating and controlling the following process controllers and programmable logic controllers (PLCs): ESPEC P300, SCP220, ES102, Watlow F4 and F4T, Allen Bradley CompactLogix, ControlLogix and Micro8xx series. Communication can be established via an Ethernet TCP/IP protocol through an Ethernet port or via an RS-232/RS-485 through a serial or USB-to-Serial interface.
