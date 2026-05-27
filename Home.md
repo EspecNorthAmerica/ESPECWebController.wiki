@@ -28,13 +28,12 @@ The following list contains ESPEC Web Controller (EWC) operation manuals for ESP
 
 The following list contains ESPEC Web Controller, Version 3.2 operation manuals for ESPEC P300, SCP220, ES102, Qualmark T-series and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
 
-* [EWC v3 Manual for P300](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3-Manual-for-P300) 
-* [EWC v3 Manual for SCP220](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3-Manual-for-SCP220) 
-* [EWC v3 Manual for ES102](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3-Manual-for-ES102) 
-* [EWC v3 Manual for F4T](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3-Manual-for-F4T) 
-* [EWC v3 Manual for F4T with MIMO Monitor](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3-Manual-for-F4T-with-MIMO-Monitor)
-* [EWC v3 Manual for F4](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3-Manual-for-F4) 
-* [EWC v3 Manual for T-series](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3-Manual-for-T%E2%80%90series)
+* [EWC v3.2 Manual for P300](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.2-Manual-for-P300) 
+* [EWC v3.2 Manual for SCP220](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.2-Manual-for-SCP220) 
+* [EWC v3.2 Manual for F4T](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.2-Manual-for-F4T) 
+* [EWC v3.2 Manual for F4T with MIMO Monitor](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.2-Manual-for-F4T-with-MIMO-Monitor)
+* [EWC v3.2 Manual for F4](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.2-Manual-for-F4) 
+* [EWC v3.2 Manual for T-series](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.2-Manual-for-T%E2%80%90series)
 
 # Release Notes: Web Controller Software
 
