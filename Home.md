@@ -45,8 +45,8 @@ The following is a list of release notes of ESPEC Web Controller from Version 1.
 
 Your chamber can be controlled remotely via serial interface using Termite (a simple RS232 terminal) or TCP/IP using PuTTY SSH or Telnet communication protocol. Select a link below to view the corresponding setup manual.
 
-* [Termite RS232](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Termite-Serial-Communication)
-* [PuTTY TCP/IP](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Putty-TCP-Communication)
+* [Termite RS232](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Termite-RS232-User-Guide)
+* [PuTTY TCP/IP](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Putty-TCP-User-Guide)
 
 # ChamberConnectLibrary
 This library is intended to be used to connect to and control ESPEC North America environmental chambers and controllers that include: ESPEC GL, P300, SCP220, ES102; Watlow F4, F4T. Please refer to the README file on the ChamberConnectLibrary page (at [ChamberConnectLibrary](https://github.com/EspecNorthAmerica/ChamberConnectLibrary/tree/glclib-py3)) for further details. The following links provide direct access to the support page at ESPEC for the specified controller. The one without the link has been discontinued but Python library support is still available. 
