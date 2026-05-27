@@ -1,0 +1,9 @@
+# ignore figure files 
+figures/ 
+
+# setup files 
+*.sh
+
+# ignore evrything except *.md files 
+!*.md 
+!.gitignore 
