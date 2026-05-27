@@ -1,7 +1,3 @@
-**Table of Contents**
-
-[TOC]
-
 # 1 Introduction
 
 This manual provides information for the use of ESPEC Web Controller (EWC), Version 3. EWC is capable of communicating and controlling the following programmable logic controllers (PLCs): ESPEC P300, SCP220, ES102, Watlow F4 and F4T, Allen Bradley CompactLogix, ControlLogix and Micro8xx series. Communication can be established via an Ethernet TCP/IP protocol through an Ethernet port or via an RS-232/RS-485 through a serial or USB-to-Serial interface.
@@ -18,7 +14,7 @@ This manual focuses on a chamber equipped with Watlow F4.
 
 ## 1.1 How to Use the Online Manual
 
-This manual is currently available in two formats: (1) Online and (2) PDF. The online manual is structured for easy navigation via the Table of Contents; it also focuses on a specific chamber. Instead of scrolling down the Web page, users can jump to a specific chapter or section by just clicking on the specific topic listed under the Table of Contents (at the top of the Web page). Click the back button on the Web page to return to the Table of Contents to select a new topic.  
+This document is available in two formats: (1) Online and (2) PDF. The online version is structured for easy navigation via the Table of Contents on the right to jump to a specific chapter or section. Click the back button on the Web page to return to the Table of Contents to select a new topic. Click on the Home button on the sidebar to return to the Home page. 
 
 ## 1.2 Operating System, Software or Hardware Requirement
 

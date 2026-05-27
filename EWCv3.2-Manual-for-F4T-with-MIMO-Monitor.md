@@ -18,7 +18,7 @@ This manual focuses on ESPEC custom chambers equipped with Watlow F4T PLC and to
 
 ## 1.1 How to Use the Online Manual
 
-This manual is currently available in two formats: (1) Online and (2) PDF. The online manual is structured for easy navigation via the Table of Contents; it also focuses on a specific chamber. Instead of scrolling down the Web page, users can jump to a specific chapter or section by just clicking on the specific topic listed under the Table of Contents (at the top of the Web page). Click the back button on the Web page to return to the Table of Contents to select a new topic.  
+This document is available in two formats: (1) Online and (2) PDF. The online version is structured for easy navigation via the Table of Contents on the right to jump to a specific chapter or section. Click the back button on the Web page to return to the Table of Contents to select a new topic. Click on the Home button on the sidebar to return to the Home page.  
 
 ## 1.2 Operating System, Software or Hardware Requirement
 
