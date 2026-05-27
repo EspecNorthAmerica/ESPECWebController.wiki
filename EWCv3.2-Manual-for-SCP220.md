@@ -2168,7 +2168,7 @@ By default, the menu opens and displays the **LEGAL** tab that provides an overv
 
 1. **Terms of Service**: The **LEGAL** tab consists of a one-page view containing complete information of EWC software, its usage and license. The bottom portion of this page contains a list of different modules and functions used in EWC software which are governed by various license terms. End-users are encouraged to view this page in its entirety, including the respective licenses applied to each of them. This page implies that, by using this software (i.e., EWC), end-users have read, understood and accepted all the terms outlined herein.
 
-2. **User's Manual**: EWC User's Manual is available in two different formats: (1) online and (2) PDF. Item 4 (below) provides a link to the fully online manual on the Internet (hosted by bitbucket via the wiki public access). The PDF format is available under this tab. Users can browse through the table of contents to select and view a specific section or chapter regarding a particular topic.
+2. **User's Manual**: EWC User's Manual is available in two different formats: (1) online and (2) PDF. Item 4 (below) provides a link to the fully online manual on the Internet (hosted by GitHub via the wiki public access). The PDF format is available under this tab. Users can browse through the table of contents to select and view a specific section or chapter regarding a particular topic.
 
 3. **EWC Version**: This firmware version number can be used to check against the current release of EWC by ESPEC to ensure your system is current and up to date. This firmware can also be used to check against the original version shipped with the chamber. 
 

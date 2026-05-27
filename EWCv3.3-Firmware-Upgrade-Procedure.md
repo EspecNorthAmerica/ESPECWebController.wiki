@@ -154,14 +154,9 @@ The Operation Manual for ESPEC Web Controller is available in two formats: (1) E
 
 2. **Online Wiki**: The EWC online wiki manual is freely available and accessible at: 
 
-    - **Chamber w/ F4T**: https://bitbucket.org/especnorthamerica/especweb/wiki/EWC_v3.3-F4T-manual
-    
-    - **Chamber w/ F4T (touchscreen)**: https://bitbucket.org/especnorthamerica/especweb/wiki/EWC_v3.3-F4T-MIMO-manual
-    
-    - **Chamber w/ F4**: https://bitbucket.org/especnorthamerica/especweb/wiki/EWC_v3.3-F4-manual
-    
-    - **Chamber w/ ES102**: https://bitbucket.org/especnorthamerica/especweb/wiki/EWC_v3.3-ES102-manual
-    
-    - **Chamber w/ SCP220**: https://bitbucket.org/especnorthamerica/especweb/wiki/EWC_v3.3-SCP220-manual
-    
-    - **Chamber w/ P300**: https://bitbucket.org/especnorthamerica/especweb/wiki/EWC_v3.3-P300-manual
+* [EWC v3.3 Manual for P300](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-P300) 
+* [EWC v3.3 Manual for SCP220](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-SCP220) 
+* [EWC v3.3 Manual for ES102](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-ES102) 
+* [EWC v3.3 Manual for F4T](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4T) 
+* [EWC v3.3 Manual for F4T with MIMO Monitor](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4T-with-MIMO-Monitor) 
+* [EWC v3.3 Manual for F4](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-F4) 

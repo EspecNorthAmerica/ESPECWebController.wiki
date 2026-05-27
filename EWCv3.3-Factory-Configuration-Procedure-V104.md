@@ -240,7 +240,7 @@ Login with the following credentials.
 
 -   Password: “admin”
 
-![Log in as admin](https://bitbucket.org/repo/p9zkek7/images/679265227-wizard-step1-login.PNG)
+![Log in as admin](https://espec.com/ewcimg/ewc/figures/679265227-wizard-step1-login.PNG)
 
 IMPORTANT: Production must close out the Setup Wizard (with the X button) at the Email settings page. These three options (Email, User and Network settings) must be left for customers to complete. This means production must end the Setup Wizard on the third page after completing the chamber configuration and Web Controller registration (described below). 
 
@@ -248,7 +248,7 @@ IMPORTANT: Production must close out the Setup Wizard (with the X button) at the
 
 Click **Accept** to accept terms of service. This is different from the previous Web Controller versions where “Terms of Service” is always present until the Setup Wizard is completed by the customer.
 
-![Acceptance of Terms of Service](https://bitbucket.org/repo/p9zkek7/images/1133409797-wizard-step2-terms.PNG)
+![Acceptance of Terms of Service](https://espec.com/ewcimg/ewc/figures/1133409797-wizard-step2-terms.PNG)
 
 
 ## 4.3 Chamber Setup
@@ -261,7 +261,7 @@ Configure your EWC based on the applicable work order:
 
 3.  **U-Web Kit**: For U-WEB-KIT setup, follow the same procedure outlined for service replacements. 
 
-    ![Acceptance of Terms of Service](https://bitbucket.org/repo/p9zkek7/images/4135268778-wizard-step3-chamber-setup.PNG)
+    ![Acceptance of Terms of Service](https://espec.com/ewcimg/ewc/figures/4135268778-wizard-step3-chamber-setup.PNG)
 
 
 ## 4.4 Device Registration and Verification
@@ -282,7 +282,7 @@ The **Device Registration and Verification** pop-up window (in the Figure below)
 
 The following figure shows various Device Verification issues and their description.
 
-![Acceptance of Terms of Service](https://bitbucket.org/repo/p9zkek7/images/3778679169-verification-failed-001a.PNG)
+![Acceptance of Terms of Service](https://espec.com/ewcimg/ewc/figures/3778679169-verification-failed-001a.PNG)
 
 
 1.  **Data logging storage drive**: If this does not have a green checkmark the possible causes are:
@@ -319,7 +319,7 @@ The following figure shows various Device Verification issues and their descript
 
     -   **For F4T**: If a green checkmark is on but item 2 (above) has a red X (indicating chamber configuration error), as illustrated in the following figure, there is a possibility that the Web Controller is expecting a limit card on F4T (the error message will indicate a reading error). Contact Paul or Myles for assistance.
 
-    ![F4T card limit errors](https://bitbucket.org/repo/p9zkek7/images/1335757519-checkmark-list-001.PNG)
+    ![F4T card limit errors](https://espec.com/ewcimg/ewc/figures/1335757519-checkmark-list-001.PNG)
     
 
 4.  **Chamber registration**: If this does not have a green checkmark the possible causes are:
@@ -366,7 +366,7 @@ Procedure used for flashing the web controller with a bootable USB drive, this r
 
 2.  Plug in the firmware USB drive.
 
-    ![Web Controller firmware on USB](https://bitbucket.org/repo/p9zkek7/images/4206427920-Firmware-USB-drive.png)
+    ![Web Controller firmware on USB](https://espec.com/ewcimg/ewc/figures/4206427920-Firmware-USB-drive.png)
     
 
 3.  Apply power (or cycle power) to the web controller.
