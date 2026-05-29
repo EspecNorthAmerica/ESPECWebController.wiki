@@ -82,4 +82,4 @@ The command prompt at the bottom of the Termite UI is used to send commands to t
 
     ![Four commands have been issued and responded by the device](https://espec.com/ewcimg/remote-comm/figures/termite-cmd-004-mode.PNG)
 
-    Refer to the P300 communication manual to decipher the response from the chamber.
+    Refer to the P300 Communication Manual for details on interpreting the chamber's response and how to issue other commands.
