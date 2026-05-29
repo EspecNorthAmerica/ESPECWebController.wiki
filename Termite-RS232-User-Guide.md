@@ -76,7 +76,7 @@ The command prompt at the bottom of the Termite UI is used to send commands to t
 
     
 
-2.  Commands may be entered using either lowercase or uppercase letters. The following figures show how to read the chamber temperature and operating mode.
+2.  Commands may be entered using either lowercase or uppercase letters. The following figures show how to read the chamber temperature, vibration and operating mode.
 
     ![ROM? and TEMP? commands have been issued, vib? is next to be issued](https://espec.com/ewcimg/remote-comm/figures/termite-cmd-003-vib.PNG)
 
