@@ -30,7 +30,7 @@ The following procedure outlines the steps to download and install Termite on yo
 
 # 2 Determine Communications Port on Host OS 
 
-To determine which communications port (COM port number) the host operating system (OS) assigns to the RS-232-to-USB adapter, use the Windows Command Prompt or PowerShell with the **chgport** command. This command simply lists the COM port(s) being assigned to each device currently connected to the system. The **mode** command may be used to list he conenction paramters available to each device. 
+To determine which communications port (COM port number) the host operating system (OS) assigns to the RS-232-to-USB adapter, use the Windows Command Prompt or PowerShell with the **chgport** command. This command simply lists the COM port(s) being assigned to each device currently connected to the system. The **mode** command may be used to list the connection parameters available to each device. 
 
 **_Procedure_**: 
 
