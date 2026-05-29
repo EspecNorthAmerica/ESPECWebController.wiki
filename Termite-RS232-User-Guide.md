@@ -53,7 +53,7 @@ The COM port number identified in the previous section will be used in the Termi
     ![Termite User Interface and
         Settings](https://espec.com/ewcimg/remote-comm/figures/termite-000a.PNG)
 
-2.  Click the Settings button to open the Serial Port Settings dialog box (see the arrow in the figure below). Select the COM port number identified in the previous section. In this example, COM4 is used. Configure the **Baud rate**, **Data bits**, **Stop bits**, **Parity**, **Flow control** and **Forward** as shown in the figure. Under the **Transmitted Text** section, make sure **Append CR-LF** is selected. For best results, configure all settings exactly as depicted in the figure. **_Note:_** This example uses no handshaking; therefore, None is selected for **Flow Control**. If hardware flow control is required, select RTS/CTS.
+2.  Click the Settings button to open the Serial Port Settings dialog box (see the arrow in the figure below). Select the COM port number identified in the previous section. In this example, COM4 is used. Configure the **Baud rate**, **Data bits**, **Stop bits**, **Parity**, **Flow control** and **Forward** as shown in the figure. Under the **Transmitted Text** section, make sure **Append CR-LF** is selected. For best results, configure all settings exactly as depicted in the figure. **_Note:_** This example uses "no handshake" communication; therefore, "non" is selected for **Flow Control**. If hardware flow control is required, select RTS/CTS.
 
     ![Configure proper settings on Termite for RS232
         communication](https://espec.com/ewcimg/remote-comm/figures/termite-001b-cfg.PNG)
