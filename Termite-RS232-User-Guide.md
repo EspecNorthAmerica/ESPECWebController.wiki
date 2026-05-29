@@ -62,21 +62,21 @@ The COM port number identified in the previous section will be used in the Termi
 
 # 4 Issue Commands on Termite 
 
-The command prompt at the bottom of the Termite UI is used to send commands to the controller. Responses returned by the controller is displayed in the main buffer at the top (see figure below). 
+The command prompt at the bottom of the Termite UI is used to send commands to the controller. Responses returned by the controller are displayed in the main buffer at the top (see figure below). 
 
 ![Termite command-respose buffer](https://espec.com/ewcimg/remote-comm/figures/termite-UI-001.PNG)
 
 **_Procedure_**: 
 
-1.  Enter command: To read the ROM information of the chamber, issue ```ROM?```and press Enter:
+1.  Enter command: To read the chamber's ROM information, enter the command ROM? and press Enter. The following figures illustrate how to enter the command and how the chamber's response is displayed in the terminal window.
 
     ![ROM? is entered but not yet issued to the device](https://espec.com/ewcimg/remote-comm/figures/termite-cmd-001.PNG)
 
     ![Main buffer now displays both the command (ROM?) and response from the device](https://espec.com/ewcimg/remote-comm/figures/termite-cmd-001-rom.PNG)
 
-    The following figure shows how command is entered and Figure [6] shows how the response from the chamber is diaplayed. The display shows both the command and the response.
+    
 
-2.  Commands can be issued in lower-case or capital letter. The next several figures and illustrate how to read temperature and probe chamber operating mode.
+2.  Commands may be entered using either lowercase or uppercase letters. The following figures show how to read the chamber temperature and operating mode.
 
     ![ROM? and TEMP? commands have been issued, vib? is next to be issued](https://espec.com/ewcimg/remote-comm/figures/termite-cmd-003-vib.PNG)
 
