@@ -30,15 +30,15 @@ The following procedure outlines the steps to download and install Termite on yo
 
 # 2 Determine Communications Port on Host OS 
 
-To determine what *communications port* (COM port) number is assigned to your RS232-to-USB interface by the host operating system (OS), one quick way is via the MS DOS command prompt.
+To determine which communications port (COM port number) the host operating system (OS) assigns to the RS-232-to-USB adapter, use the Windows Command Prompt (or PowerShell) with the **chgport** command. This command simply lists the COM port(s) being assigned to each device currently connected the system. 
 
 **_Procedure_**: 
 
-1.  On Windows 10/11, enter "cmd" in the Search bar and press <Enter>; on Windows 8, press the Windows key and type "cmd" and <Enter>.
+1.  On Windows 10/11, enter "cmd" in the Search bar and press Enter; on Windows 8, press the Windows key and type "cmd" and press Enter.
 
 2.  At the command prompt, issue: ```chgport``` and study the list in the output.
 
-3.  Plug in your RS232-to-USB cable, then issue ```chgport``` again and study the new list in the output. A new COM? (where ? is the new number) associated with the RS232-to-USB interface will be listed. As shown in the following figure, COM4 has been assigned to my RS232-to-USB cable. This COM4 will be used in the Termite setting (in the following section).
+3.  Plug in your RS232-to-USB adapter, then issue ```chgport``` again and study the new list in the output. A new COM? (where ? is the new number) in the output is the one assigned to the RS232-to-USB adapter. As shown in the figure, COM4 has been assigned to my RS232-to-USB adapter. This COM4 will be used in the Termite setting (in the following section).
 
     ![List of COM's assigned by the host OS](https://espec.com/ewcimg/remote-comm/figures/chgport_COM4.PNG)
 
