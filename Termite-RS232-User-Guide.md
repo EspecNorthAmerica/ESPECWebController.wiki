@@ -36,9 +36,9 @@ To determine which communications port (COM port number) the host operating syst
 
 1.  On Windows 10/11, enter "cmd" in the Search bar and press Enter; on Windows 8, press the Windows key and type "cmd" and press Enter.
 
-2.  At the command prompt, issue: ```chgport``` and study the list in the output.
+2.  At the command prompt, issue: ```chgport``` and study the list in the output. The following figure shows the first output with COM3.  
 
-3.  Plug in your RS232-to-USB adapter, then issue ```chgport``` again and study the new list in the output. A new COM? (where ? is the new number) in the output is the one assigned to the RS232-to-USB adapter. As shown in the figure, COM4 has been assigned to my RS232-to-USB adapter. This COM4 will be used in the Termite setting (in the following section).
+3.  Plug in your RS232-to-USB adapter, then issue ```chgport``` again and study the new list in the output. A new COM? (where ? is the new number) in the output is the one assigned to the RS232-to-USB adapter. The following figure shows the second output with COM4 added to the list, which is assigned to my RS232-to-USB adapter. This COM4 will be used in the Termite setting (in the following section).
 
     ![List of COM's assigned by the host OS](https://espec.com/ewcimg/remote-comm/figures/chgport_COM4.PNG)
 
