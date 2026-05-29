@@ -15,10 +15,10 @@ provide a secure and remote access for chamber operation.
 The EWC kit consists of the embedded computer in a black box, a DC power
 adapter, and an Ethernet cable, as depicted in the following figure. In the upgrade process, the EWC kit will be integrated with the T-series and control PC system. The control PC will be used to access EWC via a Web browser to control and operate the chamber.
 
-![EWC kit with embedded computer in black box, DC power cord and Ethernet cable](https://bitbucket.org/repo/kMrjrgg/images/2821719666-ewc-dc-eth-001.PNG)
+![EWC kit with embedded computer in black box, DC power cord and Ethernet cable](https://espec.com/ewcimg/ewc/figures/2821719666-ewc-dc-eth-001.PNG)
 
 The EWC operation manual is available online:
-<span><https://bitbucket.org/especnorthamerica/especweb/wiki/EWC_v3.3-Tseries-manual></span>.
+<span><https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-T%E2%80%90series></span>.
 It is also available as an embedded PDF manual in the EWC software
 itself, found under the <span>**<span>About</span>**</span> menu.
 
@@ -32,7 +32,7 @@ control PC (Section 1.2). The second stage
 involves completing the Setup Wizard in the EWC software
 (Section 3).
 
-![Setup diagram to T-series chamber](https://bitbucket.org/repo/kMrjrgg/images/1763001185-ewc-upgrade-opt1-001.PNG)
+![Setup diagram to T-series chamber](https://espec.com/ewcimg/ewc/figures/1763001185-ewc-upgrade-opt1-001.PNG)
 
 ## 1.1 EWC and T-series Setup
 
@@ -60,7 +60,7 @@ the foregoing figure.
     the following figure, using the Ethernet cable
     supplied with the EWC kit.
 
-    ![Network setting diagram](https://bitbucket.org/repo/kMrjrgg/images/2595187013-ewc-plc-network-connect-001.PNG)
+    ![Network setting diagram](https://espec.com/ewcimg/ewc/figures/2595187013-ewc-plc-network-connect-001.PNG)
 
 6.  Apply power to the chamber (optional if step 2 was skipped).
 
@@ -107,7 +107,7 @@ Complete the following steps on the control PC:
     and press <Enter>. Two network devices are listed in the Network Connection
     window, as depicted in the following figure.
 
-    ![Selecting the right Ethernet device](https://bitbucket.org/repo/kMrjrgg/images/307485765-controlPC-network-001a.png)
+    ![Selecting the right Ethernet device](https://espec.com/ewcimg/ewc/figures/307485765-controlPC-network-001a.png)
 
 3.  Point and right-click the “Ethernet Connection 2” icon, then click
     Properties from the drop-down menu (see the following figure).
@@ -116,7 +116,7 @@ Complete the following steps on the control PC:
     (see Figure below). It is to be
     left alone.
 
-    ![Accessing the Ethernet device properties](https://bitbucket.org/repo/kMrjrgg/images/25317399-controlPC-network-001b2.PNG)
+    ![Accessing the Ethernet device properties](https://espec.com/ewcimg/ewc/figures/25317399-controlPC-network-001b2.PNG)
 
 4.  In the “Ethernet Connection 2 Properties” window, confirm that there
     is a check mark placed in front of “Internet Protocol Version
@@ -124,7 +124,7 @@ Complete the following steps on the control PC:
     Click to highlight “Internet Protocol Version 4 (TCP/IPv4)” and then
     click Properties in the lower-right corner.
 
-    ![Setting TCP/IPv4 properties for Ethernet Connection 2](https://bitbucket.org/repo/kMrjrgg/images/2493799905-static-cfg-2a.PNG)
+    ![Setting TCP/IPv4 properties for Ethernet Connection 2](https://espec.com/ewcimg/ewc/figures/2493799905-static-cfg-2a.PNG)
 
 5.  In the “Internet Protocol Version (TCP/IPv4) Properties” window,
     turn on the radio button for “Use the following IP address:”
@@ -145,7 +145,7 @@ Complete the following steps on the control PC:
 7.  Turn on the “Validate settings upon exit” with a check mark and
     click OK (refer to the following figure).
 
-    ![Complete the static IP setting](https://bitbucket.org/repo/kMrjrgg/images/2958266862-static-cfg-3a.PNG)
+    ![Complete the static IP setting](https://espec.com/ewcimg/ewc/figures/2958266862-static-cfg-3a.PNG)
 
 8.  Click OK to close “Ethernet Connection 2 Properties” window.
 
@@ -157,7 +157,7 @@ Complete the following steps on the control PC:
 11. The user interface of EWC appears in the Web browser, as depicted
     in the figure below.
 
-    ![Login prompt in the Setup Wizard](https://bitbucket.org/repo/kMrjrgg/images/45601074-tseries-touchscreen-login-001.PNG)
+    ![Login prompt in the Setup Wizard](https://espec.com/ewcimg/ewc/figures/45601074-tseries-touchscreen-login-001.PNG)
 
 12. Proceed to Section 3 to complete
     the initial setup of EWC.
@@ -168,7 +168,7 @@ This section outlines a step-by-step instruction to connect the EWC kit
 to your existing T-series chamber and control PC, as depicted in the following figure.
 
 ![A typical diagram of the T-series chamber and
-control PC setup as a networked system prior to an EWC upgrade.](https://bitbucket.org/repo/kMrjrgg/images/2331111923-tseries-network-001.PNG)
+control PC setup as a networked system prior to an EWC upgrade.](https://espec.com/ewcimg/ewc/figures/2331111923-tseries-network-001.PNG)
 
 The upgrade procedure involves two separate stages: (1) integrating the
 EWC kit as part of the chamber system, as depicted in the following figure, (2) software configuration. The
@@ -179,7 +179,7 @@ protocol. The second stage involves completing the Setup Wizard in the
 EWC software (Section 3).
 
 ![The complete setup of T-series chamber and control
-PC with EWC kit as a networked system.](https://bitbucket.org/repo/kMrjrgg/images/2495258835-ewc-kit-tseries-network-001.PNG)
+PC with EWC kit as a networked system.](https://espec.com/ewcimg/ewc/figures/2495258835-ewc-kit-tseries-network-001.PNG)
 
 ## 2.1 EWC and T-series Setup
 
@@ -204,7 +204,7 @@ the foregoing figure, starting with the first one.
 
     ![Ethernet ports on T-series chamber and EWC
     with the matching labels. Note: ETH-0 of EWC is adjacent to the HDMI
-    port.](https://bitbucket.org/repo/kMrjrgg/images/3455475321-ewc-main-network-connect-001.PNG)
+    port.](https://espec.com/ewcimg/ewc/figures/3455475321-ewc-main-network-connect-001.PNG)
 
 5.  Using the Ethernet cable supplied with the EWC kit, connect EWC to
     the main network using the ETH-0 port, as depicted
@@ -216,7 +216,7 @@ the foregoing figure, starting with the first one.
 
     ![Ethernet ports on T-series chamber, EWC and
     control PC. The labels indicate the matching connection between the
-    ports on each device.](https://bitbucket.org/repo/kMrjrgg/images/1535705264-ewc-tseries-main-network-001.PNG)
+    ports on each device.](https://espec.com/ewcimg/ewc/figures/1535705264-ewc-tseries-main-network-001.PNG)
 
 7.  Apply power to the chamber (optional if step 2 was skipped).
 
@@ -232,14 +232,14 @@ the foregoing figure, starting with the first one.
     (see the following figure).
 
     ![T-series serial number can be found on the
-    serial tag.](https://bitbucket.org/repo/kMrjrgg/images/3944195600-tseries-SN-001.PNG)
+    serial tag.](https://espec.com/ewcimg/ewc/figures/3944195600-tseries-SN-001.PNG)
 
     Example: <span><http://espec40T12211665.local/></span>
 
 10. The user interface of EWC appears in the Web browser, as depicted
     in the following figure.
 
-    ![Login prompt in the Setup Wizard page.](https://bitbucket.org/repo/kMrjrgg/images/1481983447-tseries-touchscreen-login-001wiki.PNG)
+    ![Login prompt in the Setup Wizard page.](https://espec.com/ewcimg/ewc/figures/1481983447-tseries-touchscreen-login-001wiki.PNG)
 
 11. Proceed to Section 3 to complete
     the Setup Wizard of EWC.
@@ -267,7 +267,7 @@ and password:
 
 and click to log in.
 
-![Login prompt in the Setup Wizard page.](https://bitbucket.org/repo/kMrjrgg/images/1481983447-tseries-touchscreen-login-001wiki.PNG)
+![Login prompt in the Setup Wizard page.](https://espec.com/ewcimg/ewc/figures/1481983447-tseries-touchscreen-login-001wiki.PNG)
 
 ## 3.2 Terms of Service
 
@@ -275,10 +275,10 @@ Apply the scroll bar to read through the **Terms of Service**, then
 click to accept the terms (see the two following figures).
 
 ![Terms of service and
-agreement.](https://bitbucket.org/repo/kMrjrgg/images/3119755834-terms-of-service-wiki1.png)
+agreement.](https://espec.com/ewcimg/ewc/figures/3119755834-terms-of-service-wiki1.png)
 
 ![Accepting the Terms of
-service.](https://bitbucket.org/repo/kMrjrgg/images/124728511-terms-of-service2-wiki2.png)
+service.](https://espec.com/ewcimg/ewc/figures/124728511-terms-of-service2-wiki2.png)
 
 ## 3.3 Chamber Configuration and Confirmation
 
@@ -293,7 +293,7 @@ settings</span>**</span> page displays chamber status as depicted in the
 figure in the next section, proceed to the next section
 (<span>**<span>Email Settings</span>**</span>).
 
-![Chamber communication error](https://bitbucket.org/repo/kMrjrgg/images/2176753287-typ-setup-001.PNG)
+![Chamber communication error](https://espec.com/ewcimg/ewc/figures/2176753287-typ-setup-001.PNG)
 
 Refer to the following figure to connect the chamber with the
 following steps:
@@ -310,7 +310,7 @@ following steps:
 4.  Click to apply the settings.
 
 ![Selecting the correct chamber type and optional
-features.](https://bitbucket.org/repo/kMrjrgg/images/537715089-t-series-cfg-002b1.PNG)
+features.](https://espec.com/ewcimg/ewc/figures/537715089-t-series-cfg-002b1.PNG)
 
 Once chamber connection has been established, the Setup Wizard returns
 (i.e., forwards) to the <span>**<span>Email Setting</span>**</span> page
@@ -329,7 +329,7 @@ configured later using the **Settings** menu. This setup page can be
 left with its default setting. Click ACCEPT in the following figure to
 continue.
 
-![E-mail alert and password recovery settings.](https://bitbucket.org/repo/kMrjrgg/images/1720638954-tseries-touchscreen-email-setup-002-wiki.PNG)
+![E-mail alert and password recovery settings.](https://espec.com/ewcimg/ewc/figures/1720638954-tseries-touchscreen-email-setup-002-wiki.PNG)
 
 ## 3.5 User Settings
 
@@ -343,7 +343,7 @@ first chance to reset the admin password.
 
 3.  Click .
 
-![Changing the administrator’s password.](https://bitbucket.org/repo/kMrjrgg/images/3506139624-tseries-touchscreen-psswd-setting-001-wiki.PNG)
+![Changing the administrator’s password.](https://espec.com/ewcimg/ewc/figures/3506139624-tseries-touchscreen-psswd-setting-001-wiki.PNG)
 
 **NOTE**: An error message, as depicted in the following figure,
 will be displayed if the admin password has not been reset. You can
@@ -351,7 +351,7 @@ still use the factory password but you will put your system at high
 risks of security breach. This admin password can be reset later via the
 <span>**<span>Settings</span>**</span> menu.
 
-![Error message for skipping admin password.](https://bitbucket.org/repo/kMrjrgg/images/3626152839-admin-passwd-001-empty-error-001-wiki.PNG)
+![Error message for skipping admin password.](https://espec.com/ewcimg/ewc/figures/3626152839-admin-passwd-001-empty-error-001-wiki.PNG)
 
 ## 3.6 Network Settings
 
@@ -359,7 +359,7 @@ The Network Settings page displays hostname and network protocol (DHCP
 or static) and fallback static IP settings assigned to the ETH-0 port of
 EWC (called eth0), as depicted in the following figure.
 
-![Network Settings page displaying network information.](https://bitbucket.org/repo/kMrjrgg/images/200911612-setup-wizard-network-001-wiki.PNG)
+![Network Settings page displaying network information.](https://espec.com/ewcimg/ewc/figures/200911612-setup-wizard-network-001-wiki.PNG)
 
 The DHCP box is checked by default such that EWC is ready to use DHCP
 when it detects one. The IP address leased by a DHCP server to EWC can
@@ -379,7 +379,7 @@ fallback static IP settings.
     1.  If multiple operators need to control and operate the chamber,
         they each should have a separate account on the system. Consult
         our ESPEC Web Controller User’s Manual at
-        <span><https://bitbucket.org/especnorthamerica/especweb/wiki/EWC_v3.3-Tseries-manual></span>
+        <span><https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-T%E2%80%90series></span>
         for detail on how to create different accounts and privileges
         for these operators.
 
@@ -400,7 +400,7 @@ configure the desired static network under the
 <span>**<span>Network Settings</span>**</span> submenu shown in
 the following figure.
 
-![Example of a static network configuration.](https://bitbucket.org/repo/kMrjrgg/images/1160064880-static-network-setting-001-wiki.PNG)
+![Example of a static network configuration.](https://espec.com/ewcimg/ewc/figures/1160064880-static-network-setting-001-wiki.PNG)
 
 Complete the following steps:
 
@@ -439,8 +439,8 @@ formats, embedded PDF and online wiki.
     in Figure \[embedded-manual\]. To view the PDF manual, access the
     buttons according to the numbered labels in the figure.
 
-    ![embedded-manual-001a.PNG](https://bitbucket.org/repo/kMrjrgg/images/1775822699-embedded-manual-001a.PNG)
+    ![embedded-manual-001a.PNG](https://espec.com/ewcimg/ewc/figures/1775822699-embedded-manual-001a.PNG)
 
-2.  <span>**<span>Online Wiki:</span>**</span> The EWC online wiki
-    manual is freely available and accessible at:
-    <https://bitbucket.org/especnorthamerica/especweb/wiki/Web%20Controller%20V3%20User%20Manual%20for%20T-Series>
+2.  <span>**<span>Online Wiki:</span>**</span> The EWC User Manual for the T-series can be viewed online here: 
+
+    <https://github.com/EspecNorthAmerica/ESPECWebController/wiki/EWCv3.3-Manual-for-T%E2%80%90series>

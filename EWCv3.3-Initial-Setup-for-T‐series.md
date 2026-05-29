@@ -27,7 +27,7 @@ By default, your T-series chamber with EWC and its touchscreen is
 configured to operate as a standalone system. Such a system, in total
 isolation, offers complete control and operation via its dedicated HMI (see Figure below). 
 
-![T-series chamber with EWC and its touchscreen](https://bitbucket.org/repo/kMrjrgg/images/1106427816-Tseries-and-EWC-standalone-001.PNG)
+![T-series chamber with EWC and its touchscreen](https://espec.com/ewcimg/ewc/figures/1106427816-Tseries-and-EWC-standalone-001.PNG)
 
 
 ## 2.1 Power on the Chamber
@@ -55,20 +55,20 @@ Section 3.
     Setup Wizard window (e.g., the menu bar) to expose the **ACCEPT**
     button, then touch it to log in.
 
-    ![Login prompt in the Setup Wizard page](https://bitbucket.org/repo/kMrjrgg/images/45601074-tseries-touchscreen-login-001.PNG)
+    ![Login prompt in the Setup Wizard page](https://espec.com/ewcimg/ewc/figures/45601074-tseries-touchscreen-login-001.PNG)
 
 2.  **Terms of Service**: Swipe the touchscreen upward to read through
     the **Terms of Service**, then touch **ACCEPT** to accept the terms.
 
-    ![Terms of service and agreement](https://bitbucket.org/repo/kMrjrgg/images/2267821815-terms-of-service.png)
+    ![Terms of service and agreement](https://espec.com/ewcimg/ewc/figures/2267821815-terms-of-service.png)
 
-    ![Accepting the Terms of Service](https://bitbucket.org/repo/kMrjrgg/images/3189430628-terms-of-service2.png)
+    ![Accepting the Terms of Service](https://espec.com/ewcimg/ewc/figures/3189430628-terms-of-service2.png)
 
     If EWC registration page appears as depicted in
     Figure \[registration-issue\], contact ESPEC customer service for
     detail about your EWC registration.
 
-    ![ESPEC Web Controller Registration](https://bitbucket.org/repo/kMrjrgg/images/1646722273-setup-01.PNG)
+    ![ESPEC Web Controller Registration](https://espec.com/ewcimg/ewc/figures/1646722273-setup-01.PNG)
 
 3.  **Email Settings**: For a standalone system, this setup page can be
     left with its default setting. Touch the **ACCEPT** button
@@ -76,7 +76,7 @@ Section 3.
     setup can be configured later using the **Settings** menu after your
     EWC has joined a network and can access the Internet.
 
-    ![Setting e-mail alerts](https://bitbucket.org/repo/kMrjrgg/images/157959891-tseries-touchscreen-email-setup-002.PNG)
+    ![Setting e-mail alerts](https://espec.com/ewcimg/ewc/figures/157959891-tseries-touchscreen-email-setup-002.PNG)
 
 4.  **User Settings**: Change your admin password to something secure to
     protect your chamber and EWC.
@@ -90,13 +90,13 @@ Section 3.
 
     4.  Touch **ACCEPT**.
 
-    ![Changing the administrator's password](https://bitbucket.org/repo/kMrjrgg/images/2656046256-tseries-touchscreen-psswd-setting-001.PNG)
+    ![Changing the administrator's password](https://espec.com/ewcimg/ewc/figures/2656046256-tseries-touchscreen-psswd-setting-001.PNG)
 
     **NOTE**: An error message, as depicted in
     Figure \[admin-pswd-error\], will be displayed if a new password is
     not entered.
 
-    ![Error message for skipping admin password](https://bitbucket.org/repo/kMrjrgg/images/2478479637-admin-passwd-001-empty-error-001.PNG)
+    ![Error message for skipping admin password](https://espec.com/ewcimg/ewc/figures/2478479637-admin-passwd-001-empty-error-001.PNG)
 
 5.  **Network Settings**: For a standalone system, network configuration
     is empty, as there is no connection to the outside world. Touch
@@ -123,7 +123,7 @@ Your T-series with EWC can operate both as a standalone and/or networked
 system to allow authorized users to access and control the chamber
 remotely from any device on the network.
 
-![T-Series with ESPEC Web Controller as a networked system](https://bitbucket.org/repo/kMrjrgg/images/1734463638-Tseries-and-EWC-network-001d.PNG)
+![T-Series with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/ewc/figures/1734463638-Tseries-and-EWC-network-001d.PNG)
 
 ## 3.1 DHCP Network
 
@@ -145,7 +145,7 @@ Complete the following steps to connect your EWC to a DHCP network.
     address assigned to eth1 is used for internal communication between
     the T-Series PLC and EWC.
 
-    ![IP address to ESPEC Web Controller](https://bitbucket.org/repo/kMrjrgg/images/2690706344-T-series-network-lookup-002.PNG)
+    ![IP address to ESPEC Web Controller](https://espec.com/ewcimg/ewc/figures/2690706344-T-series-network-lookup-002.PNG)
 
 4.  Your PC or laptop must also join the main network (as shown in the
     above diagram) in order to access EWC via its IP address assigned
@@ -173,7 +173,7 @@ computer or a network hub (without DHCP service) via a cross-over or
 standard Ethernet cable. Modern devices can connect directly to each
 other with a standard CAT 5/6 cable.
 
-![Static network configuration](https://bitbucket.org/repo/kMrjrgg/images/3587674417-Tseries-and-EWC-static-network-002.PNG)
+![Static network configuration](https://espec.com/ewcimg/ewc/figures/3587674417-Tseries-and-EWC-static-network-002.PNG)
 
 In order for EWC to use its predefined static IP address, your PC must
 be configured with the following settings:
@@ -206,7 +206,7 @@ Complete the following steps:
     Ethernet cable). It is important to access the correct icon in case
     the PC has multiple Ethernet ports.
 
-    ![Selecting the right Local Area Connection](https://bitbucket.org/repo/kMrjrgg/images/316319689-static-cfg-1a.PNG)
+    ![Selecting the right Local Area Connection](https://espec.com/ewcimg/ewc/figures/316319689-static-cfg-1a.PNG)
 
 4.  In the “Local Area Connection Properties” window, confirm that there
     is a check mark placed in front of “Internet Protocol Version
@@ -214,7 +214,7 @@ Complete the following steps:
     check it. Click to highlight “Internet Protocol Version
     4 (TCP/IPv4)” and then click Properties in the lower-right corner.
 
-    ![Setting TCP/IPv4 properties](https://bitbucket.org/repo/kMrjrgg/images/2493799905-static-cfg-2a.PNG)
+    ![Setting TCP/IPv4 properties](https://espec.com/ewcimg/ewc/figures/2493799905-static-cfg-2a.PNG)
 
 5.  In the “Internet Protocol Version (TCP/IPv4) Properties” window,
     turn on the radio button for “Use the following IP address:” and
@@ -236,7 +236,7 @@ Complete the following steps:
 7.  Turn on “Validate settings upon exit” with a check mark and click
     OK, as illustrated in the following figure.
 
-    ![The complete static IP config on the TCP/IPv4 connection](https://bitbucket.org/repo/kMrjrgg/images/2958266862-static-cfg-3a.PNG)
+    ![The complete static IP config on the TCP/IPv4 connection](https://espec.com/ewcimg/ewc/figures/2958266862-static-cfg-3a.PNG)
 
 8.  Click OK to close “Local Area Connection Properties” window.
 
@@ -252,7 +252,7 @@ Complete the following steps:
     192.168.0.83 as its IP address (indicated by the arrow in
     the Figure).
 
-    ![ESPEC Web Controller with its static IP](https://bitbucket.org/repo/kMrjrgg/images/795778924-T-series-statics-001.PNG)
+    ![ESPEC Web Controller with its static IP](https://espec.com/ewcimg/ewc/figures/795778924-T-series-statics-001.PNG)
 
 13. To access EWC, open a Web browser on your PC and navigate to:
     http://192.168.0.83/
@@ -281,7 +281,7 @@ The following figure depicts a typical chamber interface
 configuration with six items (listed below) with labels for
 cross-referencing with those on your chamber.
 
-![Chamber interface and configuration page](https://bitbucket.org/repo/kMrjrgg/images/2888488056-tseries-cfg-005a.PNG)
+![Chamber interface and configuration page](https://espec.com/ewcimg/ewc/figures/2888488056-tseries-cfg-005a.PNG)
 
 1.  <span>**<span>Status Tab</span>**</span>: This status tab confirms
     that EWC is communicating with the T-series chamber. In case of
@@ -329,7 +329,7 @@ formats, embedded PDF and online wiki.
     in Figure \[embedded-manual\]. To view the PDF manual, access the
     buttons according to the numbered labels in the figure.
 
-    ![Embedded Manual](https://bitbucket.org/repo/kMrjrgg/images/1775822699-embedded-manual-001a.PNG)
+    ![Embedded Manual](https://espec.com/ewcimg/ewc/figures/1775822699-embedded-manual-001a.PNG)
 
 2.  <span>**<span>Online Wiki:</span>**</span> The EWC v3.3 online wiki
     manual for the T-series is freely available and accessible at: 
