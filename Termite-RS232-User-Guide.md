@@ -44,7 +44,7 @@ To determine which communications port (COM port number) the host operating syst
 
 # 3 Launch Termite and Configure its Settings 
 
-The COM port number (in the previous section) will be used in the Termite serial port setting. Other parameters wil lbe configured as well. 
+The COM port number identified in the previous section will be used in the Termite serial port settings. Other communication parameters can be configured as required.
 
 **_Procedure_**: 
 
