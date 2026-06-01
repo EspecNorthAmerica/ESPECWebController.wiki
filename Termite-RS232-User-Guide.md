@@ -1,4 +1,6 @@
-This guide provides instructions for configuring Termite to communicate with and control ESPEC chambers equipped with GL, P300, SCP220, and ES102 controllers using an RS-232C serial connection. Termite is a free software for personal or commercial application. This guide shows how to install and use Termite on MS Windows. 
+This guide provides instructions for installing, configuring, and using Termite to communicate with and control ESPEC chambers equipped with GL, P300, SCP220, and ES102 controllers via an RS-232C serial connection. Termite is free software that may be used for both personal and commercial applications. ESPEC P300 controller is used to illustrate the communication using a USB-to-RS-232 converter and a straight-through serial cable, as shown in the figure below. 
+
+![USB-to-RS232 and straight-through serial cable](https://espec.com/ewcimg/remote-comm/figures/usb-to-res232c.jpg)
 
 # 1 Download and Install Termite 
 
