@@ -39,6 +39,8 @@ The following table summarizes the communication options available for using PuT
 
 By default, the GL controller system uses TCP/IP to establish remote communication. Refer to the [GL Communications Manual](https://github.com/EspecNorthAmerica/GLController/wiki/GL-Communications-Manual) for details on how to obtain the IP address. 
 
+Refer to the ESPEC GL Controller User's Manual on how to enable the remote communication via TCP/IP.  
+
 ## 2.2 P300, SCP220, ES102 and Watlow F4T
 
 Complete the following steps to set ESPEC Web Controller (EWC) to allow TCP/IP port forwarding. 
@@ -48,11 +50,19 @@ Complete the following steps to set ESPEC Web Controller (EWC) to allow TCP/IP p
 1. Log in as admin (or into an account with admin privileges)
 2. Click Settings in the menu bar, followed by the API Settings submenu 
 3. Click to select **No Authentication** from the list in the Authentication Mode field (see arrow) 
-4. Check the box under the Direct Controller Acccess (see arrow). **_Note:_** The default TCP port for the P300, SCP220, and ES102 is 10001. The Watlow F4T uses TCP port 502 by default for Modbus TCP communications. 
+4. Check the box under the Direct Controller Acccess (see arrow). **_Note:_** The default TCP port for the GL, P300, SCP220, and ES102 is 10001. The Watlow F4T uses TCP port 502 by default for Modbus TCP communications. The following figures depict a TCP port frowarding configuration for P300, SCP220 or ES102 which shows port 10001 and F4T with prot 502, respectively. 
+
+    ![EWC TCP port forwarding configuration](https://espec.com/ewcimg/remote-comm/figures/scp220-tcp-cfg-002a.png)
+
+    ![EWC TCP port forwarding configuration](https://espec.com/ewcimg/remote-comm/figures/f4t-tcp-001a.png)
+
 5. Click the Save icon in the upper-right corner (see arrow) 
+
 6. Click Server Settings (2nd submenu from the bottom)
 7. Click the Power button icon (upper-right corner), and click Yes to reboot EWC
 8. Proceed to Section 3 to launch PuTTY. 
+
+
 
 ## 2.3 F4T through port 5025 via SCPI Commands 
 
@@ -62,46 +72,35 @@ This process can be achieved by connecting the F4T to the main network using DHC
 
 Once the F4T IP address is known, proceed to the next section to launch PuTTY. 
 
-
 # 3 Launch PuTTY and Configure Communication Protocol 
 
-IP address of the device, it's specific port number and the communication type are three important components required to establish communication through PuTTY. 
+IP address of the device, port number and the communication type are three important components required to establish communication through PuTTY. 
 
 **_Procedure_**: 
 
-1. Launch PuTTY. Its UI is depicted as follows:
+1. Launch PuTTY. Its Configuration page depicted as follows:
 
-    ![Termite User Interface and
-        Settings](https://espec.com/ewcimg/remote-comm/figures/termite-000a.PNG)
+    ![PuTTY configuration interface and
+        settings](https://espec.com/ewcimg/remote-comm/figures/putty-setting-002a.png)
 
-2. Enter IP address (or hostname) in the field indicated by the arrow
+2. Enter IP address (or hostname) in the field indicated by Callout 1
 
-3. Set 10001 in the Port field (see arrow)
+3. Set 10001 in the Port field (see Callout 2) for GL, P300, SCP220 and ES102. For Watlow F4T via EWC port forwarder, use 502. For a direct SCPI communication with F4T, use port 5025. 
 
-4. Select connection type to RAW
+4. Select connection type to RAW (see Callout 3)
 
-5. Click Open to start the session (see arrow) 
+5. Click Open to start the session (see Callout 4)  
 
-# 4 Issue Commands on Termite 
+# 4 Issue Commands on PuTTY 
 
-The command prompt at the bottom of the Termite UI is used to send commands to the controller. Responses returned by the controller are displayed in the main buffer at the top (see figure below). 
+The following figure displays the PuTTY terminal, showing the IP address of the device it is communicating with. 
 
-![Termite command-respose buffer](https://espec.com/ewcimg/remote-comm/figures/termite-UI-001.PNG)
+![GL command-response terminal on PuTTY](https://espec.com/ewcimg/remote-comm/figures/gl-putty-cmd.png)
 
-**_Procedure_**: 
+Each command is issued with the line feed (Enter key). A response from the controller is displayed following each command. The read command is issued with a question mark (?). The set command is issued with out it. 
 
-1.  Enter command: To read the chamber's ROM information, enter the command ROM? and press Enter. The following figures illustrate how to enter the command and how the chamber's response is displayed in the terminal window.
+![P300 command-response terminal on PuTTY](https://espec.com/ewcimg/remote-comm/figures/p300-putty-cmd.png)
 
-    ![ROM? is entered but not yet issued to the device](https://espec.com/ewcimg/remote-comm/figures/termite-cmd-001.PNG)
+![F4T command-response terminal on PuTTY via SCPI communication](https://espec.com/ewcimg/remote-comm/figures/f4t-putty-scpi-cmd.png)
 
-    ![Main buffer now displays both the command (ROM?) and response from the device](https://espec.com/ewcimg/remote-comm/figures/termite-cmd-001-rom.PNG)
-
-    
-
-2.  Commands may be entered using either lowercase or uppercase letters. The following figures show how to read the chamber temperature, vibration and operating mode.
-
-    ![ROM? and TEMP? commands have been issued, vib? is next to be issued](https://espec.com/ewcimg/remote-comm/figures/termite-cmd-003-vib.PNG)
-
-    ![Four commands have been issued and responded by the device](https://espec.com/ewcimg/remote-comm/figures/termite-cmd-004-mode.PNG)
-
-    Refer to the P300 Communications Manual for details on interpreting the chamber's response and how to issue other commands.
+Refer to the GL, P300, SCP220 or ES102 Communications Manual for details on interpreting the chamber's response and how to issue other commands. For F4T, refer to the manufacturer's manual. 
