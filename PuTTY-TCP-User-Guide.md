@@ -50,7 +50,7 @@ Complete the following steps to set ESPEC Web Controller (EWC) to allow TCP/IP p
 1. Log in as admin (or into an account with admin privileges)
 2. Click Settings in the menu bar, followed by the API Settings submenu 
 3. Click to select **No Authentication** from the list in the Authentication Mode field (see arrow) 
-4. Check the box under the Direct Controller Acccess (see arrow). **_Note:_** The default TCP port for the GL, P300, SCP220, and ES102 is 10001. The Watlow F4T uses TCP port 502 by default for Modbus TCP communications. The following figures depict a TCP port frowarding configuration for P300, SCP220 or ES102 which shows port 10001 and F4T with prot 502, respectively. 
+4. Check the box under the Direct Controller Acccess (see arrow). **_Note:_** The default TCP port for the GL, P300, SCP220, and ES102 is 10001. The Watlow F4T uses TCP port 502 by default for Modbus TCP communications. The following figures depict a TCP port forwarding configuration for P300, SCP220 and ES102 which shows port 10001 and F4T with port 502, respectively. 
 
     ![EWC TCP port forwarding configuration](https://espec.com/ewcimg/remote-comm/figures/scp220-tcp-cfg-002a.png)
 
