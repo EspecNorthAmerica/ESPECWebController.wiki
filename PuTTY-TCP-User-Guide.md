@@ -99,11 +99,11 @@ Each command is issued with the line feed (Enter key). A response from the contr
 
 ![GL command-response terminal on PuTTY](https://espec.com/ewcimg/remote-comm/figures/gl-putty-cmd.png)
 
-The following screenshot shows the same three comamnds and responses between PuTTY and P300. 
+The following screenshot shows the same three commands and the responses returned by the P300 on PuTTY.
 
 ![P300 command-response terminal on PuTTY](https://espec.com/ewcimg/remote-comm/figures/p300-putty-cmd.png)
 
-Here is anther screenshot showing F4T read command and its response. 
+The last figure below depicts a communciation between PuTTY and Watlow F4T. 
 
 ![F4T command-response terminal on PuTTY via SCPI communication](https://espec.com/ewcimg/remote-comm/figures/f4t-putty-scpi-cmd.png)
 
