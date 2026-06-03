@@ -93,13 +93,17 @@ IP address of the device, port number and the communication type are three impor
 
 # 4 Issue Commands on PuTTY 
 
-The following figure displays the PuTTY terminal, showing the IP address of the device it is communicating with. 
+The following figure depicts three read commands and their corresponding responses from the GL controller. Three commands have been issued on PuTTY, namely, ROM?, TEMP?, and MODE? 
+
+Each command is issued with the line feed (Enter key). A response from the controller is displayed following each command. The read command is issued with a question mark (?). The set command (not used in this example) is issued with out it. 
 
 ![GL command-response terminal on PuTTY](https://espec.com/ewcimg/remote-comm/figures/gl-putty-cmd.png)
 
-Each command is issued with the line feed (Enter key). A response from the controller is displayed following each command. The read command is issued with a question mark (?). The set command is issued with out it. 
+The following screenshot shows the same three comamnds and responses between PuTTY and P300. 
 
 ![P300 command-response terminal on PuTTY](https://espec.com/ewcimg/remote-comm/figures/p300-putty-cmd.png)
+
+Here is anther screenshot showing F4T read command and its response. 
 
 ![F4T command-response terminal on PuTTY via SCPI communication](https://espec.com/ewcimg/remote-comm/figures/f4t-putty-scpi-cmd.png)
 
