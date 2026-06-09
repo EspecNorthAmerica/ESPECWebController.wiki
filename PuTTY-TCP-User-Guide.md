@@ -103,8 +103,8 @@ The following screenshot shows the same three commands and the responses returne
 
 ![P300 command-response terminal on PuTTY](https://espec.com/ewcimg/remote-comm/figures/p300-putty-cmd.png)
 
-The last figure below depicts a communciation between PuTTY and Watlow F4T. 
+The last figure below depicts a communciation between PuTTY and Watlow F4T. Refer to the F4T SCPI commands tab in the F4T register list found here: [F4T Register List](https://www.watlow.com/resources-and-support/Technical-Library/Software-and-Demos?keyw=F4T) for details on how to issue SCPI commands to the F4T via PuTTY. 
 
 ![F4T command-response terminal on PuTTY via SCPI communication](https://espec.com/ewcimg/remote-comm/figures/f4t-putty-scpi-cmd.png)
 
-Refer to the GL, P300, SCP220 or ES102 Communications Manual for details on interpreting the chamber's response and how to issue other commands. For F4T, refer to the manufacturer's manual. 
+Refer to the GL, P300, SCP220 or ES102 Communications Manual for details on interpreting the chamber's response and how to issue other commands. For F4T, refer to the manufacturer's manual.
