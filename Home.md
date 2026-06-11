@@ -41,7 +41,7 @@ The following is a list of release notes of ESPEC Web Controller from Version 1.
 
 * [Release Notes](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Release-Notes)
 
-# Remote Communication
+# Remote Communication via EWC v3
 
 Your chamber can be controlled remotely via serial interface using Termite (a simple RS232 terminal) or TCP/IP using PuTTY SSH or Telnet communication protocol. Select a link below to view the corresponding setup manual.
 
