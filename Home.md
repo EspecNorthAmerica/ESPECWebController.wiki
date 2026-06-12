@@ -3,7 +3,9 @@ This Wiki page contains documentation, supporting resources, and end-user manual
 
 # ESPEC Web Controller: Unified Web Controller
 
-The ESPEC Unified Web Controller (EUWC) is ESPEC's next-generation Web Controller platform, providing a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers. Select a link below or on the right to view the corresponding manual.
+The ESPEC Unified Web Controller (EUWC) is ESPEC's next-generation Web Controller platform, providing a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers. However, the EUWC with GL is a separate Web Controller software regarded as the superset of the classic ESPEC Web Controller. Refer to this link: [GL Controller Home](https://github.com/EspecNorthAmerica/GLController/wiki)
+
+Select a link below or on the right to view the corresponding manual.
 
 * [EWC v3.3 Manual for F4T] (Under construction...)
 
