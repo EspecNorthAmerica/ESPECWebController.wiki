@@ -2,16 +2,16 @@
 
 # 1 Introduction
 
-This manual explains the proper operating procedures for the Global Web Controller software, which controls and operates ESPEC chambers equipped with GL, P300, SCP220, ES102, Typhoon T-series, Watlow F, and Watlow F4T controllers. It is intended primarily for trained engineers and technicians.
+This manual explains the proper operating procedures for the GL Web Controller (GWC) software, which controls and operates ESPEC chambers equipped with GL, P300, SCP220, ES102, Typhoon T-series, Watlow F, and Watlow F4T controllers. It is intended primarily for trained engineers and technicians.
 
-Please read this manual carefully to help ensure the safe and satisfactory operation of the GL controller software and the test chamber.
+Please read this manual carefully to help ensure the safe and satisfactory operation of the GL Web Controller software and the test chamber.
 
 ## 1.1 For restricted use
 
-The test chamber should be operated by experienced engineers or persons who have received training in proper usage from an experienced engineer. 
+The test chamber should be operated only by experienced engineers or by personnel who have received proper operating training from an experienced engineer.
 
-*Definition of an experienced engineer*:
-  A person who understands the purpose of chamber operations and controls; who has received training in the operation method, daily maintenance and inspections, etc.; who can foresee and prevent risks associated with common sources of hazards, such as electricity, etc. 
+**Definition of an experienced engineer:**
+An experienced engineer is a person who understands the purpose of chamber operation and control; has been trained in operating procedures, daily maintenance, inspections, and related tasks; and is capable of identifying, anticipating, and preventing risks associated with common hazards, including electrical hazards.
 
 ## 1.2 Safety Indications
 
