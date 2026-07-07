@@ -2,7 +2,9 @@
 
 # 1 Introduction
 
-This manual explains the correct equipment usage procedures for users of the GL controller; it is primarily intended for trained engineers and technicians. Please carefully read this manual to ensure satisfactory and safe usage of the GL controller software and test chamber. 
+This manual explains the proper operating procedures for the Global Web Controller software, which controls and operates ESPEC chambers equipped with GL, P300, SCP220, ES102, Typhoon T-series, Watlow F, and Watlow F4T controllers. It is intended primarily for trained engineers and technicians.
+
+Please read this manual carefully to help ensure the safe and satisfactory operation of the GL controller software and the test chamber.
 
 ## 1.1 For restricted use
 
