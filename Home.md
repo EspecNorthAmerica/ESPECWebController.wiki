@@ -3,15 +3,13 @@ This Wiki page contains documentation, supporting resources, and end-user manual
 
 # GL Web Controller: Unified Web Controller
 
-The GL Web Controller (GWC) is ESPEC’s next-generation web controller platform. It provides a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers.
+The GL Web Controller (GWC) is ESPEC’s next-generation web controller platform, repalcing EWC Version 3.3, shown below. It provides a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers.
 
-The EUWC with GL, however, is a separate Web Controller software package and can be regarded as a superset of the classic ESPEC Web Controller.
+The Unified Web Controller with GL, however, is a separate Web Controller software package, regarded as a superset of the classic ESPEC Web Controller. Reference to the GL Controller system is available here: [GL Controller Home](https://github.com/EspecNorthAmerica/GLController/wiki).
 
 The following link provides GWC operation manual for controlling ESPEC P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers:
 
 * [GWC Operation Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GWC-User-Manual)
-
-Reference to the GL Controller system is available here: [GL Controller Home](https://github.com/EspecNorthAmerica/GLController/wiki).
 
 # ESPEC Web Controller: Version 3.3
 
