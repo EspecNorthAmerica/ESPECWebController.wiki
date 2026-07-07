@@ -1,13 +1,17 @@
 
-This Wiki page contains documentation, supporting resources, and end-user manuals for the ESPEC Web Controller software used with ESPEC chambers featuring GL, P300, SCP220, ES102 and Watlow F4/T controllers. It also includes a setup guide for non-ESPEC chambers equipped with Watlow F4T. 
+This Wiki page contains documentation, supporting resources, and end-user manuals for the ESPEC Web Controller software used with ESPEC chambers featuring GL, P300, SCP220, ES102, Qualmark T-Series and Watlow F4/T controllers. It also includes a setup guide for non-ESPEC chambers equipped with Watlow F4T. 
 
-# ESPEC Web Controller: Unified Web Controller
+# GL Web Controller: Unified Web Controller
 
-The ESPEC Unified Web Controller (EUWC) is ESPEC's next-generation Web Controller platform, providing a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers. However, the EUWC with GL is a separate Web Controller software regarded as the superset of the classic ESPEC Web Controller. Refer to this link: [GL Controller Home](https://github.com/EspecNorthAmerica/GLController/wiki)
+The GL Web Controller (GWC) is ESPEC’s next-generation web controller platform. It provides a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers.
 
-Select a link below or on the right to view the corresponding manual.
+The EUWC with GL, however, is a separate Web Controller software package and can be regarded as a superset of the classic ESPEC Web Controller.
 
-* [EWC v3.3 Manual for F4T] (Under construction...)
+The following link provides GWC operation manual for controlling ESPEC P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers:
+
+* [GWC Operation Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GWC-User-Manual)
+
+Reference to the GL Controller system is available here: [GL Controller Home](https://github.com/EspecNorthAmerica/GLController/wiki).
 
 # ESPEC Web Controller: Version 3.3
 
