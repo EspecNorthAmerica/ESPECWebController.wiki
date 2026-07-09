@@ -2,9 +2,9 @@
 
 # 1 Introduction
 
-This manual explains the proper operating procedures for the GL Web Controller software, which controls and operates ESPEC chambers equipped with GL, P300, SCP220, ES102, Qualmark T-series, Watlow F4/T controllers. The manual is intended primarily for trained engineers and technicians.
+This manual provides instructions for the proper operation of the GL Web Controller software, which controls and operates ESPEC chambers equipped with GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers. This manual is intended primarily for trained engineers and technicians.
 
-The GL Web Controller (GWC) is a Unified Web Controller providing a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers.
+The GL Web Controller (GWC) is a unified web controller that provides a common interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers. This manual focuses specifically on the control and operation of ESPEC chambers equipped with P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/T controllers. Discussion of the GL controller is in a separate manual: [GL Controller](https://github.com/EspecNorthAmerica/GLController/wiki). 
 
 Please read this manual carefully to help ensure the safe and satisfactory operation of the GL Web Controller and the test chamber.
 
@@ -67,15 +67,14 @@ The following figure depicts the standard display of the GL controller with temp
 
 ## 1.5 Manuals 
 
-The user's manual package that came with the chamber contains the following reference materials. Refer to the appropriate manual according to the required information. 
+The user's manual package that came with the chamber contains the following reference materials. Refer to the appropriate manual according to the required information for the chamber (and controller) you have purchased. 
 
 | Manual   | Content |
-|--------|-------------------|
+|----------|----------------------|
 | GL Chamber Manual | Explains the operation and features of the GL test chamber | 
 | GL Controller Manual | Explains the operation and features of the GL controller system and test chamber (this manual you are reading) |
 | GL Controller Communications Manual | Explains the operation and features of the GL controller command instructions and communication interface options |
 | GL Chamber Options Manual | Explains optional features of GL test chamber | 
-
 
 # 2 Function Overview
 
@@ -1248,9 +1247,9 @@ Complete the following steps:
 
 # 5 Program 
 
-This chapter discusses and explains the setting methods for performing program operation that include creating, editing and managing programs, starting and stopping program operation, monitoring program display screens.  
+This chapter describes the procedures for configuring and performing program operation, including creating, editing, and managing programs; starting and stopping program operation; and monitoring program display screens.
 
-The features and functionality of program operation are available in two modes in separate panels: Program Setup and Program Run. With the Program Setup mode, the operator can create a program; open, view or edit the program; preview the output of the program prior to executing it; edit and/or overwrite an existing program; delete program from the list; rename program on the list; move a program to a new location; download a program (in JSON file) as a backup or archive; upload a program from a USB (or a local computer) to the GL controller system, and much more. With the Program Run mode, the operator can start or stop a program. These two features are outlined in Section 5.2 and 5.3, respectively. 
+The features and functions for program operation are organized into two separate panels: Program Setup and Program Run. In Program Setup mode, the operator can create, open, view, edit, preview, rename, delete, move, download, and upload programs. The operator can also preview the program output before execution, overwrite an existing program, download a program as a JSON file for backup or archival purposes, and upload a program from a USB drive or local computer to the GL Web Controller. In Program Run mode, the operator can start or stop a program. These two features are outlined in Section 5.2 and 5.3, respectively. 
 
 ## 5.1 Program Operation 
 
