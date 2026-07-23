@@ -5,6 +5,7 @@
 **Version:** v3.3 | **Last Updated:** May 2026  
 
 ## Copyright Notice
+
 Copyright © 2026 ESPEC North America, Inc. All rights reserved.
 
 The documentation, illustrations, screenshots, and other original
