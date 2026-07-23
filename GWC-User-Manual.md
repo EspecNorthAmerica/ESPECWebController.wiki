@@ -2,11 +2,15 @@
 
 # 1 Introduction
 
-This manual provides instructions for the proper operation of the GL Web Controller software, which controls and operates ESPEC chambers equipped with GL, P300, SCP220, ES102, Qualmark T-Series, Watlow F4, and Watlow F4T controllers. This manual is intended primarily for trained engineers and technicians.
+This manual provides instructions for the proper operation of the GL Web Controller software, which controls and operates ESPEC chambers equipped with GL, P300, SCP220, ES102, Qualmark T-Series, Watlow F4, and Watlow F4T controllers. This manual is intended primarily for trained technicians and engineers.
 
-The GL Web Controller (GWC) is a unified web controller that provides a common interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/F4T controllers. This manual focuses on the control and operation of ESPEC chambers equipped with the controllers listed above, except for the GL controller.
+The GL Web Controller (GWC), also known as the Unified Web Controller, is a software platform designed to support multiple controller types. It interfaces with the following controllers:
 
-The GL controller is covered in a separate manual: [GL Controller](https://github.com/EspecNorthAmerica/GLController/wiki).
+* ESPEC GL, P300, SCP220, and ES102
+* Allen-Bradley, used in Qualmark T-Series chambers
+* Watlow F4/F4T
+
+This manual covers the control and operation of chambers equipped with these controllers.
 
 Please read this manual carefully to help ensure the safe and satisfactory operation of the GL Web Controller software and the test chamber.
 
