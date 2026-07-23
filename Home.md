@@ -52,7 +52,7 @@ Your chamber can be controlled remotely via serial interface using Termite (a si
 * [Termite RS232](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/Termite-RS232-User-Guide)
 * [PuTTY TCP/IP](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/PuTTY-TCP-User-Guide)
 
-# Facory Configuration 
+# Factory Configuration 
 
 The following document provides information to troubleshoot controller interface and communication, such as serial configuration on the P300 or internatl network setting on the F4T. 
 
