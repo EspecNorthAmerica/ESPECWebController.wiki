@@ -71,22 +71,57 @@ The following figure depicts the standard display of the GL controller with temp
 
 ## 1.5 Manuals 
 
-The user's manual package that came with the chamber contains the following reference materials. Refer to the appropriate manual according to the required information for the chamber (and controller) you have purchased. 
+The documentation package supplied with the chamber contains additional reference materials specific to its chamber and controller configuration. Consult the appropriate manual for the information you require.
 
-| Manual   | Content |
+The following list provides examples of reference materials for a specific chamber and controller configuration. 
+
+### 1.5.1 GL Chamber Reference Manuals  
+
+| Manual   | Content              |
 |----------|----------------------|
 | GL Chamber Manual | Explains the operation and features of the GL test chamber | 
 | GL Controller Manual | Explains the operation and features of the GL controller system and test chamber (this manual you are reading) |
 | GL Controller Communications Manual | Explains the operation and features of the GL controller command instructions and communication interface options |
 | GL Chamber Options Manual | Explains optional features of GL test chamber | 
 
+### 1.5.2 P300 Chamber Reference Manuals  
+
+| Manual   | Content              |
+|----------|----------------------|
+| P300 Chamber Manual | Explains the operation and features of the P300 test chamber | 
+| P300 Controller Manual | Explains the operation and features of the P300 controller system and test chamber (this manual you are reading) |
+| P300 Controller Communications Manual | Explains the operation and features of the P300 controller command instructions and communication interface options |
+| P300 Chamber Options Manual | Explains optional features of P300 test chamber | 
+
+### 1.5.3 Reference Manuals for Other Chambers and Controllers
+
+Documentation packages for other chambers and controllers, including T-Series, Watlow F4/F4T, SCP220, and ES102 configurations, contain reference materials similar to those listed above.
+
+## 1.6 Terminology
+
+The following table defines the terminology used throughout this manual.
+
+| Term | Definition |
+|----------|----------------------|
+| **GL controller** | ESPEC's flagship chamber controller that provides local chamber control, monitoring, and configuration through a dedicated touchscreen HMI. |
+| **GL Web Controller (GWC)** | ESPEC’s next-generation Web Controller platform that replaces ESPEC Web Controller (EWC) Version 3.3 and provides a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/F4T control systems. The GWC is also called the Unified Web Controller. |
+| **GL controller system** | The GL controller and the GWC operating together as a single integrated system. |
+| **HMI (Human-machine Interface)** | The dedicated touchscreen used to control and monitor the chamber. |
+| **Web-based UI (Web display)** | The GWC user interface accessed by authorized users on the network through a Web browser using the GWC’s IP address or hostname to monitor and control the chamber. |
+| **Standalone system** | A configuration in which the chamber is operated locally through its dedicated HMI without a network connection. |
+| **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
+| **User interface (UI)** | The visual interface through which users monitor and control the chamber. |
+| **DHCP (Dynamic Host Control Protocol)** | A network service that automatically assigns the GL controller an IP address and other network settings, eliminating the need for manual network configuration. |
+
 # 2 Function Overview
 
-This chapter provides an overview of the functions of the GL controller. It covers the specifications and methodologies of the GL controller instrumentation.
+This chapter provides an overview of the functions available through the GWC for different controller types. It describes the specifications and methods used by the GWC to interface with each supported controller.
 
-## 2.1 GL Controller Operation Options 
+## 2.1 GWC Operation Options 
 
-The GL controller can operate as a standalone system or both as a standalone and networked system. The following table outlines some notable advantages between these two options. Refer to Chapter 8 for further details. 
+### 2.1.1 GWC and GL Controller 
+
+Together, the GWC and GL controller form the GL controller system, which can operate either independently or as part of a network. The following table highlights the advantages of each configuration. 
 
 |Standalone System                | Networked System               |
 |---------------------------------|--------------------------------|
@@ -96,34 +131,58 @@ The GL controller can operate as a standalone system or both as a standalone and
 |Update or upgrade is provided via USB external port.  | Update on the GL controller is provided via Mender IO cloud service, if the GL system has access to the Internet. |
 
 
-### 2.1.1 GL Controller: Standalone System
-
-By default, the GL controller operates as a standalone system. Complete control and operation of the instrumentation are achieved via the dedicated HMI on the chamber, as depicted in the following diagram.
+By default, the GL controller system operates in standalone mode. The chamber’s dedicated HMI provides complete control and operation of the instrumentation, as shown in the following diagram.
 
 ![GL controller as a standalone system](https://espec.com/ewcimg/gl/figures/921358877-S2_1_1N-standalone-004a.PNG)
 
-### 2.1.2 GL Controller: Networked System
+When the GL controller system is connected to a network, its user interface (UI) can be accessed through a Web browser to control and operate the chamber. The GL controller system hosts a Web-based UI that authorized users can access through a standard Web browser. Because the UI is accessible from any compatible computer or device on the network, authorized users can remotely monitor and control the chamber instrumentation.
 
-When the GL controller is connected to a network, you can use a Web browser to access the GL controller user interface (UI) to control and operate the chamber. The GL controller utilizes a standard Web browser to provide (i.e., host) its UI for control and operation of the instrumentation. Thanks to the ability of a Web browser to operate on any computer (or device) on the network, GL controller operations can be performed remotely by authorized users on the network. 
+Refer to Section 2.10 for instructions on enabling remote access to the GL controller system through a Web browser on the local network. Chapter 8 provides further details on network operation, access, and configuration.
 
-Refer to Section 2.10 on how to enable the GL controller system to allow remote access via a Web Browser on the local network.
+The following figure shows the GL controller UI accessed through its IP address using the Google Chrome Web browser.
 
-Details of the network description, accessibility and configuration are discussed in Chapter 8. 
+![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)  
 
-The following figure depicts the GL controller UI on Google Chrome Web browser, accessed via its IP address. 
+### 2.1.2 GWC and T-series Chamber 
 
-![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)
+Similar to the GL controller system, a T-Series chamber equipped with the GWC operates as a standalone system by default. In this configuration, the chamber can be fully controlled and operated through its dedicated HMI, as shown in the figure below. 
 
-## 2.2 Organization of GL Controller User Interface
+![T-series chamber with GWC and its touchscreen](https://espec.com/ewcimg/ewc/figures/1106427816-Tseries-and-EWC-standalone-001.PNG)
 
-In the GL controller system, there are many ways to accomplish the same task. This feature was purposely designed to provide the operator an alternative or shortcut approach to get to the next task or a different task without having to go through a procedural step. The organization of the instrumentation screen and user interface is outlined as follows.
+When the chamber is connected to a network, the GWC hosts a Web-based UI that authorized users can access through a standard Web browser. This capability allows users to remotely monitor and control the chamber from any compatible computer or device on the network. 
 
-| Menu | Description |
-|-------|-------------------------------------------|
-| Home Page      | Display main overview page, menu buttons and operation status |
-| Operation Mode | Constant Run: Start, Stop <br> Program Run: Start, Pause, Step, Stop |
-| Monitor        | Temp/Humi <br>  Details <br> Program  <br> External Output <br> Trend Graph |
-| Set Mode       | Constant Setup (No. 1, 2, 3): Equipment Control Options, Refrigeration, Time Signals, Others <br> Program Setup: New PRGM, Import, Export, Copy, Move/Swap, Rename, Edit, Preview, Delete |
+![T-Series with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/ewc/figures/1734463638-Tseries-and-EWC-network-001d.PNG)
+
+Refer to the table in Section 2.1.1 for a comparison of the benefits of standalone and networked operation. Chapter 8 provides further details on network operation, access, and configuration.
+
+### 2.1.3 GWC with P300, SCP220, ES102, and Watlow F4/F4T Controllers
+
+The GWC interfaces with the P300, SCP220, ES102, and Watlow F4/F4T controllers over serial and TCP/IP connections. Although communication protocols and configuration requirements differ among controllers, the GWC presents a unified user interface for monitoring and controlling the chamber. The following table summarizes the supported communication interfaces for each controller.
+
+| Controller | Default interface | Alternative interface or connection |
+|------------|---------------|-------------------------------------|
+| P300       | RS-422 | RS-232/RS-485 through a USB-to-RS-232 converter |
+| SCP220     | RS-232 | RS-232 through a USB-to-RS-232 converter |
+| ES102      | RS-232 | RS-232 through a USB-to-RS-232 converter |
+| Watlow F4  | RS-232 | RS-232 through a USB-to-RS-232 converter |
+| Watlow F4T | Modbus TCP/IP | Modbus RTU over RS-232, using a serial cable or USB-to-RS-232 converter |
+
+Once connected to the controller, the GWC can be accessed through a Web browser from any authorized computer on the network, as shown in the following diagram.
+
+![Network connection on a DHCP setup](https://espec.com/ewcimg/ewc/figures/405407627-dhcp-setup-01.PNG)
+
+Details of the network connection and configuration are discussed in Chapter 8.
+
+## 2.2 Organization of the GWC User Interface
+
+The GWC provides multiple methods for accomplishing the same task. This design gives operators the flexibility to choose alternative or shortcut paths, enabling them to move to the next or a different task without completing every intermediate procedural step. The following table summarizes the organization of the instrumentation screens and user interface.
+
+| Menu   | Description                               |
+|--------|-------------------------------------------|
+| Home Page      | Displays the main overview screen, menu buttons, and chamber operating status. |
+| Operation Mode | **Constant Run:** Start, Stop <br> **Program Run:** Start, Pause, Step, Stop |
+| Monitor        | Temperature/Humidity <br>  Details <br> Program  <br> External Output <br> Trend Graph |
+| Set Mode       | **Constant Setup (No. 1, 2, 3):** Equipment Control Options, Refrigeration, Time Signals, Others <br> **Program Setup:** New PRGM, Import, Export, Copy, Move/Swap, Rename, Edit, Preview, Delete |
 | Setup          | Set Timers, Set Sampling, Set Protection, Set Defrost, Set Time Meters, Data Download, Firmware History, Alarm/Operation History, ROM/Firmware Information, Configuration, Set Back Trace, Accessory | 
 
 Configuration under **Setup** has its own submenu with extensive options as listed below. Details of these features are discussed in Chapter 7 (_Configuration Menu_). 
@@ -132,17 +191,23 @@ Configuration under **Setup** has its own submenu with extensive options as list
 |-------|-------------------------------------------|
 | Configuration  | Set Communication, Operation Process, Control Attainment Range, Time Signal Names, Display Setup, Set Language, Set Sound, Macros, Set Date/Time, Users (Register User Password), Sensor Offset (Calibration), Set Chamber Details, Set Option, Email, Service | 
 
-**_Note:_** The **Macros** submenu (under Configuration) is not operational on the HMI. It can only be operated remotely and is grayed out on the HMI display. Refer to Section 7.15 for details. 
+**_Note:_** The **Macros** submenu under **Configuration** is intentionally disabled on the HMI and therefore appears grayed out. Macro functionality is available only remotely through the Web-based UI. Refer to Section 7.15 for details.
 
 ## 2.3 Operating Panel
 
-The operating panel is the 10-inch touchscreen HMI that provides the UI for control and operation of the GL controller instrumentation.
+On a GL controller system or T-Series chamber, the GWC operating panel is the 10-inch touchscreen HMI that provides the user interface (UI) for chamber control and operation.
 
-![Operation panel](https://espec.com/ewcimg/gl/figures/3932870397-S1_3-main-monitor-001.jpg)
+![GWC Operation panel on GL Controller](https://espec.com/ewcimg/gl/figures/3932870397-S1_3-main-monitor-001.jpg)
 
-The UI consists of three major components: (1) Menu bar, (2) Status bar, and (3) Standard Display area. The Operation Mode page (depicted in the figure below) illustrates these components. The touchscreen is operated by gently pressing the screen elements provided by these components.
+On chambers equipped with one of the controllers described in Section 2.1.3, the GWC operating panel is the Web-based UI accessed over the network through a Web browser using the GWC’s IP address or hostname. The following figures show the GWC Web-based UI for SCP220 and Watlow F4T chambers.
 
-![Operation panel](https://espec.com/ewcimg/gl/figures/2938447182-S4_3-Op-mode-001a.PNG)
+![GWC Web-base UI for Watlow F4T](https://espec.com/ewcimg/gwc/figures/glweb-f4t-homepage-002.png)
+
+![GWC Web-base UI for ESPEC SCP220](https://espec.com/ewcimg/gwc/figures/GLWeb-scp-overview-002.png)
+
+Whether accessed through a Web browser or on the HMI, the GWC UI has the same layout. It consists of three major components: (1) Menu Bar, (2) Status Bar, and (3) Standard Display Area. The Operation Mode page shown in the following figure illustrates these components. On the HMI, users operate the UI by gently touching the available onscreen elements.
+
+![Components of Operation panel](https://espec.com/ewcimg/gl/figures/2938447182-S4_3-Op-mode-001a.PNG)
 
 | No.    |Name               | Description             |
 |---|------------------|---------------------------------------------------|
@@ -150,16 +215,17 @@ The UI consists of three major components: (1) Menu bar, (2) Status bar, and (3)
 | 2 | Status Bar        | Displays common system statuses: information, alarm, operating mode, date/time, user login, and system menus and accessories         |
 | 3 | Standard Display  | Displays and sets detailed items and content for the selected menu |
 
+The UI layout includes the Menu Bar along the left side and the Status Bar across the top, both of which remain fixed during operation. On the HMI, the touchscreen provides interactive control. When text or numeric input is required, a floating keyboard or keypad automatically appears over the lower portion of the screen. On a Web display, users navigate and select items with the mouse and enter text or numeric values using the computer keyboard.
 
-The layout of the UI consists of the menu bar on the left and the status bar on the top; both of which remain fixed throughout the operation. The touch operation is interactive. Whenever text or numeral input is required, the floating keyboard or keypad is automatically laid over the bottom portion of the screen to receive the input. 
+**CAUTION** When operating the HMI on a GL controller system or T-Series chamber, use only your fingers on the touchscreen. Never use hard or sharp objects, as they may damage the screen.
 
-**_Note:_** Press on the touchscreen only with your fingers. Hard or sharp-pointed objects should never be used on the touchscreen; doing so will damage the screen.
+**_Note:_** Throughout the remainder of this chapter, the GL controller system HMI is used for illustration. Except for controller-specific naming, the information applies equally to the Web-based UI for the controller installed in your chamber.
 
-### 2.3.1 Home Page 
+### 2.3.1 GWC Home Page 
 
-The home page of the GL controller is the first display to appear on the HMI after the system has started and is ready for operation. By default, the localhost user is automatically logged in to operate the chamber.
+The GWC Home page is the first screen displayed on the HMI after the system has started and is ready for operation. By default, the system automatically logs in using the localhost account, allowing the chamber to be operated locally. When the GWC is accessed remotely over a network through a Web browser, the user must log in before operating the chamber.
 
-**_Note:_**   If the GL controller was accessed remotely on a network via a Web browser, the user must log in to operate the chamber.  The localhost user is only available on the HMI operation. 
+**_Note:_** The localhost account is available only on the HMI or on a local monitor connected directly to the GWC hardware video port.
 
 ![Home page of GL Controller](https://espec.com/ewcimg/gl/figures/3252919907-S4_3_1-001a.PNG)
 
@@ -297,8 +363,10 @@ Refer to Section 2.3.3 for details on the separate elements in the standard disp
 
 ### 2.4.4 Floating Keyboard
 
-The floating keyboard is a multifunctional input device for an operator to log in to the system, create or edit a profile, set or perform a system-wide configuration. It has an enable and disable option under the Hamburger menu on the status bar. If it is disabled, a user cannot log in to operate the chamber. When the system (chamber) is powered on, the keyboard is disabled. To control the chamber, the user must enable the keyboard (and its keypad).    
+***Note:*** This section applies only to the GL controller system and T-Series chambers, where operation is performed through the touchscreen HMI.
 
+The floating keyboard is a multifunctional input device used to log in to the system, create or edit user profiles, and configure system settings. It can be enabled or disabled from the **Hamburger** menu on the status bar. When the chamber is powered on, the keyboard is disabled by default. To log in and operate the chamber, users must first enable the floating keyboard (and its keypad). If the keyboard is disabled, users cannot log in to the system.
+  
 ![Floating keyboard](https://espec.com/ewcimg/gl/figures/904356026-keyboard-001b.PNG)
 
 
@@ -316,14 +384,16 @@ The following procedure illustrates how to enable (or disable) the floating keyb
 
 **_Procedure_**:
 
-* Press the Hamburger menu (1) in the status bar. Check to confirm the floating keyboard is enabled under the system menu. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press the right angle (3) to close the system menu. 
+* Press the Hamburger menu (1) on the status bar. Under the system menu, verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled. Press the keyboard icon (2) to enable it, then press the right-angle icon (3) to close the system menu. 
 
     ![Enable the floating keyboard and keypad](https://espec.com/ewcimg/gl/figures/927228904-S4_4_4-step1.PNG)
 
 
 ### 2.4.5 Floating Keypad
 
-The floating keypad is a numerical input device for input parameters. It is enabled or disabled under the keyboard enable/disable options (see Section 2.4.4). If the keyboard is disabled, the keypad is also disabled. In order to use the keypad, the keyboard must be enabled. 
+***Note:*** This section applies only to the GL controller system and T-Series chambers, where operation is performed through the touchscreen HMI. 
+
+The floating keypad is a numeric input device used to enter parameter values. It is enabled or disabled together with the floating keyboard (see Section 2.4.4). When the floating keyboard is disabled, the keypad is also disabled. To use the keypad, first enable the floating keyboard.
 
 ![Floating keypad](https://espec.com/ewcimg/gl/figures/3131468203-keypad-001b.PNG)
 
@@ -554,7 +624,7 @@ These two options are configurable on the HMI display as depicted in the followi
 
 **_Note:_** Configuration options No. 1, 3 and 4 must be performed directly on the HMI. The following figure depicts the **Set Protection** page when accessed via a Web browser. 
 
-![GL controller UI on a Web browser](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
+![Set Protection on Web display](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
 
 The following sections provide a quick way to enable (or disable) the remote communication (via TCP/IP or serial) and remote access via a Web browser running on a PC or a handheld device on the local network. For complete operation of the **Set Protection** page, refer to Section 6.5.      
 
@@ -1273,13 +1343,28 @@ The following figure depicts a Program Setup panel that contains programs on the
 
 Slots 1, 2 and 4 are being occupied by programs with names and number of steps displayed. Slots 3 and 5 are empty; hence, the plus symbols. The GL controller system automatically opens a new slot for the next program as soon as the current one is occupied by a program. However, if programs were initially created in sequential order from slot 1 to 4 (with slot 5 automatically open for the next program), and then a program in slot 3 is deleted, that slot remains open. A new program can be created to occupy slot 3 again. The reason slot 3 still remains open is because program **PAUL4** occupies slot 4, forcing slot 3 to stay on the list, for it was pre-allocated before slot 4. This design was carefully considered to prevent randomly reshuffling programs into different slots that might create confusion after deleting a program out of order. However, if **PAUL4** is deleted, then slots 4 and 5 will collapse, forcing only slot 3 to remain open for the next program.
 
-The number of programs that the GL controller system can hold is limited to its available storage space. In the current model, that storage space is 16GB. Data log and configuration files are also stored here, with data log files most likely occupying the most space. For this reason, it is highly recommended to back up data log and clear data log on the GL controller system frequently. Chapter 6 will discuss how to set sampling and clear data logs. 
+### 5.2.1 Program Storage Space  
+
+The controller manages program storage and enforces the maximum number of programs it can hold. The table below describes how programs are stored for each type of controller.
+
+| Controller | How Programs are Stored |
+|------------|-------------------------------------------------------------|
+| GL         | program storage is limited by the internal storage capacity available on the GWC. |
+| T-Series   | program storage is limited by the internal storage capacity available on the GWC. | 
+| P300       | A total of 40 program slots are available, numbered from 1 to 40. The GWC uses a program identification code (ID) to identify each program. |
+|SCP220      | A total of 40 program slots are available, numbered from 1 to 40. Only the first 20 (numbered from 1 to 20) are available for profile storage. The GWC uses a program identification code (ID) to identify each program. | 
+| ES102      | ES102 has only one program file stored in it. The GWC uses a program identification code (ID) to identify each program. | 
+| Watlow F4  | The Watlow Series F4 can store up to 40 profiles, with a combined capacity of 256 steps across all profiles. The GWC uses a program identification code (ID) to identify each program. |
+| Watlow F4T | The Watlow F4T can store up to 40 profiles, with up to 50 steps in each profile—a theoretical maximum of 2,000 steps if all 40 profiles contain 50 steps. Watlow’s F4T manual states that up to 40 profiles can be created and up to 50 steps can be included in each profile. | 
+
+On the GL controller or T-series system, program storage is limited by the internal storage capacity of the GL Web Controller. In the current model, the GL Web Controller provides 16 GB of available internal storage for programs and other files. Because storage is shared, the maximum number of programs can decrease as other files (such as configuration and log files) occupy space. Backing up and removing large files helps preserve the ability to store more programs.
+
 
 ## 5.3 Creating a New Program 
 
-There are only two options associated with creating a new program: (1) create a new program in the selected slot, or (2) import a program file from an external USB device (or a local computer) into the selected slot. Option (1) opens the program editor, while option (2) searches for an external device connected to the USB port (or a local directory) to open a file browser to import the program file.  
+There are only two options for creating a new program: (1) create a new program in the selected slot, or (2) import a program from a USB device (or your computer) into the selected slot. Option (1) opens the program editor, while option (2) opens a file browser to import the program file from the USB device connected to the port (or from a local directory). 
 
-The Program Setup panel has three tabs (or subpages) to provide programming features and options for the selected program, as depicted in the following figure. Their features are listed and described in the table that follows.  
+The Program Setup panel contains three tabs (subpages) that provide programming features and options for the selected program, as shown in the figure below. These features are listed and described in the table that follows.
 
 ![Three tabs of the Program Setup panel](https://espec.com/ewcimg/gl/figures/640037717-S4_2_2-prgm-setup-page-002c.PNG)
 
@@ -2712,7 +2797,7 @@ This page also offers other features to extend or limit control on the GL contro
 
 **_Note:_** Configuration options No. 1, 3 and 4 (in the above table) can only be performed directly on the HMI. If the GL controller system is accessed via a Web browser, only remote TCP/IP or serial communication option is available, as depicted in the following figure. 
 
-![GL controller UI on a Web browser](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
+![Remote communication: TCP/IP and Serial](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
 
 The following procedures provide a quick way to enable (or disable) HMI autologin, remote TCP/IP or serial communication and remote access via a Web browser.      
 
@@ -4603,3 +4688,5 @@ Answers to frequently asked questions (FAQ) are compiled, summarized and display
 | 18 | Can I access other GL chambers on the network? | Working with multiple GL chambers on the network, you can choose one GL controller (on the network) to monitor other GL chambers on the network. | 2.1 GL Controller Operation Options; 9 Network Monitor |
 | 19 | When I issue set command to set a new temp value via TCP/IP communication, the system responds with PROTECT ON. | If remote TCP/IP communication was set to Monitor only, set command cannot be issued. Enable remote TCP/IP communication with Monitor and Control. | 2.10.1 Remote Communication Options; 6.5 Set Protection |
 | 20 | How do I enter the password to log in on the HMI? | To enter the password to log in on the HMI, the floating input keyboard must be enabled via the hamburger menu. | 2.6.3 How to Log in via HMI |
+| 21 | What is the maximum number of test profiles (i.e., programs) can I store? | The controller manages program storage and limits the maximum number of programs it can hold. | 5.2.1 Program Sotrage Space |
+| 22 | What is the maximum number of steps in each test profile? | The controller manages the maximum number of steps in each test profile. For the GL, each test profile can have a maximum number of 500 steps. | 5.4 How to Log in via HMI |
