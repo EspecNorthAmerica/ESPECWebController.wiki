@@ -105,13 +105,17 @@ The following table defines the terminology used throughout this manual.
 |----------|----------------------|
 | **GL controller** | ESPEC's flagship chamber controller that provides local chamber control, monitoring, and configuration through a dedicated touchscreen HMI. |
 | **GL Web Controller (GWC)** | ESPEC’s next-generation Web Controller platform that replaces ESPEC Web Controller (EWC) Version 3.3 and provides a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/F4T control systems. The GWC is also called the Unified Web Controller. |
-| **GL controller system** | The GL controller and the GWC operating together as a single integrated system. |
+| **GL controller system** | The integrated GL controller and GWC in a GL chamber. This term is used specifically for GL chambers. |
 | **HMI (Human-machine Interface)** | The dedicated touchscreen used to control and monitor the chamber. |
 | **Web-based UI (Web display)** | The GWC user interface accessed by authorized users on the network through a Web browser using the GWC’s IP address or hostname to monitor and control the chamber. |
 | **Standalone system** | A configuration in which the chamber is operated locally through its dedicated HMI without a network connection. |
 | **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
 | **User interface (UI)** | The visual interface through which users monitor and control the chamber. |
 | **DHCP (Dynamic Host Control Protocol)** | A network service that automatically assigns the GL controller an IP address and other network settings, eliminating the need for manual network configuration. |
+| **Setup** | The Setup button in the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
+| **Menu**  | The Menu button in the Status Bar, commonly called a hamburger button, is represented by three horizontal lines. Selecting it opens the System Menu. |
+| **System Menu** | The drop-down menu opened by the Menu button. It provides access to the complete system menus and submenus, including additional items not available through the Setup menu. | 
+| **localhost account** | A special user account available only on the HMI of the GL controller system or a T-Series chamber, or on a monitor connected directly to the GWC hardware video port. It provides local access to control the chamber. |
 
 # 2 Function Overview
 
@@ -179,17 +183,17 @@ The GWC provides multiple methods for accomplishing the same task. This design g
 
 | Menu   | Description                               |
 |--------|-------------------------------------------|
-| Home Page      | Displays the main overview screen, menu buttons, and chamber operating status. |
-| Operation Mode | **Constant Run:** Start, Stop <br> **Program Run:** Start, Pause, Step, Stop |
-| Monitor        | Temperature/Humidity <br>  Details <br> Program  <br> External Output <br> Trend Graph |
-| Set Mode       | **Constant Setup (No. 1, 2, 3):** Equipment Control Options, Refrigeration, Time Signals, Others <br> **Program Setup:** New PRGM, Import, Export, Copy, Move/Swap, Rename, Edit, Preview, Delete |
-| Setup          | Set Timers, Set Sampling, Set Protection, Set Defrost, Set Time Meters, Data Download, Firmware History, Alarm/Operation History, ROM/Firmware Information, Configuration, Set Back Trace, Accessory | 
+| **Home** | Displays the main overview screen (home page), including the chamber operating status and navigation buttons. |
+| **Operation Mode** | **Constant Run:** Start, Stop. <br> **Program Run:** Start, Pause, Step, Stop |
+| **Monitor** | Temperature/Humidity, Details, Program, External Output, Trend Graph |
+| **Set Mode** | **Constant Setup (Nos. 1, 2, and 3):** Equipment Control Options, Refrigeration, Time Signals, Others. <br> **Program Setup:** New PRGM, Import, Export, Copy, Move/Swap, Rename, Edit, Preview, Delete |
+| **Setup** | Set Timers, Set Sampling, Set Protection, Set Defrost, Set Time Meters, Data Download, Firmware History, Alarm/Operation History, ROM/Firmware Information, Configuration, Set Back Trace, Accessory |
 
 Configuration under **Setup** has its own submenu with extensive options as listed below. Details of these features are discussed in Chapter 7 (_Configuration Menu_). 
 
 | Submenu | Description |
-|-------|-------------------------------------------|
-| Configuration  | Set Communication, Operation Process, Control Attainment Range, Time Signal Names, Display Setup, Set Language, Set Sound, Macros, Set Date/Time, Users (Register User Password), Sensor Offset (Calibration), Set Chamber Details, Set Option, Email, Service | 
+|----------|-------------------------------------------|
+| **Configuration**  | Set Communication, Operation Process, Control Attainment Range, Time Signal Names, Display Setup, Set Language, Set Sound, Macros, Set Date/Time, Users (Register User Password), Sensor Offset (Calibration), Set Chamber Details, Set Option, Email, Service | 
 
 **_Note:_** The **Macros** submenu under **Configuration** is intentionally disabled on the HMI and therefore appears grayed out. Macro functionality is available only remotely through the Web-based UI. Refer to Section 7.15 for details.
 
@@ -211,9 +215,10 @@ Whether accessed through a Web browser or on the HMI, the GWC UI has the same la
 
 | No.    |Name               | Description             |
 |---|------------------|---------------------------------------------------|
-| 1 | Menu Bar          | Displays common operation menus of the system     |
-| 2 | Status Bar        | Displays common system statuses: information, alarm, operating mode, date/time, user login, and system menus and accessories         |
-| 3 | Standard Display  | Displays and sets detailed items and content for the selected menu |
+| 1 | Menu Bar | Provides access to commonly used system operation menus. |
+| 2 | Status Bar | Displays system information, alarms, the current operating mode, date/time, and user login status. It also provides access to the system menu and accessories. |
+| 3 | Standard Display | Displays detailed information, controls, and configuration options for the selected menu. |
+
 
 The UI layout includes the Menu Bar along the left side and the Status Bar across the top, both of which remain fixed during operation. On the HMI, the touchscreen provides interactive control. When text or numeric input is required, a floating keyboard or keypad automatically appears over the lower portion of the screen. On a Web display, users navigate and select items with the mouse and enter text or numeric values using the computer keyboard.
 
@@ -223,7 +228,7 @@ The UI layout includes the Menu Bar along the left side and the Status Bar acros
 
 ### 2.3.1 GWC Home Page 
 
-The GWC Home page is the first screen displayed on the HMI after the system has started and is ready for operation. By default, the system automatically logs in using the localhost account, allowing the chamber to be operated locally. When the GWC is accessed remotely over a network through a Web browser, the user must log in before operating the chamber.
+The GWC Home page is the first screen displayed on the HMI after the system has started and is ready for operation. By default, the GWC system automatically logs in using the localhost account, allowing the chamber to be operated locally. When the GWC is accessed remotely over a network through a Web browser, the user must log in before operating the chamber.
 
 **_Note:_** The localhost account is available only on the HMI or on a local monitor connected directly to the GWC hardware video port.
 
@@ -231,118 +236,115 @@ The GWC Home page is the first screen displayed on the HMI after the system has 
 
 | No. |Name               | Description                                   |
 |---|------------------|---------------------------------------------------|
-| 1 | Menu Bar          | Displays common operation menus of the GL controller system  |
-| 2 | Status Bar        | Displays common system statuses that include information, alarm, operating mode, date/time, user login, system menu and accessories (such as, screenshot, set timers and network monitor page)  |
-| 3 | Menu Buttons      | Displays and provides access to common operation menus as buttons (available in main home page only)  |
-| 4 | Operation Buttons | Displays control buttons for start, stop of selected constant mode or start, stop, pause of select program mode |
-| 5 | Set Buttons       | Displays quick setting buttons for user's login protection, date/time adjustment and language selection |
-| 6 | Secondary Buttons | Displays secondary buttons for the selected menu. The edit button (pen icon) allows the user to edit the layout; e.g., the four menu buttons can be replaced with other menus or button selected from a different menu for quick access and operation. |
-| 7 | Standard Display | Displays and sets the main menu screens |
+| 1 | Menu Bar | Provides access to commonly used operation menus of the GWC. |
+| 2 | Status Bar | Displays system information, alarms, the current operating mode, date/time, and user login status. It also provides access to the system menu and accessories, such as Screenshot, Set Timers, and Network Monitor. |
+| 3 | Menu Buttons | Provides quick access to commonly used operation menus available in the Menu Bar. These buttons are available only on the Home page. |
+| 4 | Operation Buttons | Provides controls to start or stop Constant mode and to start, pause, or stop Program mode. |
+| 5 | Set Buttons | Provides quick access to settings for user login protection, date/time, and language selection. |
+| 6 | Secondary Buttons | Provides secondary controls for the selected menu. The Edit button (pen icon) allows the user to customize the layout by replacing any of the four Menu Buttons with a button from another menu. |
+| 7 | Standard Display | Displays detailed information, controls, and settings for the selected menu. |
 
 
 ### 2.3.2 Operation Mode 
 
-The Operation Mode page has four groups of components in the display area. The function of these components are listed in the table that follows.  
+The Operation Mode page contains four groups of components in the Standard Display. The following table describes their functions.
 
 ![Features of Operation Mode](https://espec.com/ewcimg/gl/figures/715538957-S1_2_2-op-mode-000a.PNG)
 
 | No.| Name             | Description  |
 |---|------------------|---------------------------------------------------|
-| 1  | Operation Button | Start, stop, pause buttons for operating Constant or Program mode |
-| 2  | Constant Run     | Constant 1, 2 or 3 can be selected for constant mode operation.  |
-| 3  | Program Run      | A profile in the program list can be selected to run. |
-| 4  | Paging Button    | Pages through program list; the paging button can page through the program list up or down the page per row, per page or to the last page    |
+| 1 | Operation Buttons | Provides controls to start, stop, or pause Constant or Program mode operation. |
+| 2 | Constant Run | Allows Constant 1, 2, or 3 to be selected for Constant mode operation. |
+| 3 | Program Run | Allows a profile to be selected from the program list for Program mode operation. |
+| 4 | Paging Buttons | Moves up or down through the program list by row or page, or jumps to the last page. |
 
 
 ### 2.3.3 Monitor 
 
-The Monitor page consists of six separate submenus to allow separate displays, controls and operations. They include three Monitor pages (1, 2 and 3), Details, Program and Trend Graph. Refer to Section 4.9 for details on constant operation monitoring, for example.
+The Monitor page provides six submenus for monitoring and control: Monitor 1, Monitor 2, Monitor 3, Details, Program, and Trend Graph. For example, refer to Section 4.9 for details on monitoring during Constant operation.
 
 ![GL system monitor page](https://espec.com/ewcimg/gl/figures/2108324026-S4_3_3_display-page-01a.PNG)
 
 | No.| Name             | Description  |
 |---|------------------|---------------------------------------------------|
-| 1  | Monitor Submenu  | Displays separate submenus for display, control and operation. |
-| 2  | Display Area     | Displays set point and process values of temperature and humidity. When the equipment control is stopped or set to OFF, "OFF" is displayed. If the temperature (humidity) process value is abnormal or the humidity control is set to OFF, "---" is displayed.   |
+| 1 | Monitor Submenus | Provides access to separate submenus for monitoring, control, and operation. |
+| 2 | Display Area | Displays the temperature and humidity set points and process values. When equipment control is stopped or set to OFF, “OFF” is displayed. If a temperature or humidity process value is abnormal, or humidity control is set to OFF,``---'' is displayed. |
 
 ### 2.3.4 Set Mode 
 
-The Set Mode page allows the operator to set and configure constant mode options and to manage programming profiles. Refer to Chapter 4 and 5 for further details. 
+The Set Mode page allows the operator to configure constant mode options and to manage programming profiles. Refer to Chapters 4 and 5 for further details. 
 
 ![Set Mode page](https://espec.com/ewcimg/gl/figures/3279578874-S4_3_1-set-mode-000a-fig.PNG)
 
 | No. | Name         | Description |
 |---|------------------|---------------------------------------------------|
-| 1   | Constant Set Mode | Displays available constant mode options; Constant 1, 2 or 3 can be selected for configuration.  |
-| 2   | Program Set Mode  | Displays available profiles on the program list; import, export, edit, copy, move/relocate, view, rename and delete are the available features to manage profiles. |
-| 3   | Paging Buttons | Pages through program list; the button can page through the program list up or down the page per row, per page or to the last page   |
+| 1 | Constant Set Mode | Displays the available Constant mode options. Constant 1, 2, or 3 can be selected for configuration. |
+| 2 | Program Set Mode | Displays the profiles in the program list and provides tools to import, export, edit, copy, move or relocate, view, rename, and delete profiles. |
+| 3 | Paging Buttons | Moves up or down through the program list by row or page, or jumps to the last page. |
 
 ### 2.3.5 Setup 
 
-The Setup page provides many options for the operator to perform a system-wide setting or configuration. Twelve submenus are available to provide further controls of the GL controller system and the chamber. The owner (or administrator) who manages this chamber should take the necessary precautions to limit or allow users with certain privileges to access and control this **Setup** menu and its submenus. Details of user policy and access privileges are discussed in Chapter 6. 
+The Setup page provides access to system-wide configuration settings. Its twelve submenus support system configuration, operation, maintenance, and data management. The chamber owner or system administrator should restrict access to the Setup menu and its submenus according to each user’s assigned privileges. Refer to Chapter 6 for details on user policies and access privileges.
 
 ![The Setup page](https://espec.com/ewcimg/gl/figures/1269155203-S4_3_5-setup-menu-001a.png)
 
-
 | No. | Name         | Description  |
 |---|------------------|---------------------------------------------------|
-| 1   | Set Timers   | Provides an option to schedule a start (or stop) of an operation  |
-| 2   | Set Sampling | Provides an option to configure sampling and data logging details  |
-| 3   | Set Protection | Provides On/Off options for users to set HMI automatic login protection  |
-| 4   | Set Defrost    | Option currently unavailable with this model |
-| 5   | Set Time Meters |Provides a list of the operating condition (odometer) of the hardware components or devices installed inside the chamber |
-| 6   | Data Download   |  Backup data logging using Samba for remote storage |
-| 7   | Firmware        |  Provides a list of the firmware history of the system |
-| 8   | Alarm/Operation |  Provides a list of Alarm and Operation history of the system |
-| 9   | ROM/Firmware Info |  Provides a list of the current firmware information |
-| 10  | Configuration     |  Provides a list of system-wide configuration |
-| 11  | Set Back Trace    |  Provides a list of alarm conditions available for download for analysis |
-| 12  | Accessory         |  Provides access to system runtime, HMI screensaver, and controller power options (with reboot and service restart options)  |
+| 1 | Set Timers | Schedules the start or stop of an operation. |
+| 2 | Set Sampling | Configures sampling and data-logging settings. |
+| 3 | Set Protection | Enables or disables HMI automatic login and remote access options. |
+| 4 | Set Defrost | Currently unavailable for this model. |
+| 5 | Set Time Meters | Displays operating-time meters for hardware components and devices installed in the chamber. |
+| 6 | Data Download | Backs up logged data to remote storage using Samba. |
+| 7 | Firmware | Displays the system firmware update history. |
+| 8 | Alarm/Operation | Displays alarm and operation history. |
+| 9 | ROM/Firmware Info | Displays current ROM and firmware information. |
+| 10 | Configuration | Provides access to system-wide configuration settings. |
+| 11 | Set Back Trace | Provides downloadable alarm-condition data for analysis. |
+| 12 | Accessory | Displays system runtime information and provides options for the HMI screensaver, controller power, system reboot, and service restart. |
 
-An alternate way to directly access the **Setup** menu and its submenus altogether is via the Hamburger menu (or button) in the status bar, as depicted below.
+The Setup menu and its submenus can be accessed from the Menu Bar or by selecting the Menu button in the Status Bar, as shown below.
 
 **_Procedure_**:
 
-1. Press the Hamburger button (1) in the status bar to access the system menu. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. 
-2. Press the keyboard (2) to enable it. 
-3. Press Setup (3) to access the Setup submenu list.  
+1. Press the Menu button (1) in the Status Bar to open the system menu. Verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled.
+2. If the floating keyboard is disabled, press the Keyboard button (2) to enable it.
+3. Press Setup (3) to open the list of Setup submenus.
 
-    ![System menu via the Hamburger button](https://espec.com/ewcimg/gl/figures/3886512048-S4_3_5-system-menu-001c.PNG)
+    ![System menu via the Menu button](https://espec.com/ewcimg/gl/figures/3886512048-S4_3_5-system-menu-001c.PNG)
 
-**_Note:_** The system menu via the Hamburger button lists **Configuration** and **User** as separate menus for their quick access. This option provides a shortcut to administer the system, such as adding new user accounts or performing a system-wide configuration.  
+**_Note:_** The system menu via the Menu button lists **Configuration** and **User** as separate menus for their quick access. This option provides a shortcut to administer the system, such as adding new user accounts or performing a system-wide configuration.  
 
 
 ## 2.4 Operating Panel: Elements and Controls
 
 ### 2.4.1 Menu and Common Operation Buttons
 
-The overall control features and operations of the GL controller system are accessible via the menus in the menu bar, menu buttons in the home page and the system menus in the status bar. Here are the detailed descriptions of the operation buttons and components of the control system in the menu bar, menu and setting buttons.   
+The primary control and operation features of the GL controller system and GWC-equipped chambers using other supported controllers are accessible through the menus in the Menu Bar, the menu buttons on the Home page, and the system menu opened from the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
 
 ![Menu bar, Menu Buttons and Secondary Buttons](https://espec.com/ewcimg/gl/figures/1373510695-menubar-buttons-002.PNG)
 
-
-1. **Menu Bar**: Displays system menus and control settings. **Home Main window** is the home page of the GL controller UI; it is the overview page indicating the system is ready for operation. **Operation Mode** provides access to control the chamber with options to start or stop Constant mode or Program mode. **Monitor** provides access to display details of chamber operating condition. **Set Mode** provides access to modify constant mode, create or edit a profile. **Setup** provides access to perform a system-wide configuration or settings of the GL controller.    
-2. **Menu Buttons**: Available only in the home page as a quick access, these buttons are identical to the four menus in the menu bar.  
-3. **Secondary Buttons**: These buttons operate in conjunction with the primary buttons; they serve as negative actions (e.g., Cancel or Back) or additional actions (e.g. Create, Import, Edit). The Edit button is useful for customizing the UI and its components in the Home page and Monitor, Page 1 and Page 2.
-4. **Start/Stop Buttons**: These start, stop and pause buttons are the operation buttons in the **Operation Mode**. They are placed here as quick-access buttons to start/stop a constant operating mode, start/stop or pause a profile in program mode.      
-5. **Setting Buttons**: Three commonly used features (date/time, language and user settings) from the **Setup** menu are made available as setting buttons for quick access to their operation.   
-
+1. **Menu Bar:** Provides access to system operation and configuration menus. **Home** opens the main overview page of the GWC UI. **Operation Mode** provides controls to start or stop Constant or Program mode operation. **Monitor** displays details about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode options and create or modify program profiles. **Setup** provides access to system-wide configuration settings.
+2. **Menu Buttons:** Available only on the Home page, these four buttons provide quick access to menus that are also available through the Menu Bar.
+3. **Secondary Buttons:** Provides navigation or dismissal actions, such as Back and Cancel, and additional operations, such as Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor Pages 1 and 2.
+4. **Operation Buttons:** Provides quick access to start or stop Constant mode operation and to start, pause, or stop a profile during Program mode operation.
+5. **Setting Buttons:** Provides quick access to three commonly used settings: date/time, language, and user settings.
 
 ### 2.4.2 Status Bar
 
-The status bar consists of multiple elements and components to provide status notifications (such as alarm, information, operating mode, date/time and user login) and quick access to the GL controller operation (such as operation mode, screenshot action, date/time adjustment, set timers operation, network monitor display and system menu). There is a subtle difference in the status bar between the HMI display and the Web display (see figure below). In the figure, the top status bar represents the HMI display, identifiable by date/time and localhost log-in status. The bottom status bar represents the Web display (via a remote network access), identifiable by the GL controller hostname and username.  
+The UI includes a Menu Bar along the left side and a Status Bar across the top. The following figures show these interface elements on the HMI and Web display. The accompanying table describes the numbered items called out in the figures.
 
 ![Task bar showing common operation buttons and components](https://espec.com/ewcimg/gl/figures/1559059139-status-bar-hmi-n-web-001a.PNG)
 
 | No.| Name           | Description   |
 |---|------------------|---------------------------------------------------|
-| 1  | Home           | Displays home page of GL controller operating system |
-| 2  | Alarm          | Displays alarm notifications and a list of alarm issues |
+| 1  | Home           | The home page of GWC; it is the overview page when GWC first starts up and is ready for operation |
+| 2  | Alarm          | Alarm notifications and a list of alarm issues |
 | 3  | Information    | Displays information of chamber operation history |
 | 4  | Operating Mode | Displays current operating mode; <br> **On HMI:** (1) press and hold for 2 seconds to take screenshot of the current display (USB device plug-in required), (2) press to quickly access the Operation Mode; <br> **On Web display page:** click this area to quickly access the Operation Mode.     |
 | 5  | Date/Time      | Displays current date/time; press and hold to access **Set Timers**    | 
 | 6  | Login Status   | Displays login status; the diagonal bar over the person icon indicates no user has logged in; Section 4.5 explains how to log in to the system. |
-| 7  | Hamburger Menu | Displays a complete list of menus and submenus for system operations  |
+| 7  | Menu Button    | Opens the complete list of menus and submenus for system operation.  |
 | 8  | Hostname | Displays GL controller hostname; click to launch Network Monitor page | 
 
 ### 2.4.3 Standard Display 
@@ -365,7 +367,8 @@ Refer to Section 2.3.3 for details on the separate elements in the standard disp
 
 ***Note:*** This section applies only to the GL controller system and T-Series chambers, where operation is performed through the touchscreen HMI.
 
-The floating keyboard is a multifunctional input device used to log in to the system, create or edit user profiles, and configure system settings. It can be enabled or disabled from the **Hamburger** menu on the status bar. When the chamber is powered on, the keyboard is disabled by default. To log in and operate the chamber, users must first enable the floating keyboard (and its keypad). If the keyboard is disabled, users cannot log in to the system.
+The floating keyboard is an on-screen input tool used to enter login credentials, create or edit user accounts, and configure system settings. It can be enabled or disabled from the system menu opened by the Menu button in the Status Bar. By default, the floating keyboard and keypad are disabled when the chamber is powered on. They must be enabled before users can enter login credentials or other text and numeric values.
+
   
 ![Floating keyboard](https://espec.com/ewcimg/gl/figures/904356026-keyboard-001b.PNG)
 
@@ -384,7 +387,7 @@ The following procedure illustrates how to enable (or disable) the floating keyb
 
 **_Procedure_**:
 
-* Press the Hamburger menu (1) on the status bar. Under the system menu, verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled. Press the keyboard icon (2) to enable it, then press the right-angle icon (3) to close the system menu. 
+* Press the Menu button(1) on the status bar. Under the system menu, verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled. Press the keyboard icon (2) to enable it, then press the right-angle icon (3) to close the system menu. 
 
     ![Enable the floating keyboard and keypad](https://espec.com/ewcimg/gl/figures/927228904-S4_4_4-step1.PNG)
 
@@ -408,7 +411,8 @@ The floating keypad is a numeric input device used to enter parameter values. It
 
 ## 2.5 Turning the Power ON/OFF 
 
-The GL controller software consists of the PLC and embedded computer system powered by GNU/Linux that communicates with each other to provide the user interface for the GL controller, collectively called the _**GL controller system**_. The GL controller system and the test chamber are connected to the same main power switch.    
+The GL controller system (defined in Section 1.6) and the test chamber are powered by the same main power switch. The same arrangement applies to chambers in which the GWC operates with other types of controllers.
+
 
 ### 2.5.1 Turning On the Power 
 
@@ -430,112 +434,112 @@ Turning off the GL controller system and chamber requires the opposite procedure
 
 ## 2.6 User Accounts, System Menu and Login Status
 
-When the main power breaker is set in the ON position, within a minute, the display on the HMI will come on. The system automatically logs the default user, called _**localhost**_, in to operate the chamber. The localhost is a special user account that the system grants access to control the GL controller on the HMI. The system status bar (see figure below) indicates the GL controller system is ready for operation. The operator must enable the floating keyboard/keypad, accessible via the system menu (indicated by the arrow), to allow the system to receive any input parameter during operation. 
+After the main power breaker is set to ON, the HMI display turns on within approximately one minute. The GWC then logs in automatically with the localhost account (defined in Section 1.6). When the Status Bar appears as shown below, the GL controller system is ready for operation. To enter parameters during operation, the operator must open the system menu indicated by the arrow and enable the floating keyboard/keypad. 
 
 ![Login status on HMI; GL system is ready for operation.](https://espec.com/ewcimg/gl/figures/3142074145-S1_6-hmi-login-status-001a.PNG)
 
-If the GL controller is accessed remotely via a Web browser, the user must log in to operate the chamber, as depicted in the figure. The optional floating keyboard/keypad can be enabled for on-screen operation to receive any input parameter during operation. However, the mouse and keyboard of the PC that launched the Web browser can be used to control and operate the chamber. 
+If the GWC is accessed remotely through a Web browser, the user must log in before operating the chamber, as shown in the figure. The floating keyboard/keypad can be enabled for on-screen input. Alternatively, the user can operate the chamber with the mouse and keyboard connected to the computer running the Web browser.
 
 ![Login status on Web display; GL system is ready for operation.](https://espec.com/ewcimg/gl/figures/1615289703-S1_6-web-login-status-001a.PNG)
 
 ### 2.6.1 System Menu
 
-The system menu provides full access to the system operation and configuration menus. The floating keyboard/keypad can be enabled under this menu to provide login and input support on the system when operating on the HMI. 
+The system menu provides full access to the system operation and configuration menus. When operating from the HMI, the floating keyboard/keypad can be enabled from this menu for login and data entry.
+
 
 ![Hamburger Menu](https://espec.com/ewcimg/gl/figures/1330325741-hamburger-menu-000c.PNG)
 
 | No.| Name             | Description  |
 |---|------------------|---------------------------------------------------|
-| 1  | Show/Hide Button | Press this right angle to hide (close) the Hamburger Menu   |
-| 2  | Keyboard         | Keyboard is disabled when the diagonal bar is over it; the system cannot receive input without the keyboard when operating on the HMI; press on the keyboard to enable it.   |
-| 3  | Home       | Displays home page of the GL operating system; the highlighted menu indicates its active status in the standard display.      |
-| 4  | Notification   | Displays system notification and information, e.g. alarm, system error and information      |
-| 5  | Main menu        | Displays system main menu, identical to the menu bar  | 
-| 6  | Configuration    | Configuration is the **Setup** submenu that contains common and most used configuration operations; provided here as a quick-access button. |
-| 7  | User             | User login prompt; similar to the user icon in the status bar   |
+| 1 | Show/Hide Button | Closes the system menu when the right-arrow button is pressed. |
+| 2 | Keyboard | Enables or disables the floating keyboard/keypad. A diagonal bar over the icon indicates that it is disabled. The keyboard/keypad must be enabled to enter information through the HMI. |
+| 3 | Home | Opens the GWC Home page. When highlighted, it indicates that the Home page is active in the Standard Display. |
+| 4 | Notification | Displays system notifications, including alarms, errors, and information messages. |
+| 5 | Main Menu | Provides access to the same operation menus available from the Menu Bar or bthe Menu Buttons in the home page |
+| 6 | Configuration | Provides quick access to the Configuration submenu under Setup, which contains commonly used system configuration options. |
+| 7 | User | Opens the user login prompt, which can also be accessed through the user icon in the Status Bar. |
 
+**_Note:_** The appearance of the system menu depends on the page currently displayed in the GWC UI. When the system menu is opened, the button corresponding to the active menu is highlighted. In the figure above, the system menu is opened from the Home page; therefore, the Home button is highlighted. The following figures show the system menu opened from the Monitor and Setup pages, respectively.
 
-**_Note:_** The system menu may appear differently depending on when or where it was accessed from. The above figure shows the system menu being accessed from within the main home page. The following figures depict the system menu being accessed from within the **Monitor** menu and the **Settings** menu, respectively. 
-
-**System menu** accessed from within the **Monitor** page 
+**System menu** accessed from within the Monitor page 
 
 ![System menu accessed from under the Monitor menu](https://espec.com/ewcimg/gl/figures/1621260357-S1_6_1-image2aa.PNG)
 
-**System menu** accessed from within the **Settings** page
+**System menu** accessed from within the Setup page
 
 ![System menu accessed from under the Settings menu](https://espec.com/ewcimg/gl/figures/2534120869-S1_6_1-image3aa.PNG)
 
-### 2.6.2 Login Status & User Accounts
+### 2.6.2 Login Status and User Accounts
 
-When an operator logs out of the GL controller system (via HMI or Web browser), all vital operating controls in the UI are locked out, while the chamber continues in its current operating mode. For example, if the user initiates Constant 2 and then logs out, the chamber continues in its Constant 2 mode, as depicted in the figure below. If the user initiates Profile 1 and then logs out, the chamber remains in the program mode until the program completes all the instructions, while all operating controls in the UI are locked out. The status bar displays the diagonal bar over the user icon to indicate the user has logged out.
+When an operator logs out of the GL controller system through either the HMI or Web display, all chamber operating controls in the UI are locked. However, the chamber continues operating in its current mode. For example, if the operator starts Constant 2 and then logs out, the chamber continues operating in Constant 2, as shown below. Similarly, if the operator starts Profile 1 and then logs out, the chamber continues running the profile until all programmed steps are completed. During this time, the operating controls remain locked. A diagonal bar over the user icon in the Status Bar indicates that no user is logged in.
 
 ![GL controller UI is locked out](https://espec.com/ewcimg/gl/figures/2961643740-S2_6_2N-login-002a.PNG)
 
 | No. | Name | Description                |
 |---|------------------|---------------------------------------------------|
-| 1   | Login Status | Diagonal bar over user icon indicates the GL controller system has been logged out; no user is logged in on this UI. |
-| 2   | Home | Home page of GL controller. If any menu button is pressed/clicked, the login dialog appears for the user to log in. | 
-| 3   | Operation Mode | If a user is not logged in, operation buttons for Constant or Program are locked and grayed out.  |
-| 4   | Monitor | This menu displays the current status of the GL controller. |
-| 5   | Set Mode | If a user is not logged in, contents of Constant Setup or Program Setup are viewable in read-only mode; they cannot be modified.  | 
-| 6   | Setup | If a user is not logged in, only few submenus are accessible; the rest are locked out. | 
-| 7   | Operation/Set | These buttons are grayed out when no user is logged in |  
+| 1 | Login Status | A diagonal bar over the user icon indicates that no user is logged in through the current UI. |
+| 2 | Home | Displays the GWC Home page. Selecting a menu button opens the login dialog. |
+| 3 | Operation Mode | When no user is logged in, the Constant and Program operation buttons are locked and grayed out. |
+| 4 | Monitor | Displays the current chamber operating status, which remains viewable when no user is logged in. |
+| 5 | Set Mode | When no user is logged in, the contents of Constant Setup and Program Setup remain viewable in read-only mode but cannot be modified. |
+| 6 | Setup | When no user is logged in, only a limited number of submenus remain accessible; all others are locked. |
+| 7 | Operation/Set Buttons | These buttons are locked and grayed out when no user is logged in. |
 
-Only authorized users can log in to the system to operate the chamber. Two users, localhost and admin, are available by default when the chamber is shipped from the manufacturer. The credentials of these two accounts are listed in the following table. Refer to Section 7.4 on how to administer the GL controller system with different user accounts with different privileges. 
+Only authorized users can log in to the system and operate the chamber. Two user accounts, localhost and admin, are configured by default before the chamber is shipped. The following table summarizes these accounts, and the figure shows them in the Users (Register User Password) submenu. Refer to Section 7.4 for instructions on managing user accounts and assigning access privileges.
 
 | User Name | Password | Description                            |
 |--------|--------|-----------------------------------|
-| localhost | <none>   | GL system grants access to GL controller under localhost user  |
-| admin     | admin    | An account which has specific roles and privileges to manage and control the GL controller system operation, settings and configurations         | 
+| localhost | — | Uses a system-managed password that is stored securely and is not accessible or entered by users. This account provides local access through the HMI or a monitor connected directly to the GWC. |
+| admin | admin | An administrative account with full privileges to control the chamber and manage users and system-wide configuration settings. |
 
-**_Note:_** To protect the GL controller and chamber from unauthorized users and to keep the GL controller system secure, the admin password must be changed to something much more secure. 
+![Default User Account page in Web-based UI](https://espec.com/ewcimg/gwc/figures/localhost-user-account-001.png)
 
-The password for the localhost user is stored internally in the system, and only the system can log in using this account; hence, there is no password for this account listed in the table (above). If you logged out of the localhost account by accident or on purpose, you have two options to log back in. 
+**_Note:_** To protect the GWC and chamber, the default admin password must be changed to a strong, unique password.
 
-1. Press the **Auto login** button underneath the login prompt to log back in to the localhost account.  
-2. Log in to admin or your own user account. Refer to Section 2.6.3 for details.   
+As indicated in the table, the password for the localhost account is stored internally and is not accessible to users. Login to this account is performed automatically by the system; therefore, an em dash appears in the Password column. If an operator logs out of the localhost account, either intentionally or accidentally, there are two ways to log back in.
+
+1. Press the **Auto login** button below the login prompt to log back in to the localhost account.  
+2. Log in with the admin account or another user account. Refer to Section 2.6.3 for details.   
 
 ### 2.6.3 How to Log in via HMI
 
-The following procedure illustrates how to log in to the GL controller system using the admin account via HMI after logging out of the localhost. The admin login credentials are listed in the above table.  
-
+The following procedure explains how to log in to the GWC with the admin account through the HMI after logging out of the localhost account. The default admin login credentials are listed in the preceding table.
 
 **_Procedure_**: 
 
-1. Press the hamburger menu in the status bar.
+1. Press the Menu button in the Status Bar (see arrow).
 
     ![Access the system menu](https://espec.com/ewcimg/gl/figures/661183384-S1_6_3-system-menu-001a.PNG)
 
-2. Check to make sure the keyboard has been enabled. If a diagonal bar is over the keyboard icon, press the keyboard to enable it (see arrow), then press **User** to log in (see arrow).  
+2. Verify that the floating keyboard/keypad is enabled. If a diagonal bar appears over the keyboard icon, press the Keyboard button to enable it (see arrow). Once the keyboard/keypad is enabled, press **User** to open the login prompt (see arrow).  
 
     ![Enable the keyboard and log in via the User login prompt](https://espec.com/ewcimg/gl/figures/895746391-S1_6_3-step2-001a.PNG)
 
-3. Press the **User Name** field under the Please Login prompt (see arrow), the keyboard will appear at the bottom; enter **admin** in the User Name field on the keyboard (see arrow) and press the check button (see arrow). Repeat the process for the password. _**_Note:_** To cancel login, press X anytime during user name or password input. 
+3. Press the User Name field under the Please Login prompt (see arrow), the keyboard will appear at the bottom; enter **admin** in the User Name field on the keyboard (see arrow) and press the check-mark button (see arrow). Repeat the process for the password. **_Note:_** To cancel login, press the X button at any time while entering the user name or password. 
  
     ![Log in using the admin user account](https://espec.com/ewcimg/gl/figures/701013834-S1_6_3-step3-login-cridens-001a.PNG)
 
-4. Press the **Submit** button to log in.  
+4. Press **Submit** to log in.  
 
     ![Press Submit to log in](https://espec.com/ewcimg/gl/figures/2383628226-S1_6_3-step4-001b.PNG)
 
-5. The system is now ready for operation under the admin user account.
+5. Verify that the admin account is logged in. The system is now ready for operation.
 
     ![Successful login; system is ready for operation](https://espec.com/ewcimg/gl/figures/3945223490-S1_6_3-step5-001a.PNG)
 
 
-**_Note:_** The above procedure can be used to log in to any user account on the system (except the localhost), provided that account exists. Refer to Section 7.4 for details on how to manage user accounts. 
+**_Note:_** This procedure can be used to log in to any existing user account except the localhost account. Refer to Section 7.4 for details on managing user accounts.
 
 
-### 2.6.4 How to Log in via Remote Access
+### 2.6.4 Remote Access: How to Log in via Web-based UI 
 
-The following procedure illustrates how to log in to the admin account on the GL controller system via a Web browser. The admin login credentials are listed in the table in Section 2.6.3.    
+The following procedure explains how to log in to the GWC remotely with the admin account through a Web browser. The default admin login credentials are listed in the table in Section 2.6.2.
 
 **_Note:_** Logging in via a Web browser (for remote access), the keyboard and mouse of the PC on which the browser was launched can be used to enter the admin credentials. No need to enable the on-screen keyboard. 
 
-
 **_Procedure_**:
 
-1. Click the user icon on the status bar (see arrow).
+1. Click the user icon on the Status Bar (see arrow).
 
     ![Access the user login dialog](https://espec.com/ewcimg/gl/figures/2289870150-S1_6_4-step1-001a.PNG)
 
@@ -550,30 +554,29 @@ The following procedure illustrates how to log in to the admin account on the GL
 
 ## 2.7 Three Different Ways to Access GL Controller System Menu 
 
-The GL software system was designed and implemented to be robust, providing the UI with multiple ways to accomplish the same task. This flexibility allows users--novice and expert alike--the ability to access system menus to complete their task effectively and efficiently. As depicted in the following figure, there are three known ways to access the system menu to control and operate the chamber. We outline these three approaches as follows.
+The GWC UI is designed for flexibility, providing multiple ways to accomplish the same task. This flexibility allows novice and expert users alike to access operation and configuration menus efficiently. As shown in the following figure, these menus can be accessed in three ways. Each method is described below.
 
 ![GL system menu; viewed from within the main home page](https://espec.com/ewcimg/gl/figures/2771776335-S1_6_1-system-menus.PNG)
 
-### 2.7.1 System Menu via Menu Bar 
+### 2.7.1 Menus via Menu Bar 
 
-The following figure depicts the system menu via the menu bar. The menu bar remains fixed throughout the operation in any operating mode. In addition to the four GL controller menus, this menu bar allows the user to return to the main home page using the home button.
+The following figure shows the menus available from the Menu Bar. The Menu Bar remains fixed along the left side of the UI and visible in every operating mode. In addition to the four main menus, it includes a Home button that returns the user to the Home page.
 
 ![System menu via menu bar](https://espec.com/ewcimg/gl/figures/3531631476-S1_6_1-menubar-000.PNG)
 
-
 ### 2.7.2 System Menu via Menu Button 
 
-The following figure depicts the GL controller main home page consisting of four menu buttons for a quick access. These menu buttons are available within the main home page only. Whenever the chamber is powered on from a cold start (i.e., when the main power breaker is set in the ON position), the GL controller system will display the main home page when it is ready for operation. 
+The following figure shows the four Menu Buttons, which are available only on the Home page. After a cold star--that is, after the main power breaker is set to ON--the GWC displays the Home page when the chamber is ready for operation.
 
 ![System menu via menu buttons](https://espec.com/ewcimg/gl/figures/3652124681-S1_6_1-system-menu-buttons-001a.PNG)
 
-### 2.7.3 System Menu via Hamburger Button  
+### 2.7.3 System Menu via the Menu button  
 
-The following figure depicts the system menu via the hamburger button in the status bar. As indicated by the arrows, each system menu displays different contents depending on how (i.e., from within what menu page) it was accessed. The system menu on the left was accessed from within the main home page, while the second one on the right was accessed from within the **Setup** page; hence, the highlight menu name. 
+The following figure depicts two scenarios how the system menu appears that depends on the page currently displayed in the GWC UI. The one on the left indicates the system menu is opened from the Home page; the one on the right indicates it is opened from the Setup page. 
 
-![System menu via hamburger button](https://espec.com/ewcimg/gl/figures/1496763686-S1_6_3-system-menu-hamburger-butoon-001a.PNG)
+![System menu via Menu button](https://espec.com/ewcimg/gl/figures/1496763686-S1_6_3-system-menu-hamburger-butoon-001a.PNG)
 
-The system menu also contains (and displays) additional information about the GL controller system that includes end-user license and agreement, user support page for online operation manual, specific version of the GL software system, the embedded operation manual and more. 
+The system menu also provides the GWC end-user license agreement and information about the installed firmware version. When the GWC is accessed through a Web browser, users can view the embedded operation manual in the browser’s PDF viewer or access the ESPEC support page on the Internet.
 
 ## 2.8 Setting Alarm and Warning Buzzer
 
@@ -582,7 +585,7 @@ The following procedure outlines the steps to manage the beep volume in the even
 
 **_Procedure_**:
 
-1. From the main home page, press the hamburger button (1) in the status bar to access the system menu. Press **Configuration** (2), followed by **Set Sound** submenu (3).
+1. From the main home page, press the Menu button (1) in the status bar to access the system menu. Press **Configuration** (2), followed by **Set Sound** submenu (3).
 
     ![Accessing sound setting options](https://espec.com/ewcimg/gl/figures/3588522138-S1_7-step1.PNG)
 
@@ -615,6 +618,9 @@ These two options are configurable on the HMI display as depicted in the followi
 
 ![Set Protection page with options to enable or disable remote access](https://espec.com/ewcimg/gl/figures/2021071933-S6_5-set-protection-001a.png)
 
+![HMI and Remote Options on Set Protection page](https://espec.com/ewcimg/gwc/figures/GWC-Set-Protection-Page-001a.png)
+
+
 | No. | Description |
 |---|----------------------------------------|
 | 1 | HMI autologin; User has option to enable or disable HMI auto login as an extra protection.  |
@@ -639,7 +645,7 @@ TCP/IP is the default communication protocol used by the GL controller. It offer
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press the **Set Protection (User Settings)** button (see arrow).
+    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
@@ -662,7 +668,7 @@ The following procedure provides steps to enable local network remote access suc
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press the **Set Protection (User Settings)** button (see arrow).
+    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
@@ -720,7 +726,7 @@ This section outlines steps to set up an e-mail account recovery.
 
     ![Logging in to admin account](https://espec.com/ewcimg/gl/figures/579487506-S2_11_1-step4-logging-into_admin-001a.png)
 
-5. Access the hamburger button in the status bar (see callout 1), select Configuration (see callout 2), followed by Email (see callout 3). _**Note:** Another way to access Email page is from the home page **Setup** button or the **Setup** menu, then select Configuration and Email._ Our approach here is more direct.
+5. Press the Menu button in the status bar (see callout 1), select **Configuration** (see callout 2), followed by **Email** (see callout 3). _**Note:** Alternatively, press **Setup** in the main home page or **Setup** in the menu bar, then select **Configuration**, followed by **Email**._ Our approach here is more direct.
 
     ![Accessing the Email setup page](https://espec.com/ewcimg/gl/figures/1911056020-S2_11_1-step5-system-menu-001ab.png)
 
@@ -775,9 +781,9 @@ This section outlines the procedure to set and select a desired language for the
 
 4. Select the desired language from the list.
 
-**_Procedure 3:_** Select a language via the hamburger button. 
+**_Procedure 3:_** Select a language via the Menu button. 
 
-1. Press the hamburger button (see callout 1); select **Configuration** (callout 2), followed by **Set Language** (callout 3)
+1. Press the Menu button (see callout 1); select **Configuration** (callout 2), followed by **Set Language** (callout 3)
 
     ![Accessing Set Language under the system menu](https://espec.com/ewcimg/gl/figures/2719949474-S2_12-procedure3a.png)
 
@@ -808,7 +814,7 @@ The following procedure outlines the steps to set refrigeration in Auto mode. Th
 
 **_Procedure_**:
 
-1. Press the **Hamburger** menu (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
+1. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/764530790-S3_2-step2.PNG)
 
@@ -888,7 +894,7 @@ The following procedure outlines the step for setting up Constant 1 with tempera
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
-2. Press the **Hamburger** menu (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** menu. 
+2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** menu. 
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/764530790-S3_2-step2.PNG)
 
@@ -985,7 +991,7 @@ Time Signal naming is configured under the **Configuration** page of the **Setup
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
-2. Press the **Hamburger** menu (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Configuration** (3); then press **Time Signal Names** (4). 
+2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Configuration** (3); then press **Time Signal Names** (4). 
 
     ![Accessing Time Signal Setting](https://espec.com/ewcimg/gl/figures/1569113829-S3_5-step3-000b.PNG)
 
@@ -1013,7 +1019,7 @@ The default name of Constant 1 is **constant_1**. This name can be changed to so
 
 **_Procedure_**:
 
-1. Press the **Hamburger** menu (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
+1. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/764530790-S3_2-step2.PNG)
 
@@ -1502,7 +1508,7 @@ To study the behavior and output of the above program, perform the following ste
 1. Create program as shown above (via the Setup menu).
 2. Save the program
 3. Execute the program (via the Operate Mode menu)
-4. Access the **Monitor** menu
+4. Access the Monitor menu
 5. Select Subpage 3
 
 **Example 2:** Two counters nested in a program; the inner counter (Counter B) is performed first inside Counter A.
@@ -1659,7 +1665,7 @@ The procedure assumes the chamber has already been turned On, and the GL control
 
 **_Procedure_**:
 
-1. Press the **Hamburger** menu (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
+1. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/4051585419-S6_2_3-step1.PNG)
 
@@ -1728,7 +1734,7 @@ The procedure assumes the chamber has already been turned On, and the GL control
 
 **_Procedure_**:
 
-1. Press the **Hamburger** menu (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
+1. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/4051585419-S6_2_3-step1.PNG)
 
@@ -2141,7 +2147,7 @@ The following procedure outlines the steps to cut Step 3-5 and paste them in fro
 
 ## 5.6 Executing a Program   
 
-Programs are executed in the Program Run panel under the **Operation Mode** menu, which is accessible via the menu bar (1), the button in the home page (2), or the system menu via the hamburger button (3), as depicted in the following figure. Depending on how the home page is configured (i.e., customized), a program may be executed directly from within the home page via the **Start Prog. #** button (4). Any program available in the Program Run panel can be pinned to the home page using the edit button (pen icon) in the secondary menu. Section 5.6.3 explains in detail how to pin a program.
+Programs are executed in the Program Run panel under the **Operation Mode** menu, which is accessible via the menu bar (1), the button in the home page (2), or the system menu via the Menu button (3), as depicted in the following figure. Depending on how the home page is configured (i.e., customized), a program may be executed directly from within the home page via the **Start Prog. #** button (4). Any program available in the Program Run panel can be pinned to the home page using the edit button (pen icon) in the secondary menu. Section 5.6.3 explains in detail how to pin a program.
 
 ![How to execute a program](https://espec.com/ewcimg/gl/figures/3645024435-S5_6-start-stop-program-001a.PNG)
 
@@ -2394,19 +2400,19 @@ The following is a detailed list of the **Manipulation Buttons**, item 2 in the 
 
 The **Setup** menu provides a wide range of configuration options for control and operation of the GL controller system and the chamber. As such, this menu should be off limit to regular users. To protect the GL controller system and chamber from accidental damages, the owner (supervisor or administrator) who manages this GL controller system must grant access to only the selected users to this menu. Access privileges can be enforced on all users under the **Users (Register User Password)** setup page. Refer to Section 7.4 for details. 
 
-According to Section 2.3.5, **Setup** can be accessed in two ways: (1) Menu bar, (2) Hamburger button.
+According to Section 2.3.5, **Setup** can be accessed in two ways: (1) Menu bar, (2) Menu button.
 
 **Setup via Menu Bar**: This is the primary feature of the menu, where each submenu is accessible under the **Setup** page (depicted in the figure). 
 
 ![Setup menu in the menu bar](https://espec.com/ewcimg/gl/figures/1028195047-S5-main-setup-menu-000a.PNG)
 
-**System Menu via Hamburger button**: **Setup** can be accessed via the hamburger button in the status bar (see arrow). It provides a direct access via the system menu without affecting the standard display.   
+**System Menu via Menu button**: **Setup** can be accessed via the Menu button in the status bar (see arrow). It provides a direct access via the system menu without affecting the standard display.   
 
-![Setup menu via the system menu of the hamburger button](https://espec.com/ewcimg/gl/figures/1370477211-S5-main-setup-sys-menu-000ab.PNG)
+![Setup menu via the system menu of the Menu button](https://espec.com/ewcimg/gl/figures/1370477211-S5-main-setup-sys-menu-000ab.PNG)
 
 **_Note_**: The **Setup** menu can also be accessed from within the Home page if it is custom configured to contain that menu. 
 
-The following sections describe these submenus in the order they appear according to the list in the system menu (via the hamburger button), with the except of **Configuration**, to be discussed separately as it deserves a chapter of its own.  
+The following sections describe these submenus in the order they appear according to the list in the system menu (via the Menu button), with the except of **Configuration**, to be discussed separately as it deserves a chapter of its own.  
 
 ## 6.1 Set Timers
 
@@ -2620,7 +2626,7 @@ The following procedure outlines the steps to configure data log in any operatin
 
 1. If the GL controller system is already on and its HMI is in sleep mode, tab your finger on the HMI and proceed to Step 2. From a cold start, set the main power breaker in the ON position. Within a minute, the HMI will come on. The system automatically logs in using the default localhost user account to operate the chamber.
 
-2. Press the **Hamburger** menu (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Setup** (3) followed by **Set Sampling** (4). 
+2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Setup** (3) followed by **Set Sampling** (4). 
 
     ![Accessing the Set Sampling page](https://espec.com/ewcimg/gl/figures/2960242964-S5_3_1-step1-001a.PNG)
 
@@ -2820,13 +2826,13 @@ Direct communication with the GL controller at the text-command level is achieva
 1. Log in as user with administrative privilege; the localhost user that the system uses is a viable option.
 2. Access the Home page and press **Set Protection (User Settings)** (see arrow). 
 
-    ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
+    ![Accessing **Set Protection**](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
     **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press the **Set Protection (User Settings)** button (see arrow).
 
-    ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
+    ![Accessing **Set Protection** from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Press the **Monitor and Control** button in the Remote TCP/IP Communication field (see arrow) 
+3. Press **Monitor and Control** in the Remote TCP/IP Communication field (see arrow) 
 
     ![Enabling remote TCP/IP communication](https://espec.com/ewcimg/gl/figures/936457416-SN2_10_1-step4-001a.png)
 
@@ -3003,7 +3009,7 @@ There is no automatic defrost operation; hence, this option is greyed out (see a
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3959919147-S8_3_8-step1-001.PNG)
 
-2. Press the **Hamburger** menu (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Configuration** (3); then press **Operation Process** (4). 
+2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Configuration** (3); then press **Operation Process** (4). 
 
     ![Accessing Operation Process configuration page](https://espec.com/ewcimg/gl/figures/3010205281-S8_3_7-step2-0001a.PNG)
 
@@ -3288,7 +3294,7 @@ The GL controller system supports four different communication methods: RS485, R
 
 | No. | Name | Description |
 |---|------------------|---------------------------------------------------|
-| 1   |Path indicator | Path to Set Communication; it indicates the path to the Set Communication via the Menu bar or the Hamburger button    |
+| 1   |Path indicator | Path to Set Communication; it indicates the path to the Set Communication via the Menu bar or the Menu button    |
 | 2   | Communication Type | Lists of types of supported communication: RS485, RS232, GPIB, LAN.  |
 | 3   | LAN Communication | Configuration page for LAN communication; it is the standard setting. | 
 | 4   | Network Status | Display network status, interface and configuration protocol | 
@@ -3706,11 +3712,11 @@ Select a language via the menu bar.
 
 ### 7.11.3 Set Language via the Hamburger Menu
 
-Select a language via the hamburger button. 
+Select a language via the Menu button. 
 
 **_Procedure 3:_** 
 
-1. Press the hamburger button (see callout 1); select **Configuration** (callout 2), followed by **Set Language** (callout 3)
+1. Press the Menu button (see callout 1); select **Configuration** (callout 2), followed by **Set Language** (callout 3)
 
     ![Accessing Set Language under the system menu](https://espec.com/ewcimg/gl/figures/2719949474-S2_12-procedure3a.png)
 
@@ -3738,13 +3744,13 @@ Two most important features in the **Set Email** page, among other things, are t
 | 11  | Test Email | Press/Click the button to test sending email alert; it requires access to SMTP Office365 on the Internet | 
 | 12  | Back | Returns to the previous page, thus exiting the current email page. | 
 
-### 7.12.1 Set Account Recovery Email 
+### 7.12.1 Account Recovery
 
 The administrator's account (username *admin*) and password play an important role in managing the GL system security and operation. With multiple accounts and users on the system, the admin account must be kept secure so that no unauthorized users have access to it. If the account is compromised or its password is forgotten, a password recovery option can help reset the admin account.
 
 To protect the GL controller system, the Account Recovery E-mail field must contain an email address of the administrator (or owner) who manages the GL controller system. This setup is to ensure that only the administrator who manages the GL controller can proceed with the password reset/recovery for the admin account. A one-time password will be sent to this e-mail address to recover the administrator's account.
 
-To access the Email setup page, be sure to log in as admin (see Section 2.6.3), then access the hamburger menu (in the status bar), select Configuration, followed by Email. The figure below depicts the Email page. 
+To access the Email setup page, be sure to log in as admin (see Section 2.6.3), then access the Menu button (in the status bar), select Configuration, followed by Email. The figure below depicts the Email page. 
 
 **_Note:_** Section 2.11 also addresses this topic in details and provides a step-by-step setup.
 
@@ -4099,7 +4105,7 @@ The following procedure illustrates how to connect the GL controller system to a
     ![DHCP network setup](https://espec.com/ewcimg/gl/figures/1766916705-S8_3N-step2-001a.PNG)
     
 
-3.  After about 30 seconds, press the hamburger menu in the status bar (1), followed by Configuration (2) and Set Communication (3) in the system menu, as depicted in the following figure.
+3.  After about 30 seconds, press the Menu buttonin the status bar (1), followed by Configuration (2) and Set Communication (3) in the system menu, as depicted in the following figure.
 
     ![Looking up GL controller hostname and IP address](https://espec.com/ewcimg/gl/figures/2575102693-S7_3_1-step3-002a.PNG)
 
@@ -4186,7 +4192,7 @@ The following procedure outlines the steps to configuration a static network pro
 
 10.  Click OK to close “Local Area Connection Properties” window. Close out the Network window.
 
-11. Returning to the GL controller: On the GL controller HMI, press the hamburger menu in the status bar (1), followed by Configuration (2) and Set Communication (3) in the system menu, as depicted below.
+11. Returning to the GL controller: On the GL controller HMI, press the Menu buttonin the status bar (1), followed by Configuration (2) and Set Communication (3) in the system menu, as depicted below.
 
     ![Looking up GL controller hostname and IP address](https://espec.com/ewcimg/gl/figures/3032867281-S7_4_1-step11-001a.PNG)
 
@@ -4233,7 +4239,7 @@ The fallback IP configuration in the Set LAN page will be replaced with that giv
 
     ![Static network configuration](https://espec.com/ewcimg/gl/figures/2178670663-S8_5N-gl-custom-static-step2-001a.PNG)
 
-3. On the GL controller HMI, press the hamburger button (1) in the status bar. Check to confirm the floating keyboard is enabled under the system menu. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it; press Configuration (3), followed by Set Communication (4), as depicted in the figure.
+3. On the GL controller HMI, press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled under the system menu. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it; press Configuration (3), followed by Set Communication (4), as depicted in the figure.
 
     ![Looking up GL controller hostname and IP address](https://espec.com/ewcimg/gl/figures/956115099-S7_5-step3-002a.PNG)
 
@@ -4482,21 +4488,21 @@ This short example illustrates how to remove **TESTS** from the Monitor tab.
 
 **_Procedure_**: 
 
-1. Click the hamburger menu (see arrow)
+1. Click the Menu button(see arrow) to access the System Menu.
 2. Click the **About/License Terms** submenu (see arrow)
-3. The first subpage of **About/License Terms** appears and the hamburger menu collapses (refer to Figure in Section 10.1).
+3. The first subpage of **About/License Terms** appears and the System Menu collapses (refer to Figure in Section 10.1).
 
 ![Accessing About/License Terms in the status bar](https://espec.com/ewcimg/gl/figures/3073468097-gl-status-bar-sys-menu-000a.PNG)
 
-This submenu provides three subpages, as depicted in the following figure, with the hamburger menu shown as a pre-access action. Details of these subpages are discussed in the following sections. 
+This submenu provides three subpages, as depicted in the following figure, with the System Menu shown as a pre-access action. Details of these subpages are discussed in the following sections. 
 
 ![Subpage 1: Software Information of GL Controller](https://espec.com/ewcimg/gl/figures/3200454759-system-menu-firmware-002a.PNG)
 
-## 10.1 GL Software Information & ESPEC Support Page
+## 10.1 GWC Software Information & ESPEC Support Page
 
 The first page (by default) displays general information of the GL controller software, namely, its current firmware version, installed version, package name and version number, date and time firmware was created/installed, etc.
 
-![GL Controller Software Information & Support Page](https://espec.com/ewcimg/gl/figures/2495806591-system-menu-001a.PNG)
+![GWC information and ESPEC support page](https://espec.com/ewcimg/gl/figures/2495806591-system-menu-001a.PNG)
 
 | No. | Description |
 |----|-------------------------|
@@ -4526,7 +4532,7 @@ The GL controller operation manual is available in two different formats: online
 
 **_Procedure_**: 
 
-1. Click the hamburger menu (see arrow)
+1. Click the document menu button (see arrow)
 2. Click the **About/License Terms** submenu (see arrow)
 3. Click subpage 3 (see red arrow in the following figure)
 
