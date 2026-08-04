@@ -27,7 +27,7 @@ The following safety indications are used throughout this manual. The following 
 
 |  Symbol | Meaning                 |
 |---------|-------------------------|
-| DANGER | Indicates an imminently hazardous situation that, if the chamber is handled improperly, could result in death or serious injury.   |
+| DANGER | Indicates an imminently hazardous situation that, if the chamber is handled improperly, could result in death or serious injury.  |
 | WARNING| Indicates a potentially hazardous situation that, if the chamber is handled improperly, could result in death or serious injury.  |
 | CAUTION| Indicates a potentially hazardous situation that, if the chamber is handled improperly, could result in minor or moderate injury, or damage to the chamber or surrounding equipment. |
 
@@ -115,7 +115,9 @@ The following table defines the terminology used throughout this manual.
 | **Setup** | The Setup button in the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
 | **Menu**  | The Menu button in the Status Bar, commonly called a hamburger button, is represented by three horizontal lines. Selecting it opens the System Menu. |
 | **System Menu** | The drop-down menu opened by the Menu button. It provides access to the complete system menus and submenus, including additional items not available through the Setup menu. | 
-| **localhost account** | A special user account available only on the HMI of the GL controller system or a T-Series chamber, or on a monitor connected directly to the GWC hardware video port. It provides local access to control the chamber. |
+| **localhost account** | A special user account for using the GWC locally on the HMI or on a monitor connected directly to the GWC hardware video port. |
+| **admin** | The username for the GWC administrator account. |
+| **TCP/IP** | Transmission Control Protocol/Internet Protocol is a set of communication protocols used to transmit data between devices over a network, including a local network or the Internet.  | 
 
 # 2 Function Overview
 
@@ -139,11 +141,11 @@ By default, the GL controller system operates in standalone mode. The chamber’
 
 ![GL controller as a standalone system](https://espec.com/ewcimg/gl/figures/921358877-S2_1_1N-standalone-004a.PNG)
 
-When the GL controller system is connected to a network, its user interface (UI) can be accessed through a Web browser to control and operate the chamber. The GL controller system hosts a Web-based UI that authorized users can access through a standard Web browser. Because the UI is accessible from any compatible computer or device on the network, authorized users can remotely monitor and control the chamber instrumentation.
+When the GL controller system is connected to a network, its user interface (UI) can be accessed through a Web browser to control and operate the chamber. The GL controller system hosts a Web-based UI that authorized users can access through a standard Web browser. Because the UI is accessible from any compatible computer or device on the network, only authorized users can remotely monitor and control the chamber instrumentation.
 
 Refer to Section 2.10 for instructions on enabling remote access to the GL controller system through a Web browser on the local network. Chapter 8 provides further details on network operation, access, and configuration.
 
-The following figure shows the GL controller UI accessed through its IP address using the Google Chrome Web browser.
+The following figure shows the GWC UI accessed through its IP address using the Google Chrome Web browser.
 
 ![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)  
 
@@ -446,8 +448,7 @@ If the GWC is accessed remotely through a Web browser, the user must log in befo
 
 The system menu provides full access to the system operation and configuration menus. When operating from the HMI, the floating keyboard/keypad can be enabled from this menu for login and data entry.
 
-
-![Hamburger Menu](https://espec.com/ewcimg/gl/figures/1330325741-hamburger-menu-000c.PNG)
+![System Menu](https://espec.com/ewcimg/gwc/figures/gwc-system-new-menu-001b.png)
 
 | No.| Name             | Description  |
 |---|------------------|---------------------------------------------------|
@@ -455,9 +456,11 @@ The system menu provides full access to the system operation and configuration m
 | 2 | Keyboard | Enables or disables the floating keyboard/keypad. A diagonal bar over the icon indicates that it is disabled. The keyboard/keypad must be enabled to enter information through the HMI. |
 | 3 | Home | Opens the GWC Home page. When highlighted, it indicates that the Home page is active in the Standard Display. |
 | 4 | Notification | Displays system notifications, including alarms, errors, and information messages. |
-| 5 | Main Menu | Provides access to the same operation menus available from the Menu Bar or bthe Menu Buttons in the home page |
-| 6 | Configuration | Provides quick access to the Configuration submenu under Setup, which contains commonly used system configuration options. |
-| 7 | User | Opens the user login prompt, which can also be accessed through the user icon in the Status Bar. |
+| 5 | Main Menu | Provides access to the same operation menus available from the Menu Bar or the Menu Buttons on the home page |
+| 6 | HASS Test Interface | Provides quick access to test operations for HASS T-Series chambers. **_Note:_** This menu appears in the system menu on all chamber models but is applicable only to HASS T-Series chambers. Because some screenshots were captured before this feature was added, the menu may not appear in all figures in this manual. |
+| 7 | Configuration | Provides quick access to the Configuration submenu under **Setup**, which contains commonly used system configuration options. |
+| 8 | User | Opens the user login prompt, which can also be accessed through the user icon in the Status Bar. |
+| 9 | About/License Terms | Provides access to GWC software information and its version number, terms of service to end-users, online manual, ESPEC software support and download options. |
 
 **_Note:_** The appearance of the system menu depends on the page currently displayed in the GWC UI. When the system menu is opened, the button corresponding to the active menu is highlighted. In the figure above, the system menu is opened from the Home page; therefore, the Home button is highlighted. The following figures show the system menu opened from the Monitor and Setup pages, respectively.
 
@@ -606,9 +609,9 @@ The following procedure outlines the steps to manage the beep volume in the even
 |---------|
 |**It is strongly advised to keep the beep on whenever possible to prevent any delay in the detection of an alarm or warning.**  <br><br> If the beep is turned off, alarm and warning are not notified with sound and are indicated only with red blinking of the operation lamp and on warning occurrence screen. <br><br> **Set the beep volume in accordance with the ambient environment.** |
 
-## 2.9 GL Controller and Chamber Date/Time 
+## 2.9 GWC and Chamber Date/Time 
 
-The GL controller and chamber are configured with correct date/time based on the local time zone of the manufacturer using Eastern Standard Time (EST, New York) with UTC (Coordinated Universal Time) as a point of reference to ensure the correct conversion to local time for any time zone. If your local time zone is EST, then there is no need to perform date/time configuration. If your local time zone is not EST, refer to Section 7.2 for detailed configuration of the GL controller date/time and its operation. 
+The GWC and chamber are factory-configured for the Eastern Time (ET) zone (Michigan, U.S.A.), with UTC (Coordinated Universal Time) used as the reference for time-zone conversion. If the chamber is used in the Eastern Time zone, no date/time adjustment is required. For use in another time zone, refer to Section 7.2 for instructions on configuring and using the GWC date/time settings.
 
 ## 2.10 Remote Access and Set Protection 
 
@@ -616,50 +619,53 @@ The **Set Protection** page allows the operator to enable/disable the HMI autolo
 
 These two options are configurable on the HMI display as depicted in the following figure. 
 
-![Set Protection page with options to enable or disable remote access](https://espec.com/ewcimg/gl/figures/2021071933-S6_5-set-protection-001a.png)
-
 ![HMI and Remote Options on Set Protection page](https://espec.com/ewcimg/gwc/figures/GWC-Set-Protection-Page-001a.png)
 
-
 | No. | Description |
-|---|----------------------------------------|
-| 1 | HMI autologin; User has option to enable or disable HMI auto login as an extra protection.  |
-| 2 | Remote communication via TCP/IP or serial interface can be controlled with Disabled, Monitor Only, and Monitor and Control options. When disabled, remote communication is blocked; when set to Monitor Only, monitor commands can be issued; when set to Monitor and Control, both monitor and set commands can be issued. | 
-| 3 | Remote access to the GL controller system with full control and operation via a Web-based device; e.g., access via a Web browser running on PC or handheld device on the local network.  |
-| 4 | Configuration options for Multicast DNS (mDNS) name resolution on the local network | 
+|-----|------------------------------------------------------------|
+|   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
+|   2 | When multiple users are operating the chamber, the **On** button can be used to prevent remote users from making changes through the Web-based UI.   |
+|   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks remote communication; **Monitor Only** permits monitor commands; and **Monitor and Control** permits both monitor and set commands. |
+|   4 | The GWC can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting is **HTTP/HTTPS**, which permits either protocol. HTTPS encrypts communication between the Web browser and the GWC, whereas HTTP does not.  |
+|   5 | The GWC supports file sharing through Samba and Multicast DNS (mDNS) name resolution on the local network. Each feature can be enabled or disabled using its **Off/On** button.  |
 
 **_Note:_** Configuration options No. 1, 3 and 4 must be performed directly on the HMI. The following figure depicts the **Set Protection** page when accessed via a Web browser. 
 
 ![Set Protection on Web display](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
 
-The following sections provide a quick way to enable (or disable) the remote communication (via TCP/IP or serial) and remote access via a Web browser running on a PC or a handheld device on the local network. For complete operation of the **Set Protection** page, refer to Section 6.5.      
+The following sections describe how to enable or disable:
 
-### 2.10.1 Remote Communications Option
+* Remote communication through a TCP/IP or serial interface
+* Remote access to the GWC through a Web browser on a PC or handheld device connected to the local network
 
-TCP/IP is the default communication protocol used by the GL controller. It offers both speed and convenience over its serial counterpart. The following procedure provides steps to enable TCP/IP communication for Monitor and Control. If remote serial communication is required, this procedure also applies with appropriate button selected. Refer to Section 7.1.6 for details on remote communication via an SSH terminal emulator, called PuTTY. 
+For complete operation of the **Set Protection** page, refer to Section 6.5.      
+
+### 2.10.1 Remote Communication Option
+
+The remote communication option provides a direct connection between a client device and the controller. This connection allows the client device to communicate with the controller through its command-line interface, bypassing the GWC. TCP/IP is the default communication method because it offers greater speed and convenience than serial communication. Refer to Section 7.1.6 for instructions on communicating remotely with the controller using PuTTY, a terminal emulator.
 
 **_Procedure_**: 
 
-1. Log in as user with administrative privilege; the localhost user that the system uses is a viable option.
-2. Access the Home page and press **Set Protection (User Settings)** (see arrow). 
+1. Log in as a user with administrative privileges. The localhost account can be used.
+2. From the Home page, press **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press **Set Protection (User Settings)** (see arrow).
+    **_Note:_** If this button is unavailable, select **Setup** from the Menu Bar, and then press **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Press the **Monitor and Control** button in the Remote TCP/IP Communication field (see arrow) 
+3. In the Remote TCP/IP Communication field, press **Monitor and Control** (see arrow).
 
     ![Enabling remote TCP/IP communication](https://espec.com/ewcimg/gl/figures/936457416-SN2_10_1-step4-001a.png)
 
-Refer to Section 7.1.6 on how to use remote TCP/IP communication via an SSH terminal emulator, called PuTTY. 
+**_Note:_** To enable a serial communication, press **Monitor and Control** in the Remote Serial Communication field. Communication becomes available immediately after the appropriate option is enabled. 
 
-**_Note:_** Remote TCP/IP communication protocol operation is unaffected by the setting of network remote access for a Web browser (discussed next). Therefore, remote TCP/IP communication can be enabled and used independently of the Web-browser remote access setting.  
+**_Note:_** Remote TCP/IP communication operates independently of the Web-browser remote access setting described in the next section. Therefore, it can be enabled and used regardless of the Web-browser remote access setting.  
 
 ### 2.10.2 Network Remote Access
 
-The following procedure provides steps to enable local network remote access such that the GL controller to be accessed and controlled remotely via a Web browser running on a PC or a web-based device on the local network. 
+The following procedure explains how to enable access to the GWC over a local network, allowing users to remotely monitor and control the chamber through a Web browser on a PC or compatible device. 
 
 **_Procedure_**: 
 
@@ -672,7 +678,7 @@ The following procedure provides steps to enable local network remote access suc
 
     ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Press the **HTTP/HTTPS Access** button (see arrow), followed by **Yes** to confirm the action.
+3. Press the HTTP/HTTPS Access button (see arrow), followed by **Yes** to confirm the action.
 
     ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
 
@@ -704,7 +710,7 @@ GL Controller System accessed and displayed via its Hostname:
 
 ## 2.11 Account Recovery E-mail
 
-The administrator's account (username *admin*) and password play an important role in managing the GL system security and operation. With multiple accounts and users on the system, the admin account must be kept secure so that no unauthorized users have access to it. If the account is compromised or its password is forgotten, a password recovery option can help reset the admin account. 
+The administrator account (username admin) provides access to important GWC security and operational settings. When multiple user accounts exist, the administrator account must be protected against unauthorized access. If its password is forgotten or the account is compromised, the account recovery option can be used to reset the administrator password.
 
 ### 2.11.1 Set Account Recovery E-mail 
 
@@ -740,40 +746,46 @@ This section outlines steps to set up an e-mail account recovery.
 
 ### 2.11.2 How to Recover Admin Account and Password
 
-This section outlines the steps to recover the admin account and password. It should be noted that the actual process of account recovery is to reset the admin account to factory setting; and from there you can change the admin password to something more secure. For this reason, Section 2.11.1 should be done first and foremost to limit security breach. Once an e-mail address has been set and stored in the system, the recovery procedure will be sent to that e-mail address.    
+This section explains how to recover the admin account by resetting it to its factory-default settings. After the account is reset, assign it a new, secure password. To help prevent unauthorized account recovery, complete the e-mail configuration described in Section 2.11.1 beforehand. Once an e-mail address is configured and stored in the system, account recovery instructions are sent to that address.
 
 **_Procedure:_** 
 
-1. Follow the procedure in Section 2.11.1, Step 1 through Step 3.   
-2. Enter the admin username (admin), then press the **Admin Account Recovery** button (see arrow). 
+1. Follow Steps 1 through 3 in Section 2.11.1.
+2. Enter the administrator username (admin), and then press Admin Account Recovery (see arrow).
 
     ![Accessing the account recovery page](https://espec.com/ewcimg/gl/figures/1890319025-S2_11_2-step2-001a.png) 
 
-3. (a) If you have set up an account recovery in Section 2.11.1 with your e-mail address, and your GL system is connected to the main network, select the **Send Recovery E-Mail** button (see callout 1). A link to reset the admin account is sent to your e-mail account; open the e-mail and click on the link to access the GL system and set the admin password. (b) If you did not set up an account recovery in Section 2.11.1, copy the contents in the **Message** box (see callout 2) and compose an e-mail based on the given instruction for **To** and **Subject**, ESPEC will respond with a link to access your GL system. (c) Or, with your smartphone, you can use the QR code (see callout 3) to send a message to ESPEC for account recovery. 
+3. Use one of the following methods: 
+   
+   a. If you configured a recovery e-mail address as described in Section 2.11.1 and the GWC is connected to a network with Internet access, press **Send Recovery E-Mail** (see callout 1). A recovery link is sent to the configured e-mail address. Open the e-mail, select the link, and follow the instructions to reset the admin account and set a new password.
+   
+   b. If you did not configure a recovery e-mail address, copy the contents of the Message box (see callout 2). Compose an e-mail using the specified recipient and subject, and send it to ESPEC. ESPEC will respond with a link for accessing the GWC and recovering the admin account.
+   
+   c. Alternatively, scan the QR code with a smartphone. 
       
     ![Resetting the admin account based on the three options available to you](https://espec.com/ewcimg/gl/figures/2696323673-S2_11_2-step3-reset-admin-account-002a.png)
 
 ## 2.12 Language Selection
 
-The GL controller supports multiple languages. The following list outlines the different languages currently available in the GL controller user interface: *English*, *Spanish*, *Italian*, *Korean*, *Portuguese*, *Simplified Chinese*, *Traditional Chinese*, *German*, *French*, *Japanese*, *Polish*, *Vietnamese*. 
+The GWC supports multiple languages. The following list outlines the different languages currently available: *English*, *Spanish*, *Italian*, *Korean*, *Portuguese*, *Simplified Chinese*, *Traditional Chinese*, *German*, *French*, *Japanese*, *Polish*, *Vietnamese*. 
 
-The default language is English. The list of available and supported languages on the GL controller system is under the **Set Language** submenu, as depicted in the following figure: **Setup** -> **Configuration** -> **Set Language**. 
+The default language is English. The list of available and supported languages is under the Set Language submenu, shown below. 
 
 ![A list of available and supported language on GL controller system](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
 
-This section outlines the procedure to set and select a desired language for the GL controller user interface. Language selection can be set under any user account. 
+The following procedures explain three methods for selecting a language. 
 
-**_Procedure 1:_** Select a language from within the Home page. 
+**_Procedure 1:_** Select a language from the Home page. 
 
-1. Press the **Set Language** button in the home page (see arrow). 
+1. On the Home page, press Set Language (see arrow).
 
      ![Accessing the Set Language page](https://espec.com/ewcimg/gl/figures/602983469-S2_12-step1-Set-Language-button-001a.png)
 
-2. Select the desired language from the list (in the **Set Language** page). 
+2. Select the desired language from the Set Language page. 
 
-**_Procedure 2:_** Select a language via the menu bar. 
+**_Procedure 2:_** Select a language from the Menu Bar. 
 
-1. Press **Setup** in the menu bar.
+1. Press **Setup** in the Menu Bar.
 
 2. Press **Configuration**
 
@@ -781,13 +793,13 @@ This section outlines the procedure to set and select a desired language for the
 
 4. Select the desired language from the list.
 
-**_Procedure 3:_** Select a language via the Menu button. 
+**_Procedure 3:_** Select a language using the Menu button. 
 
-1. Press the Menu button (see callout 1); select **Configuration** (callout 2), followed by **Set Language** (callout 3)
+1. Press the Menu button (see callout 1), select **Configuration** (see callout 2), and then select **Set Language** (see callout 3)
 
     ![Accessing Set Language under the system menu](https://espec.com/ewcimg/gl/figures/2719949474-S2_12-procedure3a.png)
 
-2. Select the desired language from the list (in the **Set Language** page).
+2. Select the desired language from the Set Language page.
 
 
 # 3 Convenient Functions 
@@ -873,7 +885,7 @@ For humidification delay control, its ON/OFF option is under the Set Point panel
 
 The chamber has four operating modes: **Constant**, **Program**, **Alarm** and **Standby**. The **Alarm** mode requires an immediate attention to the chamber operating condition with red alerts, while **Standby** simply indicates the chamber is in a standby mode and is not under any operating condition. Details of **Program** mode will be discussed in Chapter 5. Some aspects of **Alarm** conditions will be discussed in Chapter 10. 
 
-This chapter focuses on the constant mode operation. It discusses the method of setting and performing constant value operation. It explains how to start, stop, monitor and extract information of constant value operation.  
+This chapter focuses on the constant mode operation provided by **Operation Mode** and **Set Mode** in the Menu Bar. It discusses the method of setting and performing constant value operation. It explains how to start, stop, monitor and extract information of constant value operation using **Operation Mode**, **Set Mode** and **Monitor** in the Menu Bar.
 
 ## 4.1 Constant Value Operation: Definition
 
