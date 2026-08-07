@@ -118,6 +118,7 @@ The following table defines the terminology used throughout this manual.
 | **localhost account** | A special user account for using the GWC locally on the HMI or on a monitor connected directly to the GWC hardware video port. |
 | **admin** | The username for the GWC administrator account. |
 | **TCP/IP** | Transmission Control Protocol/Internet Protocol is a set of communication protocols used to transmit data between devices over a network, including a local network or the Internet.  | 
+| **Profile (Program)** | A stored sequence of steps that defines how the chamber operates during a test. Each step specifies operating parameters such as time, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
 
 # 2 Function Overview
 
@@ -621,13 +622,15 @@ These two options are configurable on the HMI display as depicted in the followi
 
 ![HMI and Remote Options on Set Protection page](https://espec.com/ewcimg/gwc/figures/GWC-Set-Protection-Page-001a.png)
 
-| No. | Description |
+| No. | Description    |
 |-----|------------------------------------------------------------|
 |   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
-|   2 | When multiple users are operating the chamber, the **On** button can be used to prevent remote users from making changes through the Web-based UI.   |
+|   2 | When multiple users are operating the chamber, the **On** button can be used to prevent remote users from making changes through the Web-based UI. |
 |   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks remote communication; **Monitor Only** permits monitor commands; and **Monitor and Control** permits both monitor and set commands. |
-|   4 | The GWC can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting is **HTTP/HTTPS**, which permits either protocol. HTTPS encrypts communication between the Web browser and the GWC, whereas HTTP does not.  |
+|   4 | The GWC can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting is **HTTP/HTTPS**, which permits either protocol. HTTPS encrypts communication between the Web browser and the GWC, whereas HTTP does not. |
 |   5 | The GWC supports file sharing through Samba and Multicast DNS (mDNS) name resolution on the local network. Each feature can be enabled or disabled using its **Off/On** button.  |
+
+**_Note:_** The GWC uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the GWC is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
 
 **_Note:_** Configuration options No. 1, 3 and 4 must be performed directly on the HMI. The following figure depicts the **Set Protection** page when accessed via a Web browser. 
 
@@ -665,20 +668,20 @@ The remote communication option provides a direct connection between a client de
 
 ### 2.10.2 Network Remote Access
 
-The following procedure explains how to enable access to the GWC over a local network, allowing users to remotely monitor and control the chamber through a Web browser on a PC or compatible device. 
+The following procedure explains how to enable access to the GWC over a local network, allowing users to monitor and control the chamber remotely from a PC or compatible device using a Web browser.
 
 **_Procedure_**: 
 
-1. Log in as user with administrative privilege; the localhost user that the system uses is a viable option.
-2. Access the Home page and press the **Set Protection (User Settings)** (see arrow). 
+1. Confirm you are using the localhost account or logged in using the administrator’s account. 
+2. Navigate to the Home page and select the Set Protection (User Settings) button (see the arrow). 
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press **Set Protection (User Settings)** (see arrow).
+    **_Note:_** If the Set Protection (User Settings) button is not available on the Home page, select **Setup** (in the Menu Bar), then select **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Press the HTTP/HTTPS Access button (see arrow), followed by **Yes** to confirm the action.
+3. Select **HTTP/HTTPS Access** (see arrow), followed by **Yes** to confirm the action.
 
     ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
 
@@ -819,7 +822,7 @@ The refrigeration capacity is controlled automatically so that it is optimally c
 
 ### 3.1.1 Automatic Control of Refrigeration Capacity 
 
-The following procedure outlines the steps to set refrigeration in Auto mode. The procedure assumes that the chamber has already been turned On. If not, set the main power breaker in the ON position. Within a minute, the display on the HMI will come on. The system automatically logs in using the default user account (localhost) to operate the chamber. 
+This section explains how to set the refrigeration in Auto mode. If the GL controller system is not yet on, set the main power breaker to ON and allow approximately one minute for startup. The system automatically logs in to the default localhost account and is ready for operation. 
 
 ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
@@ -883,53 +886,58 @@ For humidification delay control, its ON/OFF option is under the Set Point panel
 
 # 4 Constant Value Operation 
 
-The chamber has four operating modes: **Constant**, **Program**, **Alarm** and **Standby**. The **Alarm** mode requires an immediate attention to the chamber operating condition with red alerts, while **Standby** simply indicates the chamber is in a standby mode and is not under any operating condition. Details of **Program** mode will be discussed in Chapter 5. Some aspects of **Alarm** conditions will be discussed in Chapter 10. 
+The chamber has four operating modes: **Constant**, **Program**, **Alarm** and **Standby**. Alarm mode displays red alerts indicating chamber operating conditions that require immediate attention, while Standby mode indicates that the chamber is not operating. Program mode is discussed in Chapter 5, and Alarm conditions are discussed in Chapter 10.
 
-This chapter focuses on the constant mode operation provided by **Operation Mode** and **Set Mode** in the Menu Bar. It discusses the method of setting and performing constant value operation. It explains how to start, stop, monitor and extract information of constant value operation using **Operation Mode**, **Set Mode** and **Monitor** in the Menu Bar.
+This chapter focuses on the constant mode operation. It describes how to configure, start, stop, and monitor constant value operation and obtain related information through  **Set Mode**, **Operation Mode** and **Monitor** on the Menu Bar.
 
 ## 4.1 Constant Value Operation: Definition
 
-A constant value operation is a method of keeping temperature and humidity in the test area at constant values throughout the operation. Since the operation is performed in constant values for set points, it is called the _**constant value operation**_. The following graph depicts an operation at constant temperature of 30 &deg;C. 
+A constant value operation is a method of keeping temperature and humidity in the test area at constant values throughout the operation. Since the operation is performed in constant values for set points, it is called the **_constant value operation_**. The following graph depicts an operation at constant temperature of 30 &deg;C. 
 
 ![Graph of constant value operation](https://espec.com/ewcimg/gl/figures/1695782616-S3_1-const-temp-op-01.PNG)
 
 ## 4.2 Constant Temperature (& Humidity) Setting
 
-For constant mode operation, it is necessary to input the desired temperature and humidity using one of the available constant options. Three constant modes are available for Constant Value Operation. They are Constant 1, Constant 2 and Constant 3. 
+The number of available constant mode options varies among controllers. The GL and P300 controllers each provide three options: Constant No. 1, Constant No. 2, and Constant No. 3. Other controllers, such as the SCP220 and Watlow F4T, provide only one constant mode option. Constant mode operation is configured by entering the desired temperature and humidity settings in one of the available constant options.
 
-The following procedure outlines the step for setting up Constant 1 with temperature and humidity. While Constant 1 is selected for configuration, the procedure applies to any of the three constant mode options. 
+The following figures show the Constant Mode page of GL and SCP220 controllers, respectively.  
 
+![Constant mode page of GL controller](https://espec.com/ewcimg/gwc/figures/GL-constant-mode-001.png)
+
+![Constant mode page of SCP220 controller](https://espec.com/ewcimg/gwc/figures/scp220-constant-mode-001.png)
+
+
+The following procedure explains how to configure the temperature and humidity settings for Constant No. 1 on the GL controller. The same procedure applied to other controllers.
 
 **_Procedure_**:
 
-1. If the GL controller system is already on, proceed to Step 2. From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.  
+1. If the GL controller system is on, proceed to Step 2. Otherwise, set the main power breaker to ON and allow approximately one minute for startup. The system automatically logs in to the default localhost account and is ready for operation.   
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
-2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** menu. 
+2. Select the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Select the keyboard (2) to enable it. Select **Set Mode** (3) to open the Set Mode menu. 
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/764530790-S3_2-step2.PNG)
 
-3. Press **Constant 1** in the title bar to access **Constant 1** configuration page (see arrow). Three constant modes (No. 1, 2, and 3) are available for configuration and operation. 
+3. Select **Constant 1** in the title bar to open its configuration page (see arrow). 
 
     ![Select and configure Constant 1 Mode](https://espec.com/ewcimg/gl/figures/2344501277-S3_2-step3-002a.PNG)
 
-4. Under the **Set Point** panel, configuration options are available for Temperature, Humidity and Refrigeration, followed by **Time Signals**, **Product Temperature Control** (if available) and **High & Low Limits** panels through this scrollable page.    
+4. On the configuration page, the Set Point panel provides configuration options for Temperature, Humidity, and Refrigeration, followed by Time Signals, Product Temperature Control (if available), and High & Low Limits. Use the scroll bar to view additional panels.
 
     ![Constant 1 configuration options](https://espec.com/ewcimg/gl/figures/252542159-S3_2-step4-002.PNG)
 
-5. To set new temperature set point, press the set point field (see arrow). Adjust the set point value in the keypad. Press the check button (or anywhere outside the keypad) to apply the input value. Set temperature mode by selecting Product or Air (See arrow).     
+5. To set a new temperature set point, select the Set Point field (see arrow). Enter the value using the keypad. Select the checkmark button (or select anywhere outside the keypad) to apply the input. Set the temperature mode by selecting Product or Air (see arrow).
 
     ![Adjust temperature set point value](https://espec.com/ewcimg/gl/figures/1731941424-S3_2-step5-002-1a.PNG)
 
-6. Humidity control can be turned On/Off as needed. The set point can only be adjusted when humidity is On. When the Off button is unlit (black), humidity is Off. Press the On button (see arrow) to turn it on. Press the set point field (see arrow) to adjust the set point value via the keypad. 
+6. Humidity control can be turned on or off as needed. The humidity set point can be adjusted only when humidity control is on. When the Off button is black (unlit), humidity control is off. Select **On** (see arrow) to enable humidity control, then select the Set Point field (see arrow) and enter the desired value using the keypad. 
 
     ![Setting humidity set point](https://espec.com/ewcimg/gl/figures/2996209063-S3_2-step6-002a.PNG)
 
 ## 4.3 Refrigeration Setting 
 
-In default setting, refrigeration is controlled automatically. This default setting is found in Page 1 of the Constant configuration page. However, under normal circumstances refrigeration capacity can be controlled manually. Refrigeration setting options are available in Auto, Off or manual operation in 25%, 50%, 75% and 100%. The following procedure illustrates these options. 
-
+By default, refrigeration operates automatically on controllers that support this feature. On the GL controller, refrigeration can be turned off or set manually to 25%, 50%, 75%, or 100% capacity. On the SCP220 controller, the available settings are Auto, Off, 20%, 50%, and 100% (refer to the figure in Section 4.2). Similar settings are available on the P300. The following procedure explains how to select the desired setting on the GL controller. 
 
 **_Procedure_**: 
 
@@ -1339,27 +1347,42 @@ Complete the following steps:
 
 # 5 Program 
 
-This chapter describes the procedures for configuring and performing program operation, including creating, editing, and managing programs; starting and stopping program operation; and monitoring program display screens.
+This chapter describes the procedures for configuring program features and operation, including creating, editing, and managing programs; starting and stopping program operation; and monitoring program status. Program operation is explained in detail through **Set Mode**, **Operation Mode**, and **Monitor** on the Menu Bar.
 
-The features and functions for program operation are organized into two separate panels: Program Setup and Program Run. In Program Setup mode, the operator can create, open, view, edit, preview, rename, delete, move, download, and upload programs. The operator can also preview the program output before execution, overwrite an existing program, download a program as a JSON file for backup or archival purposes, and upload a program from a USB drive or local computer to the GL Web Controller. In Program Run mode, the operator can start or stop a program. These two features are outlined in Section 5.2 and 5.3, respectively. 
+Program-related features and functions are organized into two separate panels: Program Setup and Program Run. In Program Setup mode, the operator can create, open, view, edit, preview, rename, delete, move, download, and upload programs. The operator can also preview program output before execution, overwrite an existing program, download a program as a JSON file for backup or archival purposes, and upload a program from a USB drive or local computer to the GL Web Controller.
+
+In Program Run mode, the operator can start, pause, or stop a program. Section 5.2 and Section 5.3 describe these functions for the GL controller. Examples for other controllers, such as SCP220, P300, and Watlow F4T, are also provided.
+
 
 ## 5.1 Program Operation 
 
-A program operation changes the settings of the temperature and humidity in the test area in accordance with the instructions and steps contained in the executed program. Instructions in the program control temperature and humidity operation based on the set or specified parameters. The following diagram depicts a sequence of control operation specified by the time, temperature, humidity and ramp for each step. 
+A program operation changes the settings of the temperature and humidity in the test area in accordance with the instructions and steps contained in the executed program. Instructions in the program control temperature and humidity operation based on the set or specified parameters. The following diagram shows the sequence of control operations, including the time, temperature, humidity, and ramp rate for each step.
 
 ![Step-wise program operation](https://espec.com/ewcimg/gl/figures/714097117-S4_1-fig-001a.PNG)
 
 ## 5.2 Program Setup Panel 
 
-The Program Setup panel is accessible via the **Set Mode** menu. The following figure depicts an empty Program Setup panel with no programs on the list. The panel sets a default program slot, with program number and name as **Program 1**, to start a new program. The plus symbol indicates the slot is available for creating (i.e., adding) a new program.    
+To open the Program Setup panel, select **Setup Mode** from the Menu Bar. If no programs have been created or retrieved from the controller, the panel contains no stored program information. The slots displayed in the panel depend on the controller type.
 
-![Program Setup panel containing empty list](https://espec.com/ewcimg/gl/figures/1416653409-S4_2-prog-setup-panel-001.PNG)
+The following figure shows the Program Setup panel for a GL or Qualmark T-Series controller. Initially, only Program #1 is available for creating or adding the first program. After a program is stored in this slot, the next slot, Program #2, is added automatically. Additional slots are added sequentially as programs are created. Each program is identified by its assigned program number and unique program name, as described later in this section.
 
-The following figure depicts a Program Setup panel that contains programs on the list as well as empty ones (slot 3 and 5).  
+![Initial Program Setup panel of GL controller](https://espec.com/ewcimg/gl/figures/1416653409-S4_2-prog-setup-panel-001.PNG)
+
+The following figure shows the Program Setup panel for a Watlow F4T controller. Unlike GL and Qualmark T-Series controllers, the Watlow F4T has a predefined number of program slots, all of which are displayed in the panel. The P300, SCP220, ES102, and Watlow F4 controllers use a similar fixed-slot arrangement.
+
+![Initial Program Setup panel of Watlow F4T controller](https://espec.com/ewcimg/gwc/figures/gwc-f4t-program-list-001.png)
+
+Program slots are arranged dynamically for GL and Qualmark T-Series controllers. The Program Setup panel displays all slots through the highest occupied slot, plus one additional empty slot for creating the next program. Initially, only **Program #1** is displayed. As programs are added, the panel adds slots sequentially. If an intermediate program is deleted, its slot remains displayed as long as a higher-numbered slot is occupied. If the highest-numbered program is deleted, any resulting trailing empty slots are removed, leaving one empty slot after the new highest occupied slot.
+
+For controllers such as the Watlow F4T, P300, SCP220, ES102, and Watlow F4, the slot arrangement is fixed. These controllers support a predefined number of program slots, and the Program Setup panel displays all of them regardless of whether they contain programs.
+
+The following figure illustrates the dynamic arrangement for a GL controller. Programs were initially stored in slots 1 through 4, causing slot 5 to be added for the next program. The program in slot 3 was then deleted. Consequently, slots 1, 2, and 4 contain programs, while slots 3 and 5 display plus symbols.
 
 ![Program Setup panel containing ](https://espec.com/ewcimg/gl/figures/3235188799-S4_1_2-exiting-progs-on-list-001.PNG)
 
-Slots 1, 2 and 4 are being occupied by programs with names and number of steps displayed. Slots 3 and 5 are empty; hence, the plus symbols. The GL controller system automatically opens a new slot for the next program as soon as the current one is occupied by a program. However, if programs were initially created in sequential order from slot 1 to 4 (with slot 5 automatically open for the next program), and then a program in slot 3 is deleted, that slot remains open. A new program can be created to occupy slot 3 again. The reason slot 3 still remains open is because program **PAUL4** occupies slot 4, forcing slot 3 to stay on the list, for it was pre-allocated before slot 4. This design was carefully considered to prevent randomly reshuffling programs into different slots that might create confusion after deleting a program out of order. However, if **PAUL4** is deleted, then slots 4 and 5 will collapse, forcing only slot 3 to remain open for the next program.
+Slot 3 remains displayed because the higher-numbered slot 4 contains **PAUL4**. Slot 5 remains displayed because it is the additional empty slot following the highest occupied slot. A new program can be created in either empty slot without changing the existing slot assignments.
+
+If **PAUL4** is deleted, slot 2 becomes the highest occupied slot. Slots 4 and 5 are then removed because they are trailing empty slots, while slot 3 remains as the single empty slot following the highest occupied slot.
 
 ### 5.2.1 Program Storage Space  
 
