@@ -368,7 +368,7 @@ Refer to Section 2.3.3 for details on the separate elements in the standard disp
 
 ### 2.4.4 Floating Keyboard
 
-***Note:*** This section applies only to the GL controller system and T-Series chambers, where operation is performed through the touchscreen HMI.
+***Note:*** This section applies only to the GL and T-Series controller systems, where operation is performed through the HMI.
 
 The floating keyboard is an on-screen input tool used to enter login credentials, create or edit user accounts, and configure system settings. It can be enabled or disabled from the system menu opened by the Menu button in the Status Bar. By default, the floating keyboard and keypad are disabled when the chamber is powered on. They must be enabled before users can enter login credentials or other text and numeric values.
 
@@ -397,7 +397,7 @@ The following procedure illustrates how to enable (or disable) the floating keyb
 
 ### 2.4.5 Floating Keypad
 
-***Note:*** This section applies only to the GL controller system and T-Series chambers, where operation is performed through the touchscreen HMI. 
+***Note:*** This section applies only to the GL and T-Series controller systems, where operation is performed through the HMI.
 
 The floating keypad is a numeric input device used to enter parameter values. It is enabled or disabled together with the floating keyboard (see Section 2.4.4). When the floating keyboard is disabled, the keypad is also disabled. To use the keypad, first enable the floating keyboard.
 
@@ -1388,7 +1388,7 @@ If **PAUL4** is deleted, slot 2 becomes the highest occupied slot. Slots 4 and 5
 
 Depending on the chamber system, program storage is managed by either the controller or the GWC.
 
-For GL and T-Series controller systems, programs are stored in the GWC’s internal storage. The current model provides 16 GB of storage shared by programs, configuration files, log files, and other data. A single data log file can occupy up to 1 GB. Therefore, the maximum number of programs that can be stored depends on the space used by other files.
+For GL and T-Series controller systems, programs are stored in the GWC’s internal storage. The current model provides 16 GB of storage shared by programs, configuration files, log files, and other data. A single data log file can occupy up to 1 GB. Therefore, the maximum number of programs that can be stored depends on program size and the space used by other files.
 
 For example, a 499-step program containing temperature, humidity, time-signal, and other settings requires approximately 600 KB. Therefore, 10 GB of available storage can hold approximately 16,000 programs of this size. Although storage capacity is finite, it is sufficient for a large number of programs under typical operating conditions.
 
@@ -1582,44 +1582,48 @@ Program starts with Step 1; when it reaches Step 3, it returns to Step 1 to comp
 
 ### 5.3.2 Table-Wise Programming
 
-This section outlines the steps to create a program using the table-wise editor page.
-
-**Table-Wise Programming**: Create or edit multiple program steps in a table, with each step displayed as a separate row. Use the columns to configure parameters and settings such as duration, temperature, humidity, product temperature control, ramp and soak control, refrigeration, time signals, and counters.
-
+With Table-Wise Programming, each program step is displayed as a separate row. The columns provide settings for duration, temperature, product temperature control, humidity, ramp and soak control, refrigeration, time signals, and counters.
 
 ![Creating program using table option](https://espec.com/ewcimg/gl/figures/128661161-S4_2_2-create-prgm-table-wise-001a.PNG)
 
-**_Note:_** The following procedure outlines the steps based on the HMI (touch-screen) operation.  For a remote access, the procedure is identical starting with Step 2 by replacing the word _press_ with _click_.
+***Note:*** This procedure applies to both the GL controller HMI and the web-based UI. When using the web-based UI, begin with Step 2.
 
 **_Procedure_**:
 
-1. If the GL controller system is already on, proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on.
-2. Press **Set Mode** in the menu bar or the **Set Mode** button in the home page.
-3. Press Program 1 slot (plus symbol, first arrow), followed by the Editor button (pen icon, second arrow) in the pop-up window.
+1. If the GL controller system is off, set the main power breaker to **ON**. The touchscreen starts within approximately one minute. If the system is already on, proceed to Step 2.
+
+2. Select **Set Mode** on the menu bar or home page.
+
+3. Select the plus symbol in the Program 1 slot (first arrow), and then select **Editor** (pen icon) in the pop-up window (second arrow).
 
     ![Selecting Table-wise program editor](https://espec.com/ewcimg/gl/figures/3607149254-S5_3_2-step3-002a.PNG)
 
-4. Press the **Table-Wise** subpage (1) to turn on the table-wise editor. The program begins with Step 1 with some preselected parameters, such as the High/Low Dev., preconfigured in the **Details** page.   
+4. Select the Table-Wise tab (1) to open the table-wise editor. The program begins with Step 1. Some parameters, such as **High/Low Dev.**, are predefined on the **Details** tab.
 
     ![Creating program using table option](https://espec.com/ewcimg/gl/figures/765730781-S4_3_2-step4-002b.PNG)
 
-5. Complete Step 1 by entering parameter values for temperature, humidity and operation time (hour, minute and second) in their designated fields. Click the radio button under Temperature Mode (see arrow) to select control mode from the list. Repeat the same procedure for humidity mode (see arrow) and refrigeration capacity mode (see arrow). Each time signal (TS) can be turned On by placing a checkmark in the box; press on the box under the desired TS. **_Note:_** Time signal control can be turned On/Off after the parameter values are entered. Therefore, Step 1 instructions involve a 2-step process, with time signal control being the last step to complete. 
+5. Configure Step 1 as follows:
+
+   * Enter the temperature and humidity set points.
+   * Enter the duration in hours, minutes, and seconds.
+   * Select the temperature, humidity, and refrigeration control modes.
+   * Select the checkbox for each time signal to be turned on. Clear the checkbox to turn the signal off.
 
     ![Complete instructions in Step 1](https://espec.com/ewcimg/gl/figures/2813460863-S4_3_2-step5-002a.PNG)
 
-6. Create Step 2 by pressing the **Append** button and filling in all the required fields with parameter values. Additional program steps can be repeated using the same process. A program consisting of five steps is depicted below. 
+6. Select **Append**, and then configure the required parameters for Step 2. Repeat this process to add more steps. The following figure shows a five-step program.
 
     ![Five program steps have been created.](https://espec.com/ewcimg/gl/figures/3810732043-S4_3_2-step6-002.PNG)
 
-7. A new step can be added (inserted) in between existing steps via the **step manipulation** menu, which can be invoked by pressing on an input field (e.g., Hrs field or Set Point field) in the selected step (until the menu appears). In the figure, the Hrs input field of Step 3 (see arrow) was momentarily depressed to bring up the **step manipulation** menu (red rectangle), which consists of **add above**, **delete (x)** and **add below** buttons. A new step can be inserted above or below an existing step using the (+) above or (+) below button. Press the (+) button at Step 2 to insert a new step in between Step 1 and Step 2.  Press the (+) button at Step 4 to insert a new step in between Step 4 and Step 5. 
+7. To insert a step, select an input field in the applicable row to open the **step manipulation** menu. Select **Add Above** (+) or **Add Below** (+) to insert a step above or below the selected step.
 
     ![Inserting steps in between existing steps](https://espec.com/ewcimg/gl/figures/3446697236-S4_3_2-step7-002a.PNG)
 
-8. The **step manipulation** menu can be shifted along existing steps with the **delete (x)** button on the selected step (see arrows). To delete Step 2, press the input field of Step 2 (see arrow), then press the **delete (x)** button. To delete Step 4, press the input field of Step 4 (see arrow), then press the **delete (x)** button.
+8. To delete a step, select an input field in the applicable row, and then select **Delete** (X) from the **step manipulation** menu.
 
     ![Deleting steps using the X button](https://espec.com/ewcimg/gl/figures/2061477884-S4_3_2-step8-003ab.PNG)
 
-9. To save program (in the current slot), press the **Save** button in the secondary menu (1). To save program in the next slot, press the **Save** button in the secondary menu (2).   
+9. To save the program in the current slot, select the **Save** button indicated by callout 1. To save the program in the next slot, select the **Save** button indicated by callout 2.
 
     ![Saving current program](https://espec.com/ewcimg/gl/figures/1955823295-S4_3_2-step9-003a.PNG)
 
@@ -1628,10 +1632,9 @@ This section outlines the steps to create a program using the table-wise editor 
 |-------------------------------------|
 | In the Table-Wise Program editor, each counter is created by the count number placed in the desired step marked as the end step for that counter (loop). The counter setup process is easier to manage than that for the Step-Wise Program Editor: select a desired step to mark the end step for the counter; input the number of repeat cycles, then set the start step. The principles of counter setup remain the same. Refer to Section 5.3.6 for examples on counter setup. |
     
-### 5.3.3 Program Details 
+### 5.3.3 Details 
 
-
-**Details**: Program operation modes and other parameters (such as program start conditions, end mode, etc.) can be configured in the **Details** tab. The upper and lower limits of the input range are determined by the temperature (and/or humidity) range of the equipment associated with the Abs.High and Abs.Low limits specified in this tab. Deviation High/Low values, as well as Deviation Soak Control (Dev.Soak Ctrl.) are configured here. Section 5.3.3 discusses these features in detail. 
+The Details tab provides program-level settings, including the program name, start conditions, end mode, absolute limits, deviation limits, and deviation soak control. The Abs. High and Abs. Low settings define the allowable input range within the temperature and humidity ranges supported by the equipment. The tab also provides Dev. High, Dev. Low, and Dev. Soak Ctrl. settings.
 
 ![Detail page of program creation](https://espec.com/ewcimg/gl/figures/1432725829-S4_2_2-create-prgm-detail-wise-001a.PNG)
 
@@ -1639,48 +1642,51 @@ The **Details** tab contains four separate panels to provide further control and
 
 ![Configuring options in program features and modes](https://espec.com/ewcimg/gl/figures/3522713967-S4_3_3-details-page-001ab.PNG)
 
-**Program Name:** Enter or edit program name. The above figure depicts an example how to edit or enter program name and save the changes. **_Note:_** If program name is not specified, **Program #?** will be used, where ? will be the numeral in sequence of 1, 2, 3, etc.  
+**Program Name:** Enter or edit the program name, and then save the changes. If no name is entered, the system assigns a default name in the format Program #?, where ? is the program’s sequence number.
 
-**Program Start Conditions:** When you want to perform ramp operation for temperature and/or humidity in Step 1, the Temp and Humi must be enabled. Turn on **Process Value** when you want to start process control from the current temperature and humidity in the test area. Turn on **Set Point** and enter the desired value(s) when you want to set arbitrary temperature and humidity for ramp control. The following figure depicts Temp and Humi start conditions using set point values. 
+**Program Start Conditions:** Defines the starting values for ramp control in Step 1. Enable Temp and/or Humi, as applicable. Select Process Value to begin the ramp from the current temperature or humidity in the test area. Select Set Point and enter a value to begin the ramp from a specified temperature or humidity. The following figure shows the Temp and Humi start conditions configured with set-point values. 
 
 ![Set start conditions for Temp and/or Humi](https://espec.com/ewcimg/gl/figures/1759555740-temp-humi-start-conditions-001.PNG)
 
-When the **Set Point** option is selected, the start temperature and humidity can be changed. The ramp operation is to control the temperatures from set point of the previous step to that of the present step at a certain ramp. The following figure depicts graphically how ramp control operation is performed from Step 1. 
+During ramp operation, the temperature or humidity changes from the previous step’s set point to the current step’s set point at the calculated ramp rate. For Step 1, the previous set point is the value defined by the program start condition.
 
 ![Graphs of ramp operation and conditions from Step 1](https://espec.com/ewcimg/gl/figures/1123077062-S5_3_3-start-cond-001.PNG)
 
-Ramp control operation (temp or humi) will not be performed based on the following two conditions: 
+Ramp control is not performed under the following conditions:
 
-1. When the start condition (temp or humi) is set to OFF in Step 1.
-2. When the humidity control in the previous step is set to OFF in ramp control (humidity). 
+1. The corresponding Temp or Humi start condition is set to OFF for Step 1.
+2. Humidity control was set to OFF in the previous step when humidity ramp control is selected.
 
-**Program End Mode:** End mode condition can be set to control (i.e., instruct) the equipment what to do next after program operation is ended. Conditions include: Stop the chamber; hold the last step of the current program; start Constant 1, 2, or 3; start next program (with step number). 
+**Program End Mode:** Specifies the operation performed after the program ends. The available options are:
 
-By default, **Stop** is selected for end mode. In this mode, the chamber will stop the operation after the program is ended. A different end mode can be selected simply by activating the appropriate button, with the exception of program mode that involves several steps (explained next). 
+* Stop chamber operation.
+* Hold the conditions from the final step.
+* Start Constant 1, 2, or 3.
+* Start a selected step in another program.
 
-To start a new program after the current program is ended, proceed as follows. 
+The default end mode is Stop, which stops chamber operation when the program ends. To select another end mode, select the corresponding option.
+
+To start another program after the current program ends, perform the following procedure.
 
 **_Procedure_**: 
 
-1. Select the  **Program** button. 
-2. Select the "program name and step number" button. 
-3. From the **Select a Program** pop-up window, select the desired program and press **Accept** 
-4. From the **Select Program Step** pop-up window, select the step number to start and press **Accept**. By default, Step 1 is selected.    
-5. Press **Save** to update the changes.
+1. Select Program.
+2. Select the program name and step number button.
+3. In the Select a Program window, select the program, and then select **Accept**.
+4. In the Select Program Step window, select the starting step, and then select **Accept**. Step 1 is selected by default.
+5. Select Save.
 
-**High & Low Limits:** The values set with Abs.High and Abs.Low are the range of values in which data can be entered during programming in the Program Setup page. These values form the range in which temperature and humidity set point can be entered in Program Setup (similar to Constant Setup, see Section 4.4). These two values set the extreme high and extreme low set points in a chamber operation. Should a temperature in test area rise above the Abs High set point, alarm will be tripped. The same is true if it goes below the Abs Low set point. The following diagram depicts the behavior of these two situations. 
+**High & Low Limits:** The Abs. High and Abs. Low settings define the range of temperature and humidity set points that can be entered on the Program Setup page. These settings are similar to those on the Constant Setup page described in Section 4.4.
+
+The settings also establish the upper and lower protection limits for chamber operation. If the temperature in the test area rises above Abs. High or falls below Abs. Low, the system issues an alarm and stops operation. The following figure illustrates both conditions.
 
 ![High/Low limit setup condition](https://espec.com/ewcimg/gl/figures/1025545634-S3_4-HL-graph.PNG)
 
-Two different scenarios are described as follows. 
+The protection settings operate as follows:
 
-**Abs High and Abs Low**
+**Abs High and Abs Low:** Criteria used for performing protection in the test area. Set values greater than the temperature set points in the test area by 10 &deg;C or more. If the equipment detects a fault condition, the equipment stops operation after issuing an alarm. 
 
-Criteria used for performing protection in the test area. Set values greater than the temperature set points in the test area by 10 &deg;C or more. If the equipment detects a fault condition, the equipment stops operation after issuing an alarm. 
-
-**Upper Deviation**
-
-Criteria used for performing for specimens. Change the setting depending on the test specimen. If the equipment detects a deviation fault, the equipment stops the header (humidifier) after issuing a warning. When the temperature in the test area decreases to the temperature set point, the equipment returns to the normal control.
+**Upper Deviation:** Criteria used for performing for specimens. Change the setting depending on the test specimen. If the equipment detects a deviation fault, the equipment stops the header (humidifier) after issuing a warning. When the temperature in the test area decreases to the temperature set point, the equipment returns to the normal control.
 
 ### 5.3.4 Example 1: Creating Program using Step-Wise Method
 
