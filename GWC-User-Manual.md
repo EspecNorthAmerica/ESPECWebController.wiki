@@ -111,13 +111,14 @@ The following table defines the terminology used throughout this manual.
 | **Standalone system** | A configuration in which the chamber is operated locally through its dedicated HMI without a network connection. |
 | **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
 | **User interface (UI)** | The visual interface through which users monitor and control the chamber. |
-| **DHCP (Dynamic Host Control Protocol)** | A network service that automatically assigns the GL controller an IP address and other network settings, eliminating the need for manual network configuration. |
 | **Setup** | The Setup button on the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
 | **Menu**  | The Menu button on the Status Bar, identified by hamburger icon, is represented by three horizontal lines. Selecting it opens the System Menu. |
 | **System Menu** | The drop-down menu opened by the Menu button. It provides access to the complete system menus and submenus, including additional items not available through the Setup menu. | 
-| **localhost account** | A special user account for using the GWC locally on the HMI or on a monitor connected directly to the GWC hardware video port. |
 | **admin** | The username for the GWC administrator account. |
+| **localhost account** | A special user account for using the GWC locally on the HMI or on a monitor connected directly to the GWC hardware video port. |
 | **TCP/IP** | Transmission Control Protocol/Internet Protocol is a set of communication protocols used to transmit data between devices over a network, including a local network or the Internet.  | 
+| **DHCP (Dynamic Host Control Protocol)** | A network service that automatically assigns the GL controller an IP address and other network settings, eliminating the need for manual network configuration. |
+| **Fallback IP** | A preconfigured IP address used by the GWC to join a static network when DHCP is unavailable. The Fallback IP address is 192.168.0.83 based on a Class C network protocol. | 
 | **Profile (Program)** | A stored sequence of steps that defines chamber operation during a test. Each step specifies operating parameters such as duration, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
 
 # 2 Function Overview
