@@ -103,9 +103,9 @@ The following table defines the terminology used throughout this manual.
 
 | Term | Definition |
 |----------|----------------------|
-| **GL controller** | ESPEC's flagship chamber controller that provides local chamber control, monitoring, and configuration through a dedicated touchscreen HMI. |
+| **GL Controller** | ESPEC's flagship chamber controller that provides local chamber control, monitoring, and configuration through a dedicated touchscreen HMI. |
 | **GL Web Controller (GWC)** | ESPEC’s next-generation Web Controller platform that replaces ESPEC Web Controller (EWC) Version 3.3 and provides a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/F4T control systems. The GWC is also called the Unified Web Controller. |
-| **GL controller system** | The integrated GL controller and GWC in a GL chamber. This term is used specifically for GL chambers. |
+| **GL Controller Cystem** | The integrated GL controller and GWC in a GL chamber. This term is used specifically for GL chambers. |
 | **HMI (Human-machine Interface)** | The dedicated touchscreen used to control and monitor the chamber. |
 | **Web-based UI (Web display)** | The GWC user interface accessed by authorized users on the network through a Web browser using the GWC’s IP address or hostname to monitor and control the chamber. |
 | **Standalone system** | A configuration in which the chamber is operated locally through its dedicated HMI without a network connection. |
@@ -1386,127 +1386,127 @@ If **PAUL4** is deleted, slot 2 becomes the highest occupied slot. Slots 4 and 5
 
 ### 5.2.1 Program Storage Space  
 
-The controller manages program storage and enforces the maximum number of programs it can hold. The table below describes how programs are stored for each type of controller.
+Depending on the chamber system, program storage is managed by either the controller or the GWC.
 
-| Controller | How Programs are Stored |
-|------------|-------------------------------------------------------------|
-| GL         | program storage is limited by the internal storage capacity available on the GWC. |
-| T-Series   | program storage is limited by the internal storage capacity available on the GWC. | 
-| P300       | A total of 40 program slots are available, numbered from 1 to 40. The GWC uses a program identification code (ID) to identify each program. |
-|SCP220      | A total of 40 program slots are available, numbered from 1 to 40. Only the first 20 (numbered from 1 to 20) are available for profile storage. The GWC uses a program identification code (ID) to identify each program. | 
-| ES102      | ES102 has only one program file stored in it. The GWC uses a program identification code (ID) to identify each program. | 
-| Watlow F4  | The Watlow Series F4 can store up to 40 profiles, with a combined capacity of 256 steps across all profiles. The GWC uses a program identification code (ID) to identify each program. |
-| Watlow F4T | The Watlow F4T can store up to 40 profiles, with up to 50 steps in each profile—a theoretical maximum of 2,000 steps if all 40 profiles contain 50 steps. Watlow’s F4T manual states that up to 40 profiles can be created and up to 50 steps can be included in each profile. | 
+For GL and T-Series controller systems, programs are stored in the GWC’s internal storage. The current model provides 16 GB of storage shared by programs, configuration files, log files, and other data. A single data log file can occupy up to 1 GB. Therefore, the maximum number of programs that can be stored depends on the space used by other files.
 
-On the GL controller or T-series system, program storage is limited by the internal storage capacity of the GL Web Controller. In the current model, the GL Web Controller provides 16 GB of available internal storage for programs and other files. Because storage is shared, the maximum number of programs can decrease as other files (such as configuration and log files) occupy space. Backing up and removing large files helps preserve the ability to store more programs.
+For example, a 499-step program containing temperature, humidity, time-signal, and other settings requires approximately 600 KB. Therefore, 10 GB of available storage can hold approximately 16,000 programs of this size. Although storage capacity is finite, it is sufficient for a large number of programs under typical operating conditions.
 
+Controllers such as the P300, SCP220, ES102, Watlow F4, and Watlow F4T manage program storage using their own internal storage systems. The following table identifies the storage type and available storage space for each controller.
+
+| Controller | Program storage   | Supported programs | Step capacity and notes | 
+|-------------|---------------|----------------------|---------------------------------------------------- |
+| **GL**  | GWC   | Storage-dependent | The practical limit depends on available GWC storage. In the current model, the GWC provides 16 GB of available internal storage for programs and other files.  |
+| **Qualmark T-Series** | GWC   | Storage-dependent | The practical limit depends on available GWC storage. In the current model, the GWC provides 16 GB of available internal storage for programs and other files.  |
+| **P300**  | P300 controller   | 40 | Up to 99 steps per program. Supports two nested loops, with repetition up to 999 times. Programs can be linked. |
+| **SCP220**  | SCP220 controller | 20 user-programmable programs, plus 10 ROM programs | Up to 99 steps per user program. ROM programs are predefined test programs that can be copied but not overwritten directly. |
+| **ES102**  | ES102 controller  | 1 | ES102 has only one program file stored in it. Saving another program overwrites the program currently stored in the controller. |
+| **Watlow F4T** | F4T controller | 40 | Up to 50 steps per profile. This corresponds mathematically to as many as 2,000 stored steps if all 40 profiles contain 50 steps, although Watlow specifies the limits as 40 profiles and 50 steps per profile—not as a separate 2,000-step capacity. |
+| **Watlow F4**  | F4 controller  | Up to 40 | Up to 256 total steps shared among all profiles. Profiles have variable lengths; therefore, describing the controller as having 40 “preallocated slots” may be misleading.  |
 
 ## 5.3 Creating a New Program 
 
-There are only two options for creating a new program: (1) create a new program in the selected slot, or (2) import a program from a USB device (or your computer) into the selected slot. Option (1) opens the program editor, while option (2) opens a file browser to import the program file from the USB device connected to the port (or from a local directory). 
+A program can be created or added using either of the following options: 
 
-The Program Setup panel contains three tabs (subpages) that provide programming features and options for the selected program, as shown in the figure below. These features are listed and described in the table that follows.
+1. **Editor**: Create a new program using the Program Editor.
+2. **Import**: Import an existing program file from a USB device connected to the controller or from a local directory on your computer.
+
+The following figure shows these options when an empty program slot is selected. 
+
+![Creating new program via Editor or Import](https://espec.com/ewcimg/gwc/figures/S5_3-new-program-001.png)
+
+When a program is open in the Program Editor, three tabs provide different methods for editing the program and configuring its settings. The numbered tabs in the following figure are described in the table. 
 
 ![Three tabs of the Program Setup panel](https://espec.com/ewcimg/gl/figures/640037717-S4_2_2-prgm-setup-page-002c.PNG)
 
-| No. | Name      | Description  |
+| No. | Tab      | Description  |
 |---|------------------|---------------------------------------------------|
-| 1      | Step-wise Programming  |  Program instructions can be created step by  step. Refer to Section 5.3.1 for details.  |
-| 2      | Table-wise Programming | Program instructions can be created by filling in the table elements. Refer to Section 5.3.2 for details. |
-| 3      | Details  | Details of each program operation mode can be configured. Refer to Section 5.3.3 for details. |
+| 1      | Step-wise Programming  |  Creates and edits a program one step at a time using a dedicated editing panel. See Section 5.3.1.  |
+| 2      | Table-wise Programming | Creates and edits program steps in a table. See Section 5.3.2. |
+| 3      | Details  | Configures program-level operation modes, limits, and other settings. See Section 5.3.3. |
 
-**Step-Wise Programming**: A program can be put together by assembling instructions step by step. Parameters such as time, temperature/humidity, product temp control option, type of control mode (i.e., ramp, ramp rate or soak) can all be configured on the fly using the pop-up step panel that opens next to the selected step (see arrow). **_Note:_** The step panel (depicted in the following figure) is actually open and placed between the menu bar and Step 1; it is shown for illustration only. The next figure illustrates the actual layout of this pop-up panel. 
+### 5.3.1 Step-Wise Programming
+
+With Step-Wise Programming, a program is created one step at a time, with each step displayed as a separate column. The editing panel for each step provides options for configuring duration, temperature, humidity, product temperature control, control mode (ramp, ramp rate, or soak), and other settings.
+
+**_Note:_** In the following figure, the step panel is shown next to the selected step for illustration purposes (see the arrow). In the actual interface, the panel opens between the menu bar and Step 1, as shown in the subsequent figure. 
 
 ![Creating program using step-wise option](https://espec.com/ewcimg/gl/figures/2110777582-S5_3-fig2-001a.PNG)
 
-The following figure depicts the layout and components (and parameters) of the selected step for editing. 
+The following figure shows the layout and components (and parameters) of the selected step for editing. 
 
 ![Components of program step](https://espec.com/ewcimg/gl/figures/3576817940-S5_3-step-wise-programming-001a.PNG)
 
 | No. | Name      | Description  |
 |---|------------------|---------------------------------------------------|
 | 1      | Step      |  Displays the step number being edited. |
-| 2      | Set Temp/Humi | Set point fields for temperature/humidity. **_Note:_** Humidity must be enabled first (via Item 3 below) in order to enter the set point. |
-| 3      | Enable    | Displays product temperature control button (i.e., **Product**) and humidity control (**Enable**) button. When the **Product** button is activated, product temperature control is turned On. If the chamber in question does not have product temperature control feature, this button is not available. When the **Enable** button is activated, humidity control is set to ON; otherwise, humidity is set to OFF. See Section 5.3.1 for details. |
-| 4      | Ramp Control  | Displays buttons to enable temperature and humidity ramp control. |
-| 5      | Soak Control | Displays buttons to enable temperature and humidity soak control. |
-| 6      | Duration  | Set the time duration of a step in hours, minutes and seconds for temperature and humidity. |
-| 7      | Time Signals | A list of Time Signals can be set to ON/OFF.  |
-| 8      | Details | Time Signals, refrigeration, and counter settings can be controlled here, in addition to the **Pause** button.  |
-| 9      | X | Displays cancel button.  |
-| 10      | Previous Button | Displays button to navigate to the previous step.   |
-| 11      | Accept Button   | Displays accept button to enter changes to the current step. |
-| 12      | Next Button | Displays button to navigate to the next step.   |
+| 2      | Set Temp/Humi | Sets the temperature and humidity set points. The humidity field accepts input only when humidity control is available and enabled. |
+| 3      | Product/Enable Buttons  | Controls product temperature and humidity operation. Click **Product** to turn product temperature control on or off. Click **Enable** to turn humidity control on or off. Button availability depends on the chamber’s installed options. |
+| 4      | Ramp Control  | Turns ramp control on or off for temperature and humidity. |
+| 5      | Soak Control | Turns soak control on or off for temperature and humidity. |
+| 6      | Duration  | Sets the step duration in hours, minutes, and seconds. |
+| 7      | Time Signals | Turns individual time signals on or off for the step.  |
+| 8      | Details | Provides additional settings for time signals, refrigeration, counters, and the Pause option.  |
+| 9      | Close (X) | Closes the step panel without applying changes. |
+| 10      | Previous Button | Navigates to the previous step.  |
+| 11      | Accept Button   | Applies changes to the current step. |
+| 12      | Next Button | Navigates to the next step. |
 
-
-**Table-Wise Programming**: A program can be put together by filling in the value for each parameter (such as time, temperature, humidity) and selecting control mode such as product temp, ramp, soak, refrigeration, and time signals can all be selected and configured in one step via this method.
-
-![Creating program using table option](https://espec.com/ewcimg/gl/figures/128661161-S4_2_2-create-prgm-table-wise-001a.PNG)
-
-**Details**: Program operation modes and other parameters (such as program start conditions, end mode, etc.) can be configured in the **Details** tab. The upper and lower limits of the input range are determined by the temperature (and/or humidity) range of the equipment associated with the Abs.High and Abs.Low limits specified in this tab. Deviation High/Low values, as well as Deviation Soak Control (Dev.Soak Ctrl.) are configured here. Section 5.3.3 discusses these features in detail. 
-
-![Detail page of program creation](https://espec.com/ewcimg/gl/figures/1432725829-S4_2_2-create-prgm-detail-wise-001a.PNG)
-
-### 5.3.1 Step-Wise Programming
-
-This section outlines the steps to create a program using the step-wise editor page.
-
-**_Note:_** The following procedure outlines the steps based on the HMI (touch-screen) operation.  For a remote access, the procedure is identical starting with Step 2 by replacing the word _press_ with _click_.
 
 **_Procedure_**:
 
-1. If the GL controller system is already on, proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the HMI will come on.
-2. Press **Set Mode** in the menu bar or the **Set Mode** button in the home page. 
-3. Press Program 1 slot (plus symbol), followed by the **Editor** button (pen icon) in the pop-up window. The X button can be used to cancel the action.
+1. If the GL controller system is off, set the main power breaker to ON. The HMI starts within approximately one minute. If the system is already on, proceed to Step 2.
+2. Select **Set Mode** on the menu bar or home page.
+3. Select the plus symbol in the Program 1 slot, and then select **Editor** (pen icon) in the pop-up window. Select X to cancel.
 
     ![Open program editor](https://espec.com/ewcimg/gl/figures/527372288-S5_3_1-step3-003a.PNG)
 
-4. Press the body of Step 1 (see arrow). To cancel the current setting, press the X button. We outline from top to bottom on how to apply each parameter as follows. 
+4. Select the body of Step 1 (see arrow) to open its editing panel. Configure the step from top to bottom as follows: 
 
     ![Edit step elemenets](https://espec.com/ewcimg/gl/figures/103026662-S5_3_1-step4-002a.PNG)
 
     - **Temperature:** Enter the temperature set point. 
-    - **Humidity:** Enable humidity using the **Enable** button (below the Humi set point field); then enter the set point value in the Humi field. **_Note:_** If humidity is not enabled, the numeric value in the Humi field does not take effect. A new numeric value can only be entered if the **Enable** button is activated. If **Ramp Ctrl** or **Soak Ctrl** (to be discussed below) is selected, humidity will be enabled.
-    - **Product Temperature Ctrl:** The chamber system used for this illustration (see above figure) does not have the Product Temperature Control feature. It is therefore empty and the enable button is blank. However, if the feature is available, to turn it on, simply select the **Product** button. When selected (i.e., set to ON), the system performs product temperature control. Refer to the special note at the end of this section for details on the Product Temperature Control operation.     
-    - **Ramp Ctrl:** Enable the ramp control for temperature and/or humidity, respectively using their appropriate buttons. When enabled (i.e., set to ON), ramp control is performed between the set point of the previous step and that of the current step. If ramp control is OFF, temperature (or humidity) is maintained based on the set point for this step. If ramp control is performed in Step 1 (such as in this example), the previous set point will be based on the start condition in the **Details** setup tab (see Section 5.3.3 for details). 
-    - **Ramp Rate:** Ramp rate measured in degree per minute is determined internally by the system based on the difference between the two set points and duration (hence, &deg;C/m). When a new time duration is entered, the value of ramp rate will change accordingly. Ramp rate value can be displayed down to three significant figures (e.g., 0.002). If these three digits rendered roughly to 0.000, the display will flag an error. This error will occur when the duration time is large and the difference between the two set points is small. 
-    - **Soak Ctrl:** When selected for temperature, soak time control will maintain operation at the temperature set point. When soak time control is set to ON, after the operation of the step is started, the equipment waits until the process value reaches the control attainment range, and it then starts counting the time. Thus, the soak time in the temperature set point is the same as the setting time. If disabled, the system does not perform soak time control, and the counting starts at the same time as the start of the step operation. **_Note:_** Soak control and ramp control cannot be performed together simultaneously. One or the other can be enabled, not both. If **Soak Ctrl** is selected, **Ramp Ctrl** which was previously selected will be disabled (deselected).   
-    - **Duration:** Enter duration in the format of hours, minutes and seconds. The system can accommodate hour value up to four digits, e.g., 9999. The range of values for minute and second is between 1 and 59. 
-    - **Time Signal:** Set the time signal contacts; signals 3 to 12 are optional. If an option is not installed, the time signal key (button) cannot be selected. Descriptive name can be assigned to each time signal to identify each contact; refer to Section 7.7 for details. For each available time signal, set the desired time signal to ON or OFF; when ON, the system outputs the time signal; immediately after the program moves to the next step, the time signal changes the contact output setting; when OFF, it does not output the time signal.  
-    - **Details:** Further control of the program step can be configured in this subpage. Press the **Details** button (see arrow in the figure above) to configure refrigeration capacity, time signals, loop counter, and pause function. Refer to the special note at the end of this section for details on *refrigeration* and *counter* controls. When **Pause** is set to ON, program execution is paused when this step is ended. The **Pause** icon also appears next to the time duration on the Step panel. To continue to the next step after the program is paused, select the **Resume/Play** button (see Section 5.6). When **Pause** is set to OFF, program continues to the next step. 
-    - **Apply Settings:** Press the checkmark button (see arrow, above) to apply the settings and close the current Step panel. **_Note:_** The previous (<) and next (>) buttons can be used to navigate between the previous and next steps without closing the Step panel.  
+    - **Humidity:** Select **Enable**, and then enter the humidity set point. The value takes effect only when humidity control is enabled. Selecting **Ramp Ctrl** or **Soak Ctrl** automatically enables humidity control.
+    - **Product Temperature Ctrl:** If product temperature control is available, select Product to turn it on or off. The button is blank when this option is not installed. See “Product Temperature Control” later in this section.     
+    - **Ramp Ctrl:** Turn ramp control on or off for temperature and humidity using the corresponding buttons. When enabled, the set point ramps from the previous step’s value to the current step’s value. For Step 1, the starting value is determined by the start condition configured on the Details tab. See Section 5.3.3.
+    - **Ramp Rate:** The system calculates the ramp rate from the difference between the two set points and the step duration. The value, displayed in degrees per minute, changes when the duration changes. An error occurs if the calculated rate rounds to 0.000.
+    - **Soak Ctrl:** When enabled, the step timer starts after the process value reaches the control attainment range. When disabled, the timer starts when the step begins. Ramp and soak control cannot be enabled simultaneously; selecting one disables the other.
+    - **Duration:** Enter the duration in hours, minutes, and seconds. Hours may contain up to four digits. Minutes and seconds range from 1 to 59.
+    - **Time Signal:** Turn each available time signal on or off. Signals 3 through 12 are optional and cannot be selected unless installed. When a signal is on, its contact remains active until the program advances to the next step. See Section 7.7 for information about assigning signal names.
+    - **Details:** Select Details to configure refrigeration capacity, time signals, counters, and the Pause option. When Pause is on, execution stops at the end of the step and resumes when Resume/Play is selected. See Section 5.6.
+    - **Apply Settings:** Select the checkmark to apply the settings and close the panel. Use the previous and next buttons to navigate between steps without closing the panel. Select X to cancel the changes. 
 
-5. To create Step 2, repeat the procedure in Step 4. Additional steps can be created using the same process.  
-6. To quickly create an empty step, press the body of the next available step (plus symbol), followed by the checkmark button. 
-7. To edit an existing step (say, Step 2), press the body of the step (see arrow). Modify the contents of Step 2 in the step panel (see arrow). Press the **Details** button to adjust any configuration. Press the checkmark button to apply the new settings. Press the Save button (which becomes visible after closing the step panel with the checkmark) to save the program. 
+5. To create Step 2, repeat Step 4. Use the smae process to create additional steps.  
+6. To create an empty step, select the plus symbol next to the next available step, and then select the checkmark. 
+7. To edit an existing step, select its body, modify its settings, and then select the checkmark. Select **Save** after the panel closes.
 
     ![Editing existing steps](https://espec.com/ewcimg/gl/figures/634398287-S5_3_1-step7-003a.PNG)
 
-8. To traverse between existing steps within the program, with Step 2 selected as the starting point (see arrow), press the left-arrow button (see arrow) or the right-arrow button (see arrow). Press the checkmark followed by the save button to save the new setting. 
+8. To navigate between existing steps without closing the panel, select the left- or right-arrow button. Select the checkmark, and then select **Save** to save the changes. 
 
     ![Traversing between existing steps](https://espec.com/ewcimg/gl/figures/3726944312-S5_3_1-step8-001a.PNG)
 
-9. A selected step may be moved backward or forward using the **Move Before** (<) or **Move After** (>) button. Press the Step 2 header (see arrow), then press the **Move Before** button to move Step 2 to before Step 1. As a result, the locations of Step 1 and Step 2 are swapped. To move Step 2 to the position after Step 3, press the Step 2 header (see arrow), then press the **Move After** button. As a result, the locations of Step 2 and Step 3 are swapped.
+9. To move a step, select its header and press Move Before (<) or Move After (>). For example, select Step 2 and select Move Before to place it before Step 1, or select Move After to place it after Step 3.
 
     ![Relocating a selected step](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
     
-10. To insert a step before or after Step 2, press the Step 2 header (see arrow), then press the **Insert Step Before** or **Insert Step After** button to insert a new step in the desired location. The **Delete Step(s)** button can be used to delete the selected step (Step 2, in this case).   
+10. To insert a step, select a step header and select **Insert Step Before** or **Insert Step After**. To delete the selected step, select **Delete Step(s)**.   
 
     ![Inserting a step between existing steps](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
 
-11. To copy contents of Step 2 into a new step between Step 2 and Step 3, press Step 2 header (see arrow) followed by **Copy Step(s)**, then press Step 2 header (again) to confirm the selection; press Step 3 header and press Yes to confirm the action. To cancel the operation, press **No** followed by **Cancel** in the lower corner. 
+11. To copy Step 2 between Steps 2 and 3, select the Step 2 header, select **Copy Step(s)**, and select **Step 2** again to confirm the selection. Select the Step 3 header as the destination, and then select **Yes**. To cancel, select **No**, and then select **Cancel**.
 
     ![Copying step contents](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
 
-12. To copy a range of steps (say, Step 1 through 2) and put them in between Step 2 and Step 3, press Step 1 header (1) followed by **Copy Step(s)**, then press Step 2 header (2) to confirm the range, press Step 3 header (3) and press Yes (4) to confirm the action. To cancel the operation, press **No** followed by **Cancel** in the lower corner. (Actual programming examples will be provided later.)  
+12. To copy a range of steps, select the first step and select **Copy Step(s)**. Select the last step in the range, select the destination step, and then select **Yes**. To cancel, select **No**, and then select **Cancel**.
  
     ![Copying a range of steps](https://espec.com/ewcimg/gl/figures/131982083-S4_3_1-step11b.PNG)
 
-13. To delete a range of steps (say, Step 2 through 3), press Step 2 header (1) followed by **Delete Step(s)**, then press Step 3 header (2) to confirm the range and press Yes (3) to confirm the action. To cancel the operation, press **No** followed by **Cancel** in the lower corner. **_Note:_** Operation can be done in reserve order, namely, starting with Step 2 as the initial step followed by Step 1. 
+13. To delete a range of steps, select the first step and select **Delete Step(s)**. Select the last step in the range, and then select **Yes**. The range may be selected in either direction. To cancel, select **No**, and then select **Cancel**.
 
     ![Deleting Step 2 and 3](https://espec.com/ewcimg/gl/figures/1018220975-S4_3_1-step13-000a.PNG)
 
-14. To save program (in the current slot), press the **Save** button in the secondary menu (see top arrow). To save program in the next slot, press the **Save** button in the secondary menu (see bottom arrow). 
+14. To save the program in the current slot, select the Save button indicated by the upper arrow. To save it in the next slot, select the Save button indicated by the lower arrow.
 
     ![Saving the program](https://espec.com/ewcimg/gl/figures/28056107-S4_2_2-step11-000a.PNG)
 
@@ -1584,6 +1584,11 @@ Program starts with Step 1; when it reaches Step 3, it returns to Step 1 to comp
 
 This section outlines the steps to create a program using the table-wise editor page.
 
+**Table-Wise Programming**: Create or edit multiple program steps in a table, with each step displayed as a separate row. Use the columns to configure parameters and settings such as duration, temperature, humidity, product temperature control, ramp and soak control, refrigeration, time signals, and counters.
+
+
+![Creating program using table option](https://espec.com/ewcimg/gl/figures/128661161-S4_2_2-create-prgm-table-wise-001a.PNG)
+
 **_Note:_** The following procedure outlines the steps based on the HMI (touch-screen) operation.  For a remote access, the procedure is identical starting with Step 2 by replacing the word _press_ with _click_.
 
 **_Procedure_**:
@@ -1624,6 +1629,11 @@ This section outlines the steps to create a program using the table-wise editor 
 | In the Table-Wise Program editor, each counter is created by the count number placed in the desired step marked as the end step for that counter (loop). The counter setup process is easier to manage than that for the Step-Wise Program Editor: select a desired step to mark the end step for the counter; input the number of repeat cycles, then set the start step. The principles of counter setup remain the same. Refer to Section 5.3.6 for examples on counter setup. |
     
 ### 5.3.3 Program Details 
+
+
+**Details**: Program operation modes and other parameters (such as program start conditions, end mode, etc.) can be configured in the **Details** tab. The upper and lower limits of the input range are determined by the temperature (and/or humidity) range of the equipment associated with the Abs.High and Abs.Low limits specified in this tab. Deviation High/Low values, as well as Deviation Soak Control (Dev.Soak Ctrl.) are configured here. Section 5.3.3 discusses these features in detail. 
+
+![Detail page of program creation](https://espec.com/ewcimg/gl/figures/1432725829-S4_2_2-create-prgm-detail-wise-001a.PNG)
 
 The **Details** tab contains four separate panels to provide further control and operation of the program. 
 
