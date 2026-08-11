@@ -112,13 +112,13 @@ The following table defines the terminology used throughout this manual.
 | **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
 | **User interface (UI)** | The visual interface through which users monitor and control the chamber. |
 | **DHCP (Dynamic Host Control Protocol)** | A network service that automatically assigns the GL controller an IP address and other network settings, eliminating the need for manual network configuration. |
-| **Setup** | The Setup button in the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
-| **Menu**  | The Menu button in the Status Bar, commonly called a hamburger button, is represented by three horizontal lines. Selecting it opens the System Menu. |
+| **Setup** | The Setup button on the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
+| **Menu**  | The Menu button on the Status Bar, identified by hamburger icon, is represented by three horizontal lines. Selecting it opens the System Menu. |
 | **System Menu** | The drop-down menu opened by the Menu button. It provides access to the complete system menus and submenus, including additional items not available through the Setup menu. | 
 | **localhost account** | A special user account for using the GWC locally on the HMI or on a monitor connected directly to the GWC hardware video port. |
 | **admin** | The username for the GWC administrator account. |
 | **TCP/IP** | Transmission Control Protocol/Internet Protocol is a set of communication protocols used to transmit data between devices over a network, including a local network or the Internet.  | 
-| **Profile (Program)** | A stored sequence of steps that defines how the chamber operates during a test. Each step specifies operating parameters such as time, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
+| **Profile (Program)** | A stored sequence of steps that defines chamber operation during a test. Each step specifies operating parameters such as duration, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
 
 # 2 Function Overview
 
@@ -1396,7 +1396,7 @@ Controllers such as the P300, SCP220, ES102, Watlow F4, and Watlow F4T manage pr
 
 | Controller | Program storage   | Supported programs | Step capacity and notes | 
 |-------------|---------------|----------------------|---------------------------------------------------- |
-| **GL**  | GWC   | Storage-dependent | The practical limit depends on available GWC storage. In the current model, the GWC provides 16 GB of available internal storage for programs and other files.  |
+| **GL**  | GWC   | Storage-dependent | The practical limit depends on available GWC storage. In the current model, the GWC provides 16 GB of available internal storage for programs and other files. Up to 500 steps per program; programs can be chained to support number of steps > 500. |
 | **Qualmark T-Series** | GWC   | Storage-dependent | The practical limit depends on available GWC storage. In the current model, the GWC provides 16 GB of available internal storage for programs and other files.  |
 | **P300**  | P300 controller   | 40 | Up to 99 steps per program. Supports two nested loops, with repetition up to 999 times. Programs can be linked. |
 | **SCP220**  | SCP220 controller | 20 user-programmable programs, plus 10 ROM programs | Up to 99 steps per user program. ROM programs are predefined test programs that can be copied but not overwritten directly. |
@@ -1566,7 +1566,7 @@ In actual programming, these two counters are nothing more than the combined num
 
 The following figure depicts the actual markings of these two separate counters intersecting their start steps and end steps which form a strange outcome during program execution.  
 
-![S5_3_1-counter-ex4-001a.PNG](https://espec.com/ewcimg/gl/figures/2270811692-S5_3_1-counter-ex4-001a.PNG) 
+![Counter markings that cross start-stop steps](https://espec.com/ewcimg/gl/figures/2270811692-S5_3_1-counter-ex4-001a.PNG) 
 
 The program starts from Step 1 to Step 5; these steps are marked by counter 1. When it reaches Step 5, it returns to Step 1 to repeat the cycle marked by that counter (loop 1). Once it completes the cycle at Step 5, it proceeds to Step 6 in the second counter and continues to Step 9. Then it returns to Step 3 to repeat its cycle marked by counter 2. Here is where weird things start to behave: when it reaches Step 5, it returns to Step 1 for counter 1 again until the number cycle is fulfilled (in this case one time). Then it moves to Step 6 and continues to Step 9 until its cycle is complete. It then continues to the next step (Step 10). This weird behavior is depicted in the following figure, with all the steps carried out during execution mapped at the bottom of the screenshot, where both counters repeat the loop once (a total of two cycles in each counter).        
 
@@ -2447,23 +2447,23 @@ The following is a detailed list of the **Manipulation Buttons**, item 2 in the 
    
     - **Move Right**: This button does the opposite to **Move Left** by allowing the operator to pan right on the trend graph to the current time. To reconstruct the trend graph to contain the most recent data points, the **Auto Refresh** button allows the quickest operation.
 
-# 6 GL Setup Menu 
+# 6 GWC Setup Menu 
 
-The **Setup** menu provides a wide range of configuration options for control and operation of the GL controller system and the chamber. As such, this menu should be off limit to regular users. To protect the GL controller system and chamber from accidental damages, the owner (supervisor or administrator) who manages this GL controller system must grant access to only the selected users to this menu. Access privileges can be enforced on all users under the **Users (Register User Password)** setup page. Refer to Section 7.4 for details. 
+The Setup menu provides configuration options for controlling and operating the controller and chamber. Since changes to these settings can affect system operation, access should be restricted to authorized users. The system owner, supervisor, or administrator should grant access only to users responsible for configuring the GWC and controller system.
 
-According to Section 2.3.5, **Setup** can be accessed in two ways: (1) Menu bar, (2) Menu button.
+As described in Section 2.3.5, **Setup** can be accessed from the Menu Bar, the System Menu, or a configured menu button on the Home page.
 
-**Setup via Menu Bar**: This is the primary feature of the menu, where each submenu is accessible under the **Setup** page (depicted in the figure). 
+**Setup via the Menu Bar**: This is the primary method for accessing **Setup**. Each setup submenu is available from the Setup page, as shown in the following figure.
 
 ![Setup menu in the menu bar](https://espec.com/ewcimg/gl/figures/1028195047-S5-main-setup-menu-000a.PNG)
 
-**System Menu via Menu button**: **Setup** can be accessed via the Menu button in the status bar (see arrow). It provides a direct access via the system menu without affecting the standard display.   
+**Setup via the System Menu**: Select the Menu button (hamburger icon) on the status bar to open the System Menu, and then slect **Setup**. This method provides direct access from the current display.   
 
 ![Setup menu via the system menu of the Menu button](https://espec.com/ewcimg/gl/figures/1370477211-S5-main-setup-sys-menu-000ab.PNG)
 
-**_Note_**: The **Setup** menu can also be accessed from within the Home page if it is custom configured to contain that menu. 
+**_Note_**: **Setup** can also be accessed from the Home page if the page has been configured to include a Setup menu button. 
 
-The following sections describe these submenus in the order they appear according to the list in the system menu (via the Menu button), with the except of **Configuration**, to be discussed separately as it deserves a chapter of its own.  
+The following sections describe the submenus in the order in which they appear in the System Menu. The Configuration submenu is covered in a separate chapter because of its scope 
 
 ## 6.1 Set Timers
 
@@ -3761,7 +3761,7 @@ Select a language via the menu bar.
 4. Select the desired language from the list.
 
 
-### 7.11.3 Set Language via the Hamburger Menu
+### 7.11.3 Set Language via the System Menu
 
 Select a language via the Menu button. 
 
@@ -4535,7 +4535,7 @@ This short example illustrates how to remove **TESTS** from the Monitor tab.
 
 # 10 About/License Terms
 
-**About/License Terms** is the submenu accessible only via the system menu (i.e., hamburger menu) in the status bar. It contains important information about the GL controller software version, License and Terms of Agreements for end-users and a link to ESPEC online support page. The following procedure outlines the steps to access **About/License Terms**.
+**About/License Terms** is the submenu accessible only via the system menu in the status bar. It contains important information about the GL controller software version, License and Terms of Agreements for end-users and a link to ESPEC online support page. The following procedure outlines the steps to access **About/License Terms**.
 
 **_Procedure_**: 
 
@@ -4744,6 +4744,6 @@ Answers to frequently asked questions (FAQ) are compiled, summarized and display
 | 17 | Can I set my GL chamber to use a static IP address on the network? | Your GL chamber can use a static IP address on a static network | 8.5 Custom Static Network | 
 | 18 | Can I access other GL chambers on the network? | Working with multiple GL chambers on the network, you can choose one GL controller (on the network) to monitor other GL chambers on the network. | 2.1 GL Controller Operation Options; 9 Network Monitor |
 | 19 | When I issue set command to set a new temp value via TCP/IP communication, the system responds with PROTECT ON. | If remote TCP/IP communication was set to Monitor only, set command cannot be issued. Enable remote TCP/IP communication with Monitor and Control. | 2.10.1 Remote Communication Options; 6.5 Set Protection |
-| 20 | How do I enter the password to log in on the HMI? | To enter the password to log in on the HMI, the floating input keyboard must be enabled via the hamburger menu. | 2.6.3 How to Log in via HMI |
-| 21 | What is the maximum number of test profiles (i.e., programs) can I store? | The controller manages program storage and limits the maximum number of programs it can hold. | 5.2.1 Program Sotrage Space |
-| 22 | What is the maximum number of steps in each test profile? | The controller manages the maximum number of steps in each test profile. For the GL, each test profile can have a maximum number of 500 steps. | 5.4 How to Log in via HMI |
+| 20 | How do I enter the password to log in on the HMI? | To enter the password to log in on the HMI, the floating input keyboard must be enabled via the system menu. | 2.6.3 How to Log in via HMI |
+| 21 | What is the maximum number of test profiles (programs) can I store? | The controller manages program storage and limits the maximum number of programs it can hold. | 5.2.1 Program Storage Space |
+| 22 | What is the maximum number of steps in each test profile? | The controller manages the maximum number of steps in each test profile. For the GL, each test profile can have a maximum number of 500 steps. | 5.2.1 Program Storage Space |
