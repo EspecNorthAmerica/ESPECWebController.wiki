@@ -2456,11 +2456,11 @@ As described in Section 2.3.5, **Setup** can be accessed from the Menu Bar, the 
 
 **Setup via the Menu Bar**: This is the primary method for accessing **Setup**. Each setup submenu is available from the Setup page, as shown in the following figure.
 
-![Setup menu in the menu bar](https://espec.com/ewcimg/gl/figures/1028195047-S5-main-setup-menu-000a.PNG)
+![Setup menu in the menu bar](https://espec.com/ewcimg/gwc/figures/S6-system-menu-000a.png)
 
 **Setup via the System Menu**: Select the Menu button (hamburger icon) on the status bar to open the System Menu, and then slect **Setup**. This method provides direct access from the current display.   
 
-![Setup menu via the system menu of the Menu button](https://espec.com/ewcimg/gl/figures/1370477211-S5-main-setup-sys-menu-000ab.PNG)
+![Setup menu via the system menu of the Menu button](https://espec.com/ewcimg/gwc/figures/S6-status-bar-001a.png)
 
 **_Note_**: **Setup** can also be accessed from the Home page if the page has been configured to include a Setup menu button. 
 
