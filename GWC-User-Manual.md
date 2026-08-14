@@ -2688,13 +2688,25 @@ The following two procedures outline the steps to configure **Weekly** to start 
     ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-prog1-003.png)
 
 
-### 6.1.4 How to Edit or Remove Timers
+### 6.1.4 How to Remove or Edit Timers
 
-Under construction... 
+A timer (**Quick (Delay)**, **One Time**, or **Weekly**) can be edited or removed from the Set Timers list at any time, including after it has initiated its scheduled action.
+
+Removing or editing a timer does not stop an action that it has already initiated. For example, if a **One Time** timer starts Program #1 and the timer is then edited or removed, the chamber continues running the program until the program is completed or stopped manually.
+
+After a **One Time** timer performs its scheduled action, it automatically switches to **Off**. To use the timer again, edit it, specify a new date and time, save the changes, and switch the timer to **On**.
+
+A Weekly timer repeats its scheduled action on the selected days and at the specified time each week. It continues following this schedule until it is switched to Off, edited, or removed. Switching the timer to Off prevents future scheduled actions but does not stop a chamber operation that the timer has already initiated.  
+
+The Edit button for each timer on the Set Timers page allows you to modify its settings. To remove a timer, select its Delete button. When the confirmation dialog box appears, select Yes to delete the timer or No to cancel.
+
+The Edit and Delete buttons are described in the table in Section 6.1. To modify a timer, select its Edit button. To remove a timer, select its Delete button. When the confirmation dialog box appears, select **Yes** to delete the timer or **No** to cancel.
 
 ## 6.2 Firmware History 
 
-The **Firmware History** page can be used to check against the current release of GL controller system by ESPEC to ensure your system is current and up to date. This firmware can also be used to check against the original version shipped with the chamber.
+The Firmware History page is originally used by ESPEC in Japan to list firmware versions of the GL controller system. Our GWC uses a different palce to list its firmware history. 
+
+Refer to Chapter 10 for details on the GWC firmware. 
 
 ## 6.3 Set Sampling 
 
