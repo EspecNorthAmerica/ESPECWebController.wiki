@@ -2458,7 +2458,7 @@ As described in Section 2.3.5, **Setup** can be accessed from the Menu Bar, the 
 
 ![Setup menu in the menu bar](https://espec.com/ewcimg/gwc/figures/S6-system-menu-000a.png)
 
-**Setup via the System Menu**: Select the Menu button (hamburger icon) on the status bar to open the System Menu, and then slect **Setup**. This method provides direct access from the current display.   
+**Setup via the System Menu**: Select the Menu button (hamburger icon) on the status bar to open the System Menu, and then select **Setup**. This method provides direct access from the current display.
 
 ![Setup menu via the system menu of the Menu button](https://espec.com/ewcimg/gwc/figures/S6-status-bar-001a.png)
 
@@ -2468,170 +2468,229 @@ The following sections describe the submenus in the order in which they appear i
 
 ## 6.1 Set Timers
 
-**_Note_**: **Set Timers** option cannot be operated via the HMI by the local user at the chamber. This feature must be operated remotely, where the GL controller system is be part of a network and the user accesses it from a PC via a Web browser. Refer to Chapter 8 for details on how to access the GL controller system remotely on a network.
+**Set Timers** provides three timing options: Quick Delay, One Time, and Weekly. Each timing option can be used with one of three Timer Actions: Stop Operation, Run Constant Mode, or Run Program Mode.
 
-The **Timers** tab provides a quick way to apply the Macro Editor to automate a simple macro action to extend the operating mode of the chamber. There are two timer types: One-time timer and repeated timer.  The one-time timer or one-shot timer allows an operator to set up a single (hence, one-time) operation on the chamber, while the repeated timer permits an operator to set up a repeated operation on the chamber. The repeated timer will operate indefinitely until it is disabled. The following figure depicts these two timer types. 
+To access **Set Timers**, select **Menu** on the menu bar, then select **Set Timers**. If no timers have been configured, the Set Timers page is blank, as shown in the first figure. The second figure shows two configured timers: one using **Run Constant Mode** with **One Time**, and the other using **Stop Operation** with **Quick Delay**.
 
-![Example of one-time and repeated timer operation](https://espec.com/ewcimg/gl/figures/4083199896-illustrationtimer--001a.PNG)
+![Set Timers page; no timers configured to run](https://espec.com/ewcimg/gwc/figures/S6_1-set-timer-000.png)
 
-1. **One-Time**: This timer fires the constant mode operation at 3:06:58 PM on 9/6/2023. The timer instruction and 3:06:58 PM must be configured ahead of time, later than the current time in order for the operation to take effect. For this reason, the GL controller date/time must synchronize with the current or local date/time (refer to **Date/Time Settings** under the **Settings** menu for detail). The one-shot timer is date/time dependent. 
+![Set Timers page; two Quick Delay timers](https://espec.com/ewcimg/gwc/figures/S6_1-set-timer-003a.png)
 
-2. **Repeated Daily/Weekly**: This line is added after the first line got executed. Since it is set to occur after the first line, it will trip at 3:15 PM on Wednesday and Thursday of the week (in reference to the current date/time of the GL controller). The action executes a program from slot 2 (also referenced by the program name). When program execution is complete, the chamber will be set in the operating mode specified by the instruction in the program. This timer type is date/time independent; the operation will recur until the timer itself is removed from the **Timers** list or disabled with the **Enabled** box unchecked. 
+The following table identifies and describes the elements in the above figure. 
 
-3. **Add Timer**: A new timer can be added using the **Add Timer** button, which will be added at the bottom of the list. 
+| Ref. No. | Element   |  Description      |
+|--------| ------------- | ---------------------------------------------- |
+| 1  | **Actions**  | Contains the **Edit** and **Delete** buttons for modifying or removing the timer.   |
+| 2  | **Timer Name**  | Displays the name assigned to the timer.  |
+| 3  | **Timer Action** | Displays the operation the timer will perform.  |
+| 4  | **Timing** | Displays the timer type and the applicable date and time information.  |
+| 5  | **Controls**  | Contains the **On** and **Off** buttons used to enable or disable the configured timer. |
 
-4. **Remove/Delete**: Each timer can be removed using the **X** button to its right.
+**_Note:_** The Set Timers feature operates the same across all controller systems covered in this manual. The GWC UI and timer functions are consistent regardless of controller type. The examples throughout this section use a Watlow F4T controller to demonstrate GWC operation. The operation is via the Web-based UI where a user logs in remotely. 
 
-5. **Save/Apply**: To start the timer, the **Save** or **Apply** button must be used. The two timer instructions (depicted above) are saved under the Macro Editor called **Operation Timer 1** and **Operation Timer 2**, respectively. If the timers are edited with new instructions and saved, the system generates a new name **Operation Timer 3** for the third timer, with a numeral incremented by one per each update. If the timer instructions are all removed from the **Timers** list, and a new timer is created and saved, the system starts over with **Operation Timer 1**, with its numeral incremented by one on each new update. This information can be viewed under the **Macros** submenu (under the **Settings** menu).
+### 6.1.1 Quick Delay
 
-### 6.1.1 Program Mode: One-Time Timer 
+The main function of **Quick (Delay)** is to delay the start or stop of chamber operation. You specify only the delay time rather than a specific start or stop time, making **Quick (Delay)** convenient for scheduling an action relative to the current time. For example, you can set Constant Mode to start in 10 minutes or 1 hour, stop the current operation in 30 minutes or 2 hours, or start a program in 15 minutes or 6 hours. When you configure and save a Quick (Delay) timer, the timer becomes active automatically, with **On** enabled. After the timer performs the scheduled action, it automatically switches to Off. To restart the timer, select **On**.
 
-A one-shot timer sets the **Timers** to fire a certain action once based on the set date and time. With this feature, a selected program can start at a certain day and time once. The running program can be paused, resumed or stopped by another (subsequent) one-shot timer. An operator can plan to stop a certain program and switch the chamber to a different mode with the one-shot timer. 
+The following procedures outline the steps to set **Quick (Delay)** to stop chamber operation after 2 hours, start constant mode within 30 minutes. The same procedure can apply to start a program.
 
-The following example illustrates how to set a one-shot timer to switch the chamber from **Standby** to **Program** and execute the said program starting with step 1.
+**_Procedure:_** Stop chamber operation after 2 hours
 
-1. Log in using the **admin** account
-2. Access the **Start Stop** menu
-3. Touch or click the **ADD TIMER** bar
-4. Select/confirm that **One Time** is selected from the drop-down list of the **Timer** type; by default, **One Time** is selected.
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-    ![Setting a one-time automation](https://espec.com/ewcimg/gl/figures/689094357-one-shot-timer-000a.PNG)
+    **_Note:_** When operating the GWC from the HMI, you can use the localhost account. 
 
-5. Touch or click the date/time field under the **Timer Properties** and apply the calendar and time to set the desired time. **Note**: Date and time must be ahead of the current date and time on the GL controller system. 
+2. Select **Setup**
 
-    ![Set date/time for a one-shot action](https://espec.com/ewcimg/gl/figures/3455739059-date-time-001aaa.PNG)
+3. Select **Set Timers**
 
-    **Note**: For a one-time operation, it is easier to use the Offset button (on the right of the date/time field) to adjust the future time, as depicted by the arrows in the following figure. Here, the GL controller will add the time to the current time to calculate when this action will fire.
-   
-    ![Using the time-offset calculator](https://espec.com/ewcimg/gl/figures/2503503837-calendar-offset-001aa.PNG)
-   
-6. Under **Operation**, select **Program: Run Program**
+4. Select **Add** 
 
-7. Under **Program**, select from name (or slot number)
+5. In the Name field, enter *Quick Stop Op*.
 
-8. Under **Step**, select what step to start
+6. Select **Stop Operation**, or confirm it is selected by default.
 
-9. Apply the setting with the **APPLY** button
+7. Select **Quick (Delay)**, or confirm it is selected by default.
 
-    ![Program mode for a one-time start](https://espec.com/ewcimg/gl/figures/1332814146-set-program-mode-1.PNG)
+8. Enter 2 in the Hrs field, as shown in the following figure. **_Note:_** The maximum delay time is 9999 hours. 
 
-    **Note**: Both the **Save** and **APPLY** buttons provide the same effect. Either button can be used to save the settings and apply the action.  
+    ![Quick (Delay) to stop chamber oepration](https://espec.com/ewcimg/gwc/figures/quick-stopOp-001a.png)
 
-10. The program in slot 21 (as depicted in the example) will commence at 5:59:28PM (according to the GL controller local time). 
+9. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon.
 
-### 6.1.2 Removing or Adding a Timer
+10. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1).
 
-The one-shot or repeated timer can be removed from or added to the **Timers** list with the **X** or **ADD TIMER** button. Each new timer is added to the bottom of the list and takes effect after each update. 
+**_Procedure:_** Start Constant mode after 30 minutes
 
-To add a new timer and use it, simply apply the **ADD TIMER** button. The following figure illustrates how a second timer is added to switch the chamber from a program mode (activated by the first timer) to **Constant**. Here, program from slot 21 gets executed (by the timer in the first line) at 1:20:15 PM, with execution time to last several hours. The timer in line 2 will switch the chamber to **Constant** mode at 2:00:00 PM. 
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-![Setting additional one-shot timer after the first](https://espec.com/ewcimg/gl/figures/2397509582-set-new-timmer-003.PNG)
+    **_Note:_** When operating the GWC from the HMI, you can use the localhost account. 
 
-Different timers on the list can be enabled or disabled using the **Enabled** box. Additional timer can be added to the **Timers** list and updated to take effect, provided the time is set for future time. 
+2. Select **Setup**
 
-### 6.1.3 Constant Mode: One-Time Timer 
- 
-The following example illustrates how to configure a one-shot timer to stop the current program and switch the chamber to **Constant** at a specific time. The timer is configured as a new instance with one line by itself, as depicted in the following figure. The action is instant and the program being executed will be stopped immediately; therefore, the action must be applied with care.  
+3. Select **Set Timers**
 
-**_Procedure_**:
+4. Select **Add** 
 
-1. Log in using the **admin** account
+5. In the Name field, enter *Start Const Op 1* for the timer name.
 
-2. Access the **Start Stop** menu
+6. Select **Run Constant Mode**. The Constant #1 panel appears at the bottom which will be used by default. **_Note:_** For GL and P300 chamber types, three Constant panels are available for selection.
 
-3. Clear all or current timer settings with the **X** button (if necessary).
+7. Select **Quick (Delay)**, or confirm it is selected by default
 
-4. Touch or click the **ADD TIMER** bar
+8. Enter 30 in the Mins field, as shown in the following figure. **_Note:_** The maximum delay time is 9999 hours. 
 
-5. Confirm that **One Time** is selected (or make selection from the drop-down list).
+    ![Quick (Delay) to start Constant mode](https://espec.com/ewcimg/gwc/figures/start-const-op-001a.png)
 
-6. Touch or click the date/time field under the **Timer Properties** and apply the calendar and time to set the desired time.
+9. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon.
 
-7. Under **Operation**, select **Standby: Stop Operation**
+10. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1). For the purpose of this demonstration to avoid starting the chamber, we select **Off**, as shown below.  
 
-8. Apply the setting with the **APPLY** button. The timer is now saved in the Macros list. 
+    ![Enable or disable Qucik (Delay) timer action](https://espec.com/ewcimg/gwc/figures/quickdelay-op-001a.png)
 
-    ![Scheduled a one-time timer to set chamber in Constant mode](https://espec.com/ewcimg/gl/figures/122092262-p300-timer-prog-to-const-001.PNG)
+### 6.1.2 Timer: One Time
 
-9. The timer is activated at the set time, as depicted in the Macros list under the Operation Timer 1 script. To view the Operation Timer 1 action, access the Settings menu and select Macros from the submenu. 
+The main function of **One Time** is to start or stop chamber operation once at a specified date and time. After the timer performs the scheduled action, it automatically switches to Off. To use the timer again, edit it to specify a new date and time. 
 
-    ![Macros action recorded on the one-time Timer](https://espec.com/ewcimg/gl/figures/4142389927-p300-timer-prog-to-const-001a.PNG)
+The following procedures explain how to configure two **One Time** timers: *Start Const 1*, which starts Constant Mode at a specified date and time, and *Start Program 1*, which starts Program Mode at a specified date and time.
 
-### 6.1.4 Program Mode: Weekly Repetition  
+**_Procedure:_** Scheduling **One Time** Timer to start Constant mode
 
-With a weekly repeated timer, a program can start on a certain day, at a certain time. The following example illustrates how to execute a program on a weekly basis (one day during each week) at a certain time. Here, we set a program execute every Tuesday at 4:00 PM.  
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-**_Procedure_**:
+    **_Note:_** When operating the GWC from the HMI, you can use the localhost account. 
 
-1. Log in using the **admin** account
+2. Select **Setup** 
 
-2. Access the **Start Stop** menu
+3. Select **Set Timers**
 
-3. Clear all or current timer settings with the **X** button (if necessary).
+4. Select **Add** 
 
-4. Touch or click the **ADD TIMER** bar
+5. In the Name field, enter *Start Const 1* for the timer name. The default name is *New Timer*. 
 
-5. Touch or click **Timer Type** and select **Repeated Daily/Weekly**
+6. Select **Run Constant Mode**. The Constant #1 panel appears at the bottom which will be used by default. **_Note:_** For GL and P300 chamber types, three Constant panels are available for selection.
 
-6. Edit the time to 4:00 PM
+7. Select **One Time**
 
-7. Check the box under T. The calendar format is Sunday(S) to Saturday (S). 
+8. Enter the month, date and year, or select the date using the calendar icon. The current date is selected by default. 
 
-8. Under **Operation**, select **Program: Run Program Mode**
+9. Enter the hour and minute, or select the time using the clock icon. The current time is selected by default. The following figure depicts an example of date and time setting. 
 
-9. Under **Program**, select program in the desired slot number (slot 8, PROGTEST8, was used as an example). 
+    ![Configure One Time timer to start Constant mode](https://espec.com/ewcimg/gwc/figures/S6_1_1-one-time-constop-001a.png)
 
-10. Set and select program step 1 to begin execution. 
+10. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon. 
 
-11. Apply the setting using the **APPLY** button. The complete configuration is depicted in the following example. 
+11. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1).
 
-    ![Single-day weekly timer](https://espec.com/ewcimg/gl/figures/2240313602-p300-timer-prog-repeatedly-001.PNG)
+**_Note:_** Before configuring a One Time timer to start Program Mode, create the program that you want to run. The program must be available for selection when you configure the timer. Refer to Chapter 5 for instructions on creating a program.
 
-This timer can be disabled or enabled by manipulating the **Enabled** box. If you stop the program or switch the chamber to a different mode (such as, **Constant**), while this timer is still enabled, the selected program will recur on Tuesday at 4:00 PM the following week. To disable the timer permanently, it must be removed from the list (with the X and APPLY button).
+**_Procedure:_** Scheduling Timer to start Program mode at a certain date and time
 
-### 6.1.5 Program Mode: Daily Repetition
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-The following example illustrates how to execute a program on a daily basis, from Monday through Friday, at 5:00 PM during each week. 
+    **_Note:_** When operating a GL or T-series chamber from the HMI, you can use the localhost account. 
 
-**_Procedure_**:
+2. Select **Setup**
+3. Select **Set Timers**
+4. Select **Add** 
 
-1. Log in using the **admin** account
+5. In the Name field, enter *Start Program 1* for the timer name. The default name is *New Timer*. 
 
-2. Access the **Start Stop** menu
+6. Configure Timer Action as follows: 
+    a. Select **Run Program Mode**. The **Select** button appears at the bottom of the screen.
+    b. Select **Select** and select a program from the list, as shown below. 
+    c. Select **Accept**, select the step number at which the program will start, and then select **Accept**.
 
-3. Clear all or current timer settings with the **X** button (if necessary).
+    ![Configure One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_1-start-prog1-004a.png) 
 
-4. Touch or click the **ADD TIMER** bar
+7. Select **One Time**, or confirm it is selected by default.
 
-5. Touch or click **Timer Type** and select **Repeated Daily/Weekly**
+8. Enter the month, date and year, or select the date using the calendar icon. The current date is selected by default. 
 
-6. Edit the time to 5:00 PM
+9. Enter the hour, minute, and second, or select the time using the clock icon. The current time is selected by default. 
 
-7. Check the boxes under M through F. The calendar format is Sunday(S) to Saturday (S). 
+10. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon.
 
-8. Under **Operation**, select **Program: Run Program Mode**
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_1-start-prog1-003.png)
 
-9. Under **Program**, select program from the desired slot number slot number (PROTEST7 from slot 8 was used as an example). Set and select program to begin at step 1. 
+### 6.1.3 Timer: Weekly  
 
-10. Apply the settings with the **APPLY** button. The complete configuration is depicted in the following figure. 
+The main function of **Weekly** is to repeat a timer action on selected days and at specified times each week. This recurring schedule can be used to automate chamber operation, such as starting an operation mode at a designated time on a particular day of the week.  
 
-    ![Timer setting for everyday of the week](https://espec.com/ewcimg/gl/figures/777446160-es102-prog-run-weekly-001b.PNG)
+The following two procedures outline the steps to configure **Weekly** to start Constant mode and Program mode at a designated day and time. 
 
-The following trend graph is a result of the timer from a different chamber (used for illustration here) with its configuration set to run over several days. The trend graph was produced by extrapolating the data from the last three days (Friday through Sunday). It shows how program was repeated each day at 6:05 PM and ended shortly before 9:00 AM, as indicated by the status bar at the bottom of the graph. The chamber was put in a **Standby** mode until 6:05 PM, at which time the program recurred.
+**_Procedure:_** Setting **Weekly** to start Constant mode at 10 AM on Monday, Wednesday and Friday. 
 
-![Trend graph of chamber controlled by a timer](https://espec.com/ewcimg/gl/figures/2656486419-ex10_7_4ab.PNG)
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-This timer can be disabled or enabled by manipulating the **Enabled** box. If you stop the program or switch the chamber to a different mode (such as, **Constant**), while this timer is still enabled, the selected program will recur on the next day. To disable it permanently, the timer can be removed from the list (with the X and APPLY button).  
+    **_Note:_** When operating the GWC from the HMI, you can use the localhost account. 
 
-### 6.1.6 Multiple Timers: One-Time or Repeat Daily/Weekly 
+2. Select **Setup** 
 
-The **Timers** list may contain multiple timers with different instructions for a specific operation. Multiple timers allow for sequential activations, order of script execution or specific execution via the **enabled** box selection, etc.
+3. Select **Set Timers**
 
-The following figure depicts a list of multiple timers, each with a specific function and operation, which has been prepared to execute in the top-to-bottom paradigm. 
+4. Select **Add** 
 
-![Multiple sequential timer oeprations](https://espec.com/ewcimg/gl/figures/3002991730-multiple-tiemrs-s1076.PNG)
+5. In the Name field, enter *Start Weekly Const 1* for the timer name. The default name is *New Timer*. 
 
-Each entry in the above figure is added after the previous one (above it) has been executed. All of which are enabled by default. Only timer 1 (top line) and timer 4 (bottom line) remain in effect, since the middle two are one-shot timers. In addition, the last timer is also a one-shot timer and it will end after the program it has executed has ended. Each timer causes action to take over the previous one. 
+6. Select **Run Constant Mode**. The Constant #1 panel appears at the bottom which will be used by default. **_Note:_** For GL and P300 chamber types, three Constant panels are available for selection.
+
+7. Select **Weekly**
+
+8. In the Time field, enter 10:00 AM, or select the time using the clock icon.
+
+9. Select **Mon**, **Wed** and **Fir**. Refer to the following figure for details. **_Note:_** For daily repetition, simply select all days of the week. 
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-const1-001.png)
+
+10. Select Save (checkmark icon) to save the configuration and start the timer. **_Note:_** To cancel the configuration without saving it, select the back arrow icon below the checkmark icon. 
+
+11. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1). Refer to the following figure for details. 
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-const1-002.png)
+
+**_Note:_** Before configuring a One Time timer to start Program Mode, create the program that you want to run. The program must be available for selection when you configure the timer. Refer to Chapter 5 for instructions on creating a program.
+
+**_Procedure:_** Setting **Weekly** to start Program mode at 10 AM on Tuesday, Thursday and Saturday. 
+
+1. Log in using admin or an account with privilege to access the Setup menu. 
+
+    **_Note:_** When operating a GL or T-series chamber from the HMI, you can use the localhost account. 
+
+2. Select **Setup**
+3. Select **Set Timers**
+4. Select **Add** 
+
+5. In the Name field, enter *Start Weekly Prog 1* for the timer name. The default name is *New Timer*. 
+
+6. Configure Timer Action as follows: 
+    a. Select **Run Program Mode**. The **Select** button appears at the bottom of the screen.
+    b. Select **Select** and select a program from the list, as shown below. 
+    c. Select **Accept**, select the step number at which the program will start, and then select **Accept**.
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-prog1-001.png)
+
+7. Select **Weekly**
+
+8. In the Time field, enter 10:00 AM, or select the time using the clock icon.
+
+9. Select **Tue**, **Thu** and **Sat**. Refer to the following figure for details. **_Note:_** For daily repetition, simply select all days of the week. 
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-prog1-002.png)
+
+10. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer.
+
+    ***Note:*** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon.
+
+
+11. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1). Refer to the following figure for details. 
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-prog1-003.png)
+
+
+### 6.1.4 How to Edit or Remove Timers
+
+Under construction... 
 
 ## 6.2 Firmware History 
 
