@@ -2888,11 +2888,11 @@ This example explains how to create a custom log and compare its trend graph wit
 
 ## 6.4 Alarm/Operation History 
 
-The Alarm/Operation History page displays a history of chamber operation, including alarms and warnings, operating modes, and operating statistics. Alarms and warnings recorded during chamber operation are also displayed on this page.
+The Alarm/Operation History page displays a history of chamber operation, including alarms and warnings, operating modes, and operating statistics. 
 
 The operation history is generated from and linked to information stored in the data log. Therefore, the history log can extend as far back as the earliest available data in the data log.
 
-**_Note:_** To maintain available GWC storage space and overall system responsiveness, clear unneeded log data regularly. Before clearing the data log, review or archive any required information from the Alarm/Operation History page. Clearing the data log may remove the associated history information.
+**_Note:_** To maintain available GWC storage space and overall system responsiveness, clear unneeded log data regularly. Before clearing the data log, review or archive any required information from the Alarm/Operation History page. 
 
 The following procedure uses the GL controller’s HMI as an example. The same general procedure applies to chambers equipped with other supported controllers when the GWC is accessed remotely through a Web browser. 
 
@@ -2909,16 +2909,17 @@ The following procedure uses the GL controller’s HMI as an example. The same g
 
     ![Accessing the Alarm/Operation History page](https://espec.com/ewcimg/gl/figures/4247892763-S5_4-accessing-hist-page-001a.PNG)
 
-The Alarm/Operation History page contains three subpages, each presenting a different type of chamber-operation information, as shown in the following figure.
+The Alarm/Operation History page contains three tabs, each presenting a different type of chamber-operation information. The tabs are shown in the following figure and described in the accompanying table.
 
 ![Operation history of the chamber](https://espec.com/ewcimg/gl/figures/3791077674-S5_4-alarm-main-page-001aa.PNG)
 
 | No. | Name     | Description  | 
 |---|------------------|---------------------------------------------------|
-|  1  | Alarm/Warning | Lists alarms and warnings recorded during chamber operation. | 
-|  2  | Operating Mode | Lists changes in the chamber’s operating mode. | 
-|  3  | Operation Statistics | Displays statistical information about chamber operation. | 
+|  1  | Alarm | Lists alarms and warnings recorded during chamber operation. | 
+|  2  | Operations | Lists changes in the chamber’s operating mode. | 
+|  3  | Utilization | Displays statistical information about chamber operation. This tab is also called *Operation Statistics*. | 
 
+**_Note:_** The order of the Alarm, Operations, and Utilization tabs may vary depending on the GWC software version. In the version illustrated above, the tabs appear in the following order: Alarm, Operations, and Utilization. In other versions, Operations may appear first, followed by Alarm and Utilization. The content and functions of the tabs remain the same; only their order and corresponding item numbers differ. 
 
 ### 6.4.1 Alarms and Warnings   
 
