@@ -385,9 +385,7 @@ The floating keyboard is an on-screen input tool used to enter login credentials
 | 4   | Backspace    | Deletes one character to its left each time the key is pressed |
 | 5   | CLR          | Clears all characters in the input field |
 
-
 The following procedure illustrates how to enable (or disable) the floating keyboard, which in turn also enables (or disables) the keypad for chamber operation. 
-
 
 **_Procedure_**:
 
@@ -908,11 +906,16 @@ The following figures show the Constant Mode page of GL and SCP220 controllers, 
 ![Constant mode page of SCP220 controller](https://espec.com/ewcimg/gwc/figures/scp220-constant-mode-001.png)
 
 
-The following procedure explains how to configure the temperature and humidity settings for Constant No. 1 on the GL controller. The same procedure applied to other controllers.
+The following procedure explains how to configure the temperature and humidity settings for Constant No. 1 on the GL controller using its HMI. The same general procedure applies to chambers equipped with other controllers, including those without an HMI, by accessing the GWC remotely through a Web browser.
 
 **_Procedure_**:
 
-1. If the GL controller system is on, proceed to Step 2. Otherwise, set the main power breaker to ON and allow approximately one minute for startup. The system automatically logs in to the default localhost account and is ready for operation.   
+1. Ensure that the chamber is powered on:
+
+   * If the chamber is already on, proceed to Step 2.
+   * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
+
+   On a GL controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the GWC through a Web browser before proceeding to Step 2.
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
@@ -2698,66 +2701,93 @@ After a **One Time** timer performs its scheduled action, it automatically switc
 
 A Weekly timer repeats its scheduled action on the selected days and at the specified time each week. It continues following this schedule until it is switched to Off, edited, or removed. Switching the timer to Off prevents future scheduled actions but does not stop a chamber operation that the timer has already initiated.  
 
-The Edit button for each timer on the Set Timers page allows you to modify its settings. To remove a timer, select its Delete button. When the confirmation dialog box appears, select Yes to delete the timer or No to cancel.
-
 The Edit and Delete buttons are described in the table in Section 6.1. To modify a timer, select its Edit button. To remove a timer, select its Delete button. When the confirmation dialog box appears, select **Yes** to delete the timer or **No** to cancel.
 
 ## 6.2 Firmware History 
 
-The Firmware History page is originally used by ESPEC in Japan to list firmware versions of the GL controller system. Our GWC uses a different palce to list its firmware history. 
+The Firmware History page is originally used by ESPEC in Japan to list firmware versions of the GL controller system. Our GWC uses a different place to list its firmware history. 
 
 Refer to Chapter 10 for details on the GWC firmware. 
 
 ## 6.3 Set Sampling 
 
-Contents in the trend graph of the **Monitor** menu are dictated by the settings on this page. Data points collected from the chamber will bear a date/time stamp of the GL controller as shown in the status bar on the HMI display (see Section 2.4.2). For practical purposes, date/time of the GL controller should reflect the current date and local time zone. Refer to Section 7.2 for details on how to adjust date/time on the GL controller. 
+The settings on this page determine which data appear in the trend graph in the Monitor menu. Each data point collected from the chamber is assigned a date and time based on the clock displayed in the HMI status bar (see Section 2.4.2). To ensure accurate timestamps, set the GWC to the current date, time, and local time zone. For instructions, refer to Section 7.2.
 
-The **Set Sampling** page consists of three main components: (1) data logging frequency, (2) data logging mode and (3) logging items. It is recommended to clear (i.e., delete) the data log regularly by applying the **Delete all logged Data** button, designated by arrow No. 4 in the following figure, to avoid mass data accumulation both to protect and maintain data storage space and the overall responsiveness of the GL controller system. Data log can be downloaded for archive. Refer to Section 4.9.8 or 5.7.7 for details.   
+The Set Sampling page contains three main components: (1) data-logging frequency, (2) data-logging mode, and (3) logging items.
+
+To prevent excessive data accumulation and maintain sufficient storage space and overall GWC responsiveness, regularly delete unneeded log data by selecting **Delete all logged Data**, identified by arrow No. 4 in the following figure. Before deleting the data, it may be downloaded and archived. For download instructions, refer to Section 4.9.8 or 5.7.7.
 
 ![Options of the Set Sampling page](https://espec.com/ewcimg/gl/figures/3644375677-S5_3-set-sampling-001a.PNG)
 
 | No. | Name               |Description  |
 |---|------------------|---------------------------------------------------|
-| 1      | Sampling Frequency | Data logging interval selection  |
-| 2      | Logging Mode       | Data logging mode selection; available in **Always** and **Running**  |
-| 3      | Logging Item       | Data logging items; items to be included in data log |
-| 4      | Clear Data         | Clears data file for new data log |
+| 1      | Sampling Frequency | Selects the data-logging interval. |
+| 2      | Logging Mode       | Selects the data-logging mode: Always or Running. |
+| 3      | Logging Item       | Selects the items to include in the data log. |
+| 4      | Clear Data         | Clears the existing data log. |
 
-Data logging is controlled by the sampling frequency and chamber operating mode designated by Item 1 and Item 2 in the table, respectively. The default sampling frequency occurs at a 5-second interval. An arbitrary value can be used to set the sampling frequency in Item 1. Two operating modes are available to control data logging: **Always** and **Running**. When **Always** is selected, data will be logged at all time. When **Running** is selected, data will be logged only when the chamber is running, both in Constant and Program mode. 
+Data logging is controlled by the sampling frequency and logging mode, identified as Items 1 and 2 in the table, respectively. The default sampling interval is 5 seconds. To use a different interval, enter the desired value under Item 1.
 
-Data points and types (such as, temperature, humidity, etc.) can be manually selected to appear in the trend graph. Selection can be made based on the check mark placed in their respective boxes (see figure below). This page is scrollable to allow all available items be selected and included in the data log. Color decoration can be selected for plot legends. Different logs for a trend graph can be created using the (+) button. The y-axis (vertical) scaling can be adjusted via the Y Axis Max and Y Axis Min buttons. Detailed steps for these settings are discussed in the following sections. 
+Two logging modes are available: Always and Running. When Always is selected, data are logged continuously. When Running is selected, data are logged only while the chamber is operating in Constant or Program mode.
+
+Data points and measurement types, such as temperature and humidity, can be selected for display in the trend graph. To include an item in the data log, select its corresponding check box, as shown in the following figure. Scroll down the page to view and select additional items.
+
+A color can be assigned to each item to distinguish its plot in the trend graph. Additional trend graphs can be created using the + button. The vertical-axis scale can be adjusted using Y Axis Max and Y Axis Min. Detailed instructions for these settings are provided in the following sections.
 
 ![Item selection, data type and color options](https://espec.com/ewcimg/gl/figures/3968747127-S6_3-set-sampling-003a.PNG)
 
 | No. | Description |
 |---|----------------------------------------|
 | 1   | Default log name for trend graph preview. The first log is called *default*.  |
-| 2   | A new log can be created using the **+** button; default name is **_new_**. This name can be changed via Item No. 4 (below). |
-| 3   | Use this button to delete a log. The selected log is deleted when the trash bin is pressed (or clicked). |
-| 4   | Log name can be created or edited using this field. This option operates in concert with No. 2 (above). |
-| 5   | Lists available items selectable to include in log preview. |
-| 6   | Minimum and maximum vertical scaling can be adjusted using these two fields. |
-| 7   | Legends of different data points can be characterized with unique properties for easy identification. |
-| 8   | The **Save** button can be used to apply the new settings; use the **Back** button in the secondary menu to cancel the current action. | 
+| 2   | Creates a new log using the + button. The new log is initially named new and can be renamed using Item 4. |
+| 3   | Deletes the selected log using the trash-bin button. |
+| 4   | Specifies or edits the name of the selected log. |
+| 5   | Lists the data items available for inclusion in the selected log. |
+| 6   | Sets the minimum and maximum values of the trend graph’s vertical axis. |
+| 7   | Assigns a display color to each data item for identification in the trend graph. |
+| 8   | Applies the settings using Save. To discard the changes and return to the previous page, select Back from the secondary menu. | 
 
 
 ### 6.3.1 Set Data Log in any Mode
 
-The following procedure outlines the steps to configure data log in any operating mode with logging frequency at a 5-second interval; data points will be logged every five seconds. 
+The following procedure explains how to configure data logging in any operating mode using a 5-second sampling interval. With this setting, data points are logged every five seconds. The procedure uses the GL controller’s HMI as an example. The same general procedure applies to other supported chamber controllers when the GWC is accessed remotely through a Web browser.
 
 **_Procedure_**:
 
-1. If the GL controller system is already on and its HMI is in sleep mode, tab your finger on the HMI and proceed to Step 2. From a cold start, set the main power breaker in the ON position. Within a minute, the HMI will come on. The system automatically logs in using the default localhost user account to operate the chamber.
+1. Ensure that the chamber is powered on:
 
-2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Setup** (3) followed by **Set Sampling** (4). 
+   * If the chamber is already on and the GL HMI is in sleep mode, tap the HMI screen to wake it, and then proceed to Step 2.
+
+   * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
+
+   On a GL controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the GWC through a Web browser before proceeding to Step 2.
+
+2. Open the Set Sampling page:
+
+   * On the GL HMI, press the Menu button (1) in the status bar. Confirm that the floating keyboard is enabled. A diagonal bar across the keyboard icon indicates that it is disabled. If necessary, press the keyboard icon (2) to enable it.
+
+   * When accessing the GWC through a Web browser, select the Menu button (1). The floating keyboard is not required.
+
+   Select Setup (3), followed by Set Sampling (4).
 
     ![Accessing the Set Sampling page](https://espec.com/ewcimg/gl/figures/2960242964-S5_3_1-step1-001a.PNG)
 
-3. Press the **Delete all Logged Data** button (see callout 1) to reset data log file. Press the sampling frequency field (see callout 2) and set the value to 5 via the pop-up keypad (not shown). Press the **Always** button (see callout 2). Press the **Save** button to save the current settings. 
- 
-    ![Setting up data log file](https://espec.com/ewcimg/gl/figures/3028734154-S5_3_1-step3-001aa.PNG)
+3. Configure the data-logging settings:
 
-4. Data points will consist of the selected items in the default setting. These items are depicted in the above figure with the check mark in their boxes.  
+   a. Select Delete all Logged Data (callout 1) to clear the existing log data.
+
+   b. Select the sampling-frequency field (callout 2) and enter 5:
+
+      * On the GL HMI, enter the value using the pop-up keypad.
+      * When accessing the GWC through a web browser, enter the value using the computer keyboard.
+
+   c. Select Always to enable data logging in all operating modes.
+
+   d. Select Save to apply the settings.
+ 
+   ![Setting up data log file](https://espec.com/ewcimg/gl/figures/3028734154-S5_3_1-step3-001aa.PNG)
+
+4. Confirm that the required logging items are selected. A check mark in an item’s check box indicates that the item will be included in the data log. By default, the items shown with check marks in the preceding figure are selected.  
 
 ### 6.3.2 Set Data Log in Program Mode 
 
