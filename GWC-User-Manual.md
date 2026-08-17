@@ -2555,7 +2555,7 @@ The following procedures outline the steps to set **Quick (Delay)** to stop cham
 
 The main function of **One Time** is to start or stop chamber operation once at a specified date and time. After the timer performs the scheduled action, it automatically switches to Off. To use the timer again, edit it to specify a new date and time. 
 
-The following procedures explain how to configure two **One Time** timers: *Start Const 1*, which starts Constant Mode at a specified date and time, and *Start Program 1*, which starts Program Mode at a specified date and time.
+The following procedures explain how to configure three **One Time** timers: *Start Const 1*, which starts Constant Mode at a specified date and time, *Start Program 1*, which starts Program Mode at a specified date and time, and *Stop Const Mode*, which stops Constant mode at a specified data and time.
 
 **_Procedure:_** Scheduling **One Time** Timer to start Constant mode
 
@@ -2615,6 +2615,32 @@ The following procedures explain how to configure two **One Time** timers: *Star
 10. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon.
 
     ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_1-start-prog1-003.png)
+
+**_Procedure:_** Scheduling **One Time** Timer to stop Constant mode
+
+1. Log in using admin or an account with privilege to access the Setup menu. 
+
+    **_Note:_** When operating the GWC from the HMI, you can use the localhost account. 
+
+2. Select **Setup** 
+
+3. Select **Set Timers**
+
+4. Select **Add** 
+
+5. In the Name field, enter *Stop Const 1* for the timer name. The default name is *New Timer*. 
+
+6. Select **Stop Operation**. 
+
+7. Select **One Time**
+
+8. Enter the month, date and year, or select the date using the calendar icon. The current date is selected by default. 
+
+9. Enter the hour, minute and AM/PM, or select the time using the clock icon. The current time is selected by default. 
+
+10. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon. 
+
+11. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1).
 
 ### 6.1.3 Timer: Weekly  
 
@@ -2791,35 +2817,50 @@ The following procedure explains how to configure data logging in any operating 
 
 ### 6.3.2 Set Data Log in Program Mode 
 
-The following procedure outlines the steps to configure data log in Program mode with logging frequency at a 5-second interval; data points will be logged every five seconds.
+The following procedure explains how to configure data logging during Program operation using a 5-second sampling interval. With this setting, selected data points are logged every five seconds while the chamber is running.
 
 **_Procedure_**:
 
-1. Repeat Step 1 and 2 in Section 6.3.1. 
+1. Complete Steps 1 and 2 of Section 6.3.1 to access the **Set Sampling** page. 
 
-2. Press the **Delete all Logged Data** button (see callout 1) to reset data log file. Press the sampling frequency field (see callout 2) and set the value to 5 via the pop-up keypad (not shown). Press the **Always** button (see callout 2). Press the **Save** button to save the current settings. 
+2. Configure the data-logging settings:
+
+   a. Select Delete all Logged Data (callout 1) to clear the existing log data.
+
+   b. Select the sampling-frequency field (callout 2) and enter 5:
+
+      * On the GL HMI, enter the value using the pop-up keypad.
+      * When accessing the GWC through a web browser, enter the value using the computer keyboard.
+
+   c. Select Running so that data are logged only while the chamber is operating.
+
+   d. Select Save to apply the settings. 
  
     ![Setting up data log file](https://espec.com/ewcimg/gl/figures/3028734154-S5_3_1-step3-001aa.PNG)
 
-3. Data points will consist of the selected items in the default setting. These items are depicted in the above figure with the check mark in their boxes.
+3. Confirm that the required logging items are selected. A check mark in an item’s check box indicates that the item will be included in the data log. By default, the items shown with check marks in the preceding figure are selected.
 
 ### 6.3.3 Example: Creating Custom Log 
 
-This section outlines the steps to create a custom log file for trend graph preview. In this example, we set the chamber to operate in program mode (using Program 2 discussed in Section 5.5). Our custom log will include program ID and name, program step, refrigeration system and alarm, as well as temp/humi SP and PV; these parameters will be checked against the *default* log. 
+This example explains how to create a custom log and compare its trend graph with that of the default log. The chamber will operate using Program 2, described in Section 5.5. The custom log will include the program status, step, ID, and name; temperature setpoints and process values; refrigeration status; and alarms.
 
 **_Procedure_**:
 
-1. Press **Setup**, followed by **Set Sampling**.
+1. Select **Setup**, followed by **Set Sampling**.
 
-2. Apply *default* setting and select *status*, *Temp Air SP*, *Temp Prod. SP*, and their counter PV, then save the settings with the **Save** button in the secondary menu. Access **Monitor** and select **Trend** subpage as shown below. 
+2. Select the default log. Confirm that Status, Temp Air SP, Temp Prod. SP, and their corresponding PV items are selected, as shown in the following figure. Select Save to apply the settings. Then select Monitor, followed by Trend, to view the default log.
 
     ![Default log setting](https://espec.com/ewcimg/gl/figures/2342323574-S6_3_3-step2-001.PNG)
 
-3. Press **Setup**, followed by **Set Sampling**.
+3. Select **Setup**, followed by **Set Sampling**.
 
-4. Create a new log called *custom1* as follows: Press **+**, enter *custom1* in the name field.
+4. Create a new log named custom1:
 
-5. Select the following items:
+   a. Select +.
+
+   b. Enter custom1 in the log-name field.
+
+5. Select the following items for the custom1 log:
 
     - *Status*
     - *PGM Step*
@@ -2829,15 +2870,15 @@ This section outlines the steps to create a custom log file for trend graph prev
     - *Refrig* 
     - *Alarms* 
 
-6. Press **Save**, followed by Yes in the dialog box. 
+6. Select **Save**, followed by Yes in the dialog box. 
 
-7. Press **Operation Mode**, then execute Program 2. 
+7. Select **Operation Mode**, then execute Program 2. 
 
-8. Press **Monitor**, followed by the **Trend** submonitor page. The log being displayed is the *default* log. 
+8. Select **Monitor**, followed by the **Trend** submonitor page. The log being displayed is the *default* log. 
 
     ![Trend of default log setting](https://espec.com/ewcimg/gl/figures/3813115736-S6_3_3-step8-002.PNG)
 
-9. Press the **Trend** icon in the upper-right (see arrow 1) and check the *custom1* box (arrow 2) to display *custom1* log.   
+9. Select the **Trend** icon in the upper-right (see arrow 1) and check the *custom1* box (arrow 2) to display *custom1* log.   
 
     ![Selecting custom log](https://espec.com/ewcimg/gl/figures/1616083375-S6_3_3-step9-0022a.PNG)
 
@@ -2847,61 +2888,69 @@ This section outlines the steps to create a custom log file for trend graph prev
 
 ## 6.4 Alarm/Operation History 
 
-The **Alarm/Operation History** page displays operation history of the chamber that includes alarms/warnings, operating modes and statistics. Any alarms or alerts tripped during the chamber operation (and logged in the data file) are displayed here. Information of the history log is linked to the data log. Therefore, history logs can go back to as far as the available data in the data log. This page therefore displays the chamber operation history based on the information extracted from the data log. 
+The Alarm/Operation History page displays a history of chamber operation, including alarms and warnings, operating modes, and operating statistics. Alarms and warnings recorded during chamber operation are also displayed on this page.
 
-**_Note:_** Since the data log is recommended to be cleared regularly in order to maintain storage space as well as the overall performance of the GL controller, it is recommended that information of the **Alarm/Operation History** be reviewed or analyzed regularly prior to deleting and resetting the log file. 
+The operation history is generated from and linked to information stored in the data log. Therefore, the history log can extend as far back as the earliest available data in the data log.
 
-The quickest way to access and view **Alarm/Operation History** is as follows. 
+**_Note:_** To maintain available GWC storage space and overall system responsiveness, clear unneeded log data regularly. Before clearing the data log, review or archive any required information from the Alarm/Operation History page. Clearing the data log may remove the associated history information.
+
+The following procedure uses the GL controller’s HMI as an example. The same general procedure applies to chambers equipped with other supported controllers when the GWC is accessed remotely through a Web browser. 
 
 **_Procedure_**:
 
-1. If the GL controller system is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2 (below). From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.
+1. Ensure that the chamber is powered on:
 
-2. Press **Setup** in the menu bar (see arrow 1). Press the **Alarm/Operation History** tab (see arrow 2). 
+   * If the chamber is already on and the GL HMI is in sleep mode, tap the HMI screen to wake it, and then proceed to Step 2.
+   * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
+
+   On a GL controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the GWC through a web browser before proceeding to Step 2.
+
+2. Select Setup from the menu bar (arrow 1), followed by the Alarm/Operation History tab (arrow 2) 
 
     ![Accessing the Alarm/Operation History page](https://espec.com/ewcimg/gl/figures/4247892763-S5_4-accessing-hist-page-001a.PNG)
 
-The **Alarm/Operation History** consists of three separate subpages, each providing different information of the operation history.
+The Alarm/Operation History page contains three subpages, each presenting a different type of chamber-operation information, as shown in the following figure.
 
 ![Operation history of the chamber](https://espec.com/ewcimg/gl/figures/3791077674-S5_4-alarm-main-page-001aa.PNG)
 
 | No. | Name     | Description  | 
 |---|------------------|---------------------------------------------------|
-|   1    | Alarm/Warning | List of alarm and warning occurred during chamber operation | 
-|   2    | Operating Mode | List of operating modes taking place during chamber operation | 
-|   3    | Operation Statistics | List of operation statistics during chamber operation | 
+|  1  | Alarm/Warning | Lists alarms and warnings recorded during chamber operation. | 
+|  2  | Operating Mode | Lists changes in the chamber’s operating mode. | 
+|  3  | Operation Statistics | Displays statistical information about chamber operation. | 
 
 
 ### 6.4.1 Alarms and Warnings   
 
-Details of alarms and warnings that occurred during chamber operation are tabulated in five separate columns to provide specific information of each event. Events are listed in a top-down order, with recent ones at the top, earlier ones at the bottom.  The table can scroll up or down by swiping the touchscreen in the down/up direction, namely, swipe the touchscreen up to scroll down the table.
+Details of alarms and warnings recorded during chamber operation are presented in five columns. Events are listed in reverse chronological order, with the most recent event at the top. Use the scroll bar to view additional entries.
 
 ![List of Alarm/Warning](https://espec.com/ewcimg/gl/figures/2664764610-S5_4_1-alarm-list-002a.PNG)
 
 | No. | Name    | Description |
 |---|------------------|---------------------------------------------------|
-|  1     | Type    | Lists the type of alert as alarm (ALM) or warning (WAR); alarm or warning ID's are included in the list  |
-|  2     | Alarm   | List alarm or warning message to provide specific information |
-|  3     | Trip Time | List date and time when alarm or warning occurred | 
-|  4     | Clear Time | List date and time when the trip was resolved (cleared) | 
-|  5     | Trend Graph | Provides an access link to view the trend graph when the trip occurred | 
+|  1     | Type    |Identifies the event as an alarm (ALM) or warning (WAR) and displays its event ID. |
+|  2     | Alarm   | Displays the alarm or warning message. |
+|  3     | Trip Time | Displays the date and time when the alarm or warning occurred. | 
+|  4     | Clear Time | Displays the date and time when the alarm or warning was cleared. | 
+|  5     | Trend Graph | Opens the trend graph for the period in which the event occurred. | 
 
+The Trend Graph column provides a link to the trend graph associated with each event. The graph plots the selected data points and marks triggered events along a timeline, providing a visual overview of chamber conditions before, during, and after each event.
 
-Each entry in the table is attached to it a trend graph (in the last column) to provide a graphical overview in the timeline when an event occurred. 
-
-The following procedure outlines the steps to open a trend graph to view details of an overheating alarm that occurred during chamber operation, then return to the alarm/warning table. **Overheating Alarm** is selected for this example, since it may reflect real event during a production run. 
+The following example explains how to open and review the trend graph associated with an overheating alarm recorded during chamber operation. Overheating Alarm is used because it represents an event that may occur during a production run.
 
 **_Procedure_**: Example 
 
-1. Locate the **Overheating Alarm**, as depicted in the figure below. Press the trend graph icon (see arrow). 
+1. Locate Overheating Alarm, as shown in the following figure. Select its trend-graph icon (arrow). 
 
     ![Viewing trend graph and details of the selected alarm](https://espec.com/ewcimg/gl/figures/2310942176-S5_4_1-step1-002a.PNG) 
 
-2. The timeline in the trend graph indicated that **Overheating Alarm** occurred between 3:41 PM and 3:48 PM (see arrow 1) and was tripped by and during the constant operation. Overheating occurred when the Temp Air process value (PV) reached the SP value. For further analysis, data points of the trend graph may be downloaded via the trend graph manipulation buttons (see arrow 2). Refer to Section 4.9.7 for further details. This trend graph is essentially the trend graph invoked in the **Monitor** page. 
+2. Review the event details in the trend graph. In this example, the graph shows that Overheating Alarm was active from 3:41 p.m. to 3:48 p.m. (arrow 1) during Constant operation. At the time of the event, the Temp Air process value (PV) had reached its setpoint (SP).
+
+   For further analysis, use the trend-graph controls (arrow 2) to download the plotted data. For additional information, refer to Section 4.9.7. This is the same trend-graph interface available from the Monitor page.
 
     ![Details of the selected alarm](https://espec.com/ewcimg/gl/figures/3000926666-S5_4_1-step2-002a.PNG)
 
-3. Press the back button (see arrow 3 in above figure) to return to the Alarm/Warning table.
+3. Select the Back button (arrow 3 in the preceding figure) to return to the Alarm/Warning table.
    
 
 ### 6.4.2 List of Operating Modes
