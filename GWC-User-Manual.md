@@ -615,19 +615,19 @@ The GWC and chamber are factory-configured for the Eastern Time (ET) zone (Michi
 
 ## 2.10 Remote Access and Set Protection 
 
-The **Set Protection** page allows the operator to enable/disable the HMI autologin to protect the system against unauthorized users. It also offers two remote-operation options when the GL controller system is part of the local network, namely, (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL native text commands through TCP/IP (Transmission Control Protocol that uses Internet Protocol) or serial interface. 
+The **Set Protection** page allows the operator to enable or disable the HMI autologin to protect the system against unauthorized users. It also offers two remote-operation options when the GWC is part of a local network, namely, (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL controller's native text commands through TCP/IP (Transmission Control Protocol that uses Internet Protocol) or serial interface. 
 
-These two options are configurable on the HMI display as depicted in the following figure. 
+These two options are configurable on the HMI display, as shown in the following figure. 
 
 ![HMI and Remote Options on Set Protection page](https://espec.com/ewcimg/gwc/figures/GWC-Set-Protection-Page-001a.png)
 
 | No. | Description    |
 |-----|------------------------------------------------------------|
 |   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
-|   2 | When multiple users are operating the chamber, the **On** button can be used to prevent remote users from making changes through the Web-based UI. |
-|   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks remote communication; **Monitor Only** permits monitor commands; and **Monitor and Control** permits both monitor and set commands. |
-|   4 | The GWC can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting is **HTTP/HTTPS**, which permits either protocol. HTTPS encrypts communication between the Web browser and the GWC, whereas HTTP does not. |
-|   5 | The GWC supports file sharing through Samba and Multicast DNS (mDNS) name resolution on the local network. Each feature can be enabled or disabled using its **Off/On** button.  |
+|   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI. |
+|   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks all remote communication. **Monitor Only** permits monitoring commands, while **Monitor and Control** permits both monitoring and set commands. |
+|   4 | The GWC can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the web browser and the GWC; HTTP does not. |
+|   5 | The GWC supports file sharing through Samba and local network name resolution through Multicast DNS (mDNS). Each feature can be enabled or disabled using its Off/On button.  |
 
 **_Note:_** The GWC uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the GWC is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
 
@@ -684,13 +684,13 @@ The following procedure explains how to enable access to the GWC over a local ne
 
     ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
 
-4. The GL controller system will reboot to apply the setting. 
+4. The GWC will reboot to apply the setting. 
 
 5. To confirm the setting following the reboot, repeat Step 2. 
 
 6. To find out what IP address or hostname the GL controller system is using, refer to Section 7.1.4 for details. 
 
-7. To access the GL controller system from a PC on the local network, launch a Web browser (e.g., Chromium, MS Edge, Firefox, Google Chrome), then in the URL field, enter: 
+7. To access the GWC from a PC on the local network, launch a Web browser (e.g., Chromium, MS Edge, Firefox, Google Chrome), then in the URL field, enter: 
 
     http://IP-address/ 
 
@@ -700,13 +700,13 @@ The following procedure explains how to enable access to the GWC over a local ne
 
     where *IP-address* or *hostname* was obtained in Step 6 (above). 
 
-Here are two examples of GL controller UI on Google Chrome accessed via its IP address and its hostname, respectively.
+Here are two examples of GWC UI on Google Chrome accessed via its IP address and its hostname, respectively.
 
 GL Controller System accessed and displayed via its IP address:
 
 ![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
 
-GL Controller System accessed and displayed via its Hostname:
+GWC accessed and displayed via its Hostname:
 
 ![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
 
@@ -2991,20 +2991,23 @@ Percentage of each operation mode according to the logged data is presented as a
 
 ## 6.5 Set Protection (User Settings)
 
-The **Set Protection** page allows the operator to protect the log-in process on the HMI. It has the On/Off option for the user to set HMI automatic login. By default, the HMI automatic login is On. To protect the user HMI login, set it to Off. 
+**Set Protection** allows the operator to protect the log-in process on the HMI. It has the On/Off option for the user to set HMI automatic login. By default, the HMI automatic login is On. To protect the user HMI login, set it to Off. 
 
 This page also offers other features to extend or limit control on the GL controller system for remote access. The GL controller system offers two unique remote-operation options when it is connected to the local network: (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL native text commands through TCP/IP (LAN communiation) or serial interface. These two options are configurable on the HMI. 
 
-![Set Protection page with options to enable or disable remote access](https://espec.com/ewcimg/gl/figures/2021071933-S6_5-set-protection-001a.png)
+![Set Protection page with options to enable or disable remote access](https://espec.com/ewcimg/gwc/figures/S6_5-set-protect-001a.png)
 
-| No. | Description |
-|---|----------------------------------------|
-| 1 | HMI autologin; User has option to enable or disable HMI auto login as an extra protection.  |
-| 2 | Three control options are available for remote communication via TCP/IP or serial interface: (i) Disabled, (ii) Monitor Only, and (iii) Monitor and Control. When option (i) is selected (Disabled), remote communication is blocked; when option (ii) is selected (Monitor Only), only monitor commands can be issued; when option (iii) is selected (Monitor and Control), both monitor and set commands can be issued. | 
-| 3 | Remote access to the GL controller system with full control and operation via a Web-based device; e.g., access via a Web browser running on PC or handheld device on the local network.  |
-| 4 | Configuration options for Multicast DNS (mDNS) name resolution on the local network. mDNS provides a quick way to resolution hostname on the local network; access to a device via its hostname need only include the dot local (.local) attached to the target hostname. This option is secondary to No. 3.| 
+| No. | Description    |
+|-----|------------------------------------------------------------|
+|   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
+|   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI. |
+|   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks all remote communication. **Monitor Only** permits monitoring commands, while **Monitor and Control** permits both monitoring and set commands. |
+|   4 | The GWC can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the web browser and the GWC; HTTP does not. |
+|   5 | The GWC supports file sharing through Samba and local network name resolution through Multicast DNS (mDNS). Each feature can be enabled or disabled using its Off/On button.  |
 
-**_Note:_** Configuration options No. 1, 3 and 4 (in the above table) can only be performed directly on the HMI. If the GL controller system is accessed via a Web browser, only remote TCP/IP or serial communication option is available, as depicted in the following figure. 
+**_Note:_** The GWC uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the GWC is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
+
+Configure these options on the HMI before using the Web-based UI. Options 1, 4, and 5 can be configured only on the HMI; they are not available through the Web-based UI, as shown i nthe following figure.
 
 ![Remote communication: TCP/IP and Serial](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
 
@@ -3012,15 +3015,20 @@ The following procedures provide a quick way to enable (or disable) HMI autologi
 
 ### 6.5.1 HMI autologin
 
-The HMI automatic login feature can be disabled or enabled for extra protection.  
+The HMI automatic login feature can be disabled or enabled to lock some features of the GWC on the HMI.  
 
 **_Procedure_**: 
 
 1. With the system already turned On, access the Home page. 
-2. Press the **Set Protection (User Settings)** button. 
-3. Press the Off button 
+2. Select the **Set Protection (User Settings)** button. 
+3. Select the Off button 
 
-### 6.5.2 Remote TCP/IP or Serial Communication Options
+
+### 6.5.2 Lock Screen 
+
+To be discussed next...
+
+### 6.5.3 Remote TCP/IP or Serial Communication Options
 
 Direct communication with the GL controller at the text-command level is achievable with the remote TCP/IP or serial communication protocol. Remote communication option can be set to issue only monitor commands or monitor and control commands; it can be disabled completely to lock out communication. By default, the GL controller uses TCP/IP for remote communication to offer both speed and convenience. If remote serial communication is desired and it is available as an optional feature on your GL controller system, it can be set via the appropriate button (refer to the previous figure in Section 6.5). 
 
@@ -3043,7 +3051,7 @@ Refer to Section 7.1.6 for details on how to use remote TCP/IP communication via
 
 **_Note:_** Remote TCP/IP communication protocol operation is unaffected by the setting of network remote access for a Web browser (discussed in the next section). Therefore, remote TCP/IP communication can be enabled and used independently of the Web-browser remote access setting (discussed below).  
 
-### 6.5.3 Network Remote Access
+### 6.5.4 Network Remote Access
 
 The following procedure provides steps to enable local network remote access for GL controller to be accessed remotely via a Web browser for control and operation of the chamber. 
 
@@ -3084,38 +3092,40 @@ The following figure is the GL controller UI accessed on Google Chrome via the I
 
 http://10.30.200.247/ 
 
-![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
+![GWC via a Web-based UI](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
 
 The following figure is the GL controller UI accessed on Google Chrome via the hostname with: 
 
 http://gl-epl-3.local/
 
-![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
+![GWC via a Web-based UI](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
+
+### 6.5.5 Backing Up Data 
+
+To discuss item 2 in the table. 
+
+![Input values locked by other user](https://espec.com/ewcimg/gwc/figures/S6_5-lock-screen-001.png)
 
 ## 6.6 ROM/Firmware Information 
 
-The GL controller system is quite robust. It is designed with a dual-partition operating system (i.e., firmware) to complement one another. Should one firmware fail, the other one can be booted to operate in place of the failed one. Technically, the system keeps two versions of the firmware: (1) Current version of the operating firmware, (2) Previous stable version. Initially, the GL controller system is shipped with identical firmware on both partitions. These two partitions eventually hold different versions of the firmware as updates have been applied. In this process, one partition is active and the other is passive.
+The GWC uses a dual-partition firmware architecture to improve system reliability and availability. It is initially shipped with identical firmware on both partitions. After firmware updates are applied, the partitions may contain different versions. The GWC boots from and runs the firmware stored on one partition at a time.
 
-Firmware update with bug fixes or upgrade with new features can be performed in one of two approaches:
+Firmware updates containing bug fixes or new features can be installed using either of the following methods:
 
-1. Automatic firmware update,
-2. Offline (manual) firmware update.
+1. Over-the-air update
+2. Offline (manual) update 
 
-It incorporates a mechanism to protect its stable operation during a firmware update. 
+After a successful update, the GWC restarts and runs the new firmware. Existing configuration settings and data log files are retained for use with the new firmware. If the GWC cannot boot from the updated partition or detects a damaged software component, it automatically restarts and boots from the partition containing the previous stable firmware. This recovery mechanism prevents an unsuccessful update from leaving the GWC inoperable and helps minimize downtime.
 
+The ROM/Firmware Information page consists of three tabs (or subpages): Version, Over-the-air Updates, Manual Updates. They wil lbe be discussed in the following subsections. 
 
-After a successful update, the GL controller system switches to run on the new firmware. All configuration and data log files are brought over to operate on the new firmware. If firmware update fails, the GL controller system returns to run on its previously known stable state version until the update issue is resolved. This process ensures that the GL controller system (and chamber) is always up and running without disruptions.
+### 6.6.1 Version
 
-The **ROM/Firmware Information** page consists of three subpages: (1) Installed Version, (2) Over-the-Air Update, and (3) Manual Update. They are described in the following sections.
+The Version tab, also referred to as Installed Version, displays information about the firmware and software components installed on the GWC. This information includes the package name, operating system ID, control software version, front-end version, and back-end version.
 
-### 6.6.1 Installed Version
+![Version page](https://espec.com/ewcimg/gl/figures/2028707115-S5_6_1-subpage1a.PNG)
 
-The **Installed Version** page displays information of the GL controller system that includes name of the package, operating system ID and control version, front-end and back-end versions. 
-
-![Installed version page](https://espec.com/ewcimg/gl/figures/2028707115-S5_6_1-subpage1a.PNG)
-
-Information on this page can be used to check against the version released by ESPEC.  
-
+Use the information on this tab to verify the installed versions against the versions released by ESPEC. 
 
 ### 6.6.2 Over-the-Air Update 
 
