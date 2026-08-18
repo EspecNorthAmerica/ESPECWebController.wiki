@@ -2993,14 +2993,14 @@ Percentage of each operation mode according to the logged data is presented as a
 
 **Set Protection** allows the operator to protect the log-in process on the HMI. It has the On/Off option for the user to set HMI automatic login. By default, the HMI automatic login is On. To protect the user HMI login, set it to Off. 
 
-This page also offers other features to extend or limit control on the GL controller system for remote access. The GL controller system offers two unique remote-operation options when it is connected to the local network: (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL native text commands through TCP/IP (LAN communiation) or serial interface. These two options are configurable on the HMI. 
+This page also offers other features to extend or limit control on the GL controller system for remote access. The GL controller system offers two unique remote-operation options when it is connected to the local network: (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL native text commands through TCP/IP (LAN communication) or serial interface. These two options are configurable on the HMI. 
 
 ![Set Protection page with options to enable or disable remote access](https://espec.com/ewcimg/gwc/figures/S6_5-set-protect-001a.png)
 
 | No. | Description    |
 |-----|------------------------------------------------------------|
 |   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
-|   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI. |
+|   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI.  |
 |   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks all remote communication. **Monitor Only** permits monitoring commands, while **Monitor and Control** permits both monitoring and set commands. |
 |   4 | The GWC can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the web browser and the GWC; HTTP does not. |
 |   5 | The GWC supports file sharing through Samba and local network name resolution through Multicast DNS (mDNS). Each feature can be enabled or disabled using its Off/On button.  |
@@ -3015,16 +3015,19 @@ The following procedures provide a quick way to enable (or disable) HMI autologi
 
 ### 6.5.1 HMI autologin
 
-The HMI automatic login feature can be disabled or enabled to lock some features of the GWC on the HMI.  
+The HMI automatic login feature controls access to certain operating elements and buttons. When automatic login is enabled, the HMI automatically maintains access to the protected controls. 
 
-**_Procedure_**: 
+When automatic login is disabled and no user is logged in, the protected controls are unavailable and appear grayed out, as shown in the following figure. 
 
-1. With the system already turned On, access the Home page. 
-2. Select the **Set Protection (User Settings)** button. 
-3. Select the Off button 
+![No user logged in; most vital buttons are grayed out](https://espec.com/ewcimg/gwc/figures/S6_5-no-user-logged-in-001.png)
 
+To regain access to the system, select the Log-in icon in the status bar (see arrow) and select the **Auto Login** button, also indicated by an arrow, as shown in the following figure.
 
-### 6.5.2 Lock Screen 
+![Log back in via Auto Login on the HMI](https://espec.com/ewcimg/gwc/figures/S6_5-auto-log-in-001a.png)
+
+**_Note:_** The Block Changes from HMI/HTTP option is also available on this screen. It provides the same options as those on the Set Protection (User Settings) page. 
+
+### 6.5.2 Blcok Changes from HMI/HTTP 
 
 To be discussed next...
 
