@@ -103,14 +103,14 @@ The following table defines the terminology used throughout this manual.
 
 | Term | Definition |
 |----------|----------------------|
-| **GL Controller** | ESPEC's flagship chamber controller that provides local chamber control, monitoring, and configuration through a dedicated touchscreen HMI. |
-| **GL Web Controller (GWC)** | ESPEC’s next-generation Web Controller platform that replaces ESPEC Web Controller (EWC) Version 3.3 and provides a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/F4T control systems. The GWC is also called the Unified Web Controller. |
-| **GL Controller Cystem** | The integrated GL controller and GWC in a GL chamber. This term is used specifically for GL chambers. |
-| **HMI (Human-machine Interface)** | The dedicated touchscreen used to control and monitor the chamber. |
-| **Web-based UI (Web display)** | The GWC user interface accessed by authorized users on the network through a Web browser using the GWC’s IP address or hostname to monitor and control the chamber. |
-| **Standalone system** | A configuration in which the chamber is operated locally through its dedicated HMI without a network connection. |
+| **GL Controller** | ESPEC’s flagship chamber-control implementation consisting of controller software and dedicated I/O boards. It requires the GWC for operation and uses the I/O ports of the GWC hardware to communicate with its I/O boards and control the chamber. |
+| **GL Web Controller (GWC)** | ESPEC’s next-generation Web Controller platform, developed by integrating the monitoring and control capabilities of the ESPEC Web Controller (EWC) into the platform used by the GL Controller System. The GWC supports GL, P300, SCP220, ES102, Watlow F4/F4T, and supported Qualmark control systems. For non-GL controllers, the GWC operates as a separate system and communicates with the controller through an external serial or TCP/IP connection. In a GL Controller System, the GWC is an integral component, and communication with the GL Controller components is internal. |
+| **GL Controller System** | The integrated GL controller and GWC in a GL chamber. This term is used specifically for GL chambers. |
+| **HMI (Human-machine Interface)** | The dedicated touchscreen connected to the GWC that displays the GWC UI and is used locally to control and monitor the chamber. In the configuration described in this manual, the HMI is a 10-inch touchscreen. Unless otherwise specified, HMI refers to the GWC touchscreen.|
+| **Web-based UI (Web display)** | The GWC user interface accessed through a Web browser using the GWC IP address or hostname. It allows authorized network users to monitor and control the chamber remotely. |
+| **Standalone system** | A configuration in which the chamber is operated locally through the GWC HMI without a network connection. |
 | **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
-| **User interface (UI)** | The visual interface through which users monitor and control the chamber. |
+| **User interface (UI)** | The visual interface provided by the GWC through which users monitor, configure, and control the chamber. The UI can be displayed locally on the HMI or remotely through a Web browser. |
 | **Setup** | The Setup button on the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
 | **Menu**  | The Menu button on the Status Bar, identified by hamburger icon, is represented by three horizontal lines. Selecting it opens the System Menu. |
 | **System Menu** | The drop-down menu opened by the Menu button. It provides access to the complete system menus and submenus, including additional items not available through the Setup menu. | 
@@ -2991,9 +2991,9 @@ Percentage of each operation mode according to the logged data is presented as a
 
 ## 6.5 Set Protection (User Settings)
 
-**Set Protection** allows the operator to protect the log-in process on the HMI. It has the On/Off option for the user to set HMI automatic login. By default, the HMI automatic login is On. To protect the user HMI login, set it to Off. 
+The Set Protection (User Settings) page provides settings for HMI automatic login, blocking changes made remotely through the Web-based UI, remote communication through TCP/IP and serial interfaces, HTTP/HTTPS access to the Web-based UI, Samba file sharing, and Multicast DNS (mDNS) name resolution.
 
-This page also offers other features to extend or limit control on the GL controller system for remote access. The GL controller system offers two unique remote-operation options when it is connected to the local network: (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL native text commands through TCP/IP (LAN communication) or serial interface. These two options are configurable on the HMI. 
+The GWC provides two distinct remote-access methods. The Web-based UI provides operating functions comparable to those available through the GWC touchscreen HMI, allowing a remote user to operate the GWC and control the chamber. In contrast, TCP/IP and serial communication use native text commands to communicate directly with the chamber controller, bypassing the GWC user interface and its normal operating workflow. Protection settings for both methods are configured on the GWC HMI.
 
 ![Set Protection page with options to enable or disable remote access](https://espec.com/ewcimg/gwc/figures/S6_5-set-protect-001a.png)
 
@@ -3015,6 +3015,8 @@ The following procedures provide a quick way to enable (or disable) HMI autologi
 
 ### 6.5.1 HMI autologin
 
+*Corresponds to item 1 in the table in Section 6.5.*
+
 The HMI automatic login feature controls access to certain operating elements and buttons. When automatic login is enabled, the HMI automatically maintains access to the protected controls. 
 
 When automatic login is disabled and no user is logged in, the protected controls are unavailable and appear grayed out, as shown in the following figure. 
@@ -3027,11 +3029,45 @@ To regain access to the system, select the Log-in icon in the status bar (see ar
 
 **_Note:_** The Block Changes from HMI/HTTP option is also available on this screen. It provides the same options as those on the Set Protection (User Settings) page. 
 
-### 6.5.2 Blcok Changes from HMI/HTTP 
+### 6.5.2 Block Changes from HMI/HTTP 
 
-To be discussed next...
+*Corresponds to item 2 in the table in Section 6.5.* 
+
+The Block Changes from HMI/HTTP feature helps prevent conflicting changes when multiple users are operating the chamber. The user who enables the blocking mechanism retains control of the chamber settings, while users accessing the chamber through the other interface are prevented from making changes.
+
+The blocking mechanism works in both directions. A local user operating the chamber through the HMI can block changes from remote users accessing the Web-based UI. Similarly, a remote user can block changes from the HMI while operating the chamber through the Web-based UI.
+
+This control-locking mechanism is available on two different places: 
+
+1. Set Protection (User Settings): Refer to the figure and item 2 in the table in Section 6.5. To turn on the control-locking mechanism, select **On**. 
+2. Login page: 
+
+When one user enables the control-locking mechanism, a user who subsequently logs in through the other interface sees the chamber operation buttons on the Overview (Home) page grayed out and unavailable. The affected controls include the Start, Stop, and Pause buttons for Constant and Program operation, as shown in the following figure.
+
+![Control-locking mechanism limites control of the chamber](https://espec.com/ewcimg/gwc/figures/S6_5-lock-screen-000.png)
+
+For example, if a local HMI user has blocked changes from the Web-based UI, a remote user who attempts to change a chamber setting receives an Authentication Error message, as shown in the following figure.
+
+![Log back in via Auto Login on the HMI](https://espec.com/ewcimg/gwc/figures/S6_5-lock-screen-001.png)
+
 
 ### 6.5.3 Remote TCP/IP or Serial Communication Options
+
+*Corresponds to item 4 in the table in Section 6.5.*
+
+The GWC provides access to the native text-command interface of supported chamber controllers through TCP/IP or a serial connection. The available communication interface depends on the controller model. The GWC communicates with ESPEC P300, SCP220, and ES102 controllers and Watlow F4 controllers through a serial interface. It can communicate with a Watlow F4T controller through either a serial or TCP/IP interface.
+
+For a GL Controller System, a remote device establishes the physical connection with the GWC. A TCP/IP connection uses the Ethernet port of the GWC, while a serial connection uses either a serial daughterboard installed on the GWC motherboard or a USB-to-serial converter. The GWC then transfers the text commands to and from the GL Controller through their internal communication path. This arrangement provides the remote device with a logical command-level connection to the GL Controller even though the physical connection is made to the GWC.
+
+TCP/IP command communication is provided through the port-forwarding capability of the GWC. Serial command communication is provided through the configured serial hardware. Both methods operate independently of the HMI and Web-based UI. 
+
+Remote communication can be assigned one of the following permission levels:
+
+Disabled: Blocks remote command communication.
+Monitor Only: Permits monitoring commands but prevents commands that change controller settings or operation.
+Monitor and Control: Permits both monitoring and control commands.
+
+TCP/IP is the default interface for remote command communication. If the optional serial communication feature is installed on the GL Controller System, its permission level can be configured separately using the corresponding buttons shown in the figure in Section 6.5.
 
 Direct communication with the GL controller at the text-command level is achievable with the remote TCP/IP or serial communication protocol. Remote communication option can be set to issue only monitor commands or monitor and control commands; it can be disabled completely to lock out communication. By default, the GL controller uses TCP/IP for remote communication to offer both speed and convenience. If remote serial communication is desired and it is available as an optional feature on your GL controller system, it can be set via the appropriate button (refer to the previous figure in Section 6.5). 
 
@@ -3055,6 +3091,8 @@ Refer to Section 7.1.6 for details on how to use remote TCP/IP communication via
 **_Note:_** Remote TCP/IP communication protocol operation is unaffected by the setting of network remote access for a Web browser (discussed in the next section). Therefore, remote TCP/IP communication can be enabled and used independently of the Web-browser remote access setting (discussed below).  
 
 ### 6.5.4 Network Remote Access
+
+Corresponds to item 4 in the table in Section 6.5. 
 
 The following procedure provides steps to enable local network remote access for GL controller to be accessed remotely via a Web browser for control and operation of the chamber. 
 
@@ -3105,9 +3143,7 @@ http://gl-epl-3.local/
 
 ### 6.5.5 Backing Up Data 
 
-To discuss item 2 in the table. 
-
-![Input values locked by other user](https://espec.com/ewcimg/gwc/figures/S6_5-lock-screen-001.png)
+To discuss item 5 in the table.
 
 ## 6.6 ROM/Firmware Information 
 
