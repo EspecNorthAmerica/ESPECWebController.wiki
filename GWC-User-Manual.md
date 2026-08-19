@@ -4,7 +4,7 @@
 
 This manual provides instructions for using the GL Web Controller (GWC) to monitor and operate environmental-test chambers equipped with supported controllers. In this manual, chamber refers to the complete environmental-test chamber. The manual is intended primarily for trained technicians and engineers.
 
-The GWC, also known as the Unified Web Controller, is ESPEC’s next-generation Web Controller platform designed for use with different controller types. It consists of embedded computer, a GNU/Linux operating system, and Web Controller software that provides a Web-based user interface.
+The GWC, also known as the Unified Web Controller, is ESPEC’s next-generation Web Controller platform designed for use with different controller types. It consists of embedded computer hardware, a GNU/Linux operating system, and Web Controller software that provides a Web-based user interface.
 
 The GWC supports the following controllers:
 
@@ -64,7 +64,9 @@ The following keywords are used throughout this manual.
 
 ## 1.4 Display used in this Manual
 
-This manual is based on the GL controller with temperature and humidity control. Display screens may differ slightly depending on the controller type, model, and humidity configuration. In particular, models without humidity control do not display humidity-related items.
+Unless otherwise specified, the screen examples in this manual show the GWC user interface for a GL Controller System configured for temperature and humidity control. The displayed menus, settings, status information, and available functions may differ depending on the connected controller, chamber model, and chamber configuration.
+
+Controller-specific examples are identified where applicable. Chambers without humidity control do not display humidity-related items.
 
 ### 1.4.1 GL Controller with Temperature and Humidity
 
@@ -73,33 +75,32 @@ The following figure depicts the standard display of the GL controller with temp
 ![GL Controller display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
 
 
-## 1.5 Manuals 
+## 1.5 Related Manuals
 
-The documentation package supplied with the chamber contains additional reference materials specific to its chamber and controller configuration. Consult the appropriate manual for the information you require.
+The documentation package supplied with each chamber includes additional reference materials applicable to its chamber model, installed controller, and configuration options. Consult the appropriate manual for detailed information about the chamber or controller.
 
-The following list provides examples of reference materials for a specific chamber and controller configuration. 
+The following list provides examples of reference materials that may be included. The documentation supplied with a chamber may vary depending on its model, controller, and configuration.
 
-### 1.5.1 GL Chamber Reference Manuals  
+### 1.5.1 Reference Manuals for Chambers with GL Controllers
 
-| Manual   | Content              |
-|----------|----------------------|
-| GL Chamber Manual | Explains the operation and features of the GL test chamber | 
-| GL Web Controller (GWC) Manual | Explains the operation and features of the GWC and test chamber (this manual you are reading) |
-| GL Controller Communications Manual | Explains the operation and features of the GL controller command instructions and communication interface options |
-| GL Chamber Options Manual | Explains optional features of GL test chamber | 
+| Manual | Description |
+|---|---|
+| **GL Chamber Manual** | Describes the operation, features, and specifications of an environmental-test chamber equipped with a GL Controller. |
+| **GL Web Controller (GWC) Manual** | Describes how to use the GWC to monitor, configure, and operate the chamber. This is the manual you are currently reading. |
+| **GL Controller Communications Manual** | Describes the GL Controller communication commands, protocols, and available communication interfaces. |
+| **GL Chamber Options Manual** | Describes the optional equipment and features available for an environmental-test chamber equipped with a GL Controller. |
 
-### 1.5.2 P300 Chamber Reference Manuals  
+### 1.5.2 Reference Manuals for Chambers with P300 Controllers 
+| Manual | Description |
+|---|---|
+| **P300 Chamber Manual** | Describes the operation, features, and specifications of an environmental-test chamber equipped with a P300 Controller. |
+| **GL Web Controller (GWC) Manual** | Describes how to use the GWC to monitor, configure, and operate the chamber. This is the manual you are currently reading. |
+| **P300 Controller Communications Manual** |  Describes the P300 Controller communication commands, protocols, and available communication interfaces. |
+| **P300 Chamber Options Manual** | Describes the optional equipment and features available for an environmental-test chamber equipped with a GL Controller.  |
 
-| Manual   | Content              |
-|----------|----------------------|
-| P300 Chamber Manual | Explains the operation and features of the P300 test chamber | 
-| GL Web Controller (GWC) Manual | Explains the operation and features of the GWC and test chamber (this manual you are reading) |
-| P300 Controller Communications Manual | Explains the operation and features of the P300 controller command instructions and communication interface options |
-| P300 Chamber Options Manual | Explains optional features of P300 test chamber | 
+### 1.5.3 Reference Manuals for Chambers with Other Supported Controllers
 
-### 1.5.3 Reference Manuals for Other Chambers and Controllers
-
-Documentation packages for other chambers and controllers, including T-Series, Watlow F4/F4T, SCP220, and ES102 configurations, contain reference materials similar to those listed above.
+Documentation packages for chambers equipped with other supported controllers—including Allen-Bradley CompactLogix controllers used in Qualmark T-Series chambers, Watlow F4/F4T controllers, and ESPEC SCP220 and ES102 controllers—contain reference materials similar to those listed above.
 
 ## 1.6 Terminology
 
@@ -109,7 +110,7 @@ The following table defines the terminology used throughout this manual.
 |----------|----------------------|
 | Environmental-test chamber (chamber) | An enclosed system used to expose a test specimen to controlled environmental conditions. It includes the chamber enclosure and associated components, such as sensors, actuators, conditioning equipment, I/O hardware, and the installed chamber controller. The shortened term chamber is used throughout this manual. |
 | ESPEC Web Controller (EWC) | ESPEC’s embedded chamber monitoring and operation system, consisting of x86 embedded computer, a GNU/Linux operating system, and Web Controller software. EWC communicates with a supported chamber controller through a serial or Ethernet TCP/IP connection and provides a Web-based user interface for controlling and monitoring the chamber without using the controller’s dedicated HMI. The interface can be accessed locally through a touchscreen or monitor connected directly to an EWC video port, or remotely through a Web browser over a network. The connected chamber controller performs the underlying chamber-control functions. | 
-| **GL Controller** | ESPEC’s flagship chamber controller, consisting of GL control software and separate physical GL I/O boards. The GL software performs programmable logic controller (PLC) functions through a CODESYS implementation and runs on a compatible host software platform. GL controls the chamber through the GL I/O boards; communication between the GL software and the boards occurs through the host system’s I/O ports. GL cannot operate independently and requires both a compatible host platform and the GL I/O boards. | 
+| **GL Controller** |ESPEC’s flagship chamber controller, consisting of GL software and separate physical GL I/O boards. GL is a software-based programmable logic controller (PLC) implemented on the CODESYS runtime and executed on a compatible host software platform. GL controls the chamber through the GL I/O boards; communication between GL and the boards occurs through the host system’s I/O ports. | 
 | **GL Controller System** | The integrated chamber-control system used in a GL chamber. It consists of a modified EWC, called the GL Web Controller (GWC), that incorporates the GL control software and a redesigned EWC user interface, together with separate physical GL I/O boards. The GL software performs programmable logic controller (PLC) functions through a CODESYS implementation running on the GWC and controls the chamber through the GL I/O boards. Communication between the GL software and the boards occurs through the GWC hardware’s I/O ports. This term applies specifically to GL chambers. |
 | **GL Web Controller (GWC)** | ESPEC’s next-generation Web Controller platform, incorporating the chamber monitoring and operation capabilities developed for the EWC. The GWC provides the host platform and Web-based user interface for GL, P300, SCP220, ES102, Watlow F4/F4T, and supported Qualmark control systems. With a non-GL controller, the GWC operates as a separate system (such as EWC) and communicates with the controller through an external serial or Ethernet TCP/IP connection. In a GL Controller System, the GL control software runs on the GWC and communicates with the GL I/O boards through the GWC hardware’s I/O ports. |
 | **HMI (Human-machine Interface)** | The dedicated touchscreen connected to the GWC that displays the GWC UI and is used locally to control and monitor the chamber. In the configuration described in this manual, the HMI is a 10-inch touchscreen. Unless otherwise specified, HMI refers to the GWC touchscreen.|
@@ -171,17 +172,17 @@ Refer to the table in Section 2.1.1 for a comparison of the benefits of standalo
 
 ### 2.1.3 GWC with P300, SCP220, ES102, and Watlow F4/F4T Controllers
 
-The GWC interfaces with the P300, SCP220, ES102, and Watlow F4/F4T controllers over serial and TCP/IP connections. Although communication protocols and configuration requirements differ among controllers, the GWC presents a unified user interface for monitoring and controlling the chamber. The following table summarizes the supported communication interfaces for each controller.
+The GWC communicates with P300, SCP220, ES102, and Watlow F4/F4T controllers through supported serial or Ethernet TCP/IP connections. Communication protocols and connection requirements vary by controller, but the GWC provides a unified user interface for monitoring and operating the chamber.
 
-| Controller | Default interface | Alternative interface or connection |
-|------------|---------------|-------------------------------------|
-| P300       | RS-422 | RS-232/RS-485 through a USB-to-RS-232 converter |
-| SCP220     | RS-232 | RS-232 through a USB-to-RS-232 converter |
-| ES102      | RS-232 | RS-232 through a USB-to-RS-232 converter |
-| Watlow F4  | RS-232 | RS-232 through a USB-to-RS-232 converter |
-| Watlow F4T | Modbus TCP/IP | Modbus RTU over RS-232, using a serial cable or USB-to-RS-232 converter |
+The following table summarizes the supported controller interfaces and connection methods.
 
-Once connected to the controller, the GWC can be accessed through a Web browser from any authorized computer on the network, as shown in the following diagram.
+| Controller | Controller interface | Connection to the GWC |
+|------|----------|-------------------------|
+| P300 | RS-422; RS-232/RS-485 | Direct serial connection or an appropriate USB-to-serial converter |
+| SCP220, ES102, Watlow F4 | RS-232 | Direct serial connection or a USB-to-RS-232 converter |
+| Watlow F4T | Modbus TCP/IP; Modbus RTU over RS-232 | Ethernet connection, direct serial connection, or a USB-to-RS-232 converter |
+
+After the GWC is connected to the controller, authorized users can access the GWC through a Web browser from a computer on the same network, as shown in the following diagram.
 
 ![Network connection on a DHCP setup](https://espec.com/ewcimg/ewc/figures/405407627-dhcp-setup-01.PNG)
 
@@ -3066,7 +3067,9 @@ To prevent other users from changing chamber settings while you are working on a
 
 *Corresponds to item 4 in the table in Section 6.5.*
 
-The GWC provides access to the native text-command interface of supported chamber controllers through TCP/IP or a serial connection. The available communication interface depends on the controller model. The GWC communicates with ESPEC P300, SCP220, and ES102 controllers and Watlow F4 controllers through a serial interface. It can communicate with a Watlow F4T controller through either a serial or TCP/IP interface.
+The GWC communicates with the supported chamber controllers through TCP/IP or a serial connection, as described in Section 2.1.3. The exception to this is the GL controller system, where communication interface between the GWC and GL is internal. This manual thus far has described the methods to operate and control the chamber using the GWC either on its HMI or via the Web-based UI. 
+
+The GWC also provides access to the native text-command interface of the supported chamber controllers; you can communicate with the controller via the GWC TCP/IP connection to issue controller's native text commands to control it directly. Since a P300 supports multiple serial communication protocol, you can also communicate directly with it, without using the GWC, through its open serial interface.  The available communication interface depends on the controller model. 
 
 For a GL Controller System, a remote device establishes the physical connection with the GWC. A TCP/IP connection uses the Ethernet port of the GWC, while a serial connection uses either a serial daughterboard installed on the GWC motherboard or a USB-to-serial converter. The GWC then transfers the text commands to and from the GL Controller through their internal communication path. This arrangement provides the remote device with a logical command-level connection to the GL Controller even though the physical connection is made to the GWC.
 
@@ -4912,8 +4915,7 @@ The following figure depicts the loops created by the program in the above table
 
 ## C.1 Specification of AAEON Up2Board 
 
-The GL controller software is an embedded computer powered by Debian
-GNU/Linux distribution running as the operating system (OS). The embedded computer is an x86 64-bit architecture system board, called AAEON UP2Board, designed by AEEON. The following figure depicts the top view of the system board. 
+The GWC uses embedded computer hardware based on an x86-64 system board called the AAEON UP2 Board. The hardware runs Debian GNU/Linux as its operating system, which provides the platform for the GWC. The following figure shows a top view of the system board.
 
 ![Top view of the AAEON Up2Square Board](https://espec.com/ewcimg/gl/figures/3394677708-up2board.PNG)
 
