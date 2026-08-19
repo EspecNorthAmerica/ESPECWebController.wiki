@@ -506,11 +506,11 @@ As indicated in the table, the password for the localhost account is stored inte
 
 ### 2.6.3 How to Log in via HMI
 
-The following procedure explains how to log in to the GWC with the admin account through the HMI after logging out of the localhost account. The default admin login credentials are listed in the preceding table.
+This section explains how to log in to the GWC with the admin account on the HMI after logging out of the localhost account. The default admin login credentials are listed in the preceding table.
 
 **_Procedure_**: 
 
-1. Press the Menu button in the Status Bar (see arrow).
+1. Select the Menu button in the Status Bar (see arrow).
 
     ![Access the system menu](https://espec.com/ewcimg/gl/figures/661183384-S1_6_3-system-menu-001a.PNG)
 
@@ -522,7 +522,7 @@ The following procedure explains how to log in to the GWC with the admin account
  
     ![Log in using the admin user account](https://espec.com/ewcimg/gl/figures/701013834-S1_6_3-step3-login-cridens-001a.PNG)
 
-4. Press **Submit** to log in.  
+4. Select **Submit** to log in.  
 
     ![Press Submit to log in](https://espec.com/ewcimg/gl/figures/2383628226-S1_6_3-step4-001b.PNG)
 
@@ -536,23 +536,23 @@ The following procedure explains how to log in to the GWC with the admin account
 
 ### 2.6.4 Remote Access: How to Log in via Web-based UI 
 
-The following procedure explains how to log in to the GWC remotely with the admin account through a Web browser. The default admin login credentials are listed in the table in Section 2.6.2.
+This section explains how to log in to the GWC remotely with the admin account through a Web browser. The default admin login credentials are listed in the table in Section 2.6.2.
 
-**_Note:_** Logging in via a Web browser (for remote access), the keyboard and mouse of the PC on which the browser was launched can be used to enter the admin credentials. No need to enable the on-screen keyboard. 
+**_Note:_** Logging in via a Web browser (for remote access), the keyboard and mouse of the PC on which the browser was launched can be used to enter the admin credentials. No need to enable the on-screen keyboard as described in Section 2.6.3. 
 
 **_Procedure_**:
 
 1. Click the user icon on the Status Bar (see arrow).
 
-    ![Access the user login dialog](https://espec.com/ewcimg/gl/figures/2289870150-S1_6_4-step1-001a.PNG)
+    ![Access the user login dialog](https://espec.com/ewcimg/gwc/figures/S2_6_4-step1-remote-login-001a.png)
 
 2. Click the User Name field and enter **admin** (see arrow). Click the Password field and enter the password for **admin** (see arrow), then press Enter or click the Submit button to log in (see arrow).
 
-    ![Entering the admin login credentials](https://espec.com/ewcimg/gl/figures/3778126336-S1_6_4-step2-002a.PNG)
+    ![Entering the admin login credentials](https://espec.com/ewcimg/gwc/figures/S2_6_4-step2-remote-login-002a.png)
 
 3. The system is now ready for operation under the admin user account.
 
-    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gl/figures/3234756050-S1_6_4-step3-001.PNG)
+    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/S2_6_4-step3-remote-login-002.png)
     
 
 ## 2.7 Three Different Ways to Access GL Controller System Menu 
@@ -3007,9 +3007,9 @@ The GWC provides two distinct remote-access methods. The Web-based UI provides o
 
 **_Note:_** The GWC uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the GWC is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
 
-Configure these options on the HMI before using the Web-based UI. Options 1, 4, and 5 can be configured only on the HMI; they are not available through the Web-based UI, as shown i nthe following figure.
+Configure these options on the HMI before using the Web-based UI. Options 1, 4, and 5 can be configured only on the HMI; they are not available through the Web-based UI, as shown in the following figure.
 
-![Remote communication: TCP/IP and Serial](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
+![Remote communication: TCP/IP and Serial](https://espec.com/ewcimg/gwc/figures/S6_5-set-protection-web-ui-003.png)
 
 The following procedures provide a quick way to enable (or disable) HMI autologin, remote TCP/IP or serial communication and remote access via a Web browser.      
 
@@ -3040,7 +3040,11 @@ The blocking mechanism works in both directions. A local user operating the cham
 This control-locking mechanism is available on two different places: 
 
 1. Set Protection (User Settings): Refer to the figure and item 2 in the table in Section 6.5. To turn on the control-locking mechanism, select **On**. 
-2. Login page: 
+2. Login page on the HMI
+
+The following figure shows the Login page on the HMI when the control-blocking mechanism has been set to **On**. This option will not appear if it has been set to **Off** (via the Set Protection page).  
+
+![Turn on Control-blocking mechanism on the log-in page](https://espec.com/ewcimg/gwc/figures/S6_5-control-blocking-mechanism-002.png)
 
 When one user enables the control-locking mechanism, a user who subsequently logs in through the other interface sees the chamber operation buttons on the Overview (Home) page grayed out and unavailable. The affected controls include the Start, Stop, and Pause buttons for Constant and Program operation, as shown in the following figure.
 
@@ -3050,6 +3054,7 @@ For example, if a local HMI user has blocked changes from the Web-based UI, a re
 
 ![Log back in via Auto Login on the HMI](https://espec.com/ewcimg/gwc/figures/S6_5-lock-screen-001.png)
 
+To prevent other users from changing chamber settings while you are working on an important project, enable the control-locking mechanism each time you log in.
 
 ### 6.5.3 Remote TCP/IP or Serial Communication Options
 
@@ -3060,6 +3065,16 @@ The GWC provides access to the native text-command interface of supported chambe
 For a GL Controller System, a remote device establishes the physical connection with the GWC. A TCP/IP connection uses the Ethernet port of the GWC, while a serial connection uses either a serial daughterboard installed on the GWC motherboard or a USB-to-serial converter. The GWC then transfers the text commands to and from the GL Controller through their internal communication path. This arrangement provides the remote device with a logical command-level connection to the GL Controller even though the physical connection is made to the GWC.
 
 TCP/IP command communication is provided through the port-forwarding capability of the GWC. Serial command communication is provided through the configured serial hardware. Both methods operate independently of the HMI and Web-based UI. 
+
+| Controller        | Remote-device connection to GWC                                                                 | GWC-to-controller connection                           | Command handling                                                         |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------ |
+| **GL Controller** | TCP/IP through the GWC Ethernet port; serial through a daughterboard or USB-to-serial converter | Internal communication within the GL Controller System | The GWC provides a logical text-command connection to the GL Controller. |
+| **P300**          | TCP/IP or serial through the GWC                                                                | External serial connection                             | The GWC passes communication to the P300 controller.                     |
+| **SCP220**        | TCP/IP or serial through the GWC                                                                | External serial connection                             | The GWC passes communication to the SCP220 controller.                   |
+| **ES102**         | TCP/IP or serial through the GWC                                                                | External serial connection                             | The GWC passes communication to the ES102 controller.                    |
+| **Watlow F4**     | TCP/IP or serial through the GWC                                                                | External serial connection                             | The GWC passes communication to the F4 controller.                       |
+| **Watlow F4T**    | TCP/IP or serial through the GWC                                                                | External serial or TCP/IP connection                   | The GWC passes communication to the F4T controller.                      |
+
 
 Remote communication can be assigned one of the following permission levels:
 
