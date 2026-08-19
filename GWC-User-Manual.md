@@ -2,9 +2,9 @@
 
 # 1 Introduction
 
-This manual provides instructions for using the GL Web Controller (GWC) to monitor and operate environmental-test chambers equipped with supported controllers. In this manual, chamber refers to the complete environmental-test chamber. It is intended primarily for trained technicians and engineers.
+This manual provides instructions for using the GL Web Controller (GWC) to monitor and operate environmental-test chambers equipped with supported controllers. In this manual, chamber refers to the complete environmental-test chamber. The manual is intended primarily for trained technicians and engineers.
 
-The GWC, also known as the Unified Web Controller, is ESPEC’s embedded Web Controller platform for supporting multiple chamber-control systems. It consists of embedded-computer hardware, a GNU/Linux operating system, and Web Controller software that provides a Web-based user interface.
+The GWC, also known as the Unified Web Controller, is ESPEC’s next-generation embedded Web Controller platform designed for use with different controller types. It consists of embedded-computer hardware, a GNU/Linux operating system, and Web Controller software that provides a Web-based user interface.
 
 The GWC supports the following controllers:
 
