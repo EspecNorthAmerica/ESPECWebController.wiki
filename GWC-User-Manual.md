@@ -3075,45 +3075,49 @@ The GWC also provides access to the native text-command interface of the support
 
 **_Note:_** Although the P300 controller supports multiple serial communication interfaces, only one can be used at a time. The same rule applies to a Watlow F4T if both its Modbus RTU and Modbus TCP are used. 
 
-TCP/IP command communication is provided through the GWC’s port-forwarding capability. For example, when the GWC communicates with a Watlow F4T over its internal LAN, the F4T is not accessed directly from the main network. Instead, you send the F4T’s native commands to the GWC’s IP address and the configured port. The GWC then forwards the commands through its internal Ethernet connection to the F4T. Serial command communication is provided through the configured serial hardware. Both methods operate independently of the HMI and web-based UI.
+TCP/IP command communication is provided through the GWC’s port-forwarding capability. For example, when the GWC communicates with a Watlow F4T over its internal LAN, the F4T is not accessed directly from the main network. Instead, you send the F4T’s native commands to the GWC’s IP address on TCP port 502. The GWC then forwards the commands through its internal Ethernet connection to the F4T. Serial command communication is provided through the configured serial hardware using TCP port 10001. Both methods operate independently of the HMI and web-based UI.
 
-| Controller  | Remote-device connection to GWC | GWC-to-controller connection | Command handling             |
-|------------|---------------------- | ----------------------------- | -------------------------- |
-| **GL Controller** | TCP/IP through the GWC Ethernet port; serial through a daughterboard or USB-to-serial converter | Internal communication within the GL Controller System | The GWC provides a logical text-command connection to the GL Controller. |
-| **P300**          | TCP/IP or serial through the GWC   | External serial connection  | The GWC passes communication to the P300 controller.       |
-| **SCP220**        | TCP/IP or serial through the GWC   | External serial connection  | The GWC passes communication to the SCP220 controller.     |
-| **ES102**         | TCP/IP or serial through the GWC   | External serial connection  | The GWC passes communication to the ES102 controller.      |
-| **Watlow F4**     | TCP/IP or serial through the GWC   | External serial connection  | The GWC passes communication to the F4 controller.         |
-| **Watlow F4T**    | TCP/IP or serial through the GWC   | External serial or TCP/IP connection | The GWC passes communication to the F4T controller. |
+The following table summarizes the communication paths and command-handling methods for the supported controllers discussed in this manual. 
 
-Remote communication can be assigned one of the following permission levels:
+| Controller    | GWC-to-controller connection      | Command handling        |
+| ------------- | --------------------- | ---------------------------------- |
+| **GL Controller** | Internal | The GWC routes commands internally to the GL Controller.  |
+| **P300**      | External: RS442, RS232, RS485 | The GWC forwards commands through its serial connection to the P300 controller.    |
+| **SCP220**    | External: RS232  | The GWC forwards commands through its serial connection to the SCP220 controller.   |
+| **ES102**     | External: RS232 | The GWC forwards commands through its serial connection to the ES102 controller.  |
+| **Watlow F4** | External: RS232 | The GWC forwards commands through its serial connection to the F4 controller.  |
+| **Watlow F4T** | External: Modbus TCP/IP or Modbus RTU | The GWC forwards commands through its internal Ethernet connection to the F4T controller. |
 
-Disabled: Blocks remote command communication.
-Monitor Only: Permits monitoring commands but prevents commands that change controller settings or operation.
-Monitor and Control: Permits both monitoring and control commands.
+As shown in the following figure, remote communication can be assigned one of the following permission levels listed in the following table. Both TCP/IP and serial communication options are set to **Disabled** by default.  
 
-TCP/IP is the default interface for remote command communication. If the optional serial communication feature is installed on the GL Controller System, its permission level can be configured separately using the corresponding buttons shown in the figure in Section 6.5.
+| Communication Option | Description | 
+|------------------|----------------------------------------------|
+| **Disabled** |  Blocks remote command communication. |
+| **Monitor Only** |  Permits monitoring commands but prevents commands that change controller settings or operation. |
+| **Monitor and Control** | Permits both monitoring and control commands. | 
 
-Direct communication with the GL controller at the text-command level is achievable with the remote TCP/IP or serial communication protocol. Remote communication option can be set to issue only monitor commands or monitor and control commands; it can be disabled completely to lock out communication. By default, the GL controller uses TCP/IP for remote communication to offer both speed and convenience. If remote serial communication is desired and it is available as an optional feature on your GL controller system, it can be set via the appropriate button (refer to the previous figure in Section 6.5). 
+![Selecting remote communication options](https://espec.com/ewcimg/gwc/figures/command-comm-options-001.png)
 
-**_Procedure_**: 
+For the GL Controller System, TCP/IP is the default interface for remote command communication. If the optional serial communication feature is installed, permission levels can be configured separately for TCP/IP and serial communication. For controllers connected to the GWC through a serial interface, such as the SCP220, the GWC provides a forwarding mechanism between its TCP/IP and serial connections. A remote device sends the controller’s native commands to the GWC’s IP address on TCP port 10001, and the GWC forwards them through its serial connection to the controller.
 
-1. Log in as user with administrative privilege; the localhost user that the system uses is a viable option.
-2. Access the Home page and press **Set Protection (User Settings)** (see arrow). 
+**_Procedure:_** Setting remote communication with the GL controller via TCP/IP using both Monitor and Control option. 
+
+1. Log in using an account with administrative privileges. The system’s localhost user account is one option.
+2. Access the Home page, and then select **Set Protection (User Settings)** (see arrow). 
 
     ![Accessing **Set Protection**](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press the **Set Protection (User Settings)** button (see arrow).
+    **_Note:_** If this button is unavailable, select Setup on the menu bar, and then select **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Press **Monitor and Control** in the Remote TCP/IP Communication field (see arrow) 
+3. In the Remote TCP/IP Communication field, select **Monitor and Control** (see arrow). 
 
     ![Enabling remote TCP/IP communication](https://espec.com/ewcimg/gl/figures/936457416-SN2_10_1-step4-001a.png)
 
-Refer to Section 7.1.6 for details on how to use remote TCP/IP communication via an SSH terminal emulator, called PuTTY. 
+**_Note:_** The same procedure applies to other supported controllers. 
 
-**_Note:_** Remote TCP/IP communication protocol operation is unaffected by the setting of network remote access for a Web browser (discussed in the next section). Therefore, remote TCP/IP communication can be enabled and used independently of the Web-browser remote access setting (discussed below).  
+For instructions on using remote TCP/IP communication with PuTTY on the supported controller, refer to Section 7.1.6. 
 
 ### 6.5.4 Network Remote Access
 
