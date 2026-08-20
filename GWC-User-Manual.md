@@ -3079,16 +3079,16 @@ TCP/IP command communication is provided through the GWC’s port-forwarding cap
 
 The following table summarizes the communication paths and command-handling methods for the supported controllers discussed in this manual. 
 
-| Controller    | GWC-to-controller connection      | Command handling        |
-| ------------- | --------------------- | ---------------------------------- |
-| **GL Controller** | Internal | The GWC routes commands internally to the GL Controller.  |
-| **P300**      | External: RS442, RS232, RS485 | The GWC forwards commands through its serial connection to the P300 controller.    |
-| **SCP220**    | External: RS232  | The GWC forwards commands through its serial connection to the SCP220 controller.   |
-| **ES102**     | External: RS232 | The GWC forwards commands through its serial connection to the ES102 controller.  |
+| Controller | GWC-to-controller connection   | Command handling    |
+| -----------|----------------------|----------------------------------|
+| **GL Controller** | Internal | The GWC applies the API script to handle the GL commands internally.  |
+| **P300**   | External: RS442, RS232, RS485 | The GWC forwards commands through its serial connection to the P300 controller.    |
+| **SCP220** | External: RS232  | The GWC forwards commands through its serial connection to the SCP220 controller.   |
+| **ES102**  | External: RS232 | The GWC forwards commands through its serial connection to the ES102 controller.  |
 | **Watlow F4** | External: RS232 | The GWC forwards commands through its serial connection to the F4 controller.  |
 | **Watlow F4T** | External: Modbus TCP/IP or Modbus RTU | The GWC forwards commands through its internal Ethernet connection to the F4T controller. |
 
-As shown in the following figure, remote communication can be assigned one of the following permission levels listed in the following table. Both TCP/IP and serial communication options are set to **Disabled** by default.  
+Remote communication can be assigned one of the following permission levels listed in the following table. Both TCP/IP and serial communication options are set to **Disabled** by default, as shown in the following figure.  
 
 | Communication Option | Description | 
 |------------------|----------------------------------------------|
@@ -3100,7 +3100,9 @@ As shown in the following figure, remote communication can be assigned one of th
 
 For the GL Controller System, TCP/IP is the default interface for remote command communication. If the optional serial communication feature is installed, permission levels can be configured separately for TCP/IP and serial communication. For controllers connected to the GWC through a serial interface, such as the SCP220, the GWC provides a forwarding mechanism between its TCP/IP and serial connections. A remote device sends the controller’s native commands to the GWC’s IP address on TCP port 10001, and the GWC forwards them through its serial connection to the controller.
 
-**_Procedure:_** Setting remote communication with the GL controller via TCP/IP using both Monitor and Control option. 
+The following procedure shows how to set a remote communication using TCP/IP so that the user can issue native text commands to the GL controller.  
+
+**_Procedure:_** Setting remote communication with the GL controller via TCP/IP using both Monitor and Control option on the HMI. 
 
 1. Log in using an account with administrative privileges. The system’s localhost user account is one option.
 2. Access the Home page, and then select **Set Protection (User Settings)** (see arrow). 
@@ -3117,7 +3119,7 @@ For the GL Controller System, TCP/IP is the default interface for remote command
 
 **_Note:_** The same procedure applies to other supported controllers. 
 
-For instructions on using remote TCP/IP communication with PuTTY on the supported controller, refer to Section 7.1.6. 
+Details examples of remote communication for various controllers are presented in Section 7.1.6. 
 
 ### 6.5.4 Network Remote Access
 
