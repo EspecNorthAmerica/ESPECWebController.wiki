@@ -125,7 +125,9 @@ The following table defines the terminology used throughout this manual.
 | **localhost account** | A special user account for using the GWC locally on the HMI or on a monitor connected directly to the GWC hardware video port. |
 | **TCP/IP** | Transmission Control Protocol/Internet Protocol is a set of communication protocols used to transmit data between devices over a network, including a local network or the Internet.  | 
 | **DHCP (Dynamic Host Control Protocol)** | A network service that automatically assigns the GL controller an IP address and other network settings, eliminating the need for manual network configuration. |
-| **Fallback IP** | A preconfigured IP address used by the GWC to join a static network when DHCP is unavailable. The Fallback IP address is 192.168.0.83 based on a Class C network protocol. | 
+| **Fallback IP** | A preconfigured IP address used by the GWC to join a static network when DHCP is unavailable. The Fallback IP address is 192.168.0.83 based on a Class C network protocol. |
+| LAN (Local Area Network) | A computer network that connects devices within a limited geographical area, such as a home, office, school, or building, allowing them to communicate and share resources. | 
+| WAN (Wide Area Network) | A computer network that connects devices or smaller networks across a large geographical area, such as cities, countries, or the entire world. The internet is the largest example of a WAN.  | 
 | **Profile (Program)** | A stored sequence of steps that defines chamber operation during a test. Each step specifies operating parameters such as duration, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
 
 # 2 Function Overview
@@ -3067,23 +3069,22 @@ To prevent other users from changing chamber settings while you are working on a
 
 *Corresponds to item 4 in the table in Section 6.5.*
 
-The GWC communicates with the supported chamber controllers through TCP/IP or a serial connection, as described in Section 2.1.3. The exception to this is the GL controller system, where communication interface between the GWC and GL is internal. This manual thus far has described the methods to operate and control the chamber using the GWC either on its HMI or via the Web-based UI. 
+The GWC communicates with the supported chamber controllers over TCP/IP or a serial connection, as described in Section 2.1.3. The GL controller system is an exception because its communication interface with the GWC is internal. The preceding sections describe how to operate and control the chamber through the GWC, either locally using its HMI or remotely using the web-based UI.
 
-The GWC also provides access to the native text-command interface of the supported chamber controllers; you can communicate with the controller via the GWC TCP/IP connection to issue controller's native text commands to control it directly. Since a P300 supports multiple serial communication protocol, you can also communicate directly with it, without using the GWC, through its open serial interface.  The available communication interface depends on the controller model. 
+The GWC also provides access to the native text-command interface of the supported chamber controllers. Through the GWC’s TCP/IP connection, you can send native text commands directly to the controller. Because the P300 supports multiple serial communication protocols, you can also communicate with it directly through its available serial interface, without using the GWC. Available communication interfaces depend on the controller model.
 
-For a GL Controller System, a remote device establishes the physical connection with the GWC. A TCP/IP connection uses the Ethernet port of the GWC, while a serial connection uses either a serial daughterboard installed on the GWC motherboard or a USB-to-serial converter. The GWC then transfers the text commands to and from the GL Controller through their internal communication path. This arrangement provides the remote device with a logical command-level connection to the GL Controller even though the physical connection is made to the GWC.
+**_Note:_** Although the P300 controller supports multiple serial communication interfaces, only one can be used at a time. The same rule applies to a Watlow F4T if both its Modbus RTU and Modbus TCP are used. 
 
-TCP/IP command communication is provided through the port-forwarding capability of the GWC. Serial command communication is provided through the configured serial hardware. Both methods operate independently of the HMI and Web-based UI. 
+TCP/IP command communication is provided through the GWC’s port-forwarding capability. For example, when the GWC communicates with a Watlow F4T over its internal LAN, the F4T is not accessed directly from the main network. Instead, you send the F4T’s native commands to the GWC’s IP address and the configured port. The GWC then forwards the commands through its internal Ethernet connection to the F4T. Serial command communication is provided through the configured serial hardware. Both methods operate independently of the HMI and web-based UI.
 
-| Controller        | Remote-device connection to GWC                                                                 | GWC-to-controller connection                           | Command handling                                                         |
-| ----------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------ |
+| Controller  | Remote-device connection to GWC | GWC-to-controller connection | Command handling             |
+|------------|---------------------- | ----------------------------- | -------------------------- |
 | **GL Controller** | TCP/IP through the GWC Ethernet port; serial through a daughterboard or USB-to-serial converter | Internal communication within the GL Controller System | The GWC provides a logical text-command connection to the GL Controller. |
-| **P300**          | TCP/IP or serial through the GWC                                                                | External serial connection                             | The GWC passes communication to the P300 controller.                     |
-| **SCP220**        | TCP/IP or serial through the GWC                                                                | External serial connection                             | The GWC passes communication to the SCP220 controller.                   |
-| **ES102**         | TCP/IP or serial through the GWC                                                                | External serial connection                             | The GWC passes communication to the ES102 controller.                    |
-| **Watlow F4**     | TCP/IP or serial through the GWC                                                                | External serial connection                             | The GWC passes communication to the F4 controller.                       |
-| **Watlow F4T**    | TCP/IP or serial through the GWC                                                                | External serial or TCP/IP connection                   | The GWC passes communication to the F4T controller.                      |
-
+| **P300**          | TCP/IP or serial through the GWC   | External serial connection  | The GWC passes communication to the P300 controller.       |
+| **SCP220**        | TCP/IP or serial through the GWC   | External serial connection  | The GWC passes communication to the SCP220 controller.     |
+| **ES102**         | TCP/IP or serial through the GWC   | External serial connection  | The GWC passes communication to the ES102 controller.      |
+| **Watlow F4**     | TCP/IP or serial through the GWC   | External serial connection  | The GWC passes communication to the F4 controller.         |
+| **Watlow F4T**    | TCP/IP or serial through the GWC   | External serial or TCP/IP connection | The GWC passes communication to the F4T controller. |
 
 Remote communication can be assigned one of the following permission levels:
 
