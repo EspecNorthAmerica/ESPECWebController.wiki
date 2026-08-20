@@ -2,9 +2,9 @@
 
 # 1 Introduction
 
-This manual provides instructions for using the GL Web Controller (GWC) to monitor and operate environmental-test chambers equipped with supported controllers. In this manual, chamber refers to the complete environmental-test chamber. The manual is intended primarily for trained technicians and engineers.
+This manual provides instructions for using the GL Web Controller (GWC) to monitor and operate environmental-test chambers equipped with the supported controllers listed below. In this manual, the term *chamber* refers to the complete environmental-test chamber described in Section 1.6. This manual is intended primarily for trained technicians and engineers.
 
-The GWC, also known as the Unified Web Controller, is ESPEC’s next-generation Web Controller platform designed for use with different controller types. It consists of embedded computer hardware, a GNU/Linux operating system, and Web Controller software that provides a Web-based user interface.
+The GWC is ESPEC’s next-generation Web Controller platform designed for use with different controller types. It consists of embedded computer hardware, a GNU/Linux operating system, and Web Controller software that provides a Web-based user interface.
 
 The GWC supports the following controllers:
 
@@ -12,15 +12,13 @@ The GWC supports the following controllers:
 * Allen-Bradley CompactLogix 5370 L3 (1769-L30ER), used in Qualmark T-Series chambers
 * Watlow F4 and F4T
 
-In a GL Controller System, the GL control software runs on the GWC and communicates with the GL I/O boards through the GWC hardware’s I/O ports. With other supported controllers, the GWC communicates with the separate chamber controller through a serial or Ethernet TCP/IP connection. The connected controller performs the underlying chamber-control functions.
-
-This manual describes how to use the GWC user interface to monitor, configure, and operate chambers equipped with these control systems.
+In a GL Controller System (GL chamber), as described in Section 1.6, the GL control software runs on the GWC and communicates with the GL I/O boards through the GWC hardware’s I/O ports. With other supported controllers, the GWC communicates with a separate chamber controller through a serial or Ethernet TCP/IP connection. The connected controller performs the underlying chamber-control functions.
 
 Read this manual carefully to help ensure safe and satisfactory operation of the GWC and test chamber.
 
 ## 1.1 For restricted use
 
-The test chamber should be operated only by experienced engineers or by personnel who have received proper operating training from an experienced engineer.
+The chamber should be operated only by experienced engineers or by personnel who have received proper operating training from an experienced engineer.
 
 **Definition of an experienced engineer:**
 An experienced engineer is a person who understands the purpose of chamber operation and control; has been trained in operating procedures, daily maintenance, inspections, and related tasks; and is capable of identifying, anticipating, and preventing risks associated with common hazards, including electrical hazards.
@@ -64,15 +62,15 @@ The following keywords are used throughout this manual.
 
 ## 1.4 Display used in this Manual
 
-Unless otherwise specified, the screen examples in this manual show the GWC user interface for a GL Controller System configured for temperature and humidity control. The displayed menus, settings, status information, and available functions may differ depending on the connected controller, chamber model, and chamber configuration.
+Unless otherwise specified, the screen examples in this manual show the GWC user interface for a GL Controller System (GL chamber), as defined in Section 1.6, configured for temperature and humidity control. The displayed menus, settings, status information, and available functions may differ depending on the controller type, chamber model, and chamber configuration.
 
 Controller-specific examples are identified where applicable. Chambers without humidity control do not display humidity-related items.
 
-### 1.4.1 GL Controller with Temperature and Humidity
+### 1.4.1 GWC HMI with Temperature and Humidity
 
-The following figure depicts the standard display of the GL controller with temperature and humidity. The display is provided by the touchscreen monitor (HMI) mounted on the front of the chamber.  
+The following figure depicts the standard display of the GL chamber with temperature and humidity. The display is provided by the touchscreen monitor (HMI) mounted on the front of the chamber.  
 
-![GL Controller display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
+![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
 
 
 ## 1.5 Related Manuals
@@ -109,10 +107,14 @@ The following table defines the terminology used throughout this manual.
 | Term | Definition |
 |----------|----------------------|
 | Environmental-test chamber (chamber) | An enclosed system used to expose a test specimen to controlled environmental conditions. It includes the chamber enclosure and associated components, such as sensors, actuators, conditioning equipment, I/O hardware, and the installed chamber controller. The shortened term chamber is used throughout this manual. |
-| ESPEC Web Controller (EWC) | ESPEC’s embedded chamber monitoring and operation system, consisting of x86 embedded computer, a GNU/Linux operating system, and Web Controller software. EWC communicates with a supported chamber controller through a serial or Ethernet TCP/IP connection and provides a Web-based user interface for controlling and monitoring the chamber without using the controller’s dedicated HMI. The interface can be accessed locally through a touchscreen or monitor connected directly to an EWC video port, or remotely through a Web browser over a network. The connected chamber controller performs the underlying chamber-control functions. | 
-| **GL Controller** |ESPEC’s flagship chamber controller, consisting of GL software and separate physical GL I/O boards. GL is a software-based programmable logic controller (PLC) implemented on the CODESYS runtime and executed on a compatible host software platform. GL controls the chamber through the GL I/O boards; communication between GL and the boards occurs through the host system’s I/O ports. | 
-| **GL Controller System** | The integrated chamber-control system used in a GL chamber. It consists of a modified EWC, called the GL Web Controller (GWC), that incorporates the GL control software and a redesigned EWC user interface, together with separate physical GL I/O boards. The GL software performs programmable logic controller (PLC) functions through a CODESYS implementation running on the GWC and controls the chamber through the GL I/O boards. Communication between the GL software and the boards occurs through the GWC hardware’s I/O ports. This term applies specifically to GL chambers. |
+| ESPEC Web Controller (EWC) | ESPEC’s embedded chamber monitoring and operation system, consisting of x86 embedded computer hardware, a GNU/Linux operating system, and Web Controller software. EWC communicates with a supported chamber controller through a serial or Ethernet TCP/IP connection and provides a Web-based user interface for controlling and monitoring the chamber without using the controller’s dedicated HMI. The interface can be accessed locally through a touchscreen or monitor connected directly to an EWC video port, or remotely through a Web browser over a network. The connected chamber controller performs the underlying chamber-control functions. | 
+| **GL Controller** |ESPEC’s flagship chamber controller, consisting of GL control software and separate physical GL I/O boards. GL is a software-based programmable logic controller (PLC) implemented using the CODESYS runtime. The software runs on the GWC and controls the chamber through the GL I/O boards, which communicate with the software through the GWC hardware’s I/O ports. In short, GL Controller is GL software and GL I/O boards. | 
+| **GL Controller System** (**GL Chamber**) | A complete environmental-test chamber that incorporates a GL Controller and a GL Web Controller (GWC). The GWC runs the GL control software and provides the user interface, while the GL I/O boards connect the software to the chamber’s sensors, actuators, and conditioning equipment. Communication between the GL software and the boards occurs through the GWC hardware’s I/O ports. |
 | **GL Web Controller (GWC)** | ESPEC’s next-generation Web Controller platform, incorporating the chamber monitoring and operation capabilities developed for the EWC. The GWC provides the host platform and Web-based user interface for GL, P300, SCP220, ES102, Watlow F4/F4T, and supported Qualmark control systems. With a non-GL controller, the GWC operates as a separate system (such as EWC) and communicates with the controller through an external serial or Ethernet TCP/IP connection. In a GL Controller System, the GL control software runs on the GWC and communicates with the GL I/O boards through the GWC hardware’s I/O ports. |
+| **GWC user interface (GWC UI)** | The software interface provided by the GWC for monitoring, configuring, and operating the chamber. On a GL chamber, the GWC UI can be displayed locally on the GWC HMI or accessed remotely as the web-based UI through a web browser. For chambers without a GWC HMI, users access the GWC UI through a web browser. |
+| **GWC HMI**   | The dedicated touchscreen installed on a GL chamber and connected to the GWC. It displays the GWC UI for local monitoring, configuration, and operation of the chamber. The GWC HMI is separate from an HMI supplied with another chamber controller, such as the P300.                                               |
+| **Web-based UI (Web display)**  | The GWC UI accessed through a web browser using the GWC’s IP address or hostname. It allows authorized network users to monitor, configure, and operate the chamber remotely.   |
+| **Controller HMI**  | A local user-interface device supplied with a separate chamber controller, such as the P300. A controller HMI belongs to the chamber controller and is separate from the GWC HMI and GWC UI.  |
 | **HMI (Human-machine Interface)** | The dedicated touchscreen connected to the GWC that displays the GWC UI and is used locally to control and monitor the chamber. In the configuration described in this manual, the HMI is a 10-inch touchscreen. Unless otherwise specified, HMI refers to the GWC touchscreen.|
 | **Web-based UI (Web display)** | The GWC user interface accessed through a Web browser using the GWC IP address or hostname. It allows authorized network users to monitor and control the chamber remotely. |
 | **Standalone system** | A configuration in which the chamber is operated locally through the GWC HMI without a network connection. |
@@ -138,7 +140,7 @@ This chapter provides an overview of the functions available through the GWC for
 
 ### 2.1.1 GWC and GL Controller 
 
-Together, the GWC and GL controller form the GL controller system, which can operate either independently or as part of a network. The following table highlights the advantages of each configuration. 
+Together, the GWC and GL controller form the GL controller system (GL chamber), which can operate either independently or as part of a network. The following table highlights the advantages of each configuration. 
 
 |Standalone System                | Networked System               |
 |---------------------------------|--------------------------------|
@@ -3086,7 +3088,7 @@ The following table summarizes the communication paths and command-handling meth
 | **SCP220** | External: RS232  | The GWC forwards commands through its serial connection to the SCP220 controller.   |
 | **ES102**  | External: RS232 | The GWC forwards commands through its serial connection to the ES102 controller.  |
 | **Watlow F4** | External: RS232 | The GWC forwards commands through its serial connection to the F4 controller.  |
-| **Watlow F4T** | External: Modbus TCP/IP or Modbus RTU | The GWC forwards commands through its internal Ethernet connection to the F4T controller. |
+| **Watlow F4T** | External: Modbus TCP/IP or Modbus RTU | The GWC forwards commands through the internal Ethernet connection to the F4T controller via Modbus TCP/IP or through a serial connection iva Modbus RTU. |
 
 Remote communication can be assigned one of the following permission levels listed in the following table. Both TCP/IP and serial communication options are set to **Disabled** by default, as shown in the following figure.  
 
@@ -3125,30 +3127,31 @@ Details examples of remote communication for various controllers are presented i
 
 Corresponds to item 4 in the table in Section 6.5. 
 
-The following procedure provides steps to enable local network remote access for GL controller to be accessed remotely via a Web browser for control and operation of the chamber. 
+The following procedure provides steps to enable local network remote access on the GWC (on the GL controller) to be accessed remotely via a Web browser for control and operation of the chamber. 
 
 **_Procedure_**: 
 
-1. Log in as user with administrative privilege; the localhost user that the system uses is a viable option.
-2. Access the Home page and press the **Set Protection (User Settings)** (see arrow). 
+1. Log in using an account with administrative privileges. The system’s localhost user account is one option.
+
+2. Access the Home page and select **Set Protection (User Settings)** (see arrow). 
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press the **Set Protection (User Settings)** button (see arrow).
+    **_Note:_** If this button is unavailable, select Setup on the menu bar, and then select **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Press the **HTTP/HTTPS Access** button (see arrow), followed by **Yes** to confirm the action.
+3. Select **HTTP/HTTPS Access** (see arrow), followed by **Yes** to confirm the action.
 
     ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
 
-4. The GL controller system will reboot to apply the setting. 
+4. The GWC will reboot to apply the setting. 
 
-5. To confirm the setting (if it was applied successfully) following the reboot, repeat Step 2. 
+5. To confirm the setting following the reboot, repeat Step 2. 
 
-6. To find out what IP address (or hostname) the GL controller system is using, refer to Section 7.1.4 for details. 
+6. To find out what IP address (or hostname) the GWC is using, refer to Section 7.1.4 for details. 
 
-7. To access the GL controller system from a PC on the local network, launch a Web browser (e.g., Chromium, MS Edge, Firefox, Google Chrome), then in the URL field, enter: 
+7. To access the GWC from a PC on the local network, launch a Web browser (e.g., Chromium, MS Edge, Firefox, Google Chrome), then in the URL field, enter: 
 
     http://IP-address/ 
 
@@ -3158,15 +3161,15 @@ The following procedure provides steps to enable local network remote access for
 
     where IP or hostname was obtained in Step 6 (above). 
 
-Here are two examples of GL controller UI on Google Chrome accessed via its IP address and its hostname, respectively.
+Here are two examples of the GWC UI on Google Chrome accessed via its IP address and its hostname, respectively.
 
-The following figure is the GL controller UI accessed on Google Chrome via the IP address with: 
+The following figure is the GWC UI accessed on Google Chrome via the IP address with: 
 
 http://10.30.200.247/ 
 
 ![GWC via a Web-based UI](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
 
-The following figure is the GL controller UI accessed on Google Chrome via the hostname with: 
+The following figure is the GWC UI accessed on Google Chrome via the hostname with: 
 
 http://gl-epl-3.local/
 
@@ -3174,7 +3177,7 @@ http://gl-epl-3.local/
 
 ### 6.5.5 Backing Up Data 
 
-To discuss item 5 in the table.
+Corresponds to item 5 in the table in Section 6.5. 
 
 ## 6.6 ROM/Firmware Information 
 
@@ -3199,26 +3202,26 @@ Use the information on this tab to verify the installed versions against the ver
 
 ### 6.6.2 Over-the-Air Update 
 
-The **Over-the-Air Update** page displays information about automatic update and remote management service. The process provides remote service support with risk tolerant and efficient over-the-air update via a cloud service provider (called Mender IO) through a unique registration number linked to each GL controller system (and chamber). 
+The **Over-the-Air Update** page displays information about automatic update and remote management service. The process provides remote service support with risk tolerant and efficient over-the-air update via a cloud service provider (called Mender IO) through a unique registration number linked to each GWC (and chamber). 
 
 ![Over-the-Air Update setup page](https://espec.com/ewcimg/gl/figures/1079910449-S5_6_2-subpage2a.PNG)
 
-Automatic firmware update is enabled by default with the check mark in the box (depicted in the figure). Over-the-Air update can only happen if the target GL controller system has access to the Internet. This update option can be disabled by the customer by unchecking the box. If a new update package is available, update process will commence when the target chamber is in standby mode. 
+Automatic firmware update is enabled by default with the check mark in the box (depicted in the figure). Over-the-Air update can only happen if the target GWC has access to the Internet. This update option can be disabled by the customer by unchecking the box. If a new update package is available, update process will commence when the target chamber is in standby mode. 
 
 The Remote Management Service is a feature that allows ESPEC software engineering team to access and troubleshoot the GL controller remotely through Mender. It is disabled by default indicated by the red triangle status icon, depicted in the figure. 
 
 Customer and their IT department have complete control and freedom to dictate the use of Mender cloud service and Remote Management Service. Should they decide to use the service, they must proceed as follows:
 
-1. Set GL controller system with access to the Internet
-2. Start the GL controller system
+1. Set GWC with access to the Internet
+2. Start the GWC or the GL controller system
 3. Access the **Firmware** submenu under **Settings**
 4. Enable the Remote Management Service (check the ``Enabled'' box)
 5. Save the setting via the **Save** button (in the upper-right corner)
-6. Reboot the GL controller system via the **Accessory** page (refer to 6.11 for details)
+6. Reboot the GWC or the GL controller system via the **Accessory** page (refer to 6.11 for details)
 
 ### 6.6.3 Manual Update via HMI 
 
-Manual firmware update can be performed right on the chamber via its HMI. This option is made possible for the GL controller system that operates as a stand-alone system, isolated and not part of a network, where automatic Over-the-Air update cannot be completed over the Internet.
+Manual firmware update can be performed right on the chamber via the HMI. This option is made possible for the GL controller system that operates as a stand-alone system, isolated and not part of a network, where automatic Over-the-Air update cannot be completed over the Internet.
 
 **_Procedure_**: 
 
