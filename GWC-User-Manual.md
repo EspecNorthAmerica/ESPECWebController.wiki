@@ -62,16 +62,23 @@ The following keywords are used throughout this manual.
 
 ## 1.4 Display used in this Manual
 
-Unless otherwise specified, the screen examples in this manual show the GWC user interface for a GL Controller System (GL chamber), as defined in Section 1.6, configured for temperature and humidity control. The displayed menus, settings, status information, and available functions may differ depending on the controller type, chamber model, and chamber configuration.
+Unless otherwise specified, the screen examples in this manual show the GWC user interface for a GL chamber, as defined in Section 1.6, configured for temperature and humidity control. The displayed menus, settings, status information, and available functions may differ depending on the controller type, chamber model, and chamber configuration.
 
 Controller-specific examples are identified where applicable. Chambers without humidity control do not display humidity-related items.
 
-### 1.4.1 GWC HMI with Temperature and Humidity
+### 1.4.1 GWC User Interface (GWC UI)
 
-The following figure depicts the standard display of the GL chamber with temperature and humidity. The display is provided by the touchscreen monitor (HMI) mounted on the front of the chamber.  
+The following figure shows the GWC User Interface (GWC UI) displayed on the 10-inch touchscreen mounted on a GL chamber configured for temperature and humidity control. The 10-inch touchscreen is called the GWC HMI, as defined in Section 1.6.
 
 ![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
 
+The GWC UI is the same software interface whether it is displayed on the GWC HMI, accessed through a Web browser as the Web-based UI, or displayed on a touchscreen or conventional monitor connected directly to the GWC’s HDMI port. On a non-GL chamber without a GWC HMI, the GWC UI is normally accessed through a Web browser but can also be displayed on a touchscreen or conventional monitor connected directly to the GWC.
+
+The following figure shows the GWC UI for a chamber equipped with an SCP220 controller, accessed remotely through a Web browser as the Web-based UI.
+
+![GWC UI of SCP220 controller system](https://espec.com/ewcimg/gwc/figures/S1_4_1-GWC-UI-001.png)
+
+The GWC UI has the same general layout and method of operation regardless of how it is displayed or accessed. However, the displayed information, controls, and available functions may differ according to the connected controller, chamber model, and chamber configuration.
 
 ## 1.5 Related Manuals
 
@@ -110,8 +117,9 @@ The following table defines the terminology used throughout this manual.
 | ESPEC Web Controller (EWC) | ESPEC’s embedded chamber monitoring and operation system, consisting of x86 embedded computer hardware, a GNU/Linux operating system, and Web Controller software. EWC communicates with a supported chamber controller through a serial or Ethernet TCP/IP connection and provides a Web-based user interface for controlling and monitoring the chamber without using the controller’s dedicated HMI. The interface can be accessed locally through a touchscreen or monitor connected directly to an EWC video port, or remotely through a Web browser over a network. The connected chamber controller performs the underlying chamber-control functions. | 
 | **GL Controller** |ESPEC’s flagship chamber controller, consisting of GL control software and separate physical GL I/O boards. GL is a software-based programmable logic controller (PLC) implemented using the CODESYS runtime. The software runs on the GWC and controls the chamber through the GL I/O boards, which communicate with the software through the GWC hardware’s I/O ports. In short, GL Controller is GL software and GL I/O boards. | 
 | **GL Controller System** (**GL Chamber**) | A complete environmental-test chamber that incorporates a GL Controller and a GL Web Controller (GWC). The GWC runs the GL control software and provides the user interface, while the GL I/O boards connect the software to the chamber’s sensors, actuators, and conditioning equipment. Communication between the GL software and the boards occurs through the GWC hardware’s I/O ports. |
+| **X Controller System (X Chamber)** | A chamber equipped with a GWC and the non-GL, non-T-Series controller represented by X. For example, an SCP220 Controller System (or SCP220 chamber) consists of an SCP220-controlled chamber equipped with a GWC. The same naming convention applies to chambers equipped with P300, ES102, or Watlow F4/F4T controllers. |
 | **GL Web Controller (GWC)** | ESPEC’s next-generation Web Controller platform, developed from the EWC with a new user interface and expanded capabilities specifically designed to support the GL Controller. The GWC also provides an enhanced user interface for monitoring, configuring, and operating chambers equipped with P300, SCP220, ES102, Watlow F4/F4T, and supported Qualmark control systems. It allows the chamber to be operated locally through the GWC HMI, where provided, or remotely through the Web-based UI, as an alternative to using the chamber controller’s own HMI. In a GL Controller System, the GL control software runs on the GWC and communicates with the GL I/O boards through the GWC hardware’s I/O ports. With a non-GL controller, the GWC operates as a separate system and communicates with the controller through an external serial or Ethernet TCP/IP connection. |
-| **GWC User Interface (GWC UI)** | The software interface provided by the GWC for monitoring, configuring, and operating the chamber. On a GL or T-Series chamber, the GWC UI is displayed locally on the GWC HMI and can also be accessed remotely through a Web browser as the Web-based UI. On a chamber without a GWC HMI, the GWC UI can be accessed through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the GWC’s HDMI port. |
+| **GWC User Interface (GWC UI)** | The software interface provided by the GWC for monitoring, configuring, and operating the chamber. On a GL or T-Series chamber, the GWC UI is displayed locally on the GWC HMI and can also be accessed remotely through a Web browser as the Web-based UI. On a chamber without a GWC HMI, the GWC UI can be accessed through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the GWC’s HDMI port. An example of the GWC UI is shown in Section 1.4.1. |
 | **GWC HMI (HMI)**   | The dedicated 10-inch touchscreen mounted on a GL or T-Series chamber. It displays the GWC UI for local chamber monitoring, configuration, and operation. The GWC HMI is distinct from the controller-specific HMI mounted on other chambers, such as the HMI supplied with the P300 controller. In short, GWC HMI displays the GWC UI. Unless otherwise specified, HMI refers to the GWC HMI. |
 | **Web-based UI (Web display)**  | The GWC UI accessed through a Web browser using the GWC’s IP address or hostname. It allows authorized GWC users to monitor, configure, and operate the chamber remotely.  |
 | **Controller HMI**  |The controller-specific touchscreen mounted on a non-GL chamber, such as the touchscreen provided with the P300 controller. It displays the controller’s own user interface for local monitoring, configuration, and operation of the chamber. Unlike the GWC HMI, which displays the GWC UI, the Controller HMI displays the user interface of the chamber controller. In short, Controller HMI displays the chamber controller’s own UI. |
@@ -125,51 +133,50 @@ The following table defines the terminology used throughout this manual.
 | **TCP/IP** | Transmission Control Protocol/Internet Protocol is a set of communication protocols used to transmit data between devices over a network, including a local network or the Internet.  | 
 | **DHCP (Dynamic Host Configuration Protocol)** | A network service that automatically assigns the GL controller an IP address and other network settings, eliminating the need for manual network configuration. |
 | **Fallback IP** | A preconfigured IP address used by the GWC when an address cannot be obtained through DHCP. The default fallback IP address is 192.168.0.83. |
-| LAN (Local Area Network) | A computer network that connects devices within a limited geographical area, such as a home, office, school, or building, allowing them to communicate and share resources. | 
-| WAN (Wide Area Network) | A computer network that connects devices or smaller networks across a large geographical area, such as cities, countries, or the entire world. The internet is the largest example of a WAN.  | 
+| **LAN (Local Area Network)** | A computer network that connects devices within a limited geographical area, such as a home, office, school, or building, allowing them to communicate and share resources. | 
+| **WAN (Wide Area Network)** | A computer network that connects devices or smaller networks across a large geographical area, such as cities, countries, or the entire world. The internet is the largest example of a WAN.  | 
 | **Profile (Program)** | A stored sequence of steps that defines chamber operation during a test. Each step specifies operating parameters such as duration, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
 
 # 2 Function Overview
 
-This chapter provides an overview of the functions available through the GWC for different controller types. It describes the specifications and methods used by the GWC to interface with each supported controller.
+This chapter provides an overview of the GWC functions and operating options available for the supported chamber controller systems. It describes standalone and networked operation, how the GWC interfaces with each supported controller, and how the available functions may vary according to the controller type and chamber configuration.
 
 ## 2.1 GWC Operation Options 
 
-### 2.1.1 GWC and GL Controller 
+### 2.1.1 GL Chamber 
 
-Together, the GWC and GL controller form the GL controller system (GL chamber), which can operate either independently or as part of a network. The following table highlights the advantages of each configuration. 
+The GL chamber (GL Controller System) can operate either independently or as part of a network. The following table lists the advantages of each configuration in separate columns.
 
-|Standalone System                | Networked System               |
-|---------------------------------|--------------------------------|
-|No network connection is required. | GL controller can join DHCP, static or private network.|
-|System can operate in complete isolation. | Only authorized users on the network can remotely access and operate the GL controller.  |
-|The HMI provides complete control and operation of the GL controller and the chamber. | Any web-based device on the network can access the GL controller and its user interface for control and operation. |
-|Update or upgrade is provided via USB external port.  | Update on the GL controller is provided via Mender IO cloud service, if the GL system has access to the Internet. |
+| Standalone System | Networked System |
+|---|---|
+| No network connection is required. | The GL Controller System can connect to a DHCP, static, or private network. |
+| The system can operate in complete isolation. | Only authorized users on the network can remotely access and operate the GL chamber. |
+| The GWC HMI provides complete local control and operation of the GL chamber. | Any supported device on the network running a Web browser can access the Web-based UI. |
+| Firmware updates and upgrades can be installed through the external USB port. | Firmware updates can be obtained through the Mender.io cloud service when Internet access is available. |
 
-
-By default, the GL controller system operates in standalone mode. The chamber’s dedicated HMI provides complete control and operation of the instrumentation, as shown in the following diagram.
+By default, the GL Controller System operates in standalone mode. The dedicated HMI of the GWC (i.e., GWC HMI) provides complete control and operation of the instrumentation, as shown in the following diagram.
 
 ![GL controller as a standalone system](https://espec.com/ewcimg/gl/figures/921358877-S2_1_1N-standalone-004a.PNG)
 
-When the GL controller system is connected to a network, its user interface (UI) can be accessed through a Web browser to control and operate the chamber. The GL controller system hosts a Web-based UI that authorized users can access through a standard Web browser. Because the UI is accessible from any compatible computer or device on the network, only authorized users can remotely monitor and control the chamber instrumentation.
+When the GL Controller System is connected to a network, the GL chamber can be operated remotely through the Web-based UI (Web display). Authorized users can access the GWC UI from a PC running a Web browser to monitor and operate the chamber remotely.
 
-Refer to Section 2.10 for instructions on enabling remote access to the GL controller system through a Web browser on the local network. Chapter 8 provides further details on network operation, access, and configuration.
+Refer to Section 2.10 for instructions on enabling access to the GWC through a Web browser on the local network. Chapter 8 provides additional information about network operation, access, and configuration.
 
-The following figure shows the GWC UI accessed through its IP address using the Google Chrome Web browser.
+The following figure shows the GWC UI accessed through the Google Chrome Web browser using the GWC’s IP address.
 
 ![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)  
 
-### 2.1.2 GWC and T-series Chamber 
+### 2.1.2 GWC with T-series Chamber 
 
-Similar to the GL controller system, a T-Series chamber equipped with the GWC operates as a standalone system by default. In this configuration, the chamber can be fully controlled and operated through its dedicated HMI, as shown in the figure below. 
+Similar to the GL Controller System, a T-Series Controller System, as defined in Section 1.6, operates as a standalone system by default. In this configuration, the T-Series chamber is operated locally through the GWC HMI mounted on the chamber, as shown in the following figure.
 
 ![T-series chamber with GWC and its touchscreen](https://espec.com/ewcimg/ewc/figures/1106427816-Tseries-and-EWC-standalone-001.PNG)
 
-When the chamber is connected to a network, the GWC hosts a Web-based UI that authorized users can access through a standard Web browser. This capability allows users to remotely monitor and control the chamber from any compatible computer or device on the network. 
+When the T-Series Controller System is connected to a network, the chamber can be operated remotely through the Web-based UI (Web display). Authorized users can access the GWC UI from a PC running a Web browser to monitor and operate the T-Series chamber remotely. 
 
 ![T-Series with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/ewc/figures/1734463638-Tseries-and-EWC-network-001d.PNG)
 
-Refer to the table in Section 2.1.1 for a comparison of the benefits of standalone and networked operation. Chapter 8 provides further details on network operation, access, and configuration.
+Refer to Section 2.10 for instructions on enabling access to the GWC through a Web browser on the local network. Refer to the table in Section 2.1.1 for the advantages of standalone and networked operation. Chapter 8 provides additional information about network operation, access, and configuration.
 
 ### 2.1.3 GWC with P300, SCP220, ES102, and Watlow F4/F4T Controllers
 
@@ -211,7 +218,7 @@ Configuration under **Setup** has its own submenu with extensive options as list
 
 ## 2.3 Operating Panel
 
-On a GL controller system or T-Series chamber, the GWC operating panel is the 10-inch touchscreen HMI that provides the user interface (UI) for chamber control and operation.
+On a GL Controller System or T-Series chamber, the GWC operating panel is the 10-inch touchscreen HMI that provides the user interface (UI) for chamber control and operation.
 
 ![GWC Operation panel on GL Controller](https://espec.com/ewcimg/gl/figures/3932870397-S1_3-main-monitor-001.jpg)
 
@@ -234,9 +241,9 @@ Whether accessed through a Web browser or on the HMI, the GWC UI has the same la
 
 The UI layout includes the Menu Bar along the left side and the Status Bar across the top, both of which remain fixed during operation. On the HMI, the touchscreen provides interactive control. When text or numeric input is required, a floating keyboard or keypad automatically appears over the lower portion of the screen. On a Web display, users navigate and select items with the mouse and enter text or numeric values using the computer keyboard.
 
-**CAUTION** When operating the HMI on a GL controller system or T-Series chamber, use only your fingers on the touchscreen. Never use hard or sharp objects, as they may damage the screen.
+**CAUTION** When operating the HMI on a GL Controller System or T-Series chamber, use only your fingers on the touchscreen. Never use hard or sharp objects, as they may damage the screen.
 
-**_Note:_** Throughout the remainder of this chapter, the GL controller system HMI is used for illustration. Except for controller-specific naming, the information applies equally to the Web-based UI for the controller installed in your chamber.
+**_Note:_** Throughout the remainder of this chapter, the GL Controller System HMI is used for illustration. Except for controller-specific naming, the information applies equally to the Web-based UI for the controller installed in your chamber.
 
 ### 2.3.1 GWC Home Page 
 
@@ -332,7 +339,7 @@ The Setup menu and its submenus can be accessed from the Menu Bar or by selectin
 
 ### 2.4.1 Menu and Common Operation Buttons
 
-The primary control and operation features of the GL controller system and GWC-equipped chambers using other supported controllers are accessible through the menus in the Menu Bar, the menu buttons on the Home page, and the system menu opened from the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
+The primary control and operation features of the GL Controller System and GWC-equipped chambers using other supported controllers are accessible through the menus in the Menu Bar, the menu buttons on the Home page, and the system menu opened from the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
 
 ![Menu bar, Menu Buttons and Secondary Buttons](https://espec.com/ewcimg/gl/figures/1373510695-menubar-buttons-002.PNG)
 
@@ -421,30 +428,30 @@ The floating keypad is a numeric input device used to enter parameter values. It
 
 ## 2.5 Turning the Power ON/OFF 
 
-The GL controller system (defined in Section 1.6) and the test chamber are powered by the same main power switch. The same arrangement applies to chambers in which the GWC operates with other types of controllers.
+The GL Controller System (defined in Section 1.6) and the test chamber are powered by the same main power switch. The same arrangement applies to chambers in which the GWC operates with other types of controllers.
 
 
 ### 2.5.1 Turning On the Power 
 
-Turn on the GL controller system and chamber by performing the following procedure. 
+Turn on the GL Controller System and chamber by performing the following procedure. 
 
 
 **_Procedure_**:
 
 1. Turn on the circuit breaker of the instrumentation by setting the main power breaker in the ON position. 
-2. The GL controller system starts. Within in a minute, the HMI display comes on. The GL controller system automatically logs the default user in for operation. 
+2. The GL Controller System starts. Within in a minute, the HMI display comes on. The GL Controller System automatically logs the default user in for operation. 
 
-    ![GL controller system touch-screen display](https://espec.com/ewcimg/gl/figures/2008961489-S4_3-fig1.PNG)
+    ![GL Controller System touch-screen display](https://espec.com/ewcimg/gl/figures/2008961489-S4_3-fig1.PNG)
 
 3. The system is ready for operation. 
 
 ### 2.5.2 Turning Off the Power 
 
-Turning off the GL controller system and chamber requires the opposite procedure of the previous section, namely by setting the main power breaker (on the back of the chamber) in the OFF position. 
+Turning off the GL Controller System and chamber requires the opposite procedure of the previous section, namely by setting the main power breaker (on the back of the chamber) in the OFF position. 
 
 ## 2.6 User Accounts, System Menu and Login Status
 
-After the main power breaker is set to ON, the HMI display turns on within approximately one minute. The GWC then logs in automatically with the localhost account (defined in Section 1.6). When the Status Bar appears as shown below, the GL controller system is ready for operation. To enter parameters during operation, the operator must open the system menu indicated by the arrow and enable the floating keyboard/keypad. 
+After the main power breaker is set to ON, the HMI display turns on within approximately one minute. The GWC then logs in automatically with the localhost account (defined in Section 1.6). When the Status Bar appears as shown below, the GL Controller System is ready for operation. To enter parameters during operation, the operator must open the system menu indicated by the arrow and enable the floating keyboard/keypad. 
 
 ![Login status on HMI; GL system is ready for operation.](https://espec.com/ewcimg/gl/figures/3142074145-S1_6-hmi-login-status-001a.PNG)
 
@@ -482,7 +489,7 @@ The system menu provides full access to the system operation and configuration m
 
 ### 2.6.2 Login Status and User Accounts
 
-When an operator logs out of the GL controller system through either the HMI or Web display, all chamber operating controls in the UI are locked. However, the chamber continues operating in its current mode. For example, if the operator starts Constant 2 and then logs out, the chamber continues operating in Constant 2, as shown below. Similarly, if the operator starts Profile 1 and then logs out, the chamber continues running the profile until all programmed steps are completed. During this time, the operating controls remain locked. A diagonal bar over the user icon in the Status Bar indicates that no user is logged in.
+When an operator logs out of the GL Controller System through either the HMI or Web display, all chamber operating controls in the UI are locked. However, the chamber continues operating in its current mode. For example, if the operator starts Constant 2 and then logs out, the chamber continues operating in Constant 2, as shown below. Similarly, if the operator starts Profile 1 and then logs out, the chamber continues running the profile until all programmed steps are completed. During this time, the operating controls remain locked. A diagonal bar over the user icon in the Status Bar indicates that no user is logged in.
 
 ![GL controller UI is locked out](https://espec.com/ewcimg/gl/figures/2961643740-S2_6_2N-login-002a.PNG)
 
@@ -696,7 +703,7 @@ The following procedure explains how to enable access to the GWC over a local ne
 
 5. To confirm the setting following the reboot, repeat Step 2. 
 
-6. To find out what IP address or hostname the GL controller system is using, refer to Section 7.1.4 for details. 
+6. To find out what IP address or hostname the GL Controller System is using, refer to Section 7.1.4 for details. 
 
 7. To access the GWC from a PC on the local network, launch a Web browser (e.g., Chromium, MS Edge, Firefox, Google Chrome), then in the URL field, enter: 
 
@@ -781,7 +788,7 @@ The GWC supports multiple languages. The following list outlines the different l
 
 The default language is English. The list of available and supported languages is under the Set Language submenu, shown below. 
 
-![A list of available and supported language on GL controller system](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
+![A list of available and supported language on GL Controller System](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
 
 The following procedures explain three methods for selecting a language. 
 
@@ -829,7 +836,7 @@ The refrigeration capacity is controlled automatically so that it is optimally c
 
 ### 3.1.1 Automatic Control of Refrigeration Capacity 
 
-This section explains how to set the refrigeration in Auto mode. If the GL controller system is not yet on, set the main power breaker to ON and allow approximately one minute for startup. The system automatically logs in to the default localhost account and is ready for operation. 
+This section explains how to set the refrigeration in Auto mode. If the GL Controller System is not yet on, set the main power breaker to ON and allow approximately one minute for startup. The system automatically logs in to the default localhost account and is ready for operation. 
 
 ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
@@ -1019,7 +1026,7 @@ Time Signal naming is configured under the **Configuration** page of the **Setup
 
 **_Procedure_**:
 
-1. If the GL controller system is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2. From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.  
+1. If the GL Controller System is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2. From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.  
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
@@ -1269,7 +1276,7 @@ Page 6 of **Monitor**, called _**Trend Graph**_, displays detailed scatter plot 
 
 ![Trend graph of collected data](https://espec.com/ewcimg/gl/figures/1180964563-S3_9_7-trend-graph-const-000.PNG)
 
-By default, the trend graph provides a scatter plot of data points collected during the last hour.  Various options of plot range of data accumulated more than one hour can be selected. Data points collected during operation are stored in the internal memory of the GL controller system; as a data log, it remains stored in internal memory regardless of a power outage or a system shutdown. Data can be downloaded (in whole or in portion) and stored on an external USB device (if connected) or on the local computer if the GL system was accessed remotely. 
+By default, the trend graph provides a scatter plot of data points collected during the last hour.  Various options of plot range of data accumulated more than one hour can be selected. Data points collected during operation are stored in the internal memory of the GL Controller System; as a data log, it remains stored in internal memory regardless of a power outage or a system shutdown. Data can be downloaded (in whole or in portion) and stored on an external USB device (if connected) or on the local computer if the GL system was accessed remotely. 
 
 Trend graph is made up of different components, as depicted in the following figure. Trend graph in program mode displays similar components (discussed in Chapter 5). 
 
@@ -1306,7 +1313,7 @@ The following is a detailed list of the **Manipulation Buttons**, item 2 in the 
 
 2. **Plot Range Selectors**: Default plot range is one hour. With this button (and its options), plot range can be configured up to 12 hours or 7 days. Custom set range is also available via the Custom Time Span option. 
 
-3. **Download Button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the GL controller system internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GL control system. Refer to Section 6.3 for details how to clear data file. 
+3. **Download Button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the GL Controller System internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GL control system. Refer to Section 6.3 for details how to clear data file. 
 
 4. **Plot Configuration**: Elements of the trend graph can be configured via this button. 
 
@@ -1467,7 +1474,7 @@ The following figure shows the layout and components (and parameters) of the sel
 
 **_Procedure_**:
 
-1. If the GL controller system is off, set the main power breaker to ON. The HMI starts within approximately one minute. If the system is already on, proceed to Step 2.
+1. If the GL Controller System is off, set the main power breaker to ON. The HMI starts within approximately one minute. If the system is already on, proceed to Step 2.
 2. Select **Set Mode** on the menu bar or home page.
 3. Select the plus symbol in the Program 1 slot, and then select **Editor** (pen icon) in the pop-up window. Select X to cancel.
 
@@ -1602,7 +1609,7 @@ With Table-Wise Programming, each program step is displayed as a separate row. T
 
 **_Procedure_**:
 
-1. If the GL controller system is off, set the main power breaker to **ON**. The touchscreen starts within approximately one minute. If the system is already on, proceed to Step 2.
+1. If the GL Controller System is off, set the main power breaker to **ON**. The touchscreen starts within approximately one minute. If the system is already on, proceed to Step 2.
 
 2. Select **Set Mode** on the menu bar or home page.
 
@@ -1722,7 +1729,7 @@ The following procedure outlines the steps to create a program using the Step-Wi
 |14        | 83   | 10   | Auto   |
 |15        | 23   | OFF  | Auto   |
 
-The procedure assumes the chamber has already been turned On, and the GL controller system starts from its home page. If the chamber is not yet turned On, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (localhost) to operate the chamber. 
+The procedure assumes the chamber has already been turned On, and the GL Controller System starts from its home page. If the chamber is not yet turned On, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (localhost) to operate the chamber. 
 
 ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/2850490313-S6_2_3-step0.PNG)
 
@@ -1791,7 +1798,7 @@ The following procedure outlines the steps to create a program using the Table-W
 |7         | 15   | 98   | Auto   |
 |8         | 23   | OFF  | Auto   |
 
-The procedure assumes the chamber has already been turned On, and the GL controller system starts from its home page. If the chamber is not yet turned On, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (localhost) to operate the chamber. 
+The procedure assumes the chamber has already been turned On, and the GL Controller System starts from its home page. If the chamber is not yet turned On, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (localhost) to operate the chamber. 
 
 ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/2850490313-S6_2_3-step0.PNG)
 
@@ -1891,7 +1898,7 @@ Refer to Section 5.3.4 on how to create a program that consists of 10 steps with
 
 Several operation options are available for managing programs in the GL controller. They include Import, Export, Copy, Move or Swap, Rename, Edit, Preview and Delete. These operations can be performed during any chamber operating mode. 
 
-The following figure depicts a chamber operating in program mode, currently executing Program 1 (see Section 5.3.4). Technically, when a program is executed, the GL controller system loads that program into its memory for execution. This means Program 1 (saved in the secondary storage) can be manipulated as shown by the editing options in the pop-up menu. Notice how slot 3 provides only two options (Editor and Import) compared to slots 1 and 2. 
+The following figure depicts a chamber operating in program mode, currently executing Program 1 (see Section 5.3.4). Technically, when a program is executed, the GL Controller System loads that program into its memory for execution. This means Program 1 (saved in the secondary storage) can be manipulated as shown by the editing options in the pop-up menu. Notice how slot 3 provides only two options (Editor and Import) compared to slots 1 and 2. 
 
 ![Editing, Exporting, Importing options](https://espec.com/ewcimg/gl/figures/828421102-S5_4-import-export-opt-001a.PNG)
 
@@ -1945,9 +1952,9 @@ Program filename begins with chamber model and program slot number; e.g., **GL-E
 
 ### 5.4.2 Importing a Program 
 
-Programs can be imported into the GL controller, as long as the format of the program structure is in the JSON format accepted by the GL controller system. To avoid loading issues, imported programs should be those that were originally exported out of the GL controller. 
+Programs can be imported into the GL controller, as long as the format of the program structure is in the JSON format accepted by the GL Controller System. To avoid loading issues, imported programs should be those that were originally exported out of the GL controller. 
 
-Imported programs can be created or edited outside of the GL controller in JSON format, as long as they bear the structure required by the GL controller programming system. For this reason, program(s) created by the GL controller system should be used as a template or a model to produce new programs for importing into the GL controller system. 
+Imported programs can be created or edited outside of the GL controller in JSON format, as long as they bear the structure required by the GL controller programming system. For this reason, program(s) created by the GL Controller System should be used as a template or a model to produce new programs for importing into the GL Controller System. 
 
 **_Procedure_**: 
 
@@ -2056,7 +2063,7 @@ Program steps can be removed as individual step or in a range of steps. For demo
 **_Procedure_**: Delete Step 2 in the Program
 
 
-1. If the GL controller system is already on, proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the HMI will come on.
+1. If the GL Controller System is already on, proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the HMI will come on.
 
 2. Press **Set Mode** in the menu bar or the **Set Mode** button in the home page.
 
@@ -2739,7 +2746,7 @@ The Edit and Delete buttons are described in the table in Section 6.1. To modify
 
 ## 6.2 Firmware History 
 
-The Firmware History page is originally used by ESPEC in Japan to list firmware versions of the GL controller system. Our GWC uses a different place to list its firmware history. 
+The Firmware History page is originally used by ESPEC in Japan to list firmware versions of the GL Controller System. Our GWC uses a different place to list its firmware history. 
 
 Refer to Chapter 10 for details on the GWC firmware. 
 
@@ -3068,7 +3075,7 @@ To prevent other users from changing chamber settings while you are working on a
 
 *Corresponds to item 4 in the table in Section 6.5.*
 
-The GWC communicates with the supported chamber controllers over TCP/IP or a serial connection, as described in Section 2.1.3. The GL controller system is an exception because its communication interface with the GWC is internal. The preceding sections describe how to operate and control the chamber through the GWC, either locally using its HMI or remotely using the web-based UI.
+The GWC communicates with the supported chamber controllers over TCP/IP or a serial connection, as described in Section 2.1.3. The GL Controller System is an exception because its communication interface with the GWC is internal. The preceding sections describe how to operate and control the chamber through the GWC, either locally using its HMI or remotely using the web-based UI.
 
 The GWC also provides access to the native text-command interface of the supported chamber controllers. Through the GWC’s TCP/IP connection, you can send native text commands directly to the controller. Because the P300 supports multiple serial communication protocols, you can also communicate with it directly through its available serial interface, without using the GWC. Available communication interfaces depend on the controller model.
 
@@ -3122,9 +3129,11 @@ Details examples of remote communication for various controllers are presented i
 
 ### 6.5.4 Network Remote Access
 
-Corresponds to item 4 in the table in Section 6.5. 
+Corresponds to item 4 in the table in Section 6.5, specifically for GL and T-series chambers.
 
-The following procedure provides steps to enable local network remote access on the GWC (on the GL controller) to be accessed remotely via a Web browser for control and operation of the chamber. 
+**_Note:_** The **HTTP/HTTPS Access** option on the GWC is enabled by default. This feature automatically allows authorized users to access the GWC UI remotely via a Web browser. It is particularly important for users or owners of the non-GL or non-T-series chambers without the GWC HMI mounted on the chamber to remotely access and operate the chamber from their PC on the network. 
+
+The following procedure provides steps to enable local network remote access on the GWC (on the GL chamber) to be accessed remotely via a Web browser for control and operation of the chamber. 
 
 **_Procedure_**: 
 
@@ -3141,6 +3150,8 @@ The following procedure provides steps to enable local network remote access on 
 3. Select **HTTP/HTTPS Access** (see arrow), followed by **Yes** to confirm the action.
 
     ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
+
+   The GL Controller system will proceed to reboot, which will take a few seocnds to complete. 
 
 4. The GWC will reboot to apply the setting. 
 
@@ -3210,15 +3221,15 @@ The Remote Management Service is a feature that allows ESPEC software engineerin
 Customer and their IT department have complete control and freedom to dictate the use of Mender cloud service and Remote Management Service. Should they decide to use the service, they must proceed as follows:
 
 1. Set GWC with access to the Internet
-2. Start the GWC or the GL controller system
+2. Start the GWC or the GL Controller System
 3. Access the **Firmware** submenu under **Settings**
 4. Enable the Remote Management Service (check the ``Enabled'' box)
 5. Save the setting via the **Save** button (in the upper-right corner)
-6. Reboot the GWC or the GL controller system via the **Accessory** page (refer to 6.11 for details)
+6. Reboot the GWC or the GL Controller System via the **Accessory** page (refer to 6.11 for details)
 
 ### 6.6.3 Manual Update via HMI 
 
-Manual firmware update can be performed right on the chamber via the HMI. This option is made possible for the GL controller system that operates as a stand-alone system, isolated and not part of a network, where automatic Over-the-Air update cannot be completed over the Internet.
+Manual firmware update can be performed right on the chamber via the HMI. This option is made possible for the GL Controller System that operates as a stand-alone system, isolated and not part of a network, where automatic Over-the-Air update cannot be completed over the Internet.
 
 **_Procedure_**: 
 
@@ -3238,7 +3249,7 @@ Manual firmware update can be performed right on the chamber via the HMI. This o
 
 6. When update is complete, reboot the system with the **REBOOT** button.  
 
-7. The GL controller system has been updated. Its new firmware version can be found under the **Installed Version** page. 
+7. The GL Controller System has been updated. Its new firmware version can be found under the **Installed Version** page. 
 
 ### 6.6.4 Manual Update via Local Network
 
@@ -3248,7 +3259,7 @@ Manual firmware update via a local network is another alternative option. Instea
 
 1. Obtain Firmware Update Package from ESPEC and put it on the PC (or USB).
 
-2. Launch a Web browser on the PC. Access the GL controller system via its hostname or its IP address. Refer to Chapter 8 for details on the URL format. 
+2. Launch a Web browser on the PC. Access the GL Controller System via its hostname or its IP address. Refer to Chapter 8 for details on the URL format. 
 
 3. Set the chamber in standby mode. 
 
@@ -3288,7 +3299,7 @@ There is no automatic defrost operation; hence, this option is greyed out (see a
 
 **_Procedure_**:
 
-1.  Check the main power switch is in the ON position. If the GL controller system is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (called localhost) to operate the chamber. 
+1.  Check the main power switch is in the ON position. If the GL Controller System is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (called localhost) to operate the chamber. 
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3959919147-S8_3_8-step1-001.PNG)
 
@@ -3361,11 +3372,11 @@ Up to ten back trace data are kept on the list at all time. The first back trace
 
 ### 6.9.1 Download Back Trace Data 
 
-The following procedure outlines the steps to access and download the back trace data associated with an overheating alarm ID 003-3000 (depicted in the previous figure) as an example. The data will be exported out to a USB device connected to the GL controller system.  
+The following procedure outlines the steps to access and download the back trace data associated with an overheating alarm ID 003-3000 (depicted in the previous figure) as an example. The data will be exported out to a USB device connected to the GL Controller System.  
 
 **_Procedure_**:
 
-1. If the GL controller system is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2 (below). From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.
+1. If the GL Controller System is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2 (below). From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.
 
 2. Plug in a USB device into the USB port (see arrow) at the front of the chamber. 
 
@@ -3400,7 +3411,7 @@ The back trace data can be created manually in case a diagnostic analysis is nee
 
     ![Back trace data from manual rendering](https://espec.com/ewcimg/gl/figures/2413965673-S5_9_2-step3-001a.PNG)
 
-4. Data file will be exported out to the attached USB device. If this procedure is performed on a PC accessing the GL controller system remotely on a network, the data file will be downloaded and stored in the Downloads folder on the PC. Filename of the data is associated with the current date and the key word ``manual'' with extension **.xlsx**. The data can be open and viewed on MS Excel. 
+4. Data file will be exported out to the attached USB device. If this procedure is performed on a PC accessing the GL Controller System remotely on a network, the data file will be downloaded and stored in the Downloads folder on the PC. Filename of the data is associated with the current date and the key word ``manual'' with extension **.xlsx**. The data can be open and viewed on MS Excel. 
 
 ## 6.10 Data Download (Log Data Backup) 
 
@@ -3445,15 +3456,15 @@ The **Accessory** page allows the operator with two control options: (1) HMI scr
 
 ### 6.11.1 HMI Screensaver 
 
-The GL controller system has a screensaver feature to control the HMI display with timeout options in 10 minutes, 30 minutes and 1 hour, as depicted in the above figure. With a 10-min timeout setting, the HMI display goes to sleep if there are no activities on the HMI screen for 10 minutes. The GL controller system continues in its operating mode, while the HMI is in sleep mode. To turn the HMI display back on, simply tab the finger anywhere on the HMI screen once and wait for about four seconds for it to illuminate. 
+The GL Controller System has a screensaver feature to control the HMI display with timeout options in 10 minutes, 30 minutes and 1 hour, as depicted in the above figure. With a 10-min timeout setting, the HMI display goes to sleep if there are no activities on the HMI screen for 10 minutes. The GL Controller System continues in its operating mode, while the HMI is in sleep mode. To turn the HMI display back on, simply tab the finger anywhere on the HMI screen once and wait for about four seconds for it to illuminate. 
 
 ### 6.11.2 Restart Services or Reboot GL Controller 
 
-Sometimes, certain services of the GL controller system may stop working due to a momentary disruption, such as a network was unplugged; and that service refuses to restart automatically. The **Restart Services** button can be used to manually restart those services. 
+Sometimes, certain services of the GL Controller System may stop working due to a momentary disruption, such as a network was unplugged; and that service refuses to restart automatically. The **Restart Services** button can be used to manually restart those services. 
 
-Sometimes, a certain setting may require rebooting the GL controller system. For example, if a firmware update is performed manually via the HMI screen, the GL controller requires rebooting via the **Reboot Controller** button. This action will reboot the operating system of the GL controller, while the chamber and its components remain powered on. 
+Sometimes, a certain setting may require rebooting the GL Controller System. For example, if a firmware update is performed manually via the HMI screen, the GL controller requires rebooting via the **Reboot Controller** button. This action will reboot the operating system of the GL controller, while the chamber and its components remain powered on. 
 
-During a reboot process, the operating system starts all processes to reconnect communication and verify the configuration on the GL controller and the chamber operation. Within in a minute, the HMI display comes on. The GL controller system automatically logs the localhost user in for operation.
+During a reboot process, the operating system starts all processes to reconnect communication and verify the configuration on the GL controller and the chamber operation. Within in a minute, the HMI display comes on. The GL Controller System automatically logs the localhost user in for operation.
 
 ## 6.12 Display Customization: Home and Submonitor Pages 
 
@@ -3571,7 +3582,7 @@ Under this menu, the following can be configured: Set Communication, Operation P
 
 ## 7.1 Set Communication 
 
-The GL controller system supports four different communication methods: RS485, RS232, GPIB and LAN. The LAN is the standard setting. 
+The GL Controller System supports four different communication methods: RS485, RS232, GPIB and LAN. The LAN is the standard setting. 
 
 ![The Set Communication page](https://espec.com/ewcimg/gl/figures/1213643087-S6_1-set-comm-003a.PNG)
 
@@ -3622,9 +3633,9 @@ With the GL controller instrumentation connected to LAN, you can access the cham
 
 | No. | Name     | Description  |
 |---|------------------|---------------------------------------------------|
-| 1   | Hostname | Displays the hostname of the GL controller system; it can be used to access the GL controller UI via a Web browser. | 
+| 1   | Hostname | Displays the hostname of the GL Controller System; it can be used to access the GL controller UI via a Web browser. | 
 | 2   | DHCP     | Protocol option; when DHCP box is checked, IP address provided by DHCP server is used; when unchecked, the GL controller uses a static IP configuration, as shown. Refer to Chapter 8 for details. |
-| 3  | IP Address | Displays the current IP address of the GL controller system|
+| 3  | IP Address | Displays the current IP address of the GL Controller System|
 | 4  | Subnet Mask | Displays the network subnet mask of the system | 
 | 5  | Gateway | Displays the gateway address for network connection points | 
 | 6  | DNS1 | Displays the primary Domain Name System, DNS 1.  | 
@@ -3672,7 +3683,7 @@ Examples of GL controller text commands issued on the LAN Communication Test pag
 
 2. Look up the IP address of the GL controller on the Set Communication page, indicated by the IPv4 Address field, under the **eth0** column (see arrow).  
 
-    ![How to locate IP address of GL controller system](https://espec.com/ewcimg/gl/figures/3188314483-S6_1_5-network-status-001a.PNG)
+    ![How to locate IP address of GL Controller System](https://espec.com/ewcimg/gl/figures/3188314483-S6_1_5-network-status-001a.PNG)
 
 3. Launch PuTTY on your PC and follow the procedure  in the diagram to connect to the GL controller.
     - Enter IP address found in (2). Example: 10.30.200.247
@@ -3808,7 +3819,7 @@ The GL controller supports and allows multiple operators with separate user acco
 
 For HMI operation, the localhost user has specific roles to operate and control the chamber, including settings in the configuration menu. Refer to the following table.  
 
-For remote access and operation via a network, each user with specific roles on read/write privileges can log in to the GL controller system to operate the chamber. Refer to the following table. 
+For remote access and operation via a network, each user with specific roles on read/write privileges can log in to the GL Controller System to operate the chamber. Refer to the following table. 
 
 ![The nomenclature of the User Settings submenu](https://espec.com/ewcimg/gl/figures/1045510844-S6_4-user-accnt-002a.PNG)
 
@@ -3816,7 +3827,7 @@ For remote access and operation via a network, each user with specific roles on 
 |---|------------------|---------------------------------------------------|
 | 1    | Account Property | Displays account username and password | 
 | 2    | Access Properties | Displays read/write privileges associated with the five menus: Home, Operation Mode, Monitor, Set Mode and Setup. Each menu has three access privileges in the drop-down list: RO (Read-Only), RW (Read-Write), NA (No-Access). Different privileges can be assigned to each account using options from the drop-down list. |   
-| 3    | admin | Displays administrator (admin) account. Default credentials for this user account are username: admin, password: admin. This account is generally assigned with complete powers to the GL controller system. | 
+| 3    | admin | Displays administrator (admin) account. Default credentials for this user account are username: admin, password: admin. This account is generally assigned with complete powers to the GL Controller System. | 
 | 4    | localhost | User account granted with specific roles with read/write privileges to access and control the instrumentation | 
 | 5    | Add | Create new user account using this button | 
 | 6    | Delete | Remove user account using this trash bin | 
@@ -3841,7 +3852,7 @@ This new account will be available for use immediately after the **Save** button
 
 ### 7.4.2 Delete or Remove User Account 
 
-The following procedure outlines the steps to remove a user account from the GL controller system. 
+The following procedure outlines the steps to remove a user account from the GL Controller System. 
 
 **_Procedure_**: 
 
@@ -3960,9 +3971,9 @@ The **Set Option** has a few setting options on proportional band, integral and 
 
 The GL controller supports multiple languages. The following list outlines the different languages currently available in the GL controller user interface: *English*, *Spanish*, *Italian*, *Korean*, *Portuguese*, *Simplified Chinese*, *Traditional Chinese*, *German*, *French*, *Japanese*, *Polish*, *Vietnamese*. 
 
-The default language is English. The list of available and supported languages on the GL controller system is under the **Set Language** submenu, as depicted in the following figure: **Setup** -> **Configuration** -> **Set Language**. 
+The default language is English. The list of available and supported languages on the GL Controller System is under the **Set Language** submenu, as depicted in the following figure: **Setup** -> **Configuration** -> **Set Language**. 
 
-![A list of available and supported language on GL controller system](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
+![A list of available and supported language on GL Controller System](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
 
 Several options are available for selecting a language. The following procedures outline the steps to set and select a desired language for the GL controller user interface. Language selection can be set under any user account and via HMI or remote Web access. 
 
@@ -4007,7 +4018,7 @@ Select a language via the Menu button.
 
 ## 7.12 Set Email 
 
-Two most important features in the **Set Email** page, among other things, are the **admin** password recovery (i.e., revert to factory setting) and automatic alert emails to authorized users. Both features require that the GL controller system has access to the Internet.  
+Two most important features in the **Set Email** page, among other things, are the **admin** password recovery (i.e., revert to factory setting) and automatic alert emails to authorized users. Both features require that the GL Controller System has access to the Internet.  
 
 
 ![Email configuration page](https://espec.com/ewcimg/gl/figures/1708017426-S6_12-set-email-001ab.PNG)
@@ -4021,7 +4032,7 @@ Two most important features in the **Set Email** page, among other things, are t
 | 5   | SSL/TLS | Allows options to use encryption for outbound email |
 | 6   | User | Displays user for mail server authentication |
 | 7   | Password | Password field for outbound email authentication | 
-| 8   | Recovery email | Email address used for recovering administration password of the GL controller system | 
+| 8   | Recovery email | Email address used for recovering administration password of the GL Controller System | 
 | 9   | Alarm recipient | Enter email for each recipient to receive email alert from the GL controller | 
 | 10  | Save | Save and apply new settings using the **Save** icon in the secondary buttons | 
 | 11  | Test Email | Press/Click the button to test sending email alert; it requires access to SMTP Office365 on the Internet | 
@@ -4031,7 +4042,7 @@ Two most important features in the **Set Email** page, among other things, are t
 
 The administrator's account (username *admin*) and password play an important role in managing the GL system security and operation. With multiple accounts and users on the system, the admin account must be kept secure so that no unauthorized users have access to it. If the account is compromised or its password is forgotten, a password recovery option can help reset the admin account.
 
-To protect the GL controller system, the Account Recovery E-mail field must contain an email address of the administrator (or owner) who manages the GL controller system. This setup is to ensure that only the administrator who manages the GL controller can proceed with the password reset/recovery for the admin account. A one-time password will be sent to this e-mail address to recover the administrator's account.
+To protect the GL Controller System, the Account Recovery E-mail field must contain an email address of the administrator (or owner) who manages the GL Controller System. This setup is to ensure that only the administrator who manages the GL controller can proceed with the password reset/recovery for the admin account. A one-time password will be sent to this e-mail address to recover the administrator's account.
 
 To access the Email setup page, be sure to log in as admin (see Section 2.6.3), then access the Menu button (in the status bar), select Configuration, followed by Email. The figure below depicts the Email page. 
 
@@ -4338,9 +4349,9 @@ This chapter discusses the networking features of the GL controller operation as
 
 ## 8.1 GL Controller on a Network
 
-As stated in Section 2.1, the GL controller is capable of operating as a standalone system or as a networked system. When the GL controller is connected to a network, its UI can be accessed via a Web browser from any device (e.g., PC, laptop, handheld, smartphone) on the network using either the IP address or the hostname of the GL controller. The entire GL controller system and chamber can be controlled remotely via this Web browser. The following figure depicts the GL controller UI on Google Chrome Web browser, accessed via its IP address. 
+As stated in Section 2.1, the GL controller is capable of operating as a standalone system or as a networked system. When the GL controller is connected to a network, its UI can be accessed via a Web browser from any device (e.g., PC, laptop, handheld, smartphone) on the network using either the IP address or the hostname of the GL controller. The entire GL Controller System and chamber can be controlled remotely via this Web browser. The following figure depicts the GL controller UI on Google Chrome Web browser, accessed via its IP address. 
 
-![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)
+![GL Chamber as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)
 
 The GL controller is programmed to join a DHCP (Dynamic Host Configuration Protocol) network using an IP address provided by the DHCP server.  On a network that does not support DHCP, the GL controller uses its preconfigured IP address (called fallback IP) to join the network; this fallback IP address is based on a Class C private network configuration. The GL controller can also be configured using a specific static protocol with static IP address to join any static network domain. 
 
@@ -4350,7 +4361,7 @@ The GL controller is programmed to join a DHCP (Dynamic Host Configuration Proto
 | Default Static | By default, GL controller uses its preconfigured IP address (192.168.0.83) when DHCP server is not available. Refer to Section 8.4. | 
 | Custom Static | GL controller can be configured to use any static IP address in any network domain. Refer to Section 8.5. | 
 
-Remote access to the GL controller system as a networked device offers many potential advantages. Here are few examples.
+Remote access to the GL Controller System as a networked device offers many potential advantages. Here are few examples.
 
 **_Summary:_** 
 
@@ -4360,13 +4371,13 @@ Remote access to the GL controller system as a networked device offers many pote
 
 - Multiple users may access and view chamber operation status from their PC at the same time
 
-- Only authorized users on the network can access and control the GL controller system
+- Only authorized users on the network can access and control the GL Controller System
 
 - User interface and operation are made easier via a Web browser; no need to utilize the on-screen keyboard/keypad for control inputs.
 
-- Automatic Over-the-Air update via Mender IO cloud service is done without the user's intervention, thus keeping the GL controller system up to date.
+- Automatic Over-the-Air update via Mender IO cloud service is done without the user's intervention, thus keeping the GL Controller System up to date.
 
-- GL controller system is kept secure and protected through the implementation of the user policy and separate user accounts.
+- GL Controller System is kept secure and protected through the implementation of the user policy and separate user accounts.
 - Alert notifications via email can be sent out to all or specific operators about the status or conditions of the chamber, such as warning or alarm. 
 
 ## 8.2 Web Browser Compatibility
@@ -4375,11 +4386,11 @@ The GL controller supports the following Web browsers: Chromium, Google-Chrome, 
 
 ## 8.3 DHCP Network
 
-The following procedure illustrates how to connect the GL controller system to a DHCP network, look up its hostname and its IP address, and access its UI via a Web browser from a laptop or PC on the network. 
+The following procedure illustrates how to connect the GL Controller System to a DHCP network, look up its hostname and its IP address, and access its UI via a Web browser from a laptop or PC on the network. 
 
 **_Procedure_**: 
 
-1.  Plug a Cat5 or Cat6 Ethernet cable into the RJ-45 Ethernet port at the rear of the chamber (see arrow); this can be done while the GL controller system is still running. **_Note:_** Ethernet connection on the GL controller, like any other network devices, is hot-pluggable. 
+1.  Plug a Cat5 or Cat6 Ethernet cable into the RJ-45 Ethernet port at the rear of the chamber (see arrow); this can be done while the GL Controller System is still running. **_Note:_** Ethernet connection on the GL controller, like any other network devices, is hot-pluggable. 
 
     ![Connecting Ethernet cable](https://espec.com/ewcimg/gl/figures/4166753972-S7-step2-001a.PNG)
 
@@ -4392,7 +4403,7 @@ The following procedure illustrates how to connect the GL controller system to a
 
     ![Looking up GL controller hostname and IP address](https://espec.com/ewcimg/gl/figures/2575102693-S7_3_1-step3-002a.PNG)
 
-4. The hostname of this GL controller system is **GL-EPL-3-P300**, indicated by callout (1). The hostname of your GL controller will be different and unique, which is associated with the registered serial number. The IP address of the GL controller is listed next to **IPv4 Address**, indicated by callout (2); it is shown as **10.30.100.190**. **_Note:_** The IP address of the GL controller is assigned to **eth0**. Thus, the IP address under the **eth0** column is the one used by the GL controller to join the main network. The IP address (192.168.1.100) assigned to (and listed under) **eth1** is for internal communication between the GL controller and the PLC.
+4. The hostname of this GL Controller System is **GL-EPL-3-P300**, indicated by callout (1). The hostname of your GL controller will be different and unique, which is associated with the registered serial number. The IP address of the GL controller is listed next to **IPv4 Address**, indicated by callout (2); it is shown as **10.30.100.190**. **_Note:_** The IP address of the GL controller is assigned to **eth0**. Thus, the IP address under the **eth0** column is the one used by the GL controller to join the main network. The IP address (192.168.1.100) assigned to (and listed under) **eth1** is for internal communication between the GL controller and the PLC.
 
     ![Hostname and IP address of GL controller](https://espec.com/ewcimg/gl/figures/1833686550-S7_3_1-step4-002a.PNG)
 
@@ -4412,7 +4423,7 @@ The following procedure illustrates how to connect the GL controller system to a
 
 ## 8.4 Static Network using Fallback IP
 
-This section outlines the steps to set up a private static network connection between the GL controller system and a PC or a group of PC's via a network hub where no DHCP is available. The goal is that the GL controller UI can be accessed from any PC on the network. 
+This section outlines the steps to set up a private static network connection between the GL Controller System and a PC or a group of PC's via a network hub where no DHCP is available. The goal is that the GL controller UI can be accessed from any PC on the network. 
 
 ### 8.4.1 Static Network Connection and Configuration
 
@@ -4488,7 +4499,7 @@ The following procedure outlines the steps to configuration a static network pro
 
 ### 8.4.2 Static Network via Network Hub
 
-If multiple PCs are required to access and control the chamber, a network hub can be used to connect all PCs with the GL controller, as depicted in the diagram. The GL controller system will use its fallback IP 192.168.0.83. All PCs on the network must use IP address 192.168.0.x, where x is unique for each PC.
+If multiple PCs are required to access and control the chamber, a network hub can be used to connect all PCs with the GL controller, as depicted in the diagram. The GL Controller System will use its fallback IP 192.168.0.83. All PCs on the network must use IP address 192.168.0.x, where x is unique for each PC.
 
 ![GL controller static network with multiple PCs](https://espec.com/ewcimg/gl/figures/414296829-S8_4_2N-gl-fallback-static-IP-001a.PNG)
 
@@ -4500,7 +4511,7 @@ If multiple PCs are required to access and control the chamber, a network hub ca
 
 ## 8.5 Custom Static Network
 
-For security reasons and to limit access to the network domain, your IT may control what device can join the network. This means no device can simply join the network without IT's approval. Each device must have a unique static IP address assigned by the IT team. The GL controller system can be configured with a unique static IP address to join such a network; it uses a custom static IP address with network settings given by your IT, as depicted in the following table.  
+For security reasons and to limit access to the network domain, your IT may control what device can join the network. This means no device can simply join the network without IT's approval. Each device must have a unique static IP address assigned by the IT team. The GL Controller System can be configured with a unique static IP address to join such a network; it uses a custom static IP address with network settings given by your IT, as depicted in the following table.  
 
 | Category | Parameter |
 |-------|-----------------------|
@@ -4549,10 +4560,10 @@ GL controller can communicate with each other on the local network. The hostname
 
 | No. | Name | Description | 
 |---|------------------|---------------------------------------------------|
-| 1   | Network Monitor | A clickable link that opens in a new page to manage all GL controller systems detected on the local network. Operation of the Network Monitor is bound to user privileges; a user must therefore have specific privileges to use it. |
-| 2   | List of GL Controllers | Displays a list of all GL controller systems (hostname and URL via IP address) detected on the local network. Any GL controller system on the list can be accessed directly by clicking on its hostname/IP. The back button of the Web browser can be used to return to the GL controller that initiated the call. |
+| 1   | Network Monitor | A clickable link that opens in a new page to manage all GL Controller Systems detected on the local network. Operation of the Network Monitor is bound to user privileges; a user must therefore have specific privileges to use it. |
+| 2   | List of GL Controllers | Displays a list of all GL Controller Systems (hostname and URL via IP address) detected on the local network. Any GL Controller System on the list can be accessed directly by clicking on its hostname/IP. The back button of the Web browser can be used to return to the GL controller that initiated the call. |
 
-**_Note:_** The **Network Monitor** feature is not operational on the HMI. The GL controller system must be part of a network and its UI must be accessed remotely via a control PC on the network. 
+**_Note:_** The **Network Monitor** feature is not operational on the HMI. The GL Controller System must be part of a network and its UI must be accessed remotely via a control PC on the network. 
 
 ## 9.1 Network Monitor Page
 
@@ -4795,11 +4806,11 @@ The first page (by default) displays general information of the GL controller so
 
 The firmware version number (see arrow No. 1) can be used to check against the current release of the GL controller software to ensure your system is current and up to date. This firmware can also be used to check against the original version shipped with the chamber to determine whether a firmware update is needed.
 
-If your GL controller is part of a network system with access to the Internet and the GL controller is accessed via a Web browser from a PC, the *Web Controller Support Page* link (see arrow No. 2), when clicked, points to the support page  on ESPEC website for software download or other support on chamber/software related questions, as depicted in the following figure. Click the back-arrow button (in the upper-left page) to return to the GL controller system.
+If your GL controller is part of a network system with access to the Internet and the GL controller is accessed via a Web browser from a PC, the *Web Controller Support Page* link (see arrow No. 2), when clicked, points to the support page  on ESPEC website for software download or other support on chamber/software related questions, as depicted in the following figure. Click the back-arrow button (in the upper-left page) to return to the GL Controller System.
 
 ![ESPEC customer support page](https://espec.com/ewcimg/gl/figures/254095340-system-menu-support-page-001.PNG)
 
-**_Note:_** On the HMI, *Web Controller Support Page* link is blocked (inoperative), even when the GL controller system has access to the Internet. 
+**_Note:_** On the HMI, *Web Controller Support Page* link is blocked (inoperative), even when the GL Controller System has access to the Internet. 
 
 ## 10.2 End-User Agreement and Copyright Notice
 
@@ -4811,7 +4822,7 @@ The main focus of this page is on end-user agreement and terms of service. It li
 
 ## 10.3 Embedded GL Operation Manual
 
-The GL controller operation manual is available in two different formats: online and PDF. Both formats are available via the support link in Section 10.1 for download (PDF format) or online view via the wiki page. The embedded manual (i.e., PDF format) is made available from within the GL controller system without having to access the online manual via the ESPEC support page.
+The GL controller operation manual is available in two different formats: online and PDF. Both formats are available via the support link in Section 10.1 for download (PDF format) or online view via the wiki page. The embedded manual (i.e., PDF format) is made available from within the GL Controller System without having to access the online manual via the ESPEC support page.
 
 **_Procedure_**: 
 
@@ -4823,7 +4834,7 @@ The GL controller operation manual is available in two different formats: online
 
 By default, the first page (or title page) of the document is displayed (see callout No. 1). To access a specific chapter or section, click the table of contents (callout No. 2).   
 
-**_Note:_** The embedded manual is not viewable on the HMI; the GL controller system does not have a PDF viewer to display the manual. 
+**_Note:_** The embedded manual is not viewable on the HMI; the GL Controller System does not have a PDF viewer to display the manual. 
 
 # APPENDIX
 
@@ -4964,7 +4975,7 @@ Answers to frequently asked questions (FAQ) are compiled, summarized and display
 | 6   | "---" is displayed as the temperature (humidity) process value. | If the temperature (humidity) process value is abnormal or the humidity control is set to OFF, "---" is displayed. | 2.3.3 Monitor   |
 | 7   | I want to change the refrigeration setup from Auto to Manual (arbitrary state). | Access [Set Mode], select a Constant setup, then apply refrigeration manual setting as needed. When you want to change the mode from Auto to Manual during operation, make the manual setting first. | 4.3 Refrigeration Setting |
 | 8     | When is the setting of time enabled? | At the moment when the time signal is set, the contact output in question changes Contact rating: 250VAC, 5A |    |
-| 9     | Is the trend graph data erased when the circuit breaker is turned off or when power failure occurs? | Data are stored in the non-volatile memory of the GL controller system; they cannot not be erased by power failure or shutdown. | 4.9.7 Monitor: Trend; 4.9.8 Trend Graph Manipulation Buttons |
+| 9     | Is the trend graph data erased when the circuit breaker is turned off or when power failure occurs? | Data are stored in the non-volatile memory of the GL Controller System; they cannot not be erased by power failure or shutdown. | 4.9.7 Monitor: Trend; 4.9.8 Trend Graph Manipulation Buttons |
 | 10     | What is the ramp operation? | The ramp operation is to control the temperatures from the set point of the previous step to that of the present step at a certain ramp. | 5.3.1 Step-Wise Programming |
 | 11 | What is the soak time control? | After the operation of the step is started, the equipment waits until the process value attains the attainment range of the set point, and then starts the counting of time. Thus, the soak time in the temperature set point is the same as the setup time. | 5.3.1 Step-Wise Programming |
 | 12 | Can the soak time and ramp control be set simultaneously? | The ramp control and soak time cannot be set simultaneously. | 5.3.1 Step-Wise Programming |
