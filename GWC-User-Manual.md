@@ -51,7 +51,7 @@ The following labels indicate information on physical damage and environmental c
 The following keywords are used throughout this manual.
 
 |  Symbol    | Meaning                 |
-|------------|-------------------------|
+|---------|-------------------------|
 | **Note**   | Provides information needed to obtain full performance from the GL controller system or to help prevent equipment damage. |
 | **Procedure** | Provides step-by-step instructions for operating the GL controller system.    |
 | **Reference** | Provides additional information related to the topic.    |
@@ -136,12 +136,13 @@ The following table defines the terminology used throughout this manual.
 | **LAN (Local Area Network)** | A computer network that connects devices within a limited geographical area, such as a home, office, school, or building, allowing them to communicate and share resources. | 
 | **WAN (Wide Area Network)** | A computer network that connects devices or smaller networks across a large geographical area, such as cities, countries, or the entire world. The internet is the largest example of a WAN.  | 
 | **Profile (Program)** | A stored sequence of steps that defines chamber operation during a test. Each step specifies operating parameters such as duration, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
+| **Home page (Overview page)** | The GWC Home page is the first screen displayed on the HMI after the system has started and is ready for operation. It is also called the **Overview page**. | 
 
 # 2 Function Overview
 
 This chapter provides an overview of the GWC functions and operating options available for the supported chamber controller systems. It describes standalone and networked operation, how the GWC interfaces with each supported controller, and how the available functions may vary according to the controller type and chamber configuration.
 
-## 2.1 GWC Operation Options 
+## 2.1 GWC and Chamber Controller System Configurations
 
 ### 2.1.1 GL Chamber 
 
@@ -166,35 +167,38 @@ The following figure shows the GWC UI accessed through the Google Chrome Web bro
 
 ![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)  
 
-### 2.1.2 GWC with T-series Chamber 
+### 2.1.2 T-series Chamber 
 
-Similar to the GL Controller System, a T-Series Controller System, as defined in Section 1.6, operates as a standalone system by default. In this configuration, the T-Series chamber is operated locally through the GWC HMI mounted on the chamber, as shown in the following figure.
+A T-Series chamber (T-Series Controller System), as defined in Section 1.6, includes a separate chamber controller and GWC. The GWC communicates with the chamber controller through an Ethernet TCP/IP connection and provides the GWC UI for monitoring and operating the chamber.
+
+
+By default, the T-Series chamber operates as a standalone system. In this configuration, the chamber is monitored and operated locally through the GWC HMI mounted on the chamber, as shown in the following figure.
 
 ![T-series chamber with GWC and its touchscreen](https://espec.com/ewcimg/ewc/figures/1106427816-Tseries-and-EWC-standalone-001.PNG)
 
-When the T-Series Controller System is connected to a network, the chamber can be operated remotely through the Web-based UI (Web display). Authorized users can access the GWC UI from a PC running a Web browser to monitor and operate the T-Series chamber remotely. 
+When connected to a network, the T-Series chamber can also be monitored and operated remotely through the Web-based UI. Authorized users can access the Web-based UI from a PC or other supported device running a Web browser.
 
 ![T-Series with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/ewc/figures/1734463638-Tseries-and-EWC-network-001d.PNG)
 
-Refer to Section 2.10 for instructions on enabling access to the GWC through a Web browser on the local network. Refer to the table in Section 2.1.1 for the advantages of standalone and networked operation. Chapter 8 provides additional information about network operation, access, and configuration.
+Refer to Section 2.10 for instructions on accessing the GWC through a Web browser on the local network. Refer to the table in Section 2.1.1 for the advantages of standalone and networked operation. Chapter 8 provides additional information about network operation, access, and configuration.
 
-### 2.1.3 GWC with P300, SCP220, ES102, and Watlow F4/F4T Controllers
+### 2.1.3 Chambers with P300, SCP220, ES102, and Watlow F4/F4T
 
-The GWC communicates with P300, SCP220, ES102, and Watlow F4/F4T controllers through supported serial or Ethernet TCP/IP connections. Communication protocols and connection requirements vary by controller, but the GWC provides a unified user interface for monitoring and operating the chamber.
+On chambers equipped with a P300, SCP220, ES102, or Watlow F4/F4T controller, the GWC operates as a separate system and communicates with the chamber controller through a supported serial or Ethernet TCP/IP connection. The chamber controller performs the underlying chamber-control functions, while the GWC provides a unified user interface for monitoring and operating the chamber.
 
-The following table summarizes the supported controller interfaces and connection methods.
+The supported communication interface and connection method vary by controller, as summarized in the following table.
 
 | Controller | Controller interface | Connection to the GWC |
 |------|----------|-------------------------|
-| P300 | RS-422; RS-232/RS-485 | Direct serial connection or an appropriate USB-to-serial converter |
-| SCP220, ES102, Watlow F4 | RS-232 | Direct serial connection or a USB-to-RS-232 converter |
-| Watlow F4T | Modbus TCP/IP; Modbus RTU over RS-232 | Ethernet connection, direct serial connection, or a USB-to-RS-232 converter |
+| P300 | RS-422; RS-232/RS-485 | Direct serial connection or connection through an appropriate USB-to-serial converter |
+| SCP220, ES102, Watlow F4 | RS-232 | Direct serial connection or connection through a USB-to-RS-232 converter |
+| Watlow F4T | Modbus TCP/IP; Modbus RTU over RS-232 | Ethernet connection, direct serial connection, or conenction through a USB-to-RS-232 converter |
 
-After the GWC is connected to the controller, authorized users can access the GWC through a Web browser from a computer on the same network, as shown in the following diagram.
+The connection between the GWC and the chamber controller is independent of the network connection used to access the GWC. When the GWC is connected to a local network, authorized users can access the Web-based UI from a PC or other supported device running a Web browser, as shown in the following diagram.
 
 ![Network connection on a DHCP setup](https://espec.com/ewcimg/ewc/figures/405407627-dhcp-setup-01.PNG)
 
-Details of the network connection and configuration are discussed in Chapter 8.
+Refer to Section 2.10 for instructions on accessing the GWC through a Web browser on the local network. Chapter 8 provides additional information about network operation, access, and configuration.
 
 ## 2.2 Organization of the GWC User Interface
 
@@ -570,31 +574,35 @@ This section explains how to log in remotely to the GWC with the **admin** accou
     ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/S2_6_4-step3-remote-login-002.png)
     
 
-## 2.7 Three Different Ways to Access GL Controller System Menu 
+## 2.7 Accessing GWC Menus 
 
-The GWC UI is designed for flexibility, providing multiple ways to accomplish the same task. This flexibility allows novice and expert users alike to access operation and configuration menus efficiently. As shown in the following figure, these menus can be accessed in three ways. Each method is described below.
+The GWC UI provides three ways to access its operation and configuration menus: the Menu Bar, the Menu Buttons on the Home page, and the system menu opened from the Status Bar. The following figure shows these navigation methods. Each method is described in the following sections.
 
 ![GL system menu; viewed from within the main home page](https://espec.com/ewcimg/gl/figures/2771776335-S1_6_1-system-menus.PNG)
 
 ### 2.7.1 Menus via Menu Bar 
 
-The following figure shows the menus available from the Menu Bar. The Menu Bar remains fixed along the left side of the UI and visible in every operating mode. In addition to the four main menus, it includes a Home button that returns the user to the Home page.
+The Menu Bar remains fixed along the left side of the GWC UI and is available from every page. It provides access to the four main operation and configuration menus. The Home button at the top of the Menu Bar returns the user to the Home page.
 
 ![System menu via menu bar](https://espec.com/ewcimg/gl/figures/3531631476-S1_6_1-menubar-000.PNG)
 
 ### 2.7.2 System Menu via Menu Button 
 
-The following figure shows the four Menu Buttons, which are available only on the Home page. After a cold star--that is, after the main power breaker is set to ON--the GWC displays the Home page when the chamber is ready for operation.
+The four Menu Buttons on the Home page provide access to the same main menus available from the Menu Bar. These buttons are available only on the Home page.
+
+After a cold start—that is, after the main power breaker is set to ON—the GWC displays the Home page when the system is ready for operation.
 
 ![System menu via menu buttons](https://espec.com/ewcimg/gl/figures/3652124681-S1_6_1-system-menu-buttons-001a.PNG)
 
 ### 2.7.3 System Menu via the Menu button  
 
-The following figure depicts two scenarios how the system menu appears that depends on the page currently displayed in the GWC UI. The one on the left indicates the system menu is opened from the Home page; the one on the right indicates it is opened from the Setup page. 
+The Menu button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the GWC UI. The button corresponding to the active page is highlighted.
+
+In the following figure, the system menu on the left is opened from the Home page, while the system menu on the right is opened from the Setup page.
 
 ![System menu via Menu button](https://espec.com/ewcimg/gl/figures/1496763686-S1_6_3-system-menu-hamburger-butoon-001a.PNG)
 
-The system menu also provides the GWC end-user license agreement and information about the installed firmware version. When the GWC is accessed through a Web browser, users can view the embedded operation manual in the browser’s PDF viewer or access the ESPEC support page on the Internet.
+The system menu also provides access to the GWC end-user license agreement and information about the installed firmware version. When the GWC is accessed through a Web browser, authorized users can also open the embedded operation manual in the browser’s PDF viewer or access the ESPEC support website.
 
 ## 2.8 Setting Alarm and Warning Buzzer
 
@@ -3679,7 +3687,7 @@ Examples of GL controller text commands issued on the LAN Communication Test pag
 **_Procedure_**:  Remote control via PuTTY 
 
 
-1. Download the executable or installable package for the desired platform from the PuTTY official web site: https://www.putty.org. 
+1. Download the executable or installable package for the desired platform from the PuTTY official website: https://www.putty.org. 
 
 2. Look up the IP address of the GL controller on the Set Communication page, indicated by the IPv4 Address field, under the **eth0** column (see arrow).  
 
