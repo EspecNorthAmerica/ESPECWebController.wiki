@@ -136,7 +136,9 @@ The following table defines the terminology used throughout this manual.
 | **LAN (Local Area Network)** | A computer network that connects devices within a limited geographical area, such as a home, office, school, or building, allowing them to communicate and share resources. | 
 | **WAN (Wide Area Network)** | A computer network that connects devices or smaller networks across a large geographical area, such as cities, countries, or the entire world. The internet is the largest example of a WAN.  | 
 | **Profile (Program)** | A stored sequence of steps that defines chamber operation during a test. Each step specifies operating parameters such as duration, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
-| **Home page (Overview page)** | The GWC Home page is the first screen displayed on the HMI after the system has started and is ready for operation. It is also called the **Overview page**. | 
+| **Home page (Overview page)** |The main overview screen of the GWC UI. It is displayed on the HMI after the GWC completes startup and is the initial screen presented when the GWC UI is accessed through a Web browser. It is also called the Overview page in this manual. |
+| **SMB (Server Message Block)** | A network file-sharing protocol that allows computers and other devices to access shared files and folders on a network. The GWC uses SMB as a client to copy logged data automatically to a shared folder hosted by a Microsoft Windows computer or Samba server. |
+| **Samba** | A software implementation of the SMB protocol commonly used on GNU/Linux and other Unix-like systems. A Samba server can provide a shared network folder to which the GWC copies logged data. |
 
 # 2 Function Overview
 
@@ -1240,7 +1242,7 @@ Page 2 of **Monitor** displays details of Time Signal outputs and operating stat
 |---|----------------------------------------|
 | 1      | Displays set points and process values of temperature (Air/Product) and humidity. In Standby mode, set points are OFF and process values are indicated by ---. |
 | 2      | Displays operating status of the available time signals.  | 
-| 3      | Displays refrigeration system status controlled by the PLC. A two-stage refrigeration system is shown in the display. Since the PLC controls the refrigeration system and its stages, users have no control over it. The display mainly provides information for the user how the refrigeration is being controlled and operated, in terms of power, discharge or evaporation temp., gas pressure or temperature. |
+| 3      | Displays refrigeration system status controlled by the PLC. A two-stage refrigeration system is shown in the display. Since the PLC controls the refrigeration system and its stages, users have no control over it. The display mainly provides information for the user how the refrigeration is being controlled and operated, in terms of power, discharge or evaporation temperature, gas pressure or temperature. |
 | 4      | Edit button: Click to edit the layout of this page. |
 
 ### 4.9.4 Monitor: Page 3
@@ -3038,7 +3040,7 @@ The following procedures provide a quick way to enable (or disable) HMI autologi
 
 ### 6.5.1 HMI autologin
 
-*Corresponds to item 1 in the table in Section 6.5.*
+*This corresponds to item 1 in the table in Section 6.5.*
 
 The HMI automatic login feature controls access to certain operating elements and buttons. When automatic login is enabled, the HMI automatically maintains access to the protected controls. 
 
@@ -3054,7 +3056,7 @@ To regain access to the system, select the Log-in icon in the status bar (see ar
 
 ### 6.5.2 Block Changes from HMI/HTTP 
 
-*Corresponds to item 2 in the table in Section 6.5.* 
+*This corresponds to item 2 in the table in Section 6.5.* 
 
 The Block Changes from HMI/HTTP feature helps prevent conflicting changes when multiple users are operating the chamber. The user who enables the blocking mechanism retains control of the chamber settings, while users accessing the chamber through the other interface are prevented from making changes.
 
@@ -3081,7 +3083,7 @@ To prevent other users from changing chamber settings while you are working on a
 
 ### 6.5.3 Remote TCP/IP or Serial Communication Options
 
-*Corresponds to item 4 in the table in Section 6.5.*
+*This corresponds to item 4 in the table in Section 6.5.*
 
 The GWC communicates with the supported chamber controllers over TCP/IP or a serial connection, as described in Section 2.1.3. The GL Controller System is an exception because its communication interface with the GWC is internal. The preceding sections describe how to operate and control the chamber through the GWC, either locally using its HMI or remotely using the web-based UI.
 
@@ -3137,37 +3139,37 @@ Details examples of remote communication for various controllers are presented i
 
 ### 6.5.4 Network Remote Access
 
-Corresponds to item 4 in the table in Section 6.5, specifically for GL and T-series chambers.
+*This corresponds to item 4 in the table in Section 6.5, specifically for GL and T-series chambers.* 
 
-**_Note:_** The **HTTP/HTTPS Access** option on the GWC is enabled by default. This feature automatically allows authorized users to access the GWC UI remotely via a Web browser. It is particularly important for users or owners of the non-GL or non-T-series chambers without the GWC HMI mounted on the chamber to remotely access and operate the chamber from their PC on the network. 
+The HTTP/HTTPS Access option controls remote access to the GWC UI through a Web browser. This option is enabled by default, allowing authorized users on the network to monitor and operate the chamber remotely. Browser access is particularly important for chambers without a GWC HMI, where the Web-based UI is the primary interface for operating the GWC.
 
-The following procedure provides steps to enable local network remote access on the GWC (on the GL chamber) to be accessed remotely via a Web browser for control and operation of the chamber. 
+The following procedure explains how to enable Web-browser access locally from the GWC HMI. The figures show a GWC installed on a GL chamber. The same procedure applies to a T-Series chamber.
 
 **_Procedure_**: 
 
-1. Log in using an account with administrative privileges. The system’s localhost user account is one option.
+1. Log in using an account with administrative privileges. The localhost account can be used when operating directly from the GWC HMI.
 
-2. Access the Home page and select **Set Protection (User Settings)** (see arrow). 
+2. From the Home page, select **Set Protection (User Settings)**.
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is unavailable, select Setup on the menu bar, and then select **Set Protection (User Settings)** (see arrow).
+    **_Note:_** If this button is unavailable on the Home page, select Setup from the Menu Bar, and then select **Set Protection (User Settings)**.
 
     ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Select **HTTP/HTTPS Access** (see arrow), followed by **Yes** to confirm the action.
+3. Select **HTTP/HTTPS Access**, and then select **Yes** to confirm the change.
 
     ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
 
    The GL Controller system will proceed to reboot, which will take a few seocnds to complete. 
 
-4. The GWC will reboot to apply the setting. 
+4. Wait for the GWC to reboot and display the Home page. The reboot is required to apply the setting. 
 
-5. To confirm the setting following the reboot, repeat Step 2. 
+5. To verify the setting after the reboot, return to Set Protection (User Settings) as described in Step 2.
 
-6. To find out what IP address (or hostname) the GWC is using, refer to Section 7.1.4 for details. 
+6. Obtain the GWC IP address or hostname as described in Section 7.1.4.
 
-7. To access the GWC from a PC on the local network, launch a Web browser (e.g., Chromium, MS Edge, Firefox, Google Chrome), then in the URL field, enter: 
+7. From a PC on the local network, open a supported Web browser and enter one of the following addresses: 
 
     http://IP-address/ 
 
@@ -3175,25 +3177,37 @@ The following procedure provides steps to enable local network remote access on 
 
     http://hostname.local/ 
 
-    where IP or hostname was obtained in Step 6 (above). 
+    Replace IP-address or hostname with the applicable value obtained in Step 6. 
 
-Here are two examples of the GWC UI on Google Chrome accessed via its IP address and its hostname, respectively.
+    **_Note:_** Access by hostname requires mDNS name resolution to be enabled and supported by the client device and network. If the hostname cannot be resolved, access the GWC by its IP address. Refer to Section 6.5.5 for information about mDNS and its network limitations.
 
-The following figure is the GWC UI accessed on Google Chrome via the IP address with: 
+The following figure shows the GWC UI accessed in Google Chrome by its IP address:
 
-http://10.30.200.247/ 
+http://10.30.200.247/
 
 ![GWC via a Web-based UI](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
 
-The following figure is the GWC UI accessed on Google Chrome via the hostname with: 
+The following figure shows the GWC UI accessed in Google Chrome by its hostname:
 
 http://gl-epl-3.local/
 
 ![GWC via a Web-based UI](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
 
-### 6.5.5 Backing Up Data 
+### 6.5.5 File Sharing and Name Resolution 
 
-Corresponds to item 5 in the table in Section 6.5. 
+*This corresponds to item 5 in the table in Section 6.5.*
+
+The Windows File Share/Name option provides two network services: file sharing through Samba and local hostname resolution through Multicast DNS (mDNS).
+
+Samba enables the GWC, which runs GNU/Linux, to share files and folders with Windows computers using the Server Message Block (SMB) protocol. When file sharing is enabled, authorized users can access shared GWC files and folders through Windows File Explorer. Samba manages SMB communication and user authentication in the background.
+
+The Windows File Share/Name option can be configured locally through the GWC HMI or a monitor connected directly to the GWC HDMI or video port.
+
+As defined in Section 1.6, mDNS allows devices on the same local network to locate the GWC by its hostname instead of its IP address without requiring a conventional DNS server. For example, if the GWC hostname is gl-epl-3, it can be accessed using:
+
+http://gl-epl-3.local/
+
+**_Note:_** Hostname access depends on the client device and network configuration. Because mDNS generally does not operate across routers, VLANs, or different network segments, the GWC may need to be accessed by its IP address instead.
 
 ## 6.6 ROM/Firmware Information 
 
@@ -3237,27 +3251,35 @@ Customer and their IT department have complete control and freedom to dictate th
 
 ### 6.6.3 Manual Update via HMI 
 
-Manual firmware update can be performed right on the chamber via the HMI. This option is made possible for the GL Controller System that operates as a stand-alone system, isolated and not part of a network, where automatic Over-the-Air update cannot be completed over the Internet.
+A firmware update can be installed locally from a USB storage device through the GWC HMI. This method is useful for a GL or T-Series chamber operating as a standalone system or whenever an over-the-air update cannot be obtained through the Internet.
+
+For a chamber without a GWC HMI, such as a P300 chamber, the same update method can be performed using a monitor connected directly to the GWC HDMI or video port.
+
+The following procedure explains how to perform a manual firmware update on a GL or T-Series chamber through the GWC HMI.
 
 **_Procedure_**: 
 
-1. Obtain Firmware Update Package from ESPEC and put it on a USB device
+1. Obtain the firmware update package from ESPEC and copy it to a USB storage device.
 
-2. Set the chamber in Standby mode
+2. Place the chamber in Standby mode.
 
-3. Plug the USB device (from step 1) into the USB port as shown:
- 
+3. Insert the USB storage device into the external USB port shown in the following figure.
+
     ![External ports](https://espec.com/ewcimg/gl/figures/1703896270-S5_4_1N-external-ports-001a.PNG)
 
-4. Press **Setup** (see arrow 1) followed by **ROM/Firmware Information**; press **Manual Update** subpage (2), then press **Browse** (3) to select the update package from the list on the USB device and press **Accept**. 
+4. Select **Setup**, and then select **ROM/Firmware Information**.
 
     ![Apply firmware update](https://espec.com/ewcimg/gl/figures/2491955005-S5_6_3-ROM-info-p3-002ab.PNG)
 
-5. The system begins to upload the update file which will take several minutes. 
+5. Open the Manual Update page and select **Browse**.
 
-6. When update is complete, reboot the system with the **REBOOT** button.  
+6. Select the firmware update package on the USB storage device, and then select **Accept**.
 
-7. The GL Controller System has been updated. Its new firmware version can be found under the **Installed Version** page. 
+7. Wait while the GWC uploads and installs the update package. This process may take several minutes.
+
+8. When the update is complete, select REBOOT to restart the GWC.
+
+9. After the system restarts, open the Installed Version page and verify that the new firmware version is displayed.
 
 ### 6.6.4 Manual Update via Local Network
 
@@ -3295,23 +3317,29 @@ The GL controller can rollback its firmware to the previous stable state via the
 
 ## 6.7 Set Defrost
 
-Frost may form on the cooler in temperature operations below 40 &deg;C. Defrost the chamber in the following cases. 
+Frost may form on the cooler when the chamber operates at temperatures below 40 &deg;C. Manually defrost the chamber when any of the following conditions occurs:
 
-* If temperature inside the chamber is uncontrollable or rises slowly. 
-* If air blowing from the chamber is weak (when the door is opened).
-* If frost or ice forms on test area wall. 
+* The chamber temperature cannot be controlled or rises slowly.
+* Airflow from the chamber is weak when the door is open.
+* Frost or ice forms on the walls of the test area.
 
 ![Operate Defrost mode](https://espec.com/ewcimg/gl/figures/3827918121-S8_4_3-defrost-0001b.PNG)
 
-There is no automatic defrost operation; hence, this option is greyed out (see above figure). Defrost must be operated manually. The following procedure outlines the general steps to conduct defrost on GL chambers. Refer to your specific chamber manual for instructions on manual defrost operation. 
+The GWC does not provide automatic defrost operation; therefore, the Set Defrost option is grayed out, as shown in the preceding figure. Defrost must be performed manually.
+
+The following procedure provides general instructions for manually defrosting a GL chamber. Refer to the applicable chamber manual for model-specific defrost instructions.
 
 **_Procedure_**:
 
-1.  Check the main power switch is in the ON position. If the GL Controller System is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (called localhost) to operate the chamber. 
+1.  Verify that the main power breaker is in the ON position.
+
+   * If the GL Controller System is on and the touchscreen is in sleep mode, tap the touchscreen to wake it, and then proceed to Step 2.
+
+   * If the system is off, set the main power breaker to the ON position. Within approximately one minute, the touchscreen turns on and the system automatically logs in using the localhost account.
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3959919147-S8_3_8-step1-001.PNG)
 
-2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Configuration** (3); then press **Operation Process** (4). 
+2. Select the Menu button (1) in the Status Bar. Verify that the floating keyboard is enabled. A diagonal bar over the Keyboard button indicates that it is disabled. If necessary, press the Keyboard button (2) to enable it. Select Configuration (3), and then select Operation Process (4).
 
     ![Accessing Operation Process configuration page](https://espec.com/ewcimg/gl/figures/3010205281-S8_3_7-step2-0001a.PNG)
 
@@ -3328,7 +3356,7 @@ There is no automatic defrost operation; hence, this option is greyed out (see a
 
 7. Return settings to their original configuration if modification was made in Step 3 (using the recorded notes).  
 
-**Power OFF**: Set the main power breaker in the OFF position. 
+**Power OFF**: If the chamber will not be used after defrosting, set the main power breaker to the OFF position.
 
 ## 6.8 Set Time Meters 
 
@@ -3363,42 +3391,48 @@ If a component has been serviced (or replaced), its record of operation time sho
 
 ## 6.9 Set Back Trace 
 
-The GL controller automatically records back trace data during operation. The data contain set points and process values of temperature/humidity and control value information of other components required to control the GL controller instrumentation. If an alarm occurs during operation, the GL controller completes the recording of the back trace data. The data can then be downloaded and sent over to Espec diagnostic service for analysis to determine the cause of equipment failure (if any) which lead to an alarm. The customer will be provided with the diagnostic results of the equipment before and after the occurrence of an alarm. 
+For supported chamber controller systems, including GL, T-series and P300 controller systems, the GWC automatically records back-trace data during chamber operation. These data include temperature and humidity set points and process values, together with control values and operating information from other chamber components.
 
-Up to ten back trace data are kept on the list at all time. The first back trace data drops from the list to allow the next back trace data to take the spot; and this process repeats indefinitely in a first-in first-out queue. Back trace data can be manually generated via the **Manual Trigger** button (item 6, below). 
+When an alarm occurs, the GWC completes and stores a back-trace record. The record can be downloaded and sent to ESPEC Diagnostic Service for analysis. The recorded conditions before and after the alarm can help identify the cause of the alarm and determine whether an equipment failure occurred. ESPEC then provides the customer with the diagnostic results.
+
+The GWC retains up to ten back-trace records. When a new record is created after the list is full, the oldest record is automatically deleted. Records are therefore retained using a first-in, first-out sequence. A back-trace record can also be generated without an alarm by selecting **Manual Trigger** (item 6).
 
 ![Back trace page listing back trace data for each alarm occurrence](https://espec.com/ewcimg/gl/figures/2707886627-S5_9-back-trace-data-000a.PNG)
 
 | No. | Category | Description                     |
 |---|------------------|---------------------------------------------------|
-| 1   | Alarm     | Alarm notification              |
-| 2   | Alarm ID  | Lists ID number of alarm        |
-| 3   | Device    | Lists device or component that tripped an alarm   |
-| 4   | Date/Time | Lists date and time alarm occurred |
-| 5   | Download Button | Lists button to download back trace data  |
-| 6   | Manual Trigger  | This button allows a manual generation of the back trace data |
+| 1   | Alarm     | Displays the alarm notification.            |
+| 2   | Alarm ID  | Displays the identification number assigned to the alarm.    |
+| 3   | Device    | Identifies the device or component associated with the alarm. |
+| 4   | Date/Time | Displays the date and time when the alarm occurred. |
+| 5   | Download Button | Downloads the selected back-trace record. |
+| 6   | Manual Trigger  | Manually generates a back-trace record. |
 
 ### 6.9.1 Download Back Trace Data 
 
-The following procedure outlines the steps to access and download the back trace data associated with an overheating alarm ID 003-3000 (depicted in the previous figure) as an example. The data will be exported out to a USB device connected to the GL Controller System.  
+The following procedure explains how to download the back-trace data associated with overheating alarm ID 003-3000, shown in the preceding figure. The data are exported to a USB storage device connected to the GL Controller System. 
 
 **_Procedure_**:
 
-1. If the GL Controller System is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2 (below). From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.
+1. Verify that the main power breaker is in the ON position.
 
-2. Plug in a USB device into the USB port (see arrow) at the front of the chamber. 
+   * If the GL Controller System is on and the touchscreen is in sleep mode, tap the touchscreen to wake it, and then proceed to Step 2.
+
+   * If the system is off, set the main power breaker to the ON position. Within approximately one minute, the touchscreen turns on and the system automatically logs in using the localhost account.
+
+2. Insert a USB storage device into the external USB port at the front of the chamber. 
 
     ![External ports](https://espec.com/ewcimg/gl/figures/1703896270-S5_4_1N-external-ports-001a.PNG)
 
-3. Press **Setup** in the menu bar (see arrow 1). Press the **Set Back Trace** tab (see arrow 2). 
+3. Select **Setup** from the Menu Bar (1), and then select **Set Back Trace** (2).
 
     ![Accessing the Back Trace page](https://espec.com/ewcimg/gl/figures/3438037417-S5_9-step1-001a.PNG)
 
-4. Locate alarm ID 003-3000 (see arrow 1). Press the export button (see arrow 2) to export the data file out to the USB device.   
+4. Locate alarm ID 003-3000 (1), and then select its Download button (2) to export the associated back-trace data to the USB storage device.
 
     ![Exporting back trace data for ALM 003-3000](https://espec.com/ewcimg/gl/figures/1226316684-S5_9_1-step3-000ab.PNG)
 
-5. Back trace data will be stored (automatically) in the external USB device as MS Excel format with extension **.xlsx** with with date/time stamp associated with the alarm.  
+5. Verify that the back-trace data have been saved on the USB storage device as a Microsoft Excel workbook with the .xlsx filename extension. The filename includes the date and time associated with the alarm.  
 
 
 ### 6.9.2 Create Back Trace Data 
@@ -3423,54 +3457,88 @@ The back trace data can be created manually in case a diagnostic analysis is nee
 
 ## 6.10 Data Download (Log Data Backup) 
 
-Data log can be archived as data backup using Samba. This feature (and this page) requires an administrator's privilege to configure the data backup. 
+GWC acts as an SMB client and automatically copies logged data to a shared folder hosted by a Windows computer or Samba server. The backup can be performed every 5 minutes, once per hour, or once per day. To configure the destination, specify the network share path, authentication credentials, applicable workgroup or domain, and an SMB protocol version supported by the destination server.
 
 ![Data backup via Samba share](https://espec.com/ewcimg/gl/figures/2130403341-S6_10-data-download-001.PNG)
 
+The fields could be described as follows:
+
+| Setting | Description                 |
+|---------|-----------------------------|
+| **Enable**     | Enables or disables automatic backup of logged data.                                         |
+| **Frequency**  | Specifies whether logged data are backed up every 5 minutes, once per hour, or once per day. |
+| **Share Path** | Specifies the destination network share using the format `//hostname-or-IP/share-name`.      |
+| **User**       | Specifies the username used to authenticate with the destination server.                     |
+| **Password**   | Specifies the password used to authenticate with the destination server.                     |
+| **Domain**     | Specifies the workgroup or domain required for server authentication.                        |
+| **Version**    | Specifies the SMB protocol version used to communicate with the destination server.          |
+
+Before performing the following procedure, create a shared folder on the destination computer or server. The specified user account must have permission to write data to the shared folder.
+
+The following procedure explains how to configure automatic backup of logged data.
+
 **_Procedure_**:
 
-1. Log in as admin
+1. Log in using the admin account.
 
-2. Select the **Setup** menu (in the menu bar)
+2. Select **Setup** from the Menu Bar.
 
-3. Select the **Data Download (Log Data Backup)** submenu
+3. Select **Data Download (Log Data Backup)**.
 
-A shared folder must be created on the target server (or computer) that hosts a Samba share. Then complete the following steps:
-
-1. Turn on Samba with the check mark in the box to enable the feature. **_Note:_** If this box is not checked, all the required fields are grayed out (cf. previous figure). 
+4. Select the **Enable** check box to enable automatic backup. 
+   **_Note:_** When the Enable check box is cleared, the remaining configuration fields are grayed out and unavailable.
 
     ![Completing the required fields for Samba data backup](https://espec.com/ewcimg/gl/figures/2919750157-S6_10-data-download-002.PNG)
 
-2. Set the backup frequency via the drop-down menu. Three options are available: (1) every 5 minutes (default), (2) Once per hour, and (3) Once per day.  
+5. From the Frequency drop-down menu, select one of the following backup intervals:
 
-3. Enter the correct path to the shared folder on your server. 
+   * Every 5 minutes (default)
+   
+   * Once per Hour
 
-4. The shared folder requires the complete credentials (username and password). Enter them in the appropriate fields, along with the correct domain as may be part of the shared folder. 
+   * Once per Day
 
-5. Apply the **Save** button (red dot, bottom of menu bar) to save the settings.
+6. In the Share Path field, enter the path to the shared folder using the following format:
+
+   //hostname-or-IP/share-name
+
+7. Enter the username and password for an account authorized to write to the shared folder. If required by the destination server, enter the applicable workgroup or domain in the Domain field.
+
+8. From the Version drop-down menu, select an SMB protocol version supported by the destination server.
+
+9. Select **Save** at the bottom of the Menu Bar to save the settings.
  
 
-## 6.11 Accessory & GL Controller Power Management
+## 6.11 Accessory & GWC Power Management
 
-The **Accessory** page allows the operator with two control options: (1) HMI screensaver and (2) GL controller power management. The HMI screensaver option is available (and visible) only when operated on the HMI. The following figure depicts both the HMI screensaver and power management options. The hour meter information is posted at the top of this page to indicate how long the instrumentation has been in operation. 
+The Accessory page displays operating-time information and provides controls for the HMI screensaver and GWC power management.
+
+The Hour Meter at the top of the page displays the accumulated operating time of the chamber instrumentation in hours and minutes. The HMI Screensaver Timeout setting specifies how long the HMI can remain inactive before the screensaver starts. This setting must be configured directly from the GWC HMI. When the Accessory page is accessed through the Web-based UI, the screensaver setting cannot be changed remotely, as shown below.
+
+![HMI setting restriction on Web-based UI](https://espec.com/ewcimg/gwc/figures/S6_11-Accessory-WebUI-001.png)
+
+The Controller Power area provides access to GWC power-management controls. The following figure shows the Screensaver page displayed on the HMI. 
 
 ![Accessory page with HMI screensaver and power management options](https://espec.com/ewcimg/gl/figures/1616749110-S5_11-accessory-001ab.PNG)
 
-| No. | Name       | Description |
-|---|------------------|---------------------------------------------------|
-| 1   | Hour Meter | Displays hour meter information of the chamber  |
-| 2   | HMI Screensaver | Timeout screensaver; only available on HMI operation   |
-| 3   | Power Management | GL controller power management options |
+| No. | Name  | Description    |
+|---| ---------- | ----------------------------- |
+| 1   | Hour Meter  | Displays the accumulated operating time of the chamber instrumentation in hours and minutes.   |
+| 2   | HMI Screensaver Timeout | Specifies the period of HMI inactivity before the screensaver starts. This setting must be configured directly from the GWC HMI and cannot be changed through the Web-based UI. |
+| 3   | Controller Power   | Provides access to GWC power-management controls.  |
+
 
 ### 6.11.1 HMI Screensaver 
 
-The GL Controller System has a screensaver feature to control the HMI display with timeout options in 10 minutes, 30 minutes and 1 hour, as depicted in the above figure. With a 10-min timeout setting, the HMI display goes to sleep if there are no activities on the HMI screen for 10 minutes. The GL Controller System continues in its operating mode, while the HMI is in sleep mode. To turn the HMI display back on, simply tab the finger anywhere on the HMI screen once and wait for about four seconds for it to illuminate. 
+The HMI Screensaver Timeout setting determines how long the GWC HMI can remain inactive before the screensaver starts. This setting affects only the HMI display; it does not stop chamber operation or turn off the GWC.
 
-### 6.11.2 Restart Services or Reboot GL Controller 
+The screensaver timeout must be configured directly from the GWC HMI. When the Accessory page is accessed through the Web-based UI, the setting is unavailable for modification and the message Must be configured from the HMI directly is displayed.
 
-Sometimes, certain services of the GL Controller System may stop working due to a momentary disruption, such as a network was unplugged; and that service refuses to restart automatically. The **Restart Services** button can be used to manually restart those services. 
+### 6.11.2 Restart Services or Reboot GWC 
 
-Sometimes, a certain setting may require rebooting the GL Controller System. For example, if a firmware update is performed manually via the HMI screen, the GL controller requires rebooting via the **Reboot Controller** button. This action will reboot the operating system of the GL controller, while the chamber and its components remain powered on. 
+Sometimes, certain services of the GWC related to the chamber may stop working due to a momentary disruption, such as a network was unplugged; and that service refuses to restart automatically. The **Restart Services** button can be used to manually restart those services. 
+
+Sometimes, a certain setting may require rebooting the GWC. For example, if a firmware update is performed manually via the HMI on a GL chamber, rebooting the system is required. This action will reboot the operating system of the GWC, while the chamber and its components remain powered on. 
 
 During a reboot process, the operating system starts all processes to reconnect communication and verify the configuration on the GL controller and the chamber operation. Within in a minute, the HMI display comes on. The GL Controller System automatically logs the localhost user in for operation.
 
@@ -3590,16 +3658,18 @@ Under this menu, the following can be configured: Set Communication, Operation P
 
 ## 7.1 Set Communication 
 
-The GL Controller System supports four different communication methods: RS485, RS232, GPIB and LAN. The LAN is the standard setting. 
+The Set Communication page provides access to the communication interfaces available on the GWC. Depending on the installed hardware and chamber controller, the available interfaces may include LAN communication over Ethernet TCP/IP and serial communication through RS-232, RS-422, or RS-485.
+
+A serial connection may use a direct serial interface or an appropriate USB-to-serial converter. LAN is the standard communication interface and is selected by default.
 
 ![The Set Communication page](https://espec.com/ewcimg/gl/figures/1213643087-S6_1-set-comm-003a.PNG)
 
 | No. | Name | Description |
-|---|------------------|---------------------------------------------------|
-| 1   |Path indicator | Path to Set Communication; it indicates the path to the Set Communication via the Menu bar or the Menu button    |
-| 2   | Communication Type | Lists of types of supported communication: RS485, RS232, GPIB, LAN.  |
-| 3   | LAN Communication | Configuration page for LAN communication; it is the standard setting. | 
-| 4   | Network Status | Display network status, interface and configuration protocol | 
+|---|------------------|----------------------------------------------|
+| 1   | Path Indicator   | Displays the current navigation path to the **Set Communication** page within the GWC UI.  |
+| 2   | Communication Type | Provides access to the supported communication interfaces: **RS232**, **RS422**, **RS-485**, and **LAN**. Available selections depend on the connected chamber controller and installed communication hardware. |
+| 3   | LAN Communication  | Displays the configuration settings for LAN communication. LAN is the standard communication interface and is selected by default.  |
+| 4   | Network Status    | Displays the current network status, selected network interface, and network configuration method.   |
 
 
 ### 7.1.1 RS-485 Interface
