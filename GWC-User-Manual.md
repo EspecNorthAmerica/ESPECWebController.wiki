@@ -52,8 +52,8 @@ The following keywords are used throughout this manual.
 
 |  Symbol    | Meaning                 |
 |---------|-------------------------|
-| **Note**   | Provides information needed to obtain full performance from the GL controller system or to help prevent equipment damage. |
-| **Procedure** | Provides step-by-step instructions for operating the GL controller system.    |
+| **Note**   | Provides information needed to obtain full performance from the chamber or to help prevent equipment damage. |
+| **Procedure** | Provides step-by-step instructions for operating the chamber.    |
 | **Reference** | Provides additional information related to the topic.    |
 
 | CAUTION |
@@ -139,6 +139,7 @@ The following table defines the terminology used throughout this manual.
 | **Home page (Overview page)** |The main overview screen of the GWC UI. It is displayed on the HMI after the GWC completes startup and is the initial screen presented when the GWC UI is accessed through a Web browser. It is also called the Overview page in this manual. |
 | **SMB (Server Message Block)** | A network file-sharing protocol that allows computers and other devices to access shared files and folders on a network. The GWC uses SMB as a client to copy logged data automatically to a shared folder hosted by a Microsoft Windows computer or Samba server. |
 | **Samba** | A software implementation of the SMB protocol commonly used on GNU/Linux and other Unix-like systems. A Samba server can provide a shared network folder to which the GWC copies logged data. |
+| **RS-232C (RS-232)** | A standard for point-to-point serial communication between devices. RS-232C designates revision C of the RS-232 standard published by the Electronic Industries Association (EIA). In this manual, **RS-232C**, **RS-232**, and **RS232** refer to the same serial communication interface. |
 
 # 2 Function Overview
 
@@ -692,30 +693,31 @@ The remote communication option provides a direct connection between a client de
 
 ### 2.10.2 Network Remote Access
 
-The following procedure explains how to enable access to the GWC over a local network, allowing users to monitor and control the chamber remotely from a PC or compatible device using a Web browser.
+The following procedure explains how to enable access to the GWC over a local network. Once access is enabled, authorized users can remotely monitor and control the chamber from a PC or other compatible device using a Web browser.
 
 **_Procedure_**: 
 
-1. Confirm you are using the localhost account or logged in using the administrator’s account. 
-2. Navigate to the Home page and select the Set Protection (User Settings) button (see the arrow). 
+1. Confirm that the localhost account is active or that an administrator account is logged in.
+2. Navigate to the Home page and select **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If the Set Protection (User Settings) button is not available on the Home page, select **Setup** (in the Menu Bar), then select **Set Protection (User Settings)** (see arrow).
+    **_Note:_** If Set Protection (User Settings) is not available on the Home page, select **Setup** in the Menu Bar, and then select **Set Protection (User Settings)** (see arrow).
 
-    ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
+    ![Accessing **Set Protection** page from the 
+    Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Select **HTTP/HTTPS Access** (see arrow), followed by **Yes** to confirm the action.
+3. Select **HTTP/HTTPS Access** (see arrow), and then select **Yes** to confirm the change.
 
-    ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
+    ![Enabling local network remote access on GWC](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
 
-4. The GWC will reboot to apply the setting. 
+4. Allow the GWC to reboot and apply the setting.
 
-5. To confirm the setting following the reboot, repeat Step 2. 
+5. After the GWC reboots, repeat Step 2 to confirm that HTTP/HTTPS Access is enabled.
 
-6. To find out what IP address or hostname the GL Controller System is using, refer to Section 7.1.4 for details. 
+6. To determine the IP address or hostname used by the GWC, refer to Section 7.1.4.
 
-7. To access the GWC from a PC on the local network, launch a Web browser (e.g., Chromium, MS Edge, Firefox, Google Chrome), then in the URL field, enter: 
+7. On a PC connected to the local network, open a supported Web browser and enter one of the following addresses in the address bar: 
 
     http://IP-address/ 
 
@@ -723,15 +725,15 @@ The following procedure explains how to enable access to the GWC over a local ne
 
     http://hostname.local/ 
 
-    where *IP-address* or *hostname* was obtained in Step 6 (above). 
+    Replace IP-address or hostname with the corresponding value obtained in Step 6.
 
-Here are two examples of GWC UI on Google Chrome accessed via its IP address and its hostname, respectively.
+The following figures show the GWC UI accessed through Google Chrome using the GWC IP address and hostname, respectively.
 
-GL Controller System accessed and displayed via its IP address:
+Access using the IP address:
 
 ![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
 
-GWC accessed and displayed via its Hostname:
+Access using the hostname:
 
 ![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
 
@@ -798,7 +800,7 @@ The GWC supports multiple languages. The following list outlines the different l
 
 The default language is English. The list of available and supported languages is under the Set Language submenu, shown below. 
 
-![A list of available and supported language on GL Controller System](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
+![A list of available and supported language on GWC](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
 
 The following procedures explain three methods for selecting a language. 
 
@@ -831,7 +833,9 @@ The following procedures explain three methods for selecting a language.
 
 # 3 Convenient Functions 
 
-This chapter introduces convenient functions provided in this equipment. 
+This chapter describes additional chamber-control functions available through the GWC, including refrigeration-capacity control, manual draining and refilling of the humidity pan, and humidification delay control. These functions support stable temperature and humidity operation and provide access to certain chamber-specific controls.
+
+The availability and configuration of these functions depend on the connected chamber controller, chamber model, and installed options. Functions that are not supported by the chamber are not displayed in the GWC UI. Where a function requires operation outside the GWC UI, refer to the applicable chamber operation manual. 
 
 ## 3.1 Automatic/Manual Switching of Refrigeration Capacity 
 
@@ -846,45 +850,49 @@ The refrigeration capacity is controlled automatically so that it is optimally c
 
 ### 3.1.1 Automatic Control of Refrigeration Capacity 
 
-This section explains how to set the refrigeration in Auto mode. If the GL Controller System is not yet on, set the main power breaker to ON and allow approximately one minute for startup. The system automatically logs in to the default localhost account and is ready for operation. 
+This section explains how to set the refrigeration capacity to Auto on a supported chamber.
+
+If the chamber is not operating, set the main power breaker to ON and allow approximately one minute for the GWC to start. The method used to access the GWC UI depends on the chamber configuration. On a GL or T-Series chamber equipped with a dedicated GWC HMI, the system automatically logs in to the default localhost account and displays the Home page. For other supported chambers, access the GWC UI through a Web browser and log in using an authorized account. For instructions on accessing the GWC UI through a Web browser, refer to Section 2.10.2.
+
+The following figure shows the GWC HMI after startup on a GL chamber.
 
 ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
 
 **_Procedure_**:
 
-1. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
+1. Select the Menu button (1) in the Status Bar. Confirm that the floating keyboard is enabled. A diagonal line across the keyboard button indicates that the keyboard is disabled. If necessary, select the keyboard button (2) to enable it. Select Set Mode (3) to open the Set Mode page.
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/764530790-S3_2-step2.PNG)
 
-2. Press **Constant 1** in the title bar to access **Constant 1** configuration page. Three constant modes (No. 1, 2, and 3) are available for configuration and operation. While Constant 1 is selected for configuration, the following procedure applies to any of them. 
+2. Select **Constant 1** in the title bar to open the Constant 1 configuration page. The GL chamber provides three Constant settings: Constant 1, Constant 2, and Constant 3. Although this procedure uses Constant 1, the same procedure applies to the other Constant settings. 
 
     ![Select and configure Constant 1 Mode](https://espec.com/ewcimg/gl/figures/917521979-S6_2_2-p1-step4a.PNG)
 
-3. Configuration options are spread over in two pages, as depicted in the figure, to allow configuration for all options, such as Set Point, High & Low Limits, Time Signals and Product Temperature Control (if available). To set Time Signals and Product Temperature Control options, select page 2.    
+3. The Constant 1 configuration options are shown in the following figure. These options include the temperature and humidity set points, time signals, Product Temperature Control, and High & Low Limits, when available. Scroll down to access the Product Temperature Control and High & Low Limits settings. The figure shows representative values entered for some of the settings.
 
-    ![Constant 1 configuration options](https://espec.com/ewcimg/gl/figures/2211636124-S6_2_2-p1-step5.PNG)
+    ![Constant 1 configuration options](https://espec.com/ewcimg/gwc/figures/S3_1_1-step3-001.png)
 
-4. Press the set point field of temperature (see arrow). Adjust the set point value of temperature in the keypad. Press the check button to apply the input value; or press anywhere outside of the keypad to close it and apply the setting. Set values take effect immediately after the check button is applied and the keypad closes.    
+4. Select the temperature set-point field (see arrow). Enter the required temperature using the keypad, and then select the checkmark button to apply the value. Alternatively, select an area outside the keypad to close it and apply the value. The new set point takes effect immediately after the keypad closes.    
 
     ![Adjust temperature set point value](https://espec.com/ewcimg/gl/figures/41414174-S6_3_step6-001b.PNG)
 
-5. Humidity control can be turned ON/OFF as needed. When the Off button is unlit (black), humidity is OFF. To turn on humidity, press the On button. Press the set point field of humidity (see arrow) to adjust the set point value via the keypad. Press the check button in the keypad to apply the input value. Set values take effect immediately after the check button is applied and the keypad closes.
+5. If humidity control is available, turn it On or Off as required. When humidity control is off, the Off button is selected and the On button is unlit. To enable humidity control, select On. Select the humidity set-point field (see arrow), enter the required value using the keypad, and then select the checkmark button to apply it. The new set point takes effect immediately after the keypad closes.
 
     ![Setting humidity set point](https://espec.com/ewcimg/gl/figures/1582714919-S5_8_3-step7b.PNG)
 
-6. As depicted in the figure, refrigeration capacity is available in auto and manual (off, 25%, 50%, 75% and 100%). Default setting is in auto (see arrow). To select between the manual capacity, press the desired refrigeration capacity. The selected option will lit and take effect immediately. 
+6. Select Auto to enable automatic control of the refrigeration capacity. On a GL chamber, the available refrigeration-capacity settings are Auto, Off, 25%, 50%, 75%, and 100%, as shown in the following figure. Auto is selected by default. The selected setting is highlighted and takes effect immediately.
 
     ![Set refrigeration to Auto](https://espec.com/ewcimg/gl/figures/2003532222-S6_5_1-step4a.PNG)
 
-7. When finished setting temperature (and humidity), press the Operation Mode in the Menu bar (1) or press an area near or on the Standby in the status bar (2) to start **Constant 1** mode.  
+7. After completing the settings, select Operation Mode in the Menu Bar (1), or select the operating-mode indicator in the Status Bar (2), to open the Operation Mode page. 
 
     ![Returning to the Operation Mode page](https://espec.com/ewcimg/gl/figures/1669112367-S6_3-step8-000a.PNG)
 
 
 ## 3.2 Manual Draining/Refill of Humidity Pan 
 
-For operation details, refer to the GL Chamber Operation Manual.
+The procedure for manually draining or refilling the humidity pan depends on the chamber controller. For operating instructions, refer to the applicable Chamber Operation Manual.
 
 ## 3.3 Humidification Delay Control 
 
@@ -1286,7 +1294,7 @@ Page 6 of **Monitor**, called _**Trend Graph**_, displays detailed scatter plot 
 
 ![Trend graph of collected data](https://espec.com/ewcimg/gl/figures/1180964563-S3_9_7-trend-graph-const-000.PNG)
 
-By default, the trend graph provides a scatter plot of data points collected during the last hour.  Various options of plot range of data accumulated more than one hour can be selected. Data points collected during operation are stored in the internal memory of the GL Controller System; as a data log, it remains stored in internal memory regardless of a power outage or a system shutdown. Data can be downloaded (in whole or in portion) and stored on an external USB device (if connected) or on the local computer if the GL system was accessed remotely. 
+By default, the trend graph provides a scatter plot of data points collected during the last hour.  Various options of plot range of data accumulated more than one hour can be selected. Data points collected during operation are stored in the internal memory of the GWC; as a data log, it remains stored in internal memory regardless of a power outage or a system shutdown. Data can be downloaded (in whole or in portion) and stored on an external USB device (if connected) or on the local computer if the GWC was accessed remotely. 
 
 Trend graph is made up of different components, as depicted in the following figure. Trend graph in program mode displays similar components (discussed in Chapter 5). 
 
@@ -1323,7 +1331,7 @@ The following is a detailed list of the **Manipulation Buttons**, item 2 in the 
 
 2. **Plot Range Selectors**: Default plot range is one hour. With this button (and its options), plot range can be configured up to 12 hours or 7 days. Custom set range is also available via the Custom Time Span option. 
 
-3. **Download Button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the GL Controller System internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GL control system. Refer to Section 6.3 for details how to clear data file. 
+3. **Download Button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the GWC internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GWC. Refer to Section 6.3 for details how to clear data file. 
 
 4. **Plot Configuration**: Elements of the trend graph can be configured via this button. 
 
@@ -1484,7 +1492,7 @@ The following figure shows the layout and components (and parameters) of the sel
 
 **_Procedure_**:
 
-1. If the GL Controller System is off, set the main power breaker to ON. The HMI starts within approximately one minute. If the system is already on, proceed to Step 2.
+1. If the GL chamber is off, set the main power breaker to ON. The HMI starts within approximately one minute. If the system is already on, proceed to Step 2.
 2. Select **Set Mode** on the menu bar or home page.
 3. Select the plus symbol in the Program 1 slot, and then select **Editor** (pen icon) in the pop-up window. Select X to cancel.
 
@@ -2756,9 +2764,9 @@ The Edit and Delete buttons are described in the table in Section 6.1. To modify
 
 ## 6.2 Firmware History 
 
-The Firmware History page is originally used by ESPEC in Japan to list firmware versions of the GL Controller System. Our GWC uses a different place to list its firmware history. 
+The GWC UI follows the general interface layout developed by ESPEC Japan and retains the Firmware History page from that design. This page is intended for firmware version information associated with the GL Controller and does not display GWC firmware history. Therefore, the page is grayed out and cannot be accessed. The GWC provides its firmware information separately.
 
-Refer to Chapter 10 for details on the GWC firmware. 
+For information about GWC firmware versions and updates, refer to Chapter 10.
 
 ## 6.3 Set Sampling 
 
@@ -2801,7 +2809,7 @@ A color can be assigned to each item to distinguish its plot in the trend graph.
 
 ### 6.3.1 Set Data Log in any Mode
 
-The following procedure explains how to configure data logging in any operating mode using a 5-second sampling interval. With this setting, data points are logged every five seconds. The procedure uses the GL controller’s HMI as an example. The same general procedure applies to other supported chamber controllers when the GWC is accessed remotely through a Web browser.
+The following procedure explains how to configure data logging in any operating mode using a 5-second sampling interval. With this setting, data points are logged every five seconds. The procedure uses the GL chamber's HMI as an example. The same general procedure applies to other supported chamber controllers when the GWC is accessed remotely through a Web browser.
 
 **_Procedure_**:
 
@@ -2811,21 +2819,21 @@ The following procedure explains how to configure data logging in any operating 
 
    * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
 
-   On a GL controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the GWC through a Web browser before proceeding to Step 2.
+   On a GL chamber, the system automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the GWC through a Web browser before proceeding to Step 2.
 
 2. Open the Set Sampling page:
 
-   * On the GL HMI, press the Menu button (1) in the status bar. Confirm that the floating keyboard is enabled. A diagonal bar across the keyboard icon indicates that it is disabled. If necessary, press the keyboard icon (2) to enable it.
+   * On the GL HMI, select the Menu button (1) in the status bar. Confirm that the floating keyboard is enabled. A diagonal bar across the keyboard icon indicates that it is disabled. If necessary, press the keyboard icon (2) to enable it.
 
    * When accessing the GWC through a Web browser, select the Menu button (1). The floating keyboard is not required.
 
-   Select Setup (3), followed by Set Sampling (4).
+   Select **Setup** (3), followed by Set Sampling (4).
 
     ![Accessing the Set Sampling page](https://espec.com/ewcimg/gl/figures/2960242964-S5_3_1-step1-001a.PNG)
 
 3. Configure the data-logging settings:
 
-   a. Select Delete all Logged Data (callout 1) to clear the existing log data.
+   a. Select **Delete all Logged Data** (callout 1) to clear the existing log data.
 
    b. Select the sampling-frequency field (callout 2) and enter 5:
 
@@ -2850,12 +2858,12 @@ The following procedure explains how to configure data logging during Program op
 
 2. Configure the data-logging settings:
 
-   a. Select Delete all Logged Data (callout 1) to clear the existing log data.
+   a. Select **Delete all Logged Data** (callout 1) to clear the existing log data.
 
    b. Select the sampling-frequency field (callout 2) and enter 5:
 
       * On the GL HMI, enter the value using the pop-up keypad.
-      * When accessing the GWC through a web browser, enter the value using the computer keyboard.
+      * When accessing the GWC through a Web browser, enter the value using the computer keyboard.
 
    c. Select Running so that data are logged only while the chamber is operating.
 
@@ -2919,7 +2927,7 @@ The operation history is generated from and linked to information stored in the 
 
 **_Note:_** To maintain available GWC storage space and overall system responsiveness, clear unneeded log data regularly. Before clearing the data log, review or archive any required information from the Alarm/Operation History page. 
 
-The following procedure uses the GL controller’s HMI as an example. The same general procedure applies to chambers equipped with other supported controllers when the GWC is accessed remotely through a Web browser. 
+The following procedure uses the GL chamber’s HMI as an example. The same general procedure applies to chambers equipped with other supported controllers when the GWC is accessed remotely through a Web browser. 
 
 **_Procedure_**:
 
@@ -2939,7 +2947,7 @@ The Alarm/Operation History page contains three tabs, each presenting a differen
 ![Operation history of the chamber](https://espec.com/ewcimg/gl/figures/3791077674-S5_4-alarm-main-page-001aa.PNG)
 
 | No. | Name     | Description  | 
-|---|------------------|---------------------------------------------------|
+|---|----------|---------------------------------------------------|
 |  1  | Alarm | Lists alarms and warnings recorded during chamber operation. | 
 |  2  | Operations | Lists changes in the chamber’s operating mode. | 
 |  3  | Utilization | Displays statistical information about chamber operation. This tab is also called *Operation Statistics*. | 
@@ -3085,7 +3093,7 @@ To prevent other users from changing chamber settings while you are working on a
 
 *This corresponds to item 4 in the table in Section 6.5.*
 
-The GWC communicates with the supported chamber controllers over TCP/IP or a serial connection, as described in Section 2.1.3. The GL Controller System is an exception because its communication interface with the GWC is internal. The preceding sections describe how to operate and control the chamber through the GWC, either locally using its HMI or remotely using the web-based UI.
+The GWC communicates with the supported chamber controllers over TCP/IP or a serial connection, as described in Section 2.1.3. The GL Controller System is an exception because its communication interface with the GWC is internal. Section 2.1.3 describes how to operate and control the chamber through the GWC, either locally using its HMI or remotely using the web-based UI.
 
 The GWC also provides access to the native text-command interface of the supported chamber controllers. Through the GWC’s TCP/IP connection, you can send native text commands directly to the controller. Because the P300 supports multiple serial communication protocols, you can also communicate with it directly through its available serial interface, without using the GWC. Available communication interfaces depend on the controller model.
 
@@ -3651,87 +3659,176 @@ The following procedure outlines the general steps to create a new link on the H
 
 # 7 Configuration Menu 
 
-The GL Configuration menu, being part of the **Setup** menu outlined in Chapter 6, is the administration page where different settings and configuration options can be applied to the GL controller and the chamber. For this reason, this page should be off limit to regular users. User privileges can be enforced via the **Users (Register User Password)** setup page. Refer to Section 7.4 for details.
+The Configuration menu is part of the Setup menu described in Chapter 6. It provides administrative settings for configuring the GWC and the connected chamber controller. Because changes to these settings can affect chamber communication, control, and operation, access should be limited to authorized users. Access privileges can be assigned through Users (Register User Password). Refer to Section 7.4 for details.
 
-Under this menu, the following can be configured: Set Communication, Operation Process, Control Attainment Range, Time Signal Names, Display Setup, Set Language, Set Sound, Set Date/Time, Users (register users and passwords), Sensor Offset, Set Chamber Details, Set Option, Email, Service and Macros. 
+The Configuration menu contains the following options:
 
+* Set Communication
+* Operation Process
+* Control Attainment Range
+* Time Signal Names
+* Display Setup
+* Set Language
+* Set Sound
+* Macros
+* Set Date/Time
+* Users (Register User Password)
+* Sensor Offset
+* Set Chamber Details
+* Set Option
+* Email
+* Service
+
+The available options may vary depending on the connected chamber controller, chamber configuration, and user privileges.
 
 ## 7.1 Set Communication 
 
-The Set Communication page provides access to the communication interfaces available on the GWC. Depending on the installed hardware and chamber controller, the available interfaces may include LAN communication over Ethernet TCP/IP and serial communication through RS-232, RS-422, or RS-485.
+The **Set Communication** page contains two distinct areas:
 
-A serial connection may use a direct serial interface or an appropriate USB-to-serial converter. LAN is the standard communication interface and is selected by default.
+- **Communication Type**, which configures direct communication with the GL Controller in a GL Controller System.
+- **LAN/Network Status**, which displays network information for the GWC.
 
-![The Set Communication page](https://espec.com/ewcimg/gl/figures/1213643087-S6_1-set-comm-003a.PNG)
+**Communication Type:**
 
-| No. | Name | Description |
-|---|------------------|----------------------------------------------|
-| 1   | Path Indicator   | Displays the current navigation path to the **Set Communication** page within the GWC UI.  |
-| 2   | Communication Type | Provides access to the supported communication interfaces: **RS232**, **RS422**, **RS-485**, and **LAN**. Available selections depend on the connected chamber controller and installed communication hardware. |
-| 3   | LAN Communication  | Displays the configuration settings for LAN communication. LAN is the standard communication interface and is selected by default.  |
-| 4   | Network Status    | Displays the current network status, selected network interface, and network configuration method.   |
+The Communication Type area with four available communication options applies only to a GL Controller System. Because the GL Controller is software-based and runs on the GWC, it uses the GWC hardware interfaces to communicate directly with external devices. TCP/IP is provided by default. Serial communication through RS-232 or RS-485 is also available when the required serial hardware is installed.
 
+This area does not configure communication interfaces provided directly by a separate chamber controller. For example, the serial communication interfaces of a P300 controller are provided by the serial ports on the P300. Similarly, serial communication with a Watlow F4T is provided through the communication module installed in the F4T. These controller-provided interfaces are configured separately and are not controlled by the Communication Type selections on this page.
+
+The Communication Type area also displays GPIB; however, GPIB is not currently supported by the GWC.
+
+**LAN/Network Status:**
+
+The LAN/Network Status area applies to all supported chamber controllers. It displays network identification and configuration information for the GWC, including:
+
+* IP address
+* Subnet mask
+* MAC address
+* Hostname
+* Default gateway
+* DNS server addresses
+* User Network (eth0) information
+* Internal Network (eth1) information, when configured
+
+The use of the GWC Ethernet ports depends on the connected chamber controller and system configuration.
+
+| Controller | Communication Interface | Internal Network (**eth1**) |
+|------|----------|-------------------------|
+| **GL** | Internal software interface | Not used |
+| **T-Series** | Ethernet TCP/IP | Used  |
+| **P300** | RS-422 (default); RS-232 | Not used |
+| **Watlow F4T (TCP/IP)** | Modbus TCP/IP | Used  |
+| **Watlow F4T (Serial)** | Modbus RTU over RS-232 | Not used |
+| **Watlow F4 (Serial)** | Modbus RTU over RS-232 | Not used |
+| **SCP220** | RS-232 | Not used |
+| **ES102** | RS-232 | Not used |
+
+An Ethernet interface that is not configured may display its MAC address without displaying an IP address or subnet mask.
+
+The following three figures show the **Set Communication** pages for the GL Controller System, SCP220 Controller System, and T-Series Controller System, respectively.
+
+![Set Communication page for the GL Controller System](https://espec.com/ewcimg/gwc/figures/S7_1-GL-set-communication-page-001.png)
+
+![Set Communication page for the SCP220 Controller System](https://espec.com/ewcimg/gwc/figures/S7_1-scp220-set-communication-page-001.png)
+
+![Set Communication page for the T-Series Controller System](https://espec.com/ewcimg/gwc/figures/S7_1-T-series-set-communication-page-001.png)
+
+The **Set Communication** pages for the SCP220 and T-Series Controller Systems have similar layouts. However, the SCP220 Controller System uses only **eth0** for GWC network communication, whereas the T-Series Controller System uses **eth0** for the user network and **eth1** for the internal Ethernet connection between the GWC and the T-Series controller.
+
+The **Set Communication** page for the GL Controller System includes the **Communication Type** selections and an additional button (**LAN Communication Test**) on the right side of the page, as shown in the following figure. This button provides access to an interface for sending native commands directly to the GL Controller for testing (discussed in Section 7.1.5). Because the GL page contains all the major components of the **Set Communication** page, it is used in the following figure to identify and describe those components.
+
+![Components of the GL Set Communication page](https://espec.com/ewcimg/gwc/figures/S7_1-GL-set-communication-page-001a.png)
+
+| No.    |Name               | Description             |
+|---|--------------|---------------------------------------------------|
+| 1 | Path Indicator | Displays the current navigation path to the **Set Communication** page within the GWC UI. |
+| 2 | Communication Type | Provides the communication selections for direct communication with the GL Controller: **RS-485**, **RS-232**, **GPIB**, and **LAN**. Selecting a supported interface makes the applicable configuration button available. Refer to Sections 7.1.1 through 7.1.4 for details. **GPIB** is displayed but is not currently supported. |
+| 3 | LAN Communication Test | Opens an interface for sending native text commands directly to the GL Controller and viewing the responses. Refer to Section 7.1.5. |
+| 4 | Network Status | Displays the GWC network interfaces and their current configuration information, including the IP address, subnet mask, MAC address, hostname, default gateway, and DNS server addresses. |
+
+Sections 7.1.1 through 7.1.4 describe the communication interfaces and their configuration settings. Section 7.1.5 describes how to use LAN Communication Test to send native text commands directly to the GL Controller.
 
 ### 7.1.1 RS-485 Interface
 
-The following figure depicts the RS-485 setup screen. When attempting to communicate via the RS-485 protocol, make sure the configuration on the client side has a matching set of parameters illustrated in this figure (described in the accompanying table).  This setting overrides that on the client device.  RS-485 (Recommended Standard-485) is a serial interface standard for multipoint communication lines that was adopted by the Electronic Industries Association (EIA). 
+RS-485 (Recommended Standard 485) is a serial interface standard developed for multipoint communication. It allows multiple chambers or other devices to communicate over the same serial communication line.
 
-**_Note:_** The RS-485 setting used here is the standard protocol. Therefore, the **protocol** selection and **echo back** options are not available.    
+The following figure shows the RS-485 configuration page. To communicate through the RS-485 interface, configure the client device with communication parameters that match those specified on this page. The available parameters are described in the accompanying table.
 
-![RS-485 protocol and setting](https://espec.com/ewcimg/gl/figures/3989606209-S6_1-RS485-cfg-002a.PNG)
+***Note:*** The GL standard communication protocol is used for RS-485 communication. Therefore, the **Protocol** and **Echo Back** settings are fixed and cannot be changed.
 
-| No.  | Name   | Description | 
-|---|------------------|---------------------------------------------------|
-| 1    | Address | Specify the address number from 1 to 16. The address number is assigned to identify the chamber. Make sure that it is not the same as the address of other chambers connected. |
-| 2    | Delimiter  | End packet signal with delimiter with option CR, LF or CR+LF. Make sure to select CR+LF (default setting).  |
-| 3    | Baud Rate | Select from 4800, 9600, and 19200. Default setting is 9600.   |
-| 4    | Parity | Select from None, Odd, and Eve. Default setting is None.   |
-| 5    | Data Bits | Select from 8 and 7. Default setting is 8bits.  |
-| 6    | Stop Bits | Select from 1 and 2. Default setting is 1.    |
+![RS-485 configuration settings](https://espec.com/ewcimg/gl/figures/3989606209-S6_1-RS485-cfg-002a.PNG)
 
-### 7.1.2 RS-232C Interface 
+| No. | Name | Description |
+|---|------------|---------------------------------------------------|
+| 1 | Address | Specifies the chamber address from 1 through 16. Each chamber connected to the same multipoint communication line must have a unique address. |
+| 2 | Delimiter | Specifies the character or character sequence that terminates each command: **CR**, **LF**, or **CR+LF**. The default setting is **CR+LF**. |
+| 3 | Baud Rate | Specifies the communication speed: **4800**, **9600**, or **19200** baud. The default setting is **9600** baud. |
+| 4 | Parity | Specifies the parity setting: **None**, **Odd**, or **Even**. The default setting is **None**. |
+| 5 | Data Bits | Specifies a data length of **7** or **8** bits. The default setting is **8** bits. |
+| 6 | Stop Bits | Specifies **1** or **2** stop bits. The default setting is **1** stop bit. |
 
-RS-232C (Recommended Standard-232) is a serial interface widely adopted for transmission between computers and peripheral devices. It is based on a communication standard of the EIA. 
+### 7.1.2 RS-232C Interface
 
-The RS-232C setup screen follows the similar configuration protocol of the RS-485 with the exception that it does not have an address. When attempting to communicate via the RS-232 protocol, make sure the configuration on the client side has a matching parameter as illustrated in this screen; it overrides that on the client device. 
+RS-232C is a standard for point-to-point serial communication between devices.
+
+The Set RS-232C Interface page provides settings similar to those of the RS-485 interface, except that RS-232C does not require a chamber address. The available settings include the communication mode, delimiter, baud rate, parity, data bits, and stop bits.
+
+To communicate through the RS-232C interface, configure the client device with communication parameters that match those specified on this page, as shown in the following figure.
+
+![RS-232C configuration settings](https://espec.com/ewcimg/gwc/figures/S7_1_2-GL-RS232C-setting-001.png)
 
 ### 7.1.3 GPIB Interface 
 
 The General Purpose Interface Bus or GPIB is a standard parallel interface used for attaching sensors and programmable instruments to a computer. It is officially known as IEEE-488 (Standard No. 488 of the Institute of Electrical and Electronic Engineers [USA]) which was based on the HP-IB (Hewlett-Packard Interface Bus) standard of Hewlett-Packard Company, often referred to as GI-IB (IEEE-488/HP-IB). 
 
-The GPIB setup screen and its configuration option is currently unavailable/unsupported.
+This communication option is currently unsupported on the GL Controller System. 
 
-### 7.1.4 Set LAN: Network Interface & Setup
+### 7.1.4 Set LAN (Network Setup)
 
-With the GL controller instrumentation connected to LAN, you can access the chamber to control and operate it remotely, just as you would on the HMI.  The Set LAN setup screen displays the GL controller network protocol and its configuration. By default, the GL controller uses DHCP to join a LAN network. Its IP address will be provided by the DHCP server of that network. 
+The Set LAN (Network Setup) page contains settings for the GWC network connection, native text-command communication with the GL Controller, and authentication for the legacy RESTful API.
 
-**_Note:_** Details of network configuration and Set LAN editing are provided in Chapter 8.  
+The Network Configuration settings determine how the GWC connects to the User Network (eth0). When the GWC is connected to the network, the GWC UI can be accessed remotely through a Web browser using the GWC hostname or IP address.
 
-![LAN network configuration and protocol](https://espec.com/ewcimg/gl/figures/3124032764-S7_1_4N-LAN-network-001a.PNG)
+By default, the GWC uses DHCP to obtain its network configuration from a DHCP server. If the GWC cannot obtain a DHCP lease, it uses the configured fallback IP address, subnet mask, and gateway. Alternatively, DHCP can be disabled, in which case these values are used as the static network configuration. The following figure shows the fallback network settings displayed when DHCP is enabled.
 
-| No. | Name     | Description  |
-|---|------------------|---------------------------------------------------|
-| 1   | Hostname | Displays the hostname of the GL Controller System; it can be used to access the GL controller UI via a Web browser. | 
-| 2   | DHCP     | Protocol option; when DHCP box is checked, IP address provided by DHCP server is used; when unchecked, the GL controller uses a static IP configuration, as shown. Refer to Chapter 8 for details. |
-| 3  | IP Address | Displays the current IP address of the GL Controller System|
-| 4  | Subnet Mask | Displays the network subnet mask of the system | 
-| 5  | Gateway | Displays the gateway address for network connection points | 
-| 6  | DNS1 | Displays the primary Domain Name System, DNS 1.  | 
-| 7  | DNS2 | Displays the secondary Domain Name System, DNS 2. | 
-| 8  | Communication Mode | Setting options to control communication mode. | 
-| 9  | Delimiter | Delimiter type to control communication and transmission.  | 
-| 10  | TCP/IP Socket | Communication port selection options. | 
+![Fallback network settings used when a DHCP lease cannot be obtained](https://espec.com/ewcimg/gwc/figures/S7_1_4-GWC-DHCP-fallIP-001.png)
 
-### 7.1.5 LAN Communication Test: HMI or Web Display
+The Communication Setup settings configure access to the native text-command interface of the GL Controller. These settings specify the communication mode, command delimiter, and TCP port. TCP port 57732 is used for direct TCP/IP command communication with the GL Controller. TCP port 10001 is used when the GWC provides network access to the GL serial communication interface.
 
-With LAN connection, direct communication with the GL controller via its native text commands can be accomplished remotely that can bypass control on the HMI or the Web browser interface. This type of communication can take place via this LAN Communication Test page locally on the HMI or remotely on the Web display. 
+The available Communication Mode settings are Disabled, Monitor Only, and Monitor and Control. Disabled blocks native command communication. Monitor Only permits commands that retrieve chamber information but prevents commands that change chamber settings or operation. Monitor and Control permits both monitoring and control commands.
+
+The **Legacy RESTful API** setting specifies the authentication mode for the legacy RESTful API used with ESPEC North America Web Controller versions 2.1 through 2.5.
+
+***Note:*** For instructions on editing the GWC network configuration, refer to Chapter 8.
+
+![Set LAN (Network Setup) page of GL Controller System using static network](https://espec.com/ewcimg/gl/figures/3124032764-S7_1_4N-LAN-network-001a.PNG)
+
+| No. | Name | Description |
+|---|-----------|----------------------------------------|
+| 1 | Hostname | Displays the GWC hostname. The hostname can be used to access the GWC UI through a Web browser. |
+| 2 | DHCP | Enables or disables DHCP. When DHCP is enabled, the network settings are assigned by a DHCP server. When DHCP is disabled, a static network configuration can be entered. Refer to Chapter 8 for details. |
+| 3 | IP Address | Displays or specifies the IP address assigned to the GWC User Network interface. |
+| 4 | Subnet Mask | Displays or specifies the subnet mask for the User Network. |
+| 5 | Gateway | Displays or specifies the default gateway used to communicate with devices outside the local subnet. |
+| 6 | DNS1 | Displays or specifies the primary DNS server address. |
+| 7 | DNS2 | Displays or specifies the secondary DNS server address. |
+| 8 | Communication Mode | Specifies the operating mode for TCP/IP communication with the native command interface of the GL Controller. |
+| 9 | Delimiter | Specifies the character or character sequence used to terminate each native text command. |
+| 10 | TCP Port | Specifies the TCP port used for native-command communication with the GL Controller. |
+| 11 | Authentication Mode | Specifies the authentication mode for the legacy RESTful API used with ESPEC North America Web Controller versions 2.1 through 2.5. |
+
+### 7.1.5 LAN Communication Test: HMI or Web-based UI
+
+The LAN Communication Test page provides an interface for sending native text commands directly to the GL Controller and viewing the returned responses. The page can be accessed locally through the GWC HMI or remotely through the Web-based UI.
+
+Commands sent from this page use the native command interface configured on the Set LAN (Network Setup) page. The applicable command syntax and delimiter must be used.
 
 ![Command prompt and response buffer of LAN Communication Test page](https://espec.com/ewcimg/gl/figures/3641070169-S6_1_5-cmd-prompt-001a.PNG)
 
 | No.  | Name  | Description  | 
 |---|------------------|---------------------------------------------------|
-| 1    | Command Prompt| Issue raw commands here; commands must contain command and delimiter, using the correct syntax of command structure. The prompt supports history commands; previous commands can be recalled with the up-arrow key for editing and reinvocation.  | 
-| 2    | Response Data | Displays responses returned by the GL controller; previously issued command may be re-executed (re-invoked) by clicking on it. | 
+| 1   | Command Prompt | Provides an entry field for native text commands. Each command must use the correct syntax and delimiter. Previously entered commands can be recalled with the up-arrow key, edited, and submitted again. |
+| 2   | Response Data  | Displays responses returned by the GL Controller. A previously submitted command can be selected to submit it again.                                                                                      |
+
 
 The following procedure outlines the steps to open the command prompt to issues raw text commands to the GL controller, locally or remotely from within the GL controller UI.   
 
@@ -3779,9 +3876,15 @@ Examples of GL controller text commands issued on the LAN Communication Test pag
 
 ## 7.2 Set Date/Time 
 
-To keep an accurate date/time of the data log, it is important to have the correct date/time on the GL controller. Data log will bear a date/time stamp used by the GL controller. By default, the GL controller date/time is synchronized using the Network Time Protocol (NTP) server provided by the Debian network time pool. 
+Accurate date and time settings are required to ensure that data logs, alarms, operations, and other recorded events receive the correct timestamps.
 
-Based on this setting, the synchronization can only occur if the GL controller has access to the Internet. Without Internet connection, the NTP server of the Debian network time pool does not work, and the date/time of the GL controller will be out of sync as it may drift from the real time. The purpose of NTP is to apply skewness to the date/time such that it always remains in sync. If your network has its own NTP server, the GL controller can use it. Without a local NTP server, you can still adjust the date/time manually or synchronize it using a local device such as your laptop or PC. 
+By default, the GWC synchronizes its date and time through Network Time Protocol (NTP) servers in the Debian NTP pool. This synchronization requires access to those servers through the Internet. If Internet access is unavailable, the system clock may gradually drift from the correct time.
+
+If the local network provides an NTP server, its address can be entered on the Set Date/Time page. Up to four NTP servers can be configured. The GWC attempts to use the configured servers to maintain the correct system time.
+
+The date and time can also be set from the GWC UI. The page displays the date, time, and time zone obtained from the device accessing the GWC UI and provides an option to apply them to the controller. Before applying the settings, verify that the displayed time zone is correct. Applying an incorrect time zone can result in incorrect timestamps.
+
+The HMI Time Zone must be configured directly from the GWC HMI. It cannot be changed remotely through the Web-based UI.
  
 ### 7.2.1 Set Date/Time on HMI 
 
@@ -3807,9 +3910,9 @@ The following procedure outlines the steps to adjust date/time and local time zo
 4. Press the Save button in the secondary menu to apply the new setting. 
 
 
-### 7.2.2 Set Date/Time on Remote Display 
+### 7.2.2 Set Date/Time on Web-based UI 
 
-On the Web display, this information can be found on the Set Date/Time page itself, as depicted in the figure. 
+On a WEb-based UI, this information can be found on the Set Date/Time page itself, as depicted in the figure. 
 
 ![Date/Time setting on Web display](https://espec.com/ewcimg/gl/figures/4068765571-S6_2-datetime-web-002a.PNG)
 
@@ -3891,24 +3994,36 @@ The following procedure outlines the steps to set the chamber to stop test after
 
 ## 7.4 Users (Register User Password) 
 
-The GL controller supports and allows multiple operators with separate user accounts to control and operate the instrumentation. Each user account has specific roles with read/write privileges to access and operate the system. By default, three user accounts exist on the system, as depicted in the figure. The layout of the **Users** page displays specific roles associated with these users; each may be assigned with specific roles according to the selection in the drop-down list.  
+The Users (Register User Password(s)) page is used to create and manage user accounts and assign access levels to GWC functions. Separate accounts can be created for operators who require different levels of access to chamber monitoring, operation, and configuration.
+
+The page includes the following predefined entries:
+
+* admin is the administrator account.
+* localhost is the account used for local operation through the GWC HMI or a monitor connected directly to the GWC.
+* Guest (No user logged in) defines the access available when no user is logged in.
+
+The localhost account is available only through the GWC HMI or a directly connected monitor. To access the GWC remotely through the Web-based UI, an operator must log in with a registered user account. The functions available to the operator depend on the access levels assigned to that account. 
 
 ![Users settings page](https://espec.com/ewcimg/gl/figures/795481158-S6_4-user-accnt-001a.PNG)
 
-For HMI operation, the localhost user has specific roles to operate and control the chamber, including settings in the configuration menu. Refer to the following table.  
+Each entry can be assigned one of the following access levels for each GWC function:
 
-For remote access and operation via a network, each user with specific roles on read/write privileges can log in to the GL Controller System to operate the chamber. Refer to the following table. 
+* NA (No Access) prevents access to the function.
+* RO (Read Only) permits the function or its information to be viewed but prevents operational or configuration changes.
+* RW (Read/Write) permits the function to be viewed and operated or modified.
 
 ![The nomenclature of the User Settings submenu](https://espec.com/ewcimg/gl/figures/1045510844-S6_4-user-accnt-002a.PNG)
 
 | No. | Name | Description | 
 |---|------------------|---------------------------------------------------|
-| 1    | Account Property | Displays account username and password | 
-| 2    | Access Properties | Displays read/write privileges associated with the five menus: Home, Operation Mode, Monitor, Set Mode and Setup. Each menu has three access privileges in the drop-down list: RO (Read-Only), RW (Read-Write), NA (No-Access). Different privileges can be assigned to each account using options from the drop-down list. |   
-| 3    | admin | Displays administrator (admin) account. Default credentials for this user account are username: admin, password: admin. This account is generally assigned with complete powers to the GL Controller System. | 
-| 4    | localhost | User account granted with specific roles with read/write privileges to access and control the instrumentation | 
-| 5    | Add | Create new user account using this button | 
-| 6    | Delete | Remove user account using this trash bin | 
+| 1   | Account Properties   | Provides fields for entering the **User Name**, **Password**, and **Repeat Password**.   |
+| 2   | Access Properties   | Assigns **NA**, **RO**, or **RW** access to **Home Monitor**, **Start Stop**, **Features**, **Set-Mode Constant**, **Set-Mode Program**, and **Setup**. |
+| 3   | admin   | Identifies the administrator account. The default user name and password are both **admin**. By default, this account has access to all GWC functions.  |
+| 4   | localhost    | Identifies the account used for local operation through the GWC HMI or a monitor connected directly to the GWC.                                         |
+| 5   | Add   | Adds a user account.    |
+| 6   | Delete    | Marks the associated user account for deletion. Select **Save** to complete the deletion.    |
+
+**_Note:_**  **Guest (No user logged in)** (not identified in the table) specifies the access levels applied when no user is logged in. In general, this user has no access privilege to operate the GWC. 
 
 **_Note:_** Refer to Section 2.6.2 for details on the localhost and how to log in or out of the account. 
 
