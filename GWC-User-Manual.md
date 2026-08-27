@@ -4536,173 +4536,207 @@ Here is an example of the use of two logical **Or** conditions of the trigger ty
         ![A macro script failed, errors found in the script](https://espec.com/ewcimg/gl/figures/349251575-run-macro-error-003.PNG)
 
 
-# 8 Network Setup & Remote Access
+# 8 Network Configuration
 
-This chapter discusses the networking features of the GL controller operation as a networked device. It explains how the GL controller can join a network, how to configure a different type of network protocol for the GL controller and how to access the GL controller via its hostname or its IP address on a Web browser.  
+This chapter explains how to connect the GWC to the User Network through its eth0 interface and access the GWC UI remotely through a Web browser. It describes compatible Web browsers and explains how to locate and use the GWC hostname or IP address.
 
-## 8.1 GL Controller on a Network
+The chapter also provides procedures for connecting the GWC to a DHCP network, using the fallback network configuration when a DHCP lease cannot be obtained, and configuring a custom static network connection. For a direct or private network connection, it explains how to configure a computer to communicate with the GWC.
 
-As stated in Section 2.1, the GL controller is capable of operating as a standalone system or as a networked system. When the GL controller is connected to a network, its UI can be accessed via a Web browser from any device (e.g., PC, laptop, handheld, smartphone) on the network using either the IP address or the hostname of the GL controller. The entire GL Controller System and chamber can be controlled remotely via this Web browser. The following figure depicts the GL controller UI on Google Chrome Web browser, accessed via its IP address. 
+## 8.1 Network Access Overview
+
+As described in Section 2.1, the GWC can operate as part of a standalone or networked system. In a standalone system, the GWC UI is accessed locally through the GWC HMI or a directly connected monitor. In a networked system, the GWC connects to the User Network through its eth0 interface, allowing the GWC UI to be accessed remotely through a Web browser.
+
+The Web-based UI can be opened from a supported device that has network access to the GWC by entering the GWC hostname or IP address in a Web browser. The monitoring, operation, and configuration functions available to the user depend on the access privileges assigned to the logged-in account. These network-access capabilities apply to all supported chamber-controller configurations connected to the GWC.
+
+The following figure shows an example of the GWC Web-based UI for a GL chamber accessed through a Web browser using the GWC IP address.
 
 ![GL Chamber as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)
 
-The GL controller is programmed to join a DHCP (Dynamic Host Configuration Protocol) network using an IP address provided by the DHCP server.  On a network that does not support DHCP, the GL controller uses its preconfigured IP address (called fallback IP) to join the network; this fallback IP address is based on a Class C private network configuration. The GL controller can also be configured using a specific static protocol with static IP address to join any static network domain. 
+By default, the GWC uses DHCP, as defined in Section 1.6, to obtain its network configuration from a DHCP server. If the GWC cannot obtain a DHCP lease, it uses its preconfigured fallback IP address. Alternatively, DHCP can be disabled and a custom static network configuration can be entered. The following table summarizes these network configuration methods.
 
-| Network Type | Description |
+| Network configuration | Description  |
 |-------|-----------------------|
-| DHCP         | By default, GL controller joins a DHCP network by requesting (and using) an IP address from the DHCP server. Refer to Section 8.3.| 
-| Default Static | By default, GL controller uses its preconfigured IP address (192.168.0.83) when DHCP server is not available. Refer to Section 8.4. | 
-| Custom Static | GL controller can be configured to use any static IP address in any network domain. Refer to Section 8.5. | 
+| DHCP                  | The GWC requests its IP address and other network settings from a DHCP server. This is the default configuration. Refer to Section 8.3. |
+| Fallback IP           | If the GWC cannot obtain a DHCP lease, it uses its preconfigured fallback IP address, **192.168.0.83**. Refer to Section 8.4.           |
+| Custom Static         | DHCP is disabled, and an IP address and other network settings are entered manually. Refer to Section 8.5.                              |
 
-Remote access to the GL Controller System as a networked device offers many potential advantages. Here are few examples.
+Connecting the GWC to a network provides the following capabilities:
 
-**_Summary:_** 
+* Authorized users can remotely monitor and operate the chamber through the Web-based UI.
+* Multiple users can simultaneously view the chamber operating status.
+* Data logs can be downloaded to a computer for storage and analysis.
+* A computer keyboard can be used for data entry instead of the floating keyboard or keypad displayed on the GWC HMI.
+* User accounts and access privileges can be used to control access to monitoring, operation, and configuration functions.
+* Email notifications can be sent to designated recipients when specified chamber events, warnings, or alarms occur.
+* Firmware updates can be obtained through the Mender.IO cloud service when Internet access is available.
 
-- GL controller can be controlled and operated remotely
+## 8.2 Supported Web Browsers
 
-- Data logs can be downloaded and stored on the operator's PC for analysis
+The GWC Web-based UI supports current versions of the following Web browsers:
 
-- Multiple users may access and view chamber operation status from their PC at the same time
+* Chromium
+* Google Chrome
+* Mozilla Firefox
+* Microsoft Edge
+* Safari
+* Opera
 
-- Only authorized users on the network can access and control the GL Controller System
+Microsoft Internet Explorer 11 is not supported.
 
-- User interface and operation are made easier via a Web browser; no need to utilize the on-screen keyboard/keypad for control inputs.
+## 8.3 Connecting to a DHCP Network
 
-- Automatic Over-the-Air update via Mender IO cloud service is done without the user's intervention, thus keeping the GL Controller System up to date.
-
-- GL Controller System is kept secure and protected through the implementation of the user policy and separate user accounts.
-- Alert notifications via email can be sent out to all or specific operators about the status or conditions of the chamber, such as warning or alarm. 
-
-## 8.2 Web Browser Compatibility
-
-The GL controller supports the following Web browsers: Chromium, Google-Chrome, Mozilla Firefox, Microsoft Edge, Apple Safari and Opera. Microsoft Internet Explorer 11 can also be used to access and operate the GL controller. However, due to its slow performance, the use of Microsoft Internet Explorer 11 is strongly discouraged.
-
-## 8.3 DHCP Network
-
-The following procedure illustrates how to connect the GL Controller System to a DHCP network, look up its hostname and its IP address, and access its UI via a Web browser from a laptop or PC on the network. 
+The following procedure explains how to connect the GWC to a DHCP network, locate its hostname and assigned IP address, and access the GWC Web-based UI from a computer on the network.
 
 **_Procedure_**: 
 
-1.  Plug a Cat5 or Cat6 Ethernet cable into the RJ-45 Ethernet port at the rear of the chamber (see arrow); this can be done while the GL Controller System is still running. **_Note:_** Ethernet connection on the GL controller, like any other network devices, is hot-pluggable. 
+1. Connect a Category 5 or Category 6 Ethernet cable to the RJ-45 Ethernet port for the GWC User Network at the rear of the chamber. The cable may be connected while the GWC is operating.
 
     ![Connecting Ethernet cable](https://espec.com/ewcimg/gl/figures/4166753972-S7-step2-001a.PNG)
 
-2.  Plug the other end of the cable into an Ethernet port (or a router) that connects to the main network.
+2. Connect the other end of the cable to a network switch, network wall outlet, or LAN port that provides access to the DHCP network.
 
     ![DHCP network setup](https://espec.com/ewcimg/gl/figures/1766916705-S8_3N-step2-001a.PNG)
     
 
-3.  After about 30 seconds, press the Menu buttonin the status bar (1), followed by Configuration (2) and Set Communication (3) in the system menu, as depicted in the following figure.
+3. Allow approximately 30 seconds for the GWC to obtain its network configuration from the DHCP server.
+
+4. On the GWC HMI, select the Menu button in the Status Bar (1), select Configuration (2), and then select Set Communication (3), as shown in the following figure.
 
     ![Looking up GL controller hostname and IP address](https://espec.com/ewcimg/gl/figures/2575102693-S7_3_1-step3-002a.PNG)
 
-4. The hostname of this GL Controller System is **GL-EPL-3-P300**, indicated by callout (1). The hostname of your GL controller will be different and unique, which is associated with the registered serial number. The IP address of the GL controller is listed next to **IPv4 Address**, indicated by callout (2); it is shown as **10.30.100.190**. **_Note:_** The IP address of the GL controller is assigned to **eth0**. Thus, the IP address under the **eth0** column is the one used by the GL controller to join the main network. The IP address (192.168.1.100) assigned to (and listed under) **eth1** is for internal communication between the GL controller and the PLC.
+5. Locate the GWC hostname and IP address on the Set Communication page. In the following example:
 
-    ![Hostname and IP address of GL controller](https://espec.com/ewcimg/gl/figures/1833686550-S7_3_1-step4-002a.PNG)
+   * The IP address is 10.30.200.247 (**eth0**), indicated by callout (1).
+   * The hostname is GL-EPL-3-RD, indicated by callout (2). Each GWC on aproduction unit has a unique hostname associated with its registered serial number.
 
-5.  Connect a PC or a laptop based on the diagram illustrated in step 2. Turn on the computer and confirm that it is connected to the same network that the GL controller is a part of. 
+    ![Set Communication page for the GL Controller System](https://espec.com/ewcimg/gwc/figures/S8_3-step4-001a.png)
 
-6.  Launch a Web browser on the computer. 
+6. Confirm that the computer has network access to the GWC, and then open a supported Web browser.
 
-    - To access the GL controller via its IP address, enter: http://10.30.100.190/ in the URL of the Web browser and press Enter. The home page of the GL controller will appear.
-    
-    - To access the GL controller via its hostname, enter: http://GL-EPL-3-P300.local/ in the URL of the Web browser and press Enter. The home page of the GL controller will appear.
+7. Enter either of the following addresses in the browser address bar:
 
-7.  The general URL of the GL controller is:
+   * Using the IP address: http://10.30.200.247/
+   * Using the hostname: http://GL-EPL-3-RD.local/
 
-    - http://IP-address/ 
-    - http://hostname.local/ 
+   Replace the example IP address or hostname with the value displayed for the GWC. The GWC Login page appears.
+
+The general address formats are:
+
+* http://IP-address/
+* http://hostname.local/
 
 
-## 8.4 Static Network using Fallback IP
+## 8.4 Using the Fallback IP Address
 
-This section outlines the steps to set up a private static network connection between the GL Controller System and a PC or a group of PC's via a network hub where no DHCP is available. The goal is that the GL controller UI can be accessed from any PC on the network. 
+This section outlines the steps to set up a private static network connection between the GWC and a PC or a group of PC's via a network hub where no DHCP is available. The goal is that the GWC UI can be accessed from any PC on the network. 
 
-### 8.4.1 Static Network Connection and Configuration
+### 8.4.1 Direct Conenction to a Computer
 
-By default, if the GL controller detects a network signal on its **eth0** Ethernet port, it first applies DHCP protocol to request an IP address. If the request fails, the  preconfigured IP address 192.168.0.83, called fallback IP, is used to join the network.
+By default, the network configuration fields contain the fallback IP address 192.168.0.83 and its associated network parameters. When DHCP is enabled, the GWC first attempts to obtain its network configuration from a DHCP server. If a DHCP lease cannot be obtained, the GWC uses the parameters displayed in these fields as its fallback network configuration.
+
+When DHCP is disabled, the GWC immediately uses the parameters displayed in these fields as its static network configuration. If the default values have not been changed, the GWC uses 192.168.0.83 as its static IP address. Alternatively, custom network parameters can be entered, as described in Section 8.5.
+
+This dual-purpose configuration allows the GWC to remain accessible at 192.168.0.83 when connected directly to a computer, whether DHCP is enabled and no lease is available or DHCP has been disabled without changing the default network parameters.
 
 ![Fallback IP address](https://espec.com/ewcimg/gl/figures/2985967273-S7_4_1-gl-fallback-cfg-001a.PNG)
 
-| No. | Category | Description                   |
+| No. | Item  | Description                   |
 |---|------------------|---------------------------------------------------|
-| 1   | DHCP   | DHCP is enabled by default (from factory). Fallback IP address is used in DHCP mode. Refer to Section 8.5 for custom static setting. |
-| 2   | Network protocol | Displays factory settings for fallback IP network configuration; they must not be changed. Refer to Section 8.5 for custom static network setting. |
-| 3   | Fallback setting  | Displays notification of the fallback IP address when DHCP request failed.|
+| 1   | DHCP    | Enables or disables DHCP. When enabled, the GWC requests its network configuration from a DHCP server and uses the displayed network settings if a lease cannot be obtained. When disabled, the GWC immediately applies the displayed settings as its static network configuration. |
+| 2   | Network configuration | Displays the IP address, subnet mask, gateway, and DNS settings used as the fallback configuration when DHCP is enabled and as the static configuration when DHCP is disabled. The default IP address is **192.168.0.83**. Refer to Section 8.5 to enter custom network settings.   |
+| 3   | Fallback status    | Indicates that DHCP is enabled but a lease could not be obtained and that the GWC is using the displayed network configuration.    |
 
-The client PC must be configured to use the same Class C network with the same subnet mask and gateway as follows.
+For a direct connection, the computer must be assigned an IP address on the same IPv4 subnet as the GWC. The following settings are used in this procedure:
 
-| Category    | Parameter     |
+| Netowrk Setting  | Value    |
 |-----|---------------|
-|IP Address | 192.168.0.84 (recommended)|
-|Subnet Mask | 255.255.255.0 |
-| Gateway | 192.168.0.1 |
-| Preferred DNS server | 8.8.8.8 |
-| Alternate DNS server | 8.8.4.4 |
+| IP address           | `192.168.0.84` (recommended) |
+| Subnet mask          | `255.255.255.0`              |
+| Default gateway      | `192.168.0.1`                |
+| Preferred DNS server | `8.8.8.8`                    |
+| Alternate DNS server | `8.8.4.4`                    |
 
-The following procedure outlines the steps to configuration a static network protocol on a PC running MS Windows 8/10/11. 
-
-
+The following procedure explains how to configure a static IPv4 address on a computer running Windows 8, Windows 10, or Windows 11. 
 
 **_Procedure_**:
 
+1. Connect an Ethernet cable to the GWC User Network port as described in step 1 of Section 8.3. 
 
-1. Repeat step 1 in the procedure of Section 8.3 (above).  
-
-2. Set up Ethernet connection as depicted in the diagram. 
+2. Connect the other end of the cable directly to the computer, as shown in the following diagram.
 
     ![Static network configuration](https://espec.com/ewcimg/gl/figures/3958540732-S8_4_1N-gl-static-class-C-network-001a.PNG)
 
-3. With the PC turned on, hold down the **Windows** key and press **R** to launch the Run Command dialog box.
+3. On the computer, press Windows+R to open the Run dialog box.
 
-4. In the Run dialog box, enter **ncpa.cpl** into the Open box field and press **Enter**.
+4. Enter ncpa.cpl in the Open field, and then select OK or press Enter.
 
-5. Point and Right-Click the “Local Area Connection” icon, then click Properties from the drop-down menu (follow the arrows in the figure). **_Note:_** The Local Area Connection icon is the one connected to the GL controller (or a hub). It is important to access the correct icon in case the PC has multiple Ethernet ports.
+5. Right-click the network connection connected to the GWC, and then select Properties.
+
+   **_Note:_** Depending on the Windows version, the connection may be identified as Ethernet or Local Area Connection. If the computer has multiple network interfaces, verify that the correct connection is selected.
 
     ![Selecting the right Local Area Connection](https://espec.com/ewcimg/gl/figures/316319689-static-cfg-1a.PNG)
 
-6.  In the “Local Area Connection Properties” window, confirm that the check mark is placed in front of “Internet Protocol Version 4 (TCP/IPv4)”, as depicted in the figure. If not, check it. Click to highlight “Internet Protocol Version 4 (TCP/IPv4)” and then click Properties in the lower-right corner.
+6.  In the connection properties, select Internet Protocol Version 4 (TCP/IPv4), and then select Properties.
 
     ![Setting TCP/IPv4 properties](https://espec.com/ewcimg/gl/figures/2493799905-static-cfg-2a.PNG)
 
-7. In the “Internet Protocol Version (TCP/IPv4) Properties” window, turn on the radio button for “Use the following IP address:” and enter the IP address (192.168.0.84), subnet mask (255.255.255.0) and gateway (192.168.0.1), as shown in the following figure.
+7. Select Use the following IP address, and enter:
 
-8. In the “Use the following DNS server addresses:” section, enter the following DNS server values (also shown in the following figure):
+   * IP address: 192.168.0.84
+   * Subnet mask: 255.255.255.0
+   * Default gateway: 192.168.0.1
 
-    -   **Preferred DNS server**: 8.8.8.8
+8. Select Use the following DNS server addresses, and enter:
 
-    -   **Alternate DNS server**: 8.8.4.4
+   * Preferred DNS server: 8.8.8.8
+   * Alternate DNS server: 8.8.4.4
 
-9. Turn on “Validate settings upon exit” with a check mark and click OK, as illustrated in the following figure.
+9. Select Validate settings upon exit, and then select OK.
 
     ![The complete static IP config on the TCP/IPv4 connection](https://espec.com/ewcimg/gl/figures/2958266862-static-cfg-3a.PNG)
 
-10.  Click OK to close “Local Area Connection Properties” window. Close out the Network window.
+10. Select OK to close the connection properties, and then close the Network Connections window.
 
-11. Returning to the GL controller: On the GL controller HMI, press the Menu buttonin the status bar (1), followed by Configuration (2) and Set Communication (3) in the system menu, as depicted below.
+11. On the GWC HMI, select the Menu button in the Status Bar (1), select Configuration (2), and then select Set Communication (3).
 
     ![Looking up GL controller hostname and IP address](https://espec.com/ewcimg/gl/figures/3032867281-S7_4_1-step11-001a.PNG)
 
-12. The fallback IP address used by the GL controller is listed next to **IPv4 Address** under **eth0** (see arrow), shown as **192.168.0.83**. **_Note:_** The GL controller IP address is assigned to **eth0**. The IP address (192.168.1.100) assigned to (and listed under) **eth1** is for internal communication between the GL controller and the PLC.
+12. Confirm that 192.168.0.83 is displayed as the IPv4 address under eth0.
+
+    The IPv4 address under eth0 is the address used to access the GWC through the User Network. In the illustrated GL chamber configuration, the address under eth1 is assigned to the controller-side Ethernet network used for communication between the GL Controller software and the Ethernet-based GL I/O boards. The eth1 address is not used for User Network access.
 
     ![Fallback IP address used by GL](https://espec.com/ewcimg/gl/figures/993438973-S7_4_1-fallback-ip-001a.PNG)
 
-13. To access the GL controller, open a Web browser on your PC and navigate to:  http://192.168.0.83/
+13. On the computer, open a supported Web browser and enter:
+
+   http://192.168.0.83/
+
+The GWC Login page appears.
 
 
-### 8.4.2 Static Network via Network Hub
+### 8.4.2 Connection through a Network Switch
 
-If multiple PCs are required to access and control the chamber, a network hub can be used to connect all PCs with the GL controller, as depicted in the diagram. The GL Controller System will use its fallback IP 192.168.0.83. All PCs on the network must use IP address 192.168.0.x, where x is unique for each PC.
+To allow multiple computers to access the GWC, connect the GWC and the computers through a network switch, as shown in the following diagram. The GWC uses its default fallback IP address, 192.168.0.83.
+
+Each computer must be configured with a unique IP address on the 192.168.0.0/24 network. For example, the first computer can use 192.168.0.84, the second can use 192.168.0.85, and so forth. Do not assign the GWC address, 192.168.0.83, to a computer.
+
+The chamber functions available to each user depend on the access privileges assigned to the logged-in account.
 
 ![GL controller static network with multiple PCs](https://espec.com/ewcimg/gl/figures/414296829-S8_4_2N-gl-fallback-static-IP-001a.PNG)
 
 **_Procedure_**:
 
-1. Repeat step 1 in the procedure of Section 8.3 (above) and set up Ethernet connection as depicted in the above diagram. 
-2. Follow steps 3-10 in Section 8.4.1 to set up IP address for each PC on the network. 
-3. To access the GL controller on each PC, open a Web browser on the PC and navigate to: http://192.168.0.83/
+1. Connect the GWC User Network port and each computer to the network switch, as shown in the preceding diagram.
 
-## 8.5 Custom Static Network
+2. Follow steps 3 through 10 in Section 8.4.1 to configure a unique static IP address for each computer. Use the same subnet mask, gateway, and DNS settings shown in Section 8.4.1. 
+
+3. On each computer, open a supported Web browser and enter:
+
+   http://192.168.0.83/
+
+The GWC Login page appears.
+
+## 8.5 Configuring a Custom Static IP Address
 
 For security reasons and to limit access to the network domain, your IT may control what device can join the network. This means no device can simply join the network without IT's approval. Each device must have a unique static IP address assigned by the IT team. The GL Controller System can be configured with a unique static IP address to join such a network; it uses a custom static IP address with network settings given by your IT, as depicted in the following table.  
 
@@ -4745,9 +4779,15 @@ The fallback IP configuration in the Set LAN page will be replaced with that giv
     - If your static network has a DNS to resolve hostnames, enter: http://hostname.local/ in the URL of the Web browser and press Enter. The home page of the GL controller will appear.
 
 
-# 9 Network Monitor 
+# 9 Network Monitor (Web-based UI Only)
 
-GL controller can communicate with each other on the local network. The hostname in the status bar itself is a clickable link; when clicked, a drop-down menu displays a list of clickable links to other GL controller or ESPEC Web Controller systems detected on the local network.
+The Network Monitor allows GWCs on the same local network to communicate with and detect one another, regardless of the chamber-controller configuration connected to each GWC. For example, a GWC in a GL Controller System can detect a GWC connected to an SCP220, P300, ES102, Watlow F4/F4T, or Qualmark T-Series controller. The GWC can also detect EWC systems connected to the same local network.
+
+The Network Monitor is available only through the Web-based UI. It is not available on the GWC HMI, even when the GWC is connected to the local network.
+
+When the GWC UI is accessed through a Web browser, the GWC hostname displayed in the Status Bar serves as the Network Monitor button. Selecting the hostname opens a drop-down menu containing links to the other GWC systems detected on the local network. Selecting a link opens the Web-based UI of the corresponding GWC system.
+
+**_Note:_** On the GWC HMI, the GWC UI runs in a dedicated Electron application with browser navigation disabled. Network Monitor links are therefore unavailable on the HMI to prevent the local display from navigating away from the GWC UI.
 
 ![List of GL Controller on the local network](https://espec.com/ewcimg/gl/figures/2210352599-S8-network-monitor-001aa.PNG)
 
