@@ -2730,12 +2730,36 @@ The Details panel contains settings that apply to the entire selected program ra
 | Start Vibe               | Specifies the program starting vibration level, in Grms.     |
 | Program End Mode         | Selects the operation performed after the program completes. |
 
+### 5.10.5 Managing a Program: Export, Import and All That 
 
-### 5.10.5 Executing a T/EXT Program
+The GWC provides several options for managing programs on a T/EXT chamber. The available operations are Import, Export, Copy, Move or Swap, Rename, Edit, Preview, and Delete. These program-management operations are available regardless of the chamber’s current operating mode.
 
-Explain program selection and execution, including T/EXT-specific operating conditions or controls.
+These operations function as described for the GL Controller System in Section 5.4. Refer to that section for detailed instructions.
 
-### 5.10.6 Monitoring a T/EXT Program
+### 5.10.6 Editring a Program 
+
+This section explains how to open an existing program for viewing or editing. Select Save to save the changes to the current program slot, or select Save As to save the modified program as a new program in another available slot.
+
+The Program Editor includes tools for deleting, moving, inserting, copying, cutting, and pasting individual steps or ranges of steps. These Table-wise editing tools function as described for the GL Controller System in Section 5.3.2. By default, the Program Editor opens in Step-wise Programming mode.
+
+### 5.10.7 Executing a T/EXT Program
+
+Programs on a T/EXT chamber are executed in the same manner as programs on a GL Controller System. Refer to Section 5.6 for detailed instructions on selecting and running a program.
+
+The Program Run panel is available under Operation Mode. As shown in the following figure, Operation Mode can be accessed from the menu bar (1), the Operation Mode button on the Home page (2), or the system menu opened with the Menu button (3).
+
+If the Home page has been customized, a program can also be started directly by selecting its Start Prog. # button (4). Any program listed in the Program Run panel can be pinned to the Home page using the Edit button (pen icon) in the secondary menu. Refer to Section 5.6.3 for instructions on pinning a program.
+
+The following figure shows the Operation Mode page for a T/EXT chamber. Four operation icons are located between the menu bar and the Constant Run and Program Run panels. The top icon controls the chamber door and displays an image of the door in its open or closed position. Because the chamber door must be closed before T/EXT chamber operation can begin, use this icon to close the door before starting Constant or Program Mode. The remaining three icons control chamber operation: Stop stops the current Constant or Program Mode operation, Pause/Resume pauses or resumes a running program, and Skip advances a running program to the next step. The Program Run panel displays the program created in Section 5.10.3.
+
+![Operating Mode page](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-001.png)
+
+To execute the program, the door must be close usign the appropriate button. Then the desired program can be selected in the Program Run panel. 
+
+
+
+
+### 5.10.8 Monitoring a T/EXT Program
 
 Describe the T-Series program information, controller status, process values, and other parameters displayed through Monitor.
 
