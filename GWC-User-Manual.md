@@ -2490,51 +2490,63 @@ The following is a detailed list of the **Manipulation Buttons**, item 2 in the 
 
 ## 5.8 Programming an SCP220 Chamber
 
-**_Note:_** A Web-based UI is used throughout this discussion since an SCP220 Controller System chamber Briefly introduce how the GWC accesses programs stored in the SCP220 controller, including its 20 user-programmable programs and 10 predefined ROM programs.
+Note: The examples throughout this section use the Web-based UI because an SCP220 Controller System does not include a GWC HMI mounted on the chamber.
+
+The GWC provides a unified interface for creating, managing, executing, and monitoring programs stored in the SCP220 controller. Although the general programming workflow is similar to that described in Sections 5.1 through 5.7, the available program slots, step settings, and program-management operations are determined by the capabilities of the SCP220 controller.
 
 ### 5.8.1 SCP220 Program Features and Storage
 
-Describe program capacity, program slots, step limits, ROM programs, and any SCP220-specific programming restrictions.
+The SCP220 controller provides 20 user-programmable program slots and 10 predefined ROM program slots. Each user program can contain up to 99 steps. Because programs are stored in the SCP220 controller, the Program Setup panel uses a fixed-slot arrangement and displays all available program slots.
+
+The predefined ROM programs contain standard test patterns. A ROM program cannot be overwritten directly; however, it can be copied to a user-programmable slot and then modified as needed.
 
 ### 5.8.2 Creating an SCP220 Program
 
-Explain how to select an available program slot and create a program through the GWC.
+An SCP220 program is created by selecting an available user-programmable slot in the Program Setup panel and opening the Program Editor. Program steps and their operating conditions can then be configured through the GWC UI. The general programming workflow is similar to that described in Section 5.3, but the available parameters and step settings correspond to the functions supported by the SCP220 controller.
 
 ### 5.8.3 Editing and Managing an SCP220 Program
 
-Cover opening, editing, copying, renaming, deleting, importing, or exporting programs, as applicable. Explain any restrictions associated with ROM programs.
+Programs stored in user-programmable slots can be opened and modified through the Program Setup panel. The available program-management operations allow programs to be copied, renamed, previewed, imported, exported, or deleted, as supported by the SCP220 controller and GWC.
+
+The predefined ROM programs cannot be edited, renamed, deleted, or overwritten in their original slots. To modify a ROM program, first copy it to one of the 20 user-programmable slots and then edit the copied program.
 
 ### 5.8.4 Executing an SCP220 Program
 
-Explain how to select, start, pause, resume, and stop a program, including any SCP220-specific run settings.
+An SCP220 program can be selected and started through the Program Run panel. The general execution procedure is the same as that described in Section 5.6. During program operation, the available controls can be used to stop, pause, or resume the program, subject to the operating functions supported by the SCP220 controller.
 
 ### 5.8.5 Monitoring an SCP220 Program
 
-Describe the program status, current step, remaining time, set points, process values, and other information available through Monitor.
+While an SCP220 program is running, the GWC retrieves its operating information from the controller and displays it on the Monitor pages. The displayed information includes the program number, current step, run status, remaining time, set points, process values, and other available operating data. The monitoring workflow is generally the same as that described in Section 5.7, although the displayed parameters depend on the SCP220 chamber configuration.
 
 ## 5.9 Programming a Watlow F4T Chamber
 
-Introduce the relationship between a GWC program and an F4T profile. It would be useful to establish early that the F4T stores up to 40 profiles with up to 50 steps per profile.
+Note: The examples throughout this section use the Web-based UI because a Watlow F4T Controller System does not include a GWC HMI mounted on the chamber.
+
+The GWC provides a unified interface for creating, managing, executing, and monitoring profiles stored in the Watlow F4T controller. Within the GWC UI, an F4T profile is identified as a program to maintain consistent terminology across the supported controller systems. Although the general programming workflow is similar to that described in Sections 5.1 through 5.7, the available program slots, step types, and program-management operations are determined by the capabilities of the F4T controller.
 
 ### 5.9.1 Watlow F4T Program Features and Storage
 
-Describe profile storage, fixed program slots, step capacity, supported step types, and any differences between GWC terminology and Watlow’s profile terminology.
+The Watlow F4T controller can store up to 40 profiles, with up to 50 steps in each profile. Because the profiles are stored in the F4T controller, the Program Setup panel uses a fixed-slot arrangement and displays all 40 program slots.
+
+The F4T refers to a stored sequence as a profile, whereas the GWC UI uses the term program. Therefore, an F4T profile and its corresponding GWC program refer to the same stored sequence.
 
 ### 5.9.2 Creating a Watlow F4T Program
 
-Explain how to select an empty profile slot and configure its steps through the GWC.
+A Watlow F4T program is created by selecting an available program slot in the Program Setup panel and opening the Program Editor. Program steps and their operating conditions can then be configured through the GWC UI. The general programming workflow is similar to that described in Section 5.3, but the available step types and parameters correspond to the functions supported by the F4T controller.
 
 ### 5.9.3 Editing and Managing a Watlow F4T Program
 
-Cover editing program steps and performing the supported copy, rename, delete, import, export, or other management operations.
+Programs stored in the F4T controller can be opened and modified through the Program Setup panel. The available program-management operations allow programs to be copied, renamed, previewed, imported, exported, or deleted, as supported by the F4T controller and GWC.
+
+Changes made through the GWC are saved to the selected profile slot in the F4T controller. Because the controller provides a fixed number of profile slots, creating or copying a program requires an available slot.
 
 ### 5.9.4 Executing a Watlow F4T Program
 
-Explain how to select and start a profile and how to pause, resume, or stop its execution.
+A Watlow F4T program can be selected and started through the Program Run panel. The general execution procedure is the same as that described in Section 5.6. During program operation, the available controls can be used to stop, pause, or resume the program, subject to the profile-execution functions supported by the F4T controller.
 
 ### 5.9.5 Monitoring a Watlow F4T Program
 
-Describe the run status and program information retrieved from the F4T and displayed by the GWC.
+While a Watlow F4T program is running, the GWC retrieves its operating information from the controller and displays it on the Monitor pages. The displayed information includes the program number, current step, run status, remaining time, set points, process values, and other available operating data. The monitoring workflow is generally the same as that described in Section 5.7, although the displayed parameters depend on the F4T chamber configuration
 
 ## 5.10 Programming a T/EXT Chamber
 
@@ -2744,24 +2756,60 @@ The Program Editor includes tools for deleting, moving, inserting, copying, cutt
 
 ### 5.10.7 Executing a T/EXT Program
 
-Programs on a T/EXT chamber are executed in the same manner as programs on a GL Controller System. Refer to Section 5.6 for detailed instructions on selecting and running a program.
+Programs on a T/EXT chamber are executed through the GWC UI in the same manner as on other GWC-equipped Controller Systems. Refer to Section 5.6 for detailed instructions on selecting and running a program.
 
-The Program Run panel is available under Operation Mode. As shown in the following figure, Operation Mode can be accessed from the menu bar (1), the Operation Mode button on the Home page (2), or the system menu opened with the Menu button (3).
+The Operation Mode page is available from the menu bar (1), the Operation Mode button on the Home page (2), or the system menu opened with the Menu button (3).
 
-If the Home page has been customized, a program can also be started directly by selecting its Start Prog. # button (4). Any program listed in the Program Run panel can be pinned to the Home page using the Edit button (pen icon) in the secondary menu. Refer to Section 5.6.3 for instructions on pinning a program.
+If the Home page has been customized, a program can also be started directly by selecting its Start Prog. # button (4). To add a program to the Home page, select the Edit button (pen icon) in the secondary menu, then pin the desired program from the Program Run panel. Refer to Section 5.6.3 for instructions.
 
-The following figure shows the Operation Mode page for a T/EXT chamber. Four operation icons are located between the menu bar and the Constant Run and Program Run panels. The top icon controls the chamber door and displays an image of the door in its open or closed position. Because the chamber door must be closed before T/EXT chamber operation can begin, use this icon to close the door before starting Constant or Program Mode. The remaining three icons control chamber operation: Stop stops the current Constant or Program Mode operation, Pause/Resume pauses or resumes a running program, and Skip advances a running program to the next step. The Program Run panel displays the program created in Section 5.10.3.
+The following figure shows the Operation Mode page for a T/EXT chamber. Four operation icons are located between the menu bar and the Constant Run and Program Run panels. The door-control icon is specific to T/EXT chambers. It displays the door’s current open or closed position and allows the door to be opened or closed. Because the door must be closed before operation can begin, close it using this icon before starting Constant Mode or Program Mode.
+
+Other GWC-equipped Controller Systems do not display the door-control icon. Their Operation Mode pages include only the three operation-control icons: Stop, Pause/Resume, and Skip. The Program Run panel displays the program created in Section 5.10.3 with additional steps added.
 
 ![Operating Mode page](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-001.png)
 
-To execute the program, the door must be close usign the appropriate button. Then the desired program can be selected in the Program Run panel. 
+The three operation-control icons function as follows:
 
+* Stop stops the current Constant Mode or Program Mode operation.
+* Pause/Resume pauses or resumes a running program.
+* Skip advances a running program to the next step.
 
+**_Procedure:_** To execute **PROG1** shown i nthe Program Run panel. 
 
+1. Confirm that the chamber door is closed with the lock icon. Or close the chamber door by selecting the door-control icon, as shwon in the following figure. 
+
+   ![Closing the T/EXT chamber door](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-002.png)
+
+2. Select **PROG1**, then:
+
+   * Select **Start Program** if program is to be excuted from Step 1, or
+   * Select the desired step in the columns, then select **Start Program**.  
+
+   ![Selecting program for execution](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-003.png)
+
+3. **PROG1** is executed, as shown in the following figure. 
+
+   ![T/EXT in program execution mode](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-004.png)
+
+   The three operation-control buttons can be used to control the operating mode. 
 
 ### 5.10.8 Monitoring a T/EXT Program
 
-Describe the T-Series program information, controller status, process values, and other parameters displayed through Monitor.
+The GWC UI provides the same program-monitoring functions for a T/EXT chamber as for other GWC-equipped Controller Systems. During program execution, the status bar displays the operating mode and program status. The Standard Display area and Monitor pages provide information about the running program, including:
+
+* program name and number;
+* current step and execution progress;
+* temperature and vibration set points and process values;
+* elapsed and remaining program time;
+* program completion date and time;
+* time-signal and refrigeration-system status; and
+* trend data recorded during chamber operation.
+
+The following figure shows the Monitor page for a T/EXT chamber. The displayed information may vary according to the chamber configuration and the available control functions.
+
+![Monitor page for a T/EXT program](https://espec.com/ewcimg/gwc/figures/S5_10_8-monitor-001.png)
+
+The Monitor pages, program preview, parameter summary, trend graph, and trend-graph controls operate as described in Section 5.7. Refer to the applicable subsections of Section 5.7 for detailed information about monitoring program execution and viewing recorded data.
 
 # 6 GWC Setup Menu 
 
