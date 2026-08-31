@@ -9,9 +9,25 @@ The GL Web Controller (GWC) is ESPEC’s next-generation Web Controller software
 * Qualmark T-Series with an Allen-Bradley CompactLogix 5370 L3 controller (1769-L30ER)
 * Watlow F4 and F4T
 
-The GWC was developed from the ESPEC Web Controller (EWC), Version 3, with a new user interface and expanded capabilities specifically for the GL Controller. The GWC now incorporates the complete controller interface and control capabilities to support the controlelr families list above that were originalled supported under the EWC. The following link provides GWC operation manual for the controller families list above:
+The following link provides the GWC operation manual for the controller families listed above:
 
 * [GWC Operation Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GWC-User-Manual)
+
+## GWC Development History 
+
+The GWC was initially introduced as the software system for the GL Controller. In its original configuration, the GWC ran the GL control software and communicated with the GL I/O boards. This initial release supported only the GL Controller and did not support other chamber controller families.
+
+In a subsequent release, the GWC was integrated with the EWC platform to provide a unified Web Controller for the GL Controller System and the controller systems previously supported by EWC. This release expanded GWC support to include P300, SCP220, ES102, Watlow F4 and F4T, and supported Qualmark T-Series control systems. It also replaced EWC Version 3.3 for those systems.
+
+The development of the GWC represents the following milestones:
+
+1. Initial GWC release: Introduced the GWC as the Web Controller for the GL Controller System, with support for the GL Controller and GL I/O boards.
+
+2. Unified GWC release: Expanded GWC support to include the controller systems previously supported by EWC and replaced EWC Version 3.3 for those systems.
+
+3. Security update: Incorporated an updated GNU/Linux kernel to support ongoing security and system-maintenance requirements.
+
+References to the GWC in this manual may therefore describe either its original use with the GL Controller System or its subsequent unified implementation, depending on the chamber configuration.
 
 # ESPEC Web Controller: Version 3.3
 
