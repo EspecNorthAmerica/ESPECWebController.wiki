@@ -1,33 +1,33 @@
 
 This Wiki page contains documentation, supporting resources, and end-user manuals for the ESPEC Web Controller software used with ESPEC chambers featuring GL, P300, SCP220, ES102, Qualmark T-Series and Watlow F4/T controllers. It also includes a setup guide for non-ESPEC chambers equipped with Watlow F4T. 
 
-# GL Web Controller: Unified Web Controller
+# ESPEC Web Controller: Version 4.1
 
-The GL Web Controller (GWC) is ESPEC’s next-generation Web Controller software platform designed to provide a unified interface for the following controller families:
+The ESPEC Web Controller, HMI Software Version 4.1.0 (EWC V4.1), is ESPEC’s next-generation Web Controller software platform designed to provide a unified interface for the following controller families:
 
 * ESPEC GL, P300, SCP220, and ES102
 * Qualmark T-Series with an Allen-Bradley CompactLogix 5370 L3 controller (1769-L30ER)
 * Watlow F4 and F4T
 
-The following link provides the GWC operation manual for the controller families listed above:
+The following link provides the EWC V4.1 operation manual:
 
 * [GWC Operation Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GWC-User-Manual)
 
-## GWC Development History 
+## EWC V4.1 Development History 
 
-The GWC was initially introduced as the software system for the GL Controller. In its original configuration, the GWC ran the GL control software and communicated with the GL I/O boards. This initial release supported only the GL Controller and did not support other chamber controller families.
+ESPEC Web Controller Version 4.1 (EWC V4.1) is an expanded software platform built upon the software implementation originally developed for the GL Controller System. The original GL Controller System used HMI Software Version 4.0.0, ran the GL control software, and communicated directly with the GL I/O boards. It supported only the GL Controller in the Platinous series chambers.
 
-In a subsequent release, the GWC was integrated with the EWC platform to provide a unified Web Controller for the GL Controller System and the controller systems previously supported by EWC. This release expanded GWC support to include P300, SCP220, ES102, Watlow F4 and F4T, and supported Qualmark T-Series control systems. It also replaced EWC Version 3.3 for those systems.
+EWC V4.1 uses HMI Software Version 4.1.0 and expands the original GL Controller System implementation into a unified, multi-controller Web Controller platform. Its development includes substantial software improvements and updated implementations of the controller interfaces previously supported by EWC V3.3. As a result, EWC V4.1 retains the integrated GL Controller functionality while extending support to the P300, SCP220, ES102, T/EXT (T-series) models, and Watlow F4/F4T controller families. 
 
-The development of the GWC represents the following milestones:
+The development of the EWC V4.1 represents the following milestones:
 
-1. Initial GWC release: Introduced the GWC as the Web Controller for the GL Controller System, with support for the GL Controller and GL I/O boards.
+1. EWC V4.0 release: Introduced as the GL Web Controller for the GL Controller System, with support for the GL Controller and GL I/O boards.
 
-2. Unified GWC release: Expanded GWC support to include the controller systems previously supported by EWC and replaced EWC Version 3.3 for those systems.
+2. EWC V4.1 release: Expanded EWC V4.0 support to include the controller systems previously supported by EWC and replaced EWC Version 3.3 for those systems.
 
-3. Security update: Incorporated an updated GNU/Linux kernel to support ongoing security and system-maintenance requirements.
+3. Security update: Incorporated an updated GNU/Linux kernel to support ongoing security and system-maintenance -requirements.
 
-References to the GWC in this manual may therefore describe either its original use with the GL Controller System or its subsequent unified implementation, depending on the chamber configuration.
+References to the EWC V4.1 in this manual may therefore describe either the GL Controller System or legacy Controller Systems for the controller families list above.
 
 # ESPEC Web Controller: Version 3.3
 
