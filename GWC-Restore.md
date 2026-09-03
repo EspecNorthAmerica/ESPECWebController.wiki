@@ -2,21 +2,23 @@
 
 # 1 Introduction
 
-This manual provides instructions for the proper operation of the GL Web Controller software, which controls and operates ESPEC chambers equipped with GL, P300, SCP220, ES102, Qualmark T-Series, Watlow F4, and Watlow F4T controllers. This manual is intended primarily for trained technicians and engineers.
+This manual provides instructions for using the ESPEC Web Controller, HMI Software Version 4.1.0 (EWC V4.1), to monitor, configure, and operate environmental test chambers equipped with supported current and legacy chamber controllers.
 
-The GL Web Controller (GWC), also known as the Unified Web Controller, is a software platform designed to support multiple controller types. It interfaces with the following controllers:
+EWC V4.1 is a unified Web Controller platform comprising embedded computer hardware, a GNU/Linux operating system, and Web Controller software. It provides a common user interface for local and remote chamber operation.
+
+In this manual, the term **chamber** refers to the complete environmental test chamber, including its enclosure, sensors, actuators, conditioning equipment, I/O hardware, and installed controller, as defined in Section 1.6. This manual is intended primarily for trained technicians and engineers.
+
+EWC V4.1 supports the following controller families:
 
 * ESPEC GL, P300, SCP220, and ES102
-* Allen-Bradley, used in Qualmark T-Series chambers
-* Watlow F4/F4T
+* Allen-Bradley CompactLogix 5370 L3 (1769-L30ER), used in T/EXT chambers
+* Watlow F4 and F4T
 
-This manual covers the control and operation of chambers equipped with these controllers.
-
-Please read this manual carefully to help ensure the safe and satisfactory operation of the GL Web Controller software and the test chamber.
+In a GL Controller System (GL chamber), as described in Section 1.6, the GL control software runs on the EWC embedded computer and communicates with the GL I/O boards through the EWC hardware I/O ports; communication between the EWC V4.1 and it GL controller is internal. With other controllers, the EWC communicates with the controller through a serial or Ethernet TCP/IP connection.
 
 ## 1.1 For restricted use
 
-The test chamber should be operated only by experienced engineers or by personnel who have received proper operating training from an experienced engineer.
+The chamber should be operated only by experienced engineers or by personnel who have received proper operating training from an experienced engineer.
 
 **Definition of an experienced engineer:**
 An experienced engineer is a person who understands the purpose of chamber operation and control; has been trained in operating procedures, daily maintenance, inspections, and related tasks; and is capable of identifying, anticipating, and preventing risks associated with common hazards, including electrical hazards.
@@ -49,9 +51,9 @@ The following labels indicate information on physical damage and environmental c
 The following keywords are used throughout this manual.
 
 |  Symbol    | Meaning                 |
-|------------|-------------------------|
-| **Note**   | Provides information needed to obtain full performance from the GL controller system or to help prevent equipment damage. |
-| **Procedure** | Provides step-by-step instructions for operating the GL controller system.    |
+|---------|-------------------------|
+| **Note**   | Provides information needed to obtain full performance from the chamber or to help prevent equipment damage. |
+| **Procedure** | Provides step-by-step instructions for operating the chamber.    |
 | **Reference** | Provides additional information related to the topic.    |
 
 | CAUTION |
@@ -60,42 +62,50 @@ The following keywords are used throughout this manual.
 
 ## 1.4 Display used in this Manual
 
-This manual is based on the GL controller with temperature and humidity control. Display screens may differ slightly depending on the controller type, model, and humidity configuration. In particular, models without humidity control do not display humidity-related items.
+Unless otherwise specified, the screen examples in this manual show the EWC V4.1 user interface for a GL chamber, as defined in Section 1.6, configured for temperature and humidity control. The displayed menus, settings, status information, and available functions may differ depending on the controller type, chamber model, and chamber configuration.
 
-### 1.4.1 GL Controller with Temperature and Humidity
+Controller-specific examples are identified where applicable. Chambers without humidity control do not display humidity-related items.
 
-The following figure depicts the standard display of the GL controller with temperature and humidity. The display is provided by the touchscreen monitor (HMI) mounted on the front of the chamber.  
+### 1.4.1 EWC V4.1 User Interface (EWC V4.1 UI)
 
-![GL Controller display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
+The following figure shows the EWC V4.1 User Interface (EWC V4.1 UI) displayed on the 10-inch touchscreen mounted on a GL chamber configured for temperature and humidity control. The 10-inch touchscreen is called the EWC V4.1 HMI, as defined in Section 1.6.
 
+![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
 
-## 1.5 Manuals 
+The EWC V4.1 UI is the same software interface whether it is displayed on the EWC V4.1 HMI, accessed through a Web browser as the Web-based UI, or displayed on a touchscreen or conventional monitor connected directly to the EWC V4.1's HDMI port. On a non-GL chamber without a EWC V4.1 HMI, the EWC V4.1 UI is normally accessed through a Web browser but can also be displayed on a touchscreen or conventional monitor connected directly to the GWC.
 
-The documentation package supplied with the chamber contains additional reference materials specific to its chamber and controller configuration. Consult the appropriate manual for the information you require.
+The following figure shows the EWC V4.1 UI for a chamber equipped with an SCP220 controller, accessed remotely through a Web browser as the Web-based UI.
 
-The following list provides examples of reference materials for a specific chamber and controller configuration. 
+![EWC V4.1 UI of SCP220 controller system](https://espec.com/ewcimg/gwc/figures/S1_4_1-GWC-UI-001.png)
 
-### 1.5.1 GL Chamber Reference Manuals  
+The EWC V4.1 UI has the same general layout and method of operation regardless of how it is displayed or accessed. However, the displayed information, controls, and available functions may differ according to the connected controller, chamber model, and chamber configuration.
 
-| Manual   | Content              |
-|----------|----------------------|
-| GL Chamber Manual | Explains the operation and features of the GL test chamber | 
-| GL Controller Manual | Explains the operation and features of the GL controller system and test chamber (this manual you are reading) |
-| GL Controller Communications Manual | Explains the operation and features of the GL controller command instructions and communication interface options |
-| GL Chamber Options Manual | Explains optional features of GL test chamber | 
+## 1.5 Related Manuals
 
-### 1.5.2 P300 Chamber Reference Manuals  
+The documentation package supplied with each chamber includes additional reference materials applicable to its chamber model, installed controller, and configuration options. Consult the appropriate manual for detailed information about the chamber or controller.
 
-| Manual   | Content              |
-|----------|----------------------|
-| P300 Chamber Manual | Explains the operation and features of the P300 test chamber | 
-| P300 Controller Manual | Explains the operation and features of the P300 controller system and test chamber (this manual you are reading) |
-| P300 Controller Communications Manual | Explains the operation and features of the P300 controller command instructions and communication interface options |
-| P300 Chamber Options Manual | Explains optional features of P300 test chamber | 
+The following list provides examples of reference materials that may be included. The documentation supplied with a chamber may vary depending on its model, controller, and configuration.
 
-### 1.5.3 Reference Manuals for Other Chambers and Controllers
+### 1.5.1 Reference Manuals for Chambers with GL Controllers
 
-Documentation packages for other chambers and controllers, including T-Series, Watlow F4/F4T, SCP220, and ES102 configurations, contain reference materials similar to those listed above.
+| Manual | Description |
+|---|---|
+| **GL Chamber Manual** | Describes the operation, features, and specifications of an environmental-test chamber equipped with a GL Controller. |
+| **ESPEC Web Controller (EWC) Manual** | Describes how to use the EWC V4.1 to monitor, configure, and operate the chamber. This is the manual you are currently reading. |
+| **GL Controller Communications Manual** | Describes the GL Controller communication commands, protocols, and available communication interfaces. |
+| **GL Chamber Options Manual** | Describes the optional equipment and features available for an environmental-test chamber equipped with a GL Controller. |
+
+### 1.5.2 Reference Manuals for Chambers with P300 Controllers 
+| Manual | Description |
+|---|---|
+| **P300 Chamber Manual** | Describes the operation, features, and specifications of an environmental-test chamber equipped with a P300 Controller. |
+| **ESPEC Web Controller (EWC) Manual** | Describes how to use the EWC V4.1 to monitor, configure, and operate the chamber. This is the manual you are currently reading. |
+| **P300 Controller Communications Manual** |  Describes the P300 Controller communication commands, protocols, and available communication interfaces. |
+| **P300 Chamber Options Manual** | Describes the optional equipment and features available for an environmental-test chamber equipped with a GL Controller.  |
+
+### 1.5.3 Reference Manuals for Chambers with Other Supported Controllers
+
+Documentation packages for chambers equipped with other supported controllers—including Allen-Bradley CompactLogix controllers used in T/EXT  chambers, Watlow F4/F4T controllers, and ESPEC SCP220 and ES102 controllers—contain reference materials similar to those listed above.
 
 ## 1.6 Terminology
 
@@ -103,86 +113,101 @@ The following table defines the terminology used throughout this manual.
 
 | Term | Definition |
 |----------|----------------------|
-| **GL controller** | ESPEC's flagship chamber controller that provides local chamber control, monitoring, and configuration through a dedicated touchscreen HMI. |
-| **GL Web Controller (GWC)** | ESPEC’s next-generation Web Controller platform that replaces ESPEC Web Controller (EWC) Version 3.3 and provides a unified interface for ESPEC GL, P300, SCP220, ES102, Qualmark T-Series, and Watlow F4/F4T control systems. The GWC is also called the Unified Web Controller. |
-| **GL controller system** | The integrated GL controller and GWC in a GL chamber. This term is used specifically for GL chambers. |
-| **HMI (Human-machine Interface)** | The dedicated touchscreen used to control and monitor the chamber. |
-| **Web-based UI (Web display)** | The GWC user interface accessed by authorized users on the network through a Web browser using the GWC’s IP address or hostname to monitor and control the chamber. |
-| **Standalone system** | A configuration in which the chamber is operated locally through its dedicated HMI without a network connection. |
+| **Environmental test chamber (chamber)** | An enclosed system used to expose a test specimen to controlled environmental conditions. It includes the chamber enclosure and associated components, such as sensors, actuators, conditioning equipment, I/O hardware, and the installed chamber controller. The shortened term *chamber* is used throughout this manual. |
+| **T/EXT Controller System (T/EXT chamber)** | A T/EXT chamber equipped with a EWC V4.1 and a dedicated EWC V4.1 HMI mounted on the chamber. The EWC V4.1 communicates with the T/EXT chamber controller and displays the EWC V4.1 UI on the EWC V4.1 HMI for local chamber operation. The EWC V4.1 UI can also be accessed remotely through a Web browser when the chamber is connected to a network. T/EXT is the current designation for the chamber models formerly known as Qualmark T-Series chambers.  |
+| **Qualmark T-series chamber** |The former designation for the chamber models originally manufactured by Qualmark. After ESPEC acquired Qualmark and its products, the Qualmark T-Series name was retained during the product transition. These chamber models are now designated T/EXT models or T/EXT chambers. |
+| **ESPEC Web Controller Version 3 (EWC V3)** | ESPEC’s embedded chamber monitoring and operation system, consisting of x86 embedded computer hardware, a GNU/Linux operating system, and Web Controller software. EWC communicates with a supported chamber controller through a serial or Ethernet TCP/IP connection and provides a Web-based user interface for controlling and monitoring the chamber without using the controller’s dedicated HMI. The interface can be accessed locally through a touchscreen or monitor connected directly to an EWC video port, or remotely through a Web browser over a network. The connected chamber controller performs the underlying chamber-control functions. The last release of this version was V3.3.17. Therefore, the terms EWC V3 or EWC V3.3 will be used in this manual. | 
+| **GL Controller** |ESPEC’s flagship chamber controller, consisting of GL control software and separate physical GL I/O boards. GL is a software-based programmable logic controller (PLC) implemented using the CODESYS runtime. The software runs on the EWC V4.1 and controls the chamber through the GL I/O boards, which communicate with the software through the EWC V4.1 hardware’s I/O ports. In short, GL Controller is GL software and GL I/O boards. | 
+| **GL Controller System** (**GL Chamber**) | A complete environmental-test chamber that incorporates a GL Controller and a GL Web Controller (GWC). The EWC V4.1 runs the GL control software and communicates with the GL I/O boards through the EWC V4.1 hardware’s I/O ports. A dedicated EWC V4.1 HMI is mounted on the chamber and displays the EWC V4.1 UI for local chamber operation. The EWC V4.1 UI can also be accessed remotely through a Web browser when the chamber is connected to a network. |
+| **X Controller System (X Chamber)** | A naming convention used in this manual for a P300, SCP220, ES102, Watlow F4, or Watlow F4T chamber equipped with a GWC. The letter X is replaced with the controller name; for example, P300 Controller System, SCP220 Controller System, or Watlow F4T Controller System. These systems do not include a EWC V4.1 HMI mounted on the chamber. The chamber may instead have the controller’s own HMI, where provided. The EWC V4.1 UI is normally accessed remotely through a Web browser, although it can be displayed locally on a monitor connected directly to the EWC V4.1's HDMI port. In this manual, X Controller System does not refer to a GL or T/EXT Controller System. |
+| **ESPEC Web Controller Version 4.1 (EWC V4)** | ESPEC’s next-generation Web Controller platform, developed from the EWC V3 with a new user interface and expanded capabilities specifically designed to support the GL Controller. Also known as EWC V4.1 (Global Web Controller), the EWC V4 also provides an enhanced user interface for monitoring, configuring, and operating chambers equipped with P300, SCP220, ES102, Watlow F4/F4T, and supported Qualmark control systems. It allows the chamber to be operated locally through the EWC V4.1 HMI, where provided, or remotely through the Web-based UI, as an alternative to using the chamber controller’s own HMI. In a GL Controller System, the GL control software runs on the EWC V4.1 and communicates with the GL I/O boards through the EWC V4.1 hardware’s I/O ports. With a non-GL controller, the EWC V4.1 operates as a separate system and communicates with the controller through an external serial or Ethernet TCP/IP connection. |
+| **EWC V4.1 User Interface (EWC V4.1 UI)** | The software interface provided by the EWC V4.1 for monitoring, configuring, and operating the chamber. On a GL or T/EXT chamber, the EWC V4.1 UI is displayed locally on the EWC V4.1 HMI and can also be accessed remotely through a Web browser as the Web-based UI. On a chamber without a EWC V4.1 HMI, the EWC V4.1 UI can be accessed through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the EWC V4.1's HDMI port. An example of the EWC V4.1 UI is shown in Section 1.4.1. |
+| **EWC V4.1 HMI (HMI)**   | The dedicated 10-inch touchscreen mounted on a GL or T/EXT chamber. It displays the EWC V4.1 UI for local chamber monitoring, configuration, and operation. The EWC V4.1 HMI is distinct from the controller-specific HMI mounted on other chambers, such as the HMI supplied with the P300 controller. In short, EWC V4.1 HMI displays the EWC V4.1 UI. Unless otherwise specified, HMI refers to the EWC V4.1 HMI. |
+| **Web-based UI (Web display)**  | The EWC V4.1 UI accessed through a Web browser using the EWC V4.1's IP address or hostname. It allows authorized EWC V4.1 users to monitor, configure, and operate the chamber remotely.  |
+| **Controller HMI**  |The controller-specific touchscreen mounted on a non-GL chamber, such as the touchscreen provided with the P300 controller. It displays the controller’s own user interface for local monitoring, configuration, and operation of the chamber. Unlike the EWC V4.1 HMI, which displays the EWC V4.1 UI, the Controller HMI displays the user interface of the chamber controller. In short, Controller HMI displays the chamber controller’s own UI. |
+| **Standalone system** | A configuration in which the chamber is operated locally through the EWC V4.1 HMI or another display connected directly to the GWC, without a network connection. |
 | **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
-| **User interface (UI)** | The visual interface through which users monitor and control the chamber. |
-| **DHCP (Dynamic Host Control Protocol)** | A network service that automatically assigns the GL controller an IP address and other network settings, eliminating the need for manual network configuration. |
-| **Setup** | The Setup button in the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
-| **Menu**  | The Menu button in the Status Bar, commonly called a hamburger button, is represented by three horizontal lines. Selecting it opens the System Menu. |
+| **Setup** | The Setup button on the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
+| **Menu**  | The button on the Status Bar identified by the hamburger icon (three horizontal lines). Selecting it opens the System Menu. |
 | **System Menu** | The drop-down menu opened by the Menu button. It provides access to the complete system menus and submenus, including additional items not available through the Setup menu. | 
-| **localhost account** | A special user account for using the GWC locally on the HMI or on a monitor connected directly to the GWC hardware video port. |
-| **admin** | The username for the GWC administrator account. |
+| **admin** | The username for the EWC V4.1 administrator account. |
+| **localhost account** | A special user account for operating the EWC V4.1 locally through the EWC V4.1 HMI or another display connected directly to the EWC V4.1's HDMI port. |
 | **TCP/IP** | Transmission Control Protocol/Internet Protocol is a set of communication protocols used to transmit data between devices over a network, including a local network or the Internet.  | 
-| **Profile (Program)** | A stored sequence of steps that defines how the chamber operates during a test. Each step specifies operating parameters such as time, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
+| **DHCP (Dynamic Host Configuration Protocol)** | A network service that automatically assigns the GL controller an IP address and other network settings, eliminating the need for manual network configuration. |
+| **Fallback IP** | A preconfigured IP address used by the EWC V4.1 when an address cannot be obtained through DHCP. The default fallback IP address is 192.168.0.83. |
+| **LAN (Local Area Network)** | A computer network that connects devices within a limited geographical area, such as a home, office, school, or building, allowing them to communicate and share resources. | 
+| **WAN (Wide Area Network)** | A computer network that connects devices or smaller networks across a large geographical area, such as cities, countries, or the entire world. The internet is the largest example of a WAN.  | 
+| **Profile (Program)** | A stored sequence of steps that defines chamber operation during a test. Each step specifies operating parameters such as duration, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
+| **Home page (Overview page)** |The main overview screen of the EWC V4.1 UI. It is displayed on the HMI after the EWC V4.1 completes startup and is the initial screen presented when the EWC V4.1 UI is accessed through a Web browser. It is also called the Overview page in this manual. |
+| **SMB (Server Message Block)** | A network file-sharing protocol that allows computers and other devices to access shared files and folders on a network. The EWC V4.1 uses SMB as a client to copy logged data automatically to a shared folder hosted by a Microsoft Windows computer or Samba server. |
+| **Samba** | A software implementation of the SMB protocol commonly used on GNU/Linux and other Unix-like systems. A Samba server can provide a shared network folder to which the EWC V4.1 copies logged data. |
+| **RS-232C (RS-232)** | A standard for point-to-point serial communication between devices. RS-232C designates revision C of the RS-232 standard published by the Electronic Industries Association (EIA). In this manual, **RS-232C**, **RS-232**, and **RS232** refer to the same serial communication interface. |
 
 # 2 Function Overview
 
-This chapter provides an overview of the functions available through the GWC for different controller types. It describes the specifications and methods used by the GWC to interface with each supported controller.
+This chapter provides an overview of the EWC V4.1 functions and operating options available for the supported chamber controller systems. It describes standalone and networked operation, how the EWC V4.1 interfaces with each supported controller, and how the available functions may vary according to the controller type and chamber configuration.
 
-## 2.1 GWC Operation Options 
+## 2.1 EWC V4.1 and Chamber Controller System Configurations
 
-### 2.1.1 GWC and GL Controller 
+### 2.1.1 GL Chamber 
 
-Together, the GWC and GL controller form the GL controller system, which can operate either independently or as part of a network. The following table highlights the advantages of each configuration. 
+The GL chamber (GL Controller System) can operate either independently or as part of a network. The following table lists the advantages of each configuration in separate columns.
 
-|Standalone System                | Networked System               |
-|---------------------------------|--------------------------------|
-|No network connection is required. | GL controller can join DHCP, static or private network.|
-|System can operate in complete isolation. | Only authorized users on the network can remotely access and operate the GL controller.  |
-|The HMI provides complete control and operation of the GL controller and the chamber. | Any web-based device on the network can access the GL controller and its user interface for control and operation. |
-|Update or upgrade is provided via USB external port.  | Update on the GL controller is provided via Mender IO cloud service, if the GL system has access to the Internet. |
+| Standalone System | Networked System |
+|---|---|
+| No network connection is required. | The GL Controller System can connect to a DHCP, static, or private network. |
+| The system can operate in complete isolation. | Only authorized users on the network can remotely access and operate the GL chamber. |
+| The EWC V4.1 HMI provides complete local control and operation of the GL chamber. | Any supported device on the network running a Web browser can access the Web-based UI. |
+| Firmware updates and upgrades can be installed through the external USB port. | Firmware updates can be obtained through the Mender.io cloud service when Internet access is available. |
 
-
-By default, the GL controller system operates in standalone mode. The chamber’s dedicated HMI provides complete control and operation of the instrumentation, as shown in the following diagram.
+By default, the GL Controller System operates in standalone mode. The dedicated HMI of the EWC V4.1 (i.e., EWC V4.1 HMI) provides complete control and operation of the instrumentation, as shown in the following diagram.
 
 ![GL controller as a standalone system](https://espec.com/ewcimg/gl/figures/921358877-S2_1_1N-standalone-004a.PNG)
 
-When the GL controller system is connected to a network, its user interface (UI) can be accessed through a Web browser to control and operate the chamber. The GL controller system hosts a Web-based UI that authorized users can access through a standard Web browser. Because the UI is accessible from any compatible computer or device on the network, only authorized users can remotely monitor and control the chamber instrumentation.
+When the GL Controller System is connected to a network, the GL chamber can be operated remotely through the Web-based UI (Web display). Authorized users can access the EWC V4.1 UI from a PC running a Web browser to monitor and operate the chamber remotely.
 
-Refer to Section 2.10 for instructions on enabling remote access to the GL controller system through a Web browser on the local network. Chapter 8 provides further details on network operation, access, and configuration.
+Refer to Section 2.10 for instructions on enabling access to the EWC V4.1 through a Web browser on the local network. Chapter 8 provides additional information about network operation, access, and configuration.
 
-The following figure shows the GWC UI accessed through its IP address using the Google Chrome Web browser.
+The following figure shows the EWC V4.1 UI accessed through the Google Chrome Web browser using the EWC V4.1’s IP address.
 
 ![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)  
 
-### 2.1.2 GWC and T-series Chamber 
+### 2.1.2 T/EXT Chamber 
 
-Similar to the GL controller system, a T-Series chamber equipped with the GWC operates as a standalone system by default. In this configuration, the chamber can be fully controlled and operated through its dedicated HMI, as shown in the figure below. 
+A T/EXT chamber (T/EXT Controller System), as defined in Section 1.6, includes a separate chamber controller and EWC V4.1. The EWC V4.1 communicates with the chamber controller through an Ethernet TCP/IP connection and provides the EWC V4.1 UI for monitoring and operating the chamber.
 
-![T-series chamber with GWC and its touchscreen](https://espec.com/ewcimg/ewc/figures/1106427816-Tseries-and-EWC-standalone-001.PNG)
 
-When the chamber is connected to a network, the GWC hosts a Web-based UI that authorized users can access through a standard Web browser. This capability allows users to remotely monitor and control the chamber from any compatible computer or device on the network. 
+By default, the T/EXT chamber operates as a standalone system. In this configuration, the chamber is monitored and operated locally through the EWC V4.1 HMI mounted on the chamber, as shown in the following figure.
 
-![T-Series with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/ewc/figures/1734463638-Tseries-and-EWC-network-001d.PNG)
+![T/EXT chamber with EWC V4.1 and its touchscreen](https://espec.com/ewcimg/ewc/figures/1106427816-Tseries-and-EWC-standalone-001.PNG)
 
-Refer to the table in Section 2.1.1 for a comparison of the benefits of standalone and networked operation. Chapter 8 provides further details on network operation, access, and configuration.
+When connected to a network, the T/EXT chamber can also be monitored and operated remotely through the Web-based UI. Authorized users can access the Web-based UI from a PC or other supported device running a Web browser.
 
-### 2.1.3 GWC with P300, SCP220, ES102, and Watlow F4/F4T Controllers
+![T/EXT with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/ewc/figures/1734463638-Tseries-and-EWC-network-001d.PNG)
 
-The GWC interfaces with the P300, SCP220, ES102, and Watlow F4/F4T controllers over serial and TCP/IP connections. Although communication protocols and configuration requirements differ among controllers, the GWC presents a unified user interface for monitoring and controlling the chamber. The following table summarizes the supported communication interfaces for each controller.
+Refer to Section 2.10 for instructions on accessing the EWC V4.1 through a Web browser on the local network. Refer to the table in Section 2.1.1 for the advantages of standalone and networked operation. Chapter 8 provides additional information about network operation, access, and configuration.
 
-| Controller | Default interface | Alternative interface or connection |
-|------------|---------------|-------------------------------------|
-| P300       | RS-422 | RS-232/RS-485 through a USB-to-RS-232 converter |
-| SCP220     | RS-232 | RS-232 through a USB-to-RS-232 converter |
-| ES102      | RS-232 | RS-232 through a USB-to-RS-232 converter |
-| Watlow F4  | RS-232 | RS-232 through a USB-to-RS-232 converter |
-| Watlow F4T | Modbus TCP/IP | Modbus RTU over RS-232, using a serial cable or USB-to-RS-232 converter |
+### 2.1.3 Chambers with P300, SCP220, ES102, and Watlow F4/F4T
 
-Once connected to the controller, the GWC can be accessed through a Web browser from any authorized computer on the network, as shown in the following diagram.
+On chambers equipped with a P300, SCP220, ES102, or Watlow F4/F4T controller, the EWC V4.1 operates as a separate system and communicates with the chamber controller through a supported serial or Ethernet TCP/IP connection. The chamber controller performs the underlying chamber-control functions, while the EWC V4.1 provides a unified user interface for monitoring and operating the chamber.
+
+The supported communication interface and connection method vary by controller, as summarized in the following table.
+
+| Controller | Controller interface | Connection to the EWC V4.1 |
+|------|----------|-------------------------|
+| P300 | RS-422; RS-232/RS-485 | Direct serial connection or connection through an appropriate USB-to-serial converter |
+| SCP220, ES102, Watlow F4 | RS-232 | Direct serial connection or connection through a USB-to-RS-232 converter |
+| Watlow F4T | Modbus TCP/IP; Modbus RTU over RS-232 | Ethernet connection, direct serial connection, or conenction through a USB-to-RS-232 converter |
+
+The connection between the EWC V4.1 and the chamber controller is independent of the network connection used to access the EWC V4.1. When the EWC V4.1 is connected to a local network, authorized users can access the Web-based UI from a PC or other supported device running a Web browser, as shown in the following diagram.
 
 ![Network connection on a DHCP setup](https://espec.com/ewcimg/ewc/figures/405407627-dhcp-setup-01.PNG)
 
-Details of the network connection and configuration are discussed in Chapter 8.
+Refer to Section 2.10 for instructions on accessing the EWC V4.1 through a Web browser on the local network. Chapter 8 provides additional information about network operation, access, and configuration.
 
-## 2.2 Organization of the GWC User Interface
+## 2.2 Organization of the EWC V4.1 User Interface
 
-The GWC provides multiple methods for accomplishing the same task. This design gives operators the flexibility to choose alternative or shortcut paths, enabling them to move to the next or a different task without completing every intermediate procedural step. The following table summarizes the organization of the instrumentation screens and user interface.
+The EWC V4.1 provides multiple methods for accomplishing the same task. This design gives operators the flexibility to choose alternative or shortcut paths, enabling them to move to the next or a different task without completing every intermediate procedural step. The following table summarizes the organization of the instrumentation screens and user interface.
 
 | Menu   | Description                               |
 |--------|-------------------------------------------|
@@ -202,17 +227,17 @@ Configuration under **Setup** has its own submenu with extensive options as list
 
 ## 2.3 Operating Panel
 
-On a GL controller system or T-Series chamber, the GWC operating panel is the 10-inch touchscreen HMI that provides the user interface (UI) for chamber control and operation.
+On a GL Controller System or T/EXT chamber, the EWC V4.1 operating panel is the 10-inch touchscreen HMI that provides the user interface (UI) for chamber control and operation.
 
-![GWC Operation panel on GL Controller](https://espec.com/ewcimg/gl/figures/3932870397-S1_3-main-monitor-001.jpg)
+![EWC V4.1 Operation panel on GL Controller](https://espec.com/ewcimg/gl/figures/3932870397-S1_3-main-monitor-001.jpg)
 
-On chambers equipped with one of the controllers described in Section 2.1.3, the GWC operating panel is the Web-based UI accessed over the network through a Web browser using the GWC’s IP address or hostname. The following figures show the GWC Web-based UI for SCP220 and Watlow F4T chambers.
+On chambers equipped with one of the controllers described in Section 2.1.3, the EWC V4.1 operating panel is the Web-based UI accessed over the network through a Web browser using the EWC V4.1’s IP address or hostname. The following figures show the EWC V4.1 Web-based UI for SCP220 and Watlow F4T chambers.
 
-![GWC Web-base UI for Watlow F4T](https://espec.com/ewcimg/gwc/figures/glweb-f4t-homepage-002.png)
+![EWC V4.1 Web-base UI for Watlow F4T](https://espec.com/ewcimg/gwc/figures/glweb-f4t-homepage-002.png)
 
-![GWC Web-base UI for ESPEC SCP220](https://espec.com/ewcimg/gwc/figures/GLWeb-scp-overview-002.png)
+![EWC V4.1 Web-base UI for ESPEC SCP220](https://espec.com/ewcimg/gwc/figures/GLWeb-scp-overview-002.png)
 
-Whether accessed through a Web browser or on the HMI, the GWC UI has the same layout. It consists of three major components: (1) Menu Bar, (2) Status Bar, and (3) Standard Display Area. The Operation Mode page shown in the following figure illustrates these components. On the HMI, users operate the UI by gently touching the available onscreen elements.
+Whether accessed through a Web browser or on the HMI, the EWC V4.1 UI has the same layout. It consists of three major components: (1) Menu Bar, (2) Status Bar, and (3) Standard Display Area. The Operation Mode page shown in the following figure illustrates these components. On the HMI, users operate the UI by gently touching the available onscreen elements.
 
 ![Components of Operation panel](https://espec.com/ewcimg/gl/figures/2938447182-S4_3-Op-mode-001a.PNG)
 
@@ -225,21 +250,21 @@ Whether accessed through a Web browser or on the HMI, the GWC UI has the same la
 
 The UI layout includes the Menu Bar along the left side and the Status Bar across the top, both of which remain fixed during operation. On the HMI, the touchscreen provides interactive control. When text or numeric input is required, a floating keyboard or keypad automatically appears over the lower portion of the screen. On a Web display, users navigate and select items with the mouse and enter text or numeric values using the computer keyboard.
 
-**CAUTION** When operating the HMI on a GL controller system or T-Series chamber, use only your fingers on the touchscreen. Never use hard or sharp objects, as they may damage the screen.
+**CAUTION** When operating the HMI on a GL Controller System or T/EXT chamber, use only your fingers on the touchscreen. Never use hard or sharp objects, as they may damage the screen.
 
-**_Note:_** Throughout the remainder of this chapter, the GL controller system HMI is used for illustration. Except for controller-specific naming, the information applies equally to the Web-based UI for the controller installed in your chamber.
+**_Note:_** Throughout the remainder of this chapter, the GL Controller System HMI is used for illustration. Except for controller-specific naming, the information applies equally to the Web-based UI for the controller installed in your chamber.
 
-### 2.3.1 GWC Home Page 
+### 2.3.1 EWC V4.1 Home Page 
 
-The GWC Home page is the first screen displayed on the HMI after the system has started and is ready for operation. By default, the GWC system automatically logs in using the localhost account, allowing the chamber to be operated locally. When the GWC is accessed remotely over a network through a Web browser, the user must log in before operating the chamber.
+The EWC V4.1 Home page is the first screen displayed on the HMI after the system has started and is ready for operation. By default, the EWC V4.1 system automatically logs in using the localhost account, allowing the chamber to be operated locally. When the EWC V4.1 is accessed remotely over a network through a Web browser, the user must log in before operating the chamber.
 
-**_Note:_** The localhost account is available only on the HMI or on a local monitor connected directly to the GWC hardware video port.
+**_Note:_** The localhost account is available only on the HMI or on a local monitor connected directly to the EWC V4.1 hardware video port.
 
 ![Home page of GL Controller](https://espec.com/ewcimg/gl/figures/3252919907-S4_3_1-001a.PNG)
 
 | No. |Name               | Description                                   |
 |---|------------------|---------------------------------------------------|
-| 1 | Menu Bar | Provides access to commonly used operation menus of the GWC. |
+| 1 | Menu Bar | Provides access to commonly used operation menus of the EWC V4.1. |
 | 2 | Status Bar | Displays system information, alarms, the current operating mode, date/time, and user login status. It also provides access to the system menu and accessories, such as Screenshot, Set Timers, and Network Monitor. |
 | 3 | Menu Buttons | Provides quick access to commonly used operation menus available in the Menu Bar. These buttons are available only on the Home page. |
 | 4 | Operation Buttons | Provides controls to start or stop Constant mode and to start, pause, or stop Program mode. |
@@ -310,9 +335,9 @@ The Setup menu and its submenus can be accessed from the Menu Bar or by selectin
 
 **_Procedure_**:
 
-1. Press the Menu button (1) in the Status Bar to open the system menu. Verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled.
-2. If the floating keyboard is disabled, press the Keyboard button (2) to enable it.
-3. Press Setup (3) to open the list of Setup submenus.
+1. Select the Menu button (1) in the Status Bar to open the system menu. Verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled.
+2. If the floating keyboard is disabled, select the Keyboard button (2) to enable it.
+3. Select Setup (3) to open the list of Setup submenus.
 
     ![System menu via the Menu button](https://espec.com/ewcimg/gl/figures/3886512048-S4_3_5-system-menu-001c.PNG)
 
@@ -323,11 +348,11 @@ The Setup menu and its submenus can be accessed from the Menu Bar or by selectin
 
 ### 2.4.1 Menu and Common Operation Buttons
 
-The primary control and operation features of the GL controller system and GWC-equipped chambers using other supported controllers are accessible through the menus in the Menu Bar, the menu buttons on the Home page, and the system menu opened from the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
+The primary control and operation features of the GL Controller System and EWC V4.1-equipped chambers using other supported controllers are accessible through the menus in the Menu Bar, the menu buttons on the Home page, and the system menu opened from the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
 
 ![Menu bar, Menu Buttons and Secondary Buttons](https://espec.com/ewcimg/gl/figures/1373510695-menubar-buttons-002.PNG)
 
-1. **Menu Bar:** Provides access to system operation and configuration menus. **Home** opens the main overview page of the GWC UI. **Operation Mode** provides controls to start or stop Constant or Program mode operation. **Monitor** displays details about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode options and create or modify program profiles. **Setup** provides access to system-wide configuration settings.
+1. **Menu Bar:** Provides access to system operation and configuration menus. **Home** opens the main overview page of the EWC V4.1 UI. **Operation Mode** provides controls to start or stop Constant or Program mode operation. **Monitor** displays details about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode options and create or modify program profiles. **Setup** provides access to system-wide configuration settings.
 2. **Menu Buttons:** Available only on the Home page, these four buttons provide quick access to menus that are also available through the Menu Bar.
 3. **Secondary Buttons:** Provides navigation or dismissal actions, such as Back and Cancel, and additional operations, such as Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor Pages 1 and 2.
 4. **Operation Buttons:** Provides quick access to start or stop Constant mode operation and to start, pause, or stop a profile during Program mode operation.
@@ -341,14 +366,14 @@ The UI includes a Menu Bar along the left side and a Status Bar across the top. 
 
 | No.| Name           | Description   |
 |---|------------------|---------------------------------------------------|
-| 1  | Home           | The home page of GWC; it is the overview page when GWC first starts up and is ready for operation |
+| 1  | Home           | The home page of EWC V4.1; it is the overview page when EWC V4.1 first starts up and is ready for operation |
 | 2  | Alarm          | Alarm notifications and a list of alarm issues |
 | 3  | Information    | Displays information of chamber operation history |
-| 4  | Operating Mode | Displays current operating mode; <br> **On HMI:** (1) press and hold for 2 seconds to take screenshot of the current display (USB device plug-in required), (2) press to quickly access the Operation Mode; <br> **On Web display page:** click this area to quickly access the Operation Mode.     |
-| 5  | Date/Time      | Displays current date/time; press and hold to access **Set Timers**    | 
+| 4  | Operating Mode | Displays current operating mode; <br> **On HMI:** (1) select and hold for 2 seconds to take screenshot of the current display (USB device plug-in required), (2) select to quickly access the Operation Mode; <br> **On Web display page:** select this area to quickly access the Operation Mode.     |
+| 5  | Date/Time      | Displays current date/time; select and hold to access **Set Timers**    | 
 | 6  | Login Status   | Displays login status; the diagonal bar over the person icon indicates no user has logged in; Section 4.5 explains how to log in to the system. |
 | 7  | Menu Button    | Opens the complete list of menus and submenus for system operation.  |
-| 8  | Hostname | Displays GL controller hostname; click to launch Network Monitor page | 
+| 8  | Hostname | Displays GL controller hostname; select to launch Network Monitor page | 
 
 ### 2.4.3 Standard Display 
 
@@ -368,7 +393,7 @@ Refer to Section 2.3.3 for details on the separate elements in the standard disp
 
 ### 2.4.4 Floating Keyboard
 
-***Note:*** This section applies only to the GL controller system and T-Series chambers, where operation is performed through the touchscreen HMI.
+***Note:*** This section applies only to the GL and T/EXT controller systems, where operation is performed through the HMI.
 
 The floating keyboard is an on-screen input tool used to enter login credentials, create or edit user accounts, and configure system settings. It can be enabled or disabled from the system menu opened by the Menu button in the Status Bar. By default, the floating keyboard and keypad are disabled when the chamber is powered on. They must be enabled before users can enter login credentials or other text and numeric values.
 
@@ -381,23 +406,21 @@ The floating keyboard is an on-screen input tool used to enter login credentials
 | 1   | Input Field  | Use this input field to enter alpha-numeric values  |
 | 2   | Apply Button | Apply input values                |
 | 3   | Close Button | Close keyboard after submission or cancel input   |
-| 4   | Backspace    | Deletes one character to its left each time the key is pressed |
+| 4   | Backspace    | Deletes one character to its left each time the key is selected |
 | 5   | CLR          | Clears all characters in the input field |
-
 
 The following procedure illustrates how to enable (or disable) the floating keyboard, which in turn also enables (or disables) the keypad for chamber operation. 
 
-
 **_Procedure_**:
 
-* Press the Menu button(1) on the status bar. Under the system menu, verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled. Press the keyboard icon (2) to enable it, then press the right-angle icon (3) to close the system menu. 
+* Select the Menu button(1) on the status bar. Under the system menu, verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled. Select the keyboard icon (2) to enable it, then select the right-angle icon (3) to close the system menu. 
 
     ![Enable the floating keyboard and keypad](https://espec.com/ewcimg/gl/figures/927228904-S4_4_4-step1.PNG)
 
 
 ### 2.4.5 Floating Keypad
 
-***Note:*** This section applies only to the GL controller system and T-Series chambers, where operation is performed through the touchscreen HMI. 
+***Note:*** This section applies only to the GL and T/EXT controller systems, where operation is performed through the HMI.
 
 The floating keypad is a numeric input device used to enter parameter values. It is enabled or disabled together with the floating keyboard (see Section 2.4.4). When the floating keyboard is disabled, the keypad is also disabled. To use the keypad, first enable the floating keyboard.
 
@@ -409,39 +432,39 @@ The floating keypad is a numeric input device used to enter parameter values. It
 | 2    | Value Range   | Displays available and permissible range of input values                |
 | 3    | Apply Button  | Apply input values                       |
 | 4    | Close Button  | Close keypad after submission or cancel input     |
-| 5    | Backspace | Deletes one character to its left each time the key is pressed | 
+| 5    | Backspace | Deletes one character to its left each time the key is selected | 
 | 6    | CLR           | Clears all numerical values in the input field   |
 
 ## 2.5 Turning the Power ON/OFF 
 
-The GL controller system (defined in Section 1.6) and the test chamber are powered by the same main power switch. The same arrangement applies to chambers in which the GWC operates with other types of controllers.
+The GL Controller System (defined in Section 1.6) and the test chamber are powered by the same main power switch. The same arrangement applies to chambers in which the EWC V4.1 operates with other types of controllers.
 
 
 ### 2.5.1 Turning On the Power 
 
-Turn on the GL controller system and chamber by performing the following procedure. 
+Turn on the GL Controller System and chamber by performing the following procedure. 
 
 
 **_Procedure_**:
 
 1. Turn on the circuit breaker of the instrumentation by setting the main power breaker in the ON position. 
-2. The GL controller system starts. Within in a minute, the HMI display comes on. The GL controller system automatically logs the default user in for operation. 
+2. The GL Controller System starts. Within in a minute, the HMI display comes on. The GL Controller System automatically logs the default user in for operation. 
 
-    ![GL controller system touch-screen display](https://espec.com/ewcimg/gl/figures/2008961489-S4_3-fig1.PNG)
+    ![GL Controller System touch-screen display](https://espec.com/ewcimg/gl/figures/2008961489-S4_3-fig1.PNG)
 
 3. The system is ready for operation. 
 
 ### 2.5.2 Turning Off the Power 
 
-Turning off the GL controller system and chamber requires the opposite procedure of the previous section, namely by setting the main power breaker (on the back of the chamber) in the OFF position. 
+Turning off the GL Controller System and chamber requires the opposite procedure of the previous section, namely by setting the main power breaker (on the back of the chamber) in the OFF position. 
 
 ## 2.6 User Accounts, System Menu and Login Status
 
-After the main power breaker is set to ON, the HMI display turns on within approximately one minute. The GWC then logs in automatically with the localhost account (defined in Section 1.6). When the Status Bar appears as shown below, the GL controller system is ready for operation. To enter parameters during operation, the operator must open the system menu indicated by the arrow and enable the floating keyboard/keypad. 
+After the main power breaker is set to ON, the HMI display turns on within approximately one minute. The EWC V4.1 then logs in automatically with the localhost account (defined in Section 1.6). When the Status Bar appears as shown below, the GL Controller System is ready for operation. To enter parameters during operation, the operator must open the system menu indicated by the arrow and enable the floating keyboard/keypad. 
 
 ![Login status on HMI; GL system is ready for operation.](https://espec.com/ewcimg/gl/figures/3142074145-S1_6-hmi-login-status-001a.PNG)
 
-If the GWC is accessed remotely through a Web browser, the user must log in before operating the chamber, as shown in the figure. The floating keyboard/keypad can be enabled for on-screen input. Alternatively, the user can operate the chamber with the mouse and keyboard connected to the computer running the Web browser.
+If the EWC V4.1 is accessed remotely through a Web browser, the user must log in before operating the chamber, as shown in the figure. The floating keyboard/keypad can be enabled for on-screen input. Alternatively, the user can operate the chamber with the mouse and keyboard connected to the computer running the Web browser.
 
 ![Login status on Web display; GL system is ready for operation.](https://espec.com/ewcimg/gl/figures/1615289703-S1_6-web-login-status-001a.PNG)
 
@@ -453,17 +476,17 @@ The system menu provides full access to the system operation and configuration m
 
 | No.| Name             | Description  |
 |---|------------------|---------------------------------------------------|
-| 1 | Show/Hide Button | Closes the system menu when the right-arrow button is pressed. |
+| 1 | Show/Hide Button | Closes the system menu when the right-arrow button is selected. |
 | 2 | Keyboard | Enables or disables the floating keyboard/keypad. A diagonal bar over the icon indicates that it is disabled. The keyboard/keypad must be enabled to enter information through the HMI. |
-| 3 | Home | Opens the GWC Home page. When highlighted, it indicates that the Home page is active in the Standard Display. |
+| 3 | Home | Opens the EWC V4.1 Home page. When highlighted, it indicates that the Home page is active in the Standard Display. |
 | 4 | Notification | Displays system notifications, including alarms, errors, and information messages. |
 | 5 | Main Menu | Provides access to the same operation menus available from the Menu Bar or the Menu Buttons on the home page |
-| 6 | HASS Test Interface | Provides quick access to test operations for HASS T-Series chambers. **_Note:_** This menu appears in the system menu on all chamber models but is applicable only to HASS T-Series chambers. Because some screenshots were captured before this feature was added, the menu may not appear in all figures in this manual. |
+| 6 | HASS Test Interface | Provides quick access to test operations for HASS T/EXT chambers. **_Note:_** This menu appears in the system menu on all chamber models but is applicable only to HASS T/EXT chambers. Because some screenshots were captured before this feature was added, the menu may not appear in all figures in this manual. |
 | 7 | Configuration | Provides quick access to the Configuration submenu under **Setup**, which contains commonly used system configuration options. |
 | 8 | User | Opens the user login prompt, which can also be accessed through the user icon in the Status Bar. |
-| 9 | About/License Terms | Provides access to GWC software information and its version number, terms of service to end-users, online manual, ESPEC software support and download options. |
+| 9 | About/License Terms | Provides access to EWC V4.1 software information and its version number, terms of service to end-users, online manual, ESPEC software support and download options. |
 
-**_Note:_** The appearance of the system menu depends on the page currently displayed in the GWC UI. When the system menu is opened, the button corresponding to the active menu is highlighted. In the figure above, the system menu is opened from the Home page; therefore, the Home button is highlighted. The following figures show the system menu opened from the Monitor and Setup pages, respectively.
+**_Note:_** The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. When the system menu is opened, the button corresponding to the active menu is highlighted. In the figure above, the system menu is opened from the Home page; therefore, the Home button is highlighted. The following figures show the system menu opened from the Monitor and Setup pages, respectively.
 
 **System menu** accessed from within the Monitor page 
 
@@ -475,14 +498,14 @@ The system menu provides full access to the system operation and configuration m
 
 ### 2.6.2 Login Status and User Accounts
 
-When an operator logs out of the GL controller system through either the HMI or Web display, all chamber operating controls in the UI are locked. However, the chamber continues operating in its current mode. For example, if the operator starts Constant 2 and then logs out, the chamber continues operating in Constant 2, as shown below. Similarly, if the operator starts Profile 1 and then logs out, the chamber continues running the profile until all programmed steps are completed. During this time, the operating controls remain locked. A diagonal bar over the user icon in the Status Bar indicates that no user is logged in.
+When an operator logs out of the GL Controller System through either the HMI or Web display, all chamber operating controls in the UI are locked. However, the chamber continues operating in its current mode. For example, if the operator starts Constant 2 and then logs out, the chamber continues operating in Constant 2, as shown below. Similarly, if the operator starts Profile 1 and then logs out, the chamber continues running the profile until all programmed steps are completed. During this time, the operating controls remain locked. A diagonal bar over the user icon in the Status Bar indicates that no user is logged in.
 
 ![GL controller UI is locked out](https://espec.com/ewcimg/gl/figures/2961643740-S2_6_2N-login-002a.PNG)
 
 | No. | Name | Description                |
 |---|------------------|---------------------------------------------------|
 | 1 | Login Status | A diagonal bar over the user icon indicates that no user is logged in through the current UI. |
-| 2 | Home | Displays the GWC Home page. Selecting a menu button opens the login dialog. |
+| 2 | Home | Displays the EWC V4.1 Home page. Selecting a menu button opens the login dialog. |
 | 3 | Operation Mode | When no user is logged in, the Constant and Program operation buttons are locked and grayed out. |
 | 4 | Monitor | Displays the current chamber operating status, which remains viewable when no user is logged in. |
 | 5 | Set Mode | When no user is logged in, the contents of Constant Setup and Program Setup remain viewable in read-only mode but cannot be modified. |
@@ -493,39 +516,39 @@ Only authorized users can log in to the system and operate the chamber. Two user
 
 | User Name | Password | Description                            |
 |--------|--------|-----------------------------------|
-| localhost | — | Uses a system-managed password that is stored securely and is not accessible or entered by users. This account provides local access through the HMI or a monitor connected directly to the GWC. |
+| localhost | — | Uses a system-managed password that is stored securely and is not accessible or entered by users. This account provides local access through the HMI or a monitor connected directly to the EWC V4.1. |
 | admin | admin | An administrative account with full privileges to control the chamber and manage users and system-wide configuration settings. |
 
 ![Default User Account page in Web-based UI](https://espec.com/ewcimg/gwc/figures/localhost-user-account-001.png)
 
-**_Note:_** To protect the GWC and chamber, the default admin password must be changed to a strong, unique password.
+**_Note:_** To protect the EWC V4.1 and chamber, the default admin password must be changed to a strong, unique password.
 
 As indicated in the table, the password for the localhost account is stored internally and is not accessible to users. Login to this account is performed automatically by the system; therefore, an em dash appears in the Password column. If an operator logs out of the localhost account, either intentionally or accidentally, there are two ways to log back in.
 
-1. Press the **Auto login** button below the login prompt to log back in to the localhost account.  
+1. Select the **Auto login** button below the login prompt to log back in to the localhost account.  
 2. Log in with the admin account or another user account. Refer to Section 2.6.3 for details.   
 
 ### 2.6.3 How to Log in via HMI
 
-The following procedure explains how to log in to the GWC with the admin account through the HMI after logging out of the localhost account. The default admin login credentials are listed in the preceding table.
+This section explains how to log in to the EWC V4.1 with the admin account on the HMI after logging out of the localhost account. The default admin login credentials are listed in the preceding table.
 
 **_Procedure_**: 
 
-1. Press the Menu button in the Status Bar (see arrow).
+1. Select the Menu button in the Status Bar (see arrow).
 
     ![Access the system menu](https://espec.com/ewcimg/gl/figures/661183384-S1_6_3-system-menu-001a.PNG)
 
-2. Verify that the floating keyboard/keypad is enabled. If a diagonal bar appears over the keyboard icon, press the Keyboard button to enable it (see arrow). Once the keyboard/keypad is enabled, press **User** to open the login prompt (see arrow).  
+2. Verify that the floating keyboard/keypad is enabled. If a diagonal bar appears over the keyboard icon, select the Keyboard button to enable it (see arrow). Once the keyboard/keypad is enabled, select **User** to open the login prompt (see arrow).  
 
     ![Enable the keyboard and log in via the User login prompt](https://espec.com/ewcimg/gl/figures/895746391-S1_6_3-step2-001a.PNG)
 
-3. Press the User Name field under the Please Login prompt (see arrow), the keyboard will appear at the bottom; enter **admin** in the User Name field on the keyboard (see arrow) and press the check-mark button (see arrow). Repeat the process for the password. **_Note:_** To cancel login, press the X button at any time while entering the user name or password. 
+3. Select the User Name field under the Please Login prompt (see arrow), the keyboard will appear at the bottom; enter **admin** in the User Name field on the keyboard (see arrow) and select the check-mark button (see arrow). Repeat the process for the password. **_Note:_** To cancel login, select the X button at any time while entering the user name or password. 
  
     ![Log in using the admin user account](https://espec.com/ewcimg/gl/figures/701013834-S1_6_3-step3-login-cridens-001a.PNG)
 
-4. Press **Submit** to log in.  
+4. Select **Submit** to log in.  
 
-    ![Press Submit to log in](https://espec.com/ewcimg/gl/figures/2383628226-S1_6_3-step4-001b.PNG)
+    ![Select Submit to log in](https://espec.com/ewcimg/gl/figures/2383628226-S1_6_3-step4-001b.PNG)
 
 5. Verify that the admin account is logged in. The system is now ready for operation.
 
@@ -537,50 +560,54 @@ The following procedure explains how to log in to the GWC with the admin account
 
 ### 2.6.4 Remote Access: How to Log in via Web-based UI 
 
-The following procedure explains how to log in to the GWC remotely with the admin account through a Web browser. The default admin login credentials are listed in the table in Section 2.6.2.
+This section explains how to log in remotely to the EWC V4.1 with the **admin** account through a Web browser. In this example, the EWC V4.1 is connected to a chamber equipped with an ESPEC SCP220 controller. The default **admin** login credentials are provided in Section 2.6.2.
 
-**_Note:_** Logging in via a Web browser (for remote access), the keyboard and mouse of the PC on which the browser was launched can be used to enter the admin credentials. No need to enable the on-screen keyboard. 
+**_Note:_** Logging in via a Web browser (for remote access), the keyboard and mouse of the PC on which the browser was launched can be used to enter the admin credentials. No need to enable the on-screen keyboard as described in Section 2.6.3. 
 
 **_Procedure_**:
 
-1. Click the user icon on the Status Bar (see arrow).
+1. Select the user icon on the Status Bar (see arrow).
 
-    ![Access the user login dialog](https://espec.com/ewcimg/gl/figures/2289870150-S1_6_4-step1-001a.PNG)
+    ![Access the user login dialog](https://espec.com/ewcimg/gwc/figures/S2_6_4-step1-remote-login-001a.png)
 
-2. Click the User Name field and enter **admin** (see arrow). Click the Password field and enter the password for **admin** (see arrow), then press Enter or click the Submit button to log in (see arrow).
+2. Select the User Name field and enter **admin** (see arrow). Select the Password field and enter the password for **admin** (see arrow), then select Enter or select the Submit button to log in (see arrow).
 
-    ![Entering the admin login credentials](https://espec.com/ewcimg/gl/figures/3778126336-S1_6_4-step2-002a.PNG)
+    ![Entering the admin login credentials](https://espec.com/ewcimg/gwc/figures/S2_6_4-step2-remote-login-002a.png)
 
 3. The system is now ready for operation under the admin user account.
 
-    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gl/figures/3234756050-S1_6_4-step3-001.PNG)
+    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/S2_6_4-step3-remote-login-002.png)
     
 
-## 2.7 Three Different Ways to Access GL Controller System Menu 
+## 2.7 Accessing EWC V4.1 Menus 
 
-The GWC UI is designed for flexibility, providing multiple ways to accomplish the same task. This flexibility allows novice and expert users alike to access operation and configuration menus efficiently. As shown in the following figure, these menus can be accessed in three ways. Each method is described below.
+The EWC V4.1 UI provides three ways to access its operation and configuration menus: the Menu Bar, the Menu Buttons on the Home page, and the system menu opened from the Status Bar. The following figure shows these navigation methods. Each method is described in the following sections.
 
 ![GL system menu; viewed from within the main home page](https://espec.com/ewcimg/gl/figures/2771776335-S1_6_1-system-menus.PNG)
 
 ### 2.7.1 Menus via Menu Bar 
 
-The following figure shows the menus available from the Menu Bar. The Menu Bar remains fixed along the left side of the UI and visible in every operating mode. In addition to the four main menus, it includes a Home button that returns the user to the Home page.
+The Menu Bar remains fixed along the left side of the EWC V4.1 UI and is available from every page. It provides access to the four main operation and configuration menus. The Home button at the top of the Menu Bar returns the user to the Home page.
 
 ![System menu via menu bar](https://espec.com/ewcimg/gl/figures/3531631476-S1_6_1-menubar-000.PNG)
 
 ### 2.7.2 System Menu via Menu Button 
 
-The following figure shows the four Menu Buttons, which are available only on the Home page. After a cold star--that is, after the main power breaker is set to ON--the GWC displays the Home page when the chamber is ready for operation.
+The four Menu Buttons on the Home page provide access to the same main menus available from the Menu Bar. These buttons are available only on the Home page.
+
+After a cold start—that is, after the main power breaker is set to ON—the EWC V4.1 displays the Home page when the system is ready for operation.
 
 ![System menu via menu buttons](https://espec.com/ewcimg/gl/figures/3652124681-S1_6_1-system-menu-buttons-001a.PNG)
 
 ### 2.7.3 System Menu via the Menu button  
 
-The following figure depicts two scenarios how the system menu appears that depends on the page currently displayed in the GWC UI. The one on the left indicates the system menu is opened from the Home page; the one on the right indicates it is opened from the Setup page. 
+The Menu button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. The button corresponding to the active page is highlighted.
+
+In the following figure, the system menu on the left is opened from the Home page, while the system menu on the right is opened from the Setup page.
 
 ![System menu via Menu button](https://espec.com/ewcimg/gl/figures/1496763686-S1_6_3-system-menu-hamburger-butoon-001a.PNG)
 
-The system menu also provides the GWC end-user license agreement and information about the installed firmware version. When the GWC is accessed through a Web browser, users can view the embedded operation manual in the browser’s PDF viewer or access the ESPEC support page on the Internet.
+The system menu also provides access to the EWC V4.1 end-user license agreement and information about the installed firmware version. When the EWC V4.1 is accessed through a Web browser, authorized users can also open the embedded operation manual in the browser’s PDF viewer or access the ESPEC support website.
 
 ## 2.8 Setting Alarm and Warning Buzzer
 
@@ -589,7 +616,7 @@ The following procedure outlines the steps to manage the beep volume in the even
 
 **_Procedure_**:
 
-1. From the main home page, press the Menu button (1) in the status bar to access the system menu. Press **Configuration** (2), followed by **Set Sound** submenu (3).
+1. From the main home page, select the Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
 
     ![Accessing sound setting options](https://espec.com/ewcimg/gl/figures/3588522138-S1_7-step1.PNG)
 
@@ -598,11 +625,11 @@ The following procedure outlines the steps to manage the beep volume in the even
     ![Alarm and Warning beep level](https://espec.com/ewcimg/gl/figures/1253536369-S1_7-step2-000.PNG)
 
 3. To adjust the beep volume, change the volume level on the slider bar.
-4. To turn off the beep volume, either press the speaker icon (1) or set the volume level on the slider bar to its minimum setting (2). 
+4. To turn off the beep volume, either select the speaker icon (1) or set the volume level on the slider bar to its minimum setting (2). 
 
     ![Beep volume adjustment](https://espec.com/ewcimg/gl/figures/2697260505-S1_7-step4a.PNG)
 
-5. Press the Save button (3) to save the setting. To cancel the setting, press the Back button (4) and press Yes to confirm the cancel.
+5. Select the Save button (3) to save the setting. To cancel the setting, select the Back button (4) and select Yes to confirm the cancel.
 
     ![Save the beep volume setting](https://espec.com/ewcimg/gl/figures/4264269375-S1_7-step5a.PNG)
 
@@ -610,27 +637,27 @@ The following procedure outlines the steps to manage the beep volume in the even
 |---------|
 |**It is strongly advised to keep the beep on whenever possible to prevent any delay in the detection of an alarm or warning.**  <br><br> If the beep is turned off, alarm and warning are not notified with sound and are indicated only with red blinking of the operation lamp and on warning occurrence screen. <br><br> **Set the beep volume in accordance with the ambient environment.** |
 
-## 2.9 GWC and Chamber Date/Time 
+## 2.9 EWC V4.1 and Chamber Date/Time 
 
-The GWC and chamber are factory-configured for the Eastern Time (ET) zone (Michigan, U.S.A.), with UTC (Coordinated Universal Time) used as the reference for time-zone conversion. If the chamber is used in the Eastern Time zone, no date/time adjustment is required. For use in another time zone, refer to Section 7.2 for instructions on configuring and using the GWC date/time settings.
+The EWC V4.1 and chamber are factory-configured for the Eastern Time (ET) zone (Michigan, U.S.A.), with UTC (Coordinated Universal Time) used as the reference for time-zone conversion. If the chamber is used in the Eastern Time zone, no date/time adjustment is required. For use in another time zone, refer to Section 7.2 for instructions on configuring and using the EWC V4.1 date/time settings.
 
 ## 2.10 Remote Access and Set Protection 
 
-The **Set Protection** page allows the operator to enable/disable the HMI autologin to protect the system against unauthorized users. It also offers two remote-operation options when the GL controller system is part of the local network, namely, (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL native text commands through TCP/IP (Transmission Control Protocol that uses Internet Protocol) or serial interface. 
+The **Set Protection** page allows the operator to enable or disable the HMI autologin to protect the system against unauthorized users. It also offers two remote-operation options when the EWC V4.1 is part of a local network, namely, (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL controller's native text commands through TCP/IP (Transmission Control Protocol that uses Internet Protocol) or serial interface. 
 
-These two options are configurable on the HMI display as depicted in the following figure. 
+These two options are configurable on the HMI display, as shown in the following figure. 
 
 ![HMI and Remote Options on Set Protection page](https://espec.com/ewcimg/gwc/figures/GWC-Set-Protection-Page-001a.png)
 
 | No. | Description    |
 |-----|------------------------------------------------------------|
 |   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
-|   2 | When multiple users are operating the chamber, the **On** button can be used to prevent remote users from making changes through the Web-based UI. |
-|   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks remote communication; **Monitor Only** permits monitor commands; and **Monitor and Control** permits both monitor and set commands. |
-|   4 | The GWC can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting is **HTTP/HTTPS**, which permits either protocol. HTTPS encrypts communication between the Web browser and the GWC, whereas HTTP does not. |
-|   5 | The GWC supports file sharing through Samba and Multicast DNS (mDNS) name resolution on the local network. Each feature can be enabled or disabled using its **Off/On** button.  |
+|   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI. |
+|   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks all remote communication. **Monitor Only** permits monitoring commands, while **Monitor and Control** permits both monitoring and set commands. |
+|   4 | The EWC V4.1 can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the web browser and the GWC; HTTP does not. |
+|   5 | The EWC V4.1 supports file sharing through Samba and local network name resolution through Multicast DNS (mDNS). Each feature can be enabled or disabled using its Off/On button.  |
 
-**_Note:_** The GWC uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the GWC is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
+**_Note:_** The EWC V4.1 uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the EWC V4.1 is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
 
 **_Note:_** Configuration options No. 1, 3 and 4 must be performed directly on the HMI. The following figure depicts the **Set Protection** page when accessed via a Web browser. 
 
@@ -639,7 +666,7 @@ These two options are configurable on the HMI display as depicted in the followi
 The following sections describe how to enable or disable:
 
 * Remote communication through a TCP/IP or serial interface
-* Remote access to the GWC through a Web browser on a PC or handheld device connected to the local network
+* Remote access to the EWC V4.1 through a Web browser on a PC or handheld device connected to the local network
 
 For complete operation of the **Set Protection** page, refer to Section 6.5.      
 
@@ -650,48 +677,49 @@ The remote communication option provides a direct connection between a client de
 **_Procedure_**: 
 
 1. Log in as a user with administrative privileges. The localhost account can be used.
-2. From the Home page, press **Set Protection (User Settings)** (see arrow).
+2. From the Home page, select **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is unavailable, select **Setup** from the Menu Bar, and then press **Set Protection (User Settings)** (see arrow).
+    **_Note:_** If this button is unavailable, select **Setup** from the Menu Bar, and then select **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. In the Remote TCP/IP Communication field, press **Monitor and Control** (see arrow).
+3. In the Remote TCP/IP Communication field, select **Monitor and Control** (see arrow).
 
     ![Enabling remote TCP/IP communication](https://espec.com/ewcimg/gl/figures/936457416-SN2_10_1-step4-001a.png)
 
-**_Note:_** To enable a serial communication, press **Monitor and Control** in the Remote Serial Communication field. Communication becomes available immediately after the appropriate option is enabled. 
+**_Note:_** To enable a serial communication, select **Monitor and Control** in the Remote Serial Communication field. Communication becomes available immediately after the appropriate option is enabled. 
 
 **_Note:_** Remote TCP/IP communication operates independently of the Web-browser remote access setting described in the next section. Therefore, it can be enabled and used regardless of the Web-browser remote access setting.  
 
 ### 2.10.2 Network Remote Access
 
-The following procedure explains how to enable access to the GWC over a local network, allowing users to monitor and control the chamber remotely from a PC or compatible device using a Web browser.
+The following procedure explains how to enable access to the EWC V4.1 over a local network. Once access is enabled, authorized users can remotely monitor and control the chamber from a PC or other compatible device using a Web browser.
 
 **_Procedure_**: 
 
-1. Confirm you are using the localhost account or logged in using the administrator’s account. 
-2. Navigate to the Home page and select the Set Protection (User Settings) button (see the arrow). 
+1. Confirm that the localhost account is active or that an administrator account is logged in.
+2. Navigate to the Home page and select **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If the Set Protection (User Settings) button is not available on the Home page, select **Setup** (in the Menu Bar), then select **Set Protection (User Settings)** (see arrow).
+    **_Note:_** If Set Protection (User Settings) is not available on the Home page, select **Setup** in the Menu Bar, and then select **Set Protection (User Settings)** (see arrow).
 
-    ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
+    ![Accessing **Set Protection** page from the 
+    Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Select **HTTP/HTTPS Access** (see arrow), followed by **Yes** to confirm the action.
+3. Select **HTTP/HTTPS Access** (see arrow), and then select **Yes** to confirm the change.
 
-    ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
+    ![Enabling local network remote access on GWC](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
 
-4. The GL controller system will reboot to apply the setting. 
+4. Allow the EWC V4.1 to reboot and apply the setting.
 
-5. To confirm the setting following the reboot, repeat Step 2. 
+5. After the EWC V4.1 reboots, repeat Step 2 to confirm that HTTP/HTTPS Access is enabled.
 
-6. To find out what IP address or hostname the GL controller system is using, refer to Section 7.1.4 for details. 
+6. To determine the IP address or hostname used by the GWC, refer to Section 7.1.4.
 
-7. To access the GL controller system from a PC on the local network, launch a Web browser (e.g., Chromium, MS Edge, Firefox, Google Chrome), then in the URL field, enter: 
+7. On a PC connected to the local network, open a supported Web browser and enter one of the following addresses in the address bar: 
 
     http://IP-address/ 
 
@@ -699,21 +727,21 @@ The following procedure explains how to enable access to the GWC over a local ne
 
     http://hostname.local/ 
 
-    where *IP-address* or *hostname* was obtained in Step 6 (above). 
+    Replace IP-address or hostname with the corresponding value obtained in Step 6.
 
-Here are two examples of GL controller UI on Google Chrome accessed via its IP address and its hostname, respectively.
+The following figures show the EWC V4.1 UI accessed through Google Chrome using the EWC V4.1 IP address and hostname, respectively.
 
-GL Controller System accessed and displayed via its IP address:
+Access using the IP address:
 
 ![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
 
-GL Controller System accessed and displayed via its Hostname:
+Access using the hostname:
 
 ![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
 
 ## 2.11 Account Recovery E-mail
 
-The administrator account (username admin) provides access to important GWC security and operational settings. When multiple user accounts exist, the administrator account must be protected against unauthorized access. If its password is forgotten or the account is compromised, the account recovery option can be used to reset the administrator password.
+The administrator account (username admin) provides access to important EWC V4.1 security and operational settings. When multiple user accounts exist, the administrator account must be protected against unauthorized access. If its password is forgotten or the account is compromised, the account recovery option can be used to reset the administrator password.
 
 ### 2.11.1 Set Account Recovery E-mail 
 
@@ -725,7 +753,7 @@ This section outlines steps to set up an e-mail account recovery.
 
 1. Turn on the circuit breaker of the instrumentation by setting the main power breaker in the ON position (see Section 2.5.1).  
 
-2. Log out of localhost by pressing the user localhost icon (see arrow) followed by the **Log Out** button (see arrow).
+2. Log out of localhost by selecting the user localhost icon (see arrow) followed by the **Log Out** button (see arrow).
 
     ![Logging out of the localhost account](https://espec.com/ewcimg/gl/figures/4222829398-S2_11_1-step2-logout-localhost-001a.png)
 
@@ -735,7 +763,7 @@ This section outlines steps to set up an e-mail account recovery.
 
     ![Logging in to admin account](https://espec.com/ewcimg/gl/figures/579487506-S2_11_1-step4-logging-into_admin-001a.png)
 
-5. Press the Menu button in the status bar (see callout 1), select **Configuration** (see callout 2), followed by **Email** (see callout 3). _**Note:** Alternatively, press **Setup** in the main home page or **Setup** in the menu bar, then select **Configuration**, followed by **Email**._ Our approach here is more direct.
+5. Select the Menu button in the status bar (see callout 1), select **Configuration** (see callout 2), followed by **Email** (see callout 3). _**Note:** Alternatively, select **Setup** in the main home page or **Setup** in the menu bar, then select **Configuration**, followed by **Email**._ Our approach here is more direct.
 
     ![Accessing the Email setup page](https://espec.com/ewcimg/gl/figures/1911056020-S2_11_1-step5-system-menu-001ab.png)
 
@@ -754,15 +782,15 @@ This section explains how to recover the admin account by resetting it to its fa
 **_Procedure:_** 
 
 1. Follow Steps 1 through 3 in Section 2.11.1.
-2. Enter the administrator username (admin), and then press Admin Account Recovery (see arrow).
+2. Enter the administrator username (admin), and then select Admin Account Recovery (see arrow).
 
     ![Accessing the account recovery page](https://espec.com/ewcimg/gl/figures/1890319025-S2_11_2-step2-001a.png) 
 
 3. Use one of the following methods: 
    
-   a. If you configured a recovery e-mail address as described in Section 2.11.1 and the GWC is connected to a network with Internet access, press **Send Recovery E-Mail** (see callout 1). A recovery link is sent to the configured e-mail address. Open the e-mail, select the link, and follow the instructions to reset the admin account and set a new password.
+   a. If you configured a recovery e-mail address as described in Section 2.11.1 and the EWC V4.1 is connected to a network with Internet access, select **Send Recovery E-Mail** (see callout 1). A recovery link is sent to the configured e-mail address. Open the e-mail, select the link, and follow the instructions to reset the admin account and set a new password.
    
-   b. If you did not configure a recovery e-mail address, copy the contents of the Message box (see callout 2). Compose an e-mail using the specified recipient and subject, and send it to ESPEC. ESPEC will respond with a link for accessing the GWC and recovering the admin account.
+   b. If you did not configure a recovery e-mail address, copy the contents of the Message box (see callout 2). Compose an e-mail using the specified recipient and subject, and send it to ESPEC. ESPEC will respond with a link for accessing the EWC V4.1 and recovering the admin account.
    
    c. Alternatively, scan the QR code with a smartphone. 
       
@@ -770,17 +798,17 @@ This section explains how to recover the admin account by resetting it to its fa
 
 ## 2.12 Language Selection
 
-The GWC supports multiple languages. The following list outlines the different languages currently available: *English*, *Spanish*, *Italian*, *Korean*, *Portuguese*, *Simplified Chinese*, *Traditional Chinese*, *German*, *French*, *Japanese*, *Polish*, *Vietnamese*. 
+The EWC V4.1 supports multiple languages. The following list outlines the different languages currently available: *English*, *Spanish*, *Italian*, *Korean*, *Portuguese*, *Simplified Chinese*, *Traditional Chinese*, *German*, *French*, *Japanese*, *Polish*, *Vietnamese*. 
 
 The default language is English. The list of available and supported languages is under the Set Language submenu, shown below. 
 
-![A list of available and supported language on GL controller system](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
+![A list of available and supported language on GWC](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
 
 The following procedures explain three methods for selecting a language. 
 
 **_Procedure 1:_** Select a language from the Home page. 
 
-1. On the Home page, press Set Language (see arrow).
+1. On the Home page, select Set Language (see arrow).
 
      ![Accessing the Set Language page](https://espec.com/ewcimg/gl/figures/602983469-S2_12-step1-Set-Language-button-001a.png)
 
@@ -788,17 +816,17 @@ The following procedures explain three methods for selecting a language.
 
 **_Procedure 2:_** Select a language from the Menu Bar. 
 
-1. Press **Setup** in the Menu Bar.
+1. Select **Setup** in the Menu Bar.
 
-2. Press **Configuration**
+2. Select **Configuration**
 
-3. Press **Set Language**
+3. Select **Set Language**
 
 4. Select the desired language from the list.
 
 **_Procedure 3:_** Select a language using the Menu button. 
 
-1. Press the Menu button (see callout 1), select **Configuration** (see callout 2), and then select **Set Language** (see callout 3)
+1. Select the Menu button (see callout 1), select **Configuration** (see callout 2), and then select **Set Language** (see callout 3)
 
     ![Accessing Set Language under the system menu](https://espec.com/ewcimg/gl/figures/2719949474-S2_12-procedure3a.png)
 
@@ -807,7 +835,9 @@ The following procedures explain three methods for selecting a language.
 
 # 3 Convenient Functions 
 
-This chapter introduces convenient functions provided in this equipment. 
+This chapter describes additional chamber-control functions available through the GWC, including refrigeration-capacity control, manual draining and refilling of the humidity pan, and humidification delay control. These functions support stable temperature and humidity operation and provide access to certain chamber-specific controls.
+
+The availability and configuration of these functions depend on the connected chamber controller, chamber model, and installed options. Functions that are not supported by the chamber are not displayed in the EWC V4.1 UI. Where a function requires operation outside the EWC V4.1 UI, refer to the applicable chamber operation manual. 
 
 ## 3.1 Automatic/Manual Switching of Refrigeration Capacity 
 
@@ -822,45 +852,49 @@ The refrigeration capacity is controlled automatically so that it is optimally c
 
 ### 3.1.1 Automatic Control of Refrigeration Capacity 
 
-This section explains how to set the refrigeration in Auto mode. If the GL controller system is not yet on, set the main power breaker to ON and allow approximately one minute for startup. The system automatically logs in to the default localhost account and is ready for operation. 
+This section explains how to set the refrigeration capacity to Auto on a supported chamber.
+
+If the chamber is not operating, set the main power breaker to ON and allow approximately one minute for the EWC V4.1 to start. The method used to access the EWC V4.1 UI depends on the chamber configuration. On a GL or T/EXT chamber equipped with a dedicated EWC V4.1 HMI, the system automatically logs in to the default localhost account and displays the Home page. For other supported chambers, access the EWC V4.1 UI through a Web browser and log in using an authorized account. For instructions on accessing the EWC V4.1 UI through a Web browser, refer to Section 2.10.2.
+
+The following figure shows the EWC V4.1 HMI after startup on a GL chamber.
 
 ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
 
 **_Procedure_**:
 
-1. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
+1. Select the Menu button (1) in the Status Bar. Confirm that the floating keyboard is enabled. A diagonal line across the keyboard button indicates that the keyboard is disabled. If necessary, select the keyboard button (2) to enable it. Select Set Mode (3) to open the Set Mode page.
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/764530790-S3_2-step2.PNG)
 
-2. Press **Constant 1** in the title bar to access **Constant 1** configuration page. Three constant modes (No. 1, 2, and 3) are available for configuration and operation. While Constant 1 is selected for configuration, the following procedure applies to any of them. 
+2. Select **Constant 1** in the title bar to open the Constant 1 configuration page. The GL chamber provides three Constant settings: Constant 1, Constant 2, and Constant 3. Although this procedure uses Constant 1, the same procedure applies to the other Constant settings. 
 
     ![Select and configure Constant 1 Mode](https://espec.com/ewcimg/gl/figures/917521979-S6_2_2-p1-step4a.PNG)
 
-3. Configuration options are spread over in two pages, as depicted in the figure, to allow configuration for all options, such as Set Point, High & Low Limits, Time Signals and Product Temperature Control (if available). To set Time Signals and Product Temperature Control options, select page 2.    
+3. The Constant 1 configuration options are shown in the following figure. These options include the temperature and humidity set points, time signals, Product Temperature Control, and High & Low Limits, when available. Scroll down to access the Product Temperature Control and High & Low Limits settings. The figure shows representative values entered for some of the settings.
 
-    ![Constant 1 configuration options](https://espec.com/ewcimg/gl/figures/2211636124-S6_2_2-p1-step5.PNG)
+    ![Constant 1 configuration options](https://espec.com/ewcimg/gwc/figures/S3_1_1-step3-001.png)
 
-4. Press the set point field of temperature (see arrow). Adjust the set point value of temperature in the keypad. Press the check button to apply the input value; or press anywhere outside of the keypad to close it and apply the setting. Set values take effect immediately after the check button is applied and the keypad closes.    
+4. Select the temperature set-point field (see arrow). Enter the required temperature using the keypad, and then select the checkmark button to apply the value. Alternatively, select an area outside the keypad to close it and apply the value. The new set point takes effect immediately after the keypad closes.    
 
     ![Adjust temperature set point value](https://espec.com/ewcimg/gl/figures/41414174-S6_3_step6-001b.PNG)
 
-5. Humidity control can be turned ON/OFF as needed. When the Off button is unlit (black), humidity is OFF. To turn on humidity, press the On button. Press the set point field of humidity (see arrow) to adjust the set point value via the keypad. Press the check button in the keypad to apply the input value. Set values take effect immediately after the check button is applied and the keypad closes.
+5. If humidity control is available, turn it On or Off as required. When humidity control is off, the Off button is selected and the On button is unlit. To enable humidity control, select On. Select the humidity set-point field (see arrow), enter the required value using the keypad, and then select the checkmark button to apply it. The new set point takes effect immediately after the keypad closes.
 
     ![Setting humidity set point](https://espec.com/ewcimg/gl/figures/1582714919-S5_8_3-step7b.PNG)
 
-6. As depicted in the figure, refrigeration capacity is available in auto and manual (off, 25%, 50%, 75% and 100%). Default setting is in auto (see arrow). To select between the manual capacity, press the desired refrigeration capacity. The selected option will lit and take effect immediately. 
+6. Select Auto to enable automatic control of the refrigeration capacity. On a GL chamber, the available refrigeration-capacity settings are Auto, Off, 25%, 50%, 75%, and 100%, as shown in the following figure. Auto is selected by default. The selected setting is highlighted and takes effect immediately.
 
     ![Set refrigeration to Auto](https://espec.com/ewcimg/gl/figures/2003532222-S6_5_1-step4a.PNG)
 
-7. When finished setting temperature (and humidity), press the Operation Mode in the Menu bar (1) or press an area near or on the Standby in the status bar (2) to start **Constant 1** mode.  
+7. After completing the settings, select Operation Mode in the Menu Bar (1), or select the operating-mode indicator in the Status Bar (2), to open the Operation Mode page. 
 
     ![Returning to the Operation Mode page](https://espec.com/ewcimg/gl/figures/1669112367-S6_3-step8-000a.PNG)
 
 
 ## 3.2 Manual Draining/Refill of Humidity Pan 
 
-For operation details, refer to the GL Chamber Operation Manual.
+The procedure for manually draining or refilling the humidity pan depends on the chamber controller. For operating instructions, refer to the applicable Chamber Operation Manual.
 
 ## 3.3 Humidification Delay Control 
 
@@ -907,11 +941,16 @@ The following figures show the Constant Mode page of GL and SCP220 controllers, 
 ![Constant mode page of SCP220 controller](https://espec.com/ewcimg/gwc/figures/scp220-constant-mode-001.png)
 
 
-The following procedure explains how to configure the temperature and humidity settings for Constant No. 1 on the GL controller. The same procedure applied to other controllers.
+The following procedure explains how to configure the temperature and humidity settings for Constant No. 1 on the GL controller using its HMI. The same general procedure applies to chambers equipped with other controllers, including those without an HMI, by accessing the EWC V4.1 remotely through a Web browser.
 
 **_Procedure_**:
 
-1. If the GL controller system is on, proceed to Step 2. Otherwise, set the main power breaker to ON and allow approximately one minute for startup. The system automatically logs in to the default localhost account and is ready for operation.   
+1. Ensure that the chamber is powered on:
+
+   * If the chamber is already on, proceed to Step 2.
+   * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
+
+   On a GL controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the EWC V4.1 through a Web browser before proceeding to Step 2.
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
@@ -976,15 +1015,15 @@ The following procedure outlines the steps to adjust Abs High, Abs Low and Upper
 **_Procedure_**: 
 
 1. Confirm that the floating keyboard has been enabled. Refer to Section 2.4.4.
-2. From within the main home page, press the **Set Mode** button and press **Constant 1** title bar to open its configuration page (see arrow). 
+2. From within the main home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
 
     ![Constant 1 configuration page](https://espec.com/ewcimg/gl/figures/1005458508-S3_4a-step2-000a.PNG)
 
-3. Press the **Abs. High** value field to bring up the numeric input keypad.
+3. Select the **Abs. High** value field to bring up the numeric input keypad.
 
     ![Adjusting Abs. High, Abs. Low temperature/humidity](https://espec.com/ewcimg/gl/figures/468327071-S3_4-step3-002a.PNG)
 
-4. Enter a new temperature value on the keypad, taking note of the high and low limits. Press the check button to apply the new setting. To cancel the procedure, press the X button. Repeat the same procedure for the upper/lower deviation or humidity setting. 
+4. Enter a new temperature value on the keypad, taking note of the high and low limits. Select the check button to apply the new setting. To cancel the procedure, select the X button. Repeat the same procedure for the upper/lower deviation or humidity setting. 
 
     ![Enter new temperature setting](https://espec.com/ewcimg/gl/figures/1648987967-S3_4-step4-002a.PNG)
 
@@ -1007,15 +1046,15 @@ Time Signal naming is configured under the **Configuration** page of the **Setup
 
 **_Procedure_**:
 
-1. If the GL controller system is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2. From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.  
+1. If the GL Controller System is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2. From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.  
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
-2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Configuration** (3); then press **Time Signal Names** (4). 
+2. Select the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Select the keyboard (2) to enable it. Select **Configuration** (3); then select **Time Signal Names** (4). 
 
     ![Accessing Time Signal Setting](https://espec.com/ewcimg/gl/figures/1569113829-S3_5-step3-000b.PNG)
 
-3. To customize the name of Time Signal 1, press the Full name field (1). Enter a new name using the pop-up input keyboard (2). *Note: If the input keyboard does not pop up, it has not been enabled; go back to Step 2.* Press the Check button (3) to apply the setting. Press the Save button (4) to save the setting. Or, press the Back button (5) to cancel the setting (and press Yes to confirm the action).     
+3. To customize the name of Time Signal 1, select the Full name field (1). Enter a new name using the pop-up input keyboard (2). *Note: If the input keyboard does not pop up, it has not been enabled; go back to Step 2.* Select the Check button (3) to apply the setting. Select the Save button (4) to save the setting. Or, select the Back button (5) to cancel the setting (and select Yes to confirm the action).     
 
     ![Customize Time Signal names](https://espec.com/ewcimg/gl/figures/3757672429-S3_5-step3-TS-000b.PNG)
 
@@ -1023,7 +1062,7 @@ Time Signal naming is configured under the **Configuration** page of the **Setup
 
     ![Renaming Time signal 1](https://espec.com/ewcimg/gl/figures/2218355775-S3_5-step4-TS-rename.PNG)
 
-5. Time signal can be operated via the On/Off button. This operation can be set using the On/Off button in the Constant configuration page (Constant 1 setting is depicted in the figure below). In Program mode, time signal is identified by its number (discussed in Chapter 5). As shown below, Time Signal 1 (now called _**Control Ext1**_) is in the OFF position. To turn it on, press the **RUNNING** button. 
+5. Time signal can be operated via the On/Off button. This operation can be set using the On/Off button in the Constant configuration page (Constant 1 setting is depicted in the figure below). In Program mode, time signal is identified by its number (discussed in Chapter 5). As shown below, Time Signal 1 (now called _**Control Ext1**_) is in the OFF position. To turn it on, select the **RUNNING** button. 
 
     ![Enabling Time Signal operation](https://espec.com/ewcimg/gl/figures/1843822913-S3_5-step5-002a.PNG)
 
@@ -1039,15 +1078,15 @@ The default name of Constant 1 is **constant_1**. This name can be changed to so
 
 **_Procedure_**:
 
-1. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
+1. Select the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Select the keyboard (2) to enable it. Select **Set Mode** (3) to access the **Set Mode** page. 
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/764530790-S3_2-step2.PNG)
 
-2. Press **Constant 1** in the title bar (see arrow) to access **Constant 1** configuration page. 
+2. Select **Constant 1** in the title bar (see arrow) to access **Constant 1** configuration page. 
 
     ![Select and configure Constant 1 Mode](https://espec.com/ewcimg/gl/figures/244552609-S3_6-step2-accessing-const1-000a.PNG)
 
-3. Press the constant name field (1), edit the name using the pop-up keyboard (2) and press the check button (3) to apply the setting. The new name takes effect immediately. 
+3. Select the constant name field (1), edit the name using the pop-up keyboard (2) and select the check button (3) to apply the setting. The new name takes effect immediately. 
 
     ![Renaming Constant 1](https://espec.com/ewcimg/gl/figures/136012415-S3_5-step3-002a.PNG)
 
@@ -1081,19 +1120,19 @@ The following procedure outlines the steps to adjust Product Temperature Control
 **_Procedure_**:
 
 1. Confirm that the floating keyboard has been enabled. Refer to Section 2.4.4.
-2. From within the main home page, press the **Set Mode** button and press **Constant 1** title bar to open its configuration page (see arrow). 
+2. From within the main home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
 
     ![Constant 1 configuration page](https://espec.com/ewcimg/gl/figures/382946587-S3_7-step2-002a.PNG)
 
-3. Press the **Product** button to turn on Product Temperature control (see arrow). With the **Product** option set to ON (button lit), the system performs product temperature control. With the **Product** option set to OFF (button unlit), the system does not perform product temperature control.
+3. Select the **Product** button to turn on Product Temperature control (see arrow). With the **Product** option set to ON (button lit), the system performs product temperature control. With the **Product** option set to OFF (button unlit), the system does not perform product temperature control.
 
     ![Enabling product temperature control feature](https://espec.com/ewcimg/gl/figures/21606746-S3_7-step3-002a.PNG)
 
-4. Scroll up the page and press the **Upper Dev.** value field to bring up the numeric input keypad.
+4. Scroll up the page and select the **Upper Dev.** value field to bring up the numeric input keypad.
 
     ![Accessing PTCON Upper/Lower  Dev.](https://espec.com/ewcimg/gl/figures/33917969-S3_7-step4-002a.PNG)
 
-5. Enter upper deviation value on the keypad, taking note of the high and low limits. *Note: The system ignores any value higher or lower than the required range.* Press the check button (or anywhere outside of the keypad) to apply the new setting. New value takes effect immediately. 
+5. Enter upper deviation value on the keypad, taking note of the high and low limits. *Note: The system ignores any value higher or lower than the required range.* Select the check button (or anywhere outside of the keypad) to apply the new setting. New value takes effect immediately. 
 
     ![Enter new temperature setting](https://espec.com/ewcimg/gl/figures/3799326284-S3_7-step5-002a.PNG)
 
@@ -1128,7 +1167,7 @@ The following procedure outlines the steps to start a constant operation mode fo
 
 **_Procedure_**:
 
-1. From within the main home page, press the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details.  
+1. From within the main home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details.  
 
     ![Accessing Constant Operation Mode](https://espec.com/ewcimg/gl/figures/4158085756-S3_8_1-step1-main-home-page.PNG)
 
@@ -1136,7 +1175,7 @@ The following procedure outlines the steps to start a constant operation mode fo
 
     ![Checking Constant 1 set point values](https://espec.com/ewcimg/gl/figures/1211506617-S3_8_1a-step1-000a.PNG)
 
-3. Press the **Constant 1** panel and press Yes in the Attention box to confirm the action to start the operation. 
+3. Select the **Constant 1** panel and select Yes in the Attention box to confirm the action to start the operation. 
 
 ### 4.8.2 Stopping Constant Value Operation 
 
@@ -1145,11 +1184,11 @@ The following procedure outlines the steps to stop a constant operation mode for
 
 **_Procedure_**:
 
-1. From within the main home page, press the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details. 
+1. From within the main home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details. 
 
     ![Accessing the Operation Mode page](https://espec.com/ewcimg/gl/figures/4273468635-S3_8_2-step1.PNG)    
 
-2. Press the **Stop** button (1) or **Constant 1** panel (2), then press Yes in the Attention box (3) to confirm the action. 
+2. Select the **Stop** button (1) or **Constant 1** panel (2), then select Yes in the Attention box (3) to confirm the action. 
 
     ![Stopping Constant 1 Operation Mode](https://espec.com/ewcimg/gl/figures/2158917054-S3_8_2a-step2-stop-0002a.PNG)
 
@@ -1213,8 +1252,8 @@ Page 2 of **Monitor** displays details of Time Signal outputs and operating stat
 |---|----------------------------------------|
 | 1      | Displays set points and process values of temperature (Air/Product) and humidity. In Standby mode, set points are OFF and process values are indicated by ---. |
 | 2      | Displays operating status of the available time signals.  | 
-| 3      | Displays refrigeration system status controlled by the PLC. A two-stage refrigeration system is shown in the display. Since the PLC controls the refrigeration system and its stages, users have no control over it. The display mainly provides information for the user how the refrigeration is being controlled and operated, in terms of power, discharge or evaporation temp., gas pressure or temperature. |
-| 4      | Edit button: Click to edit the layout of this page. |
+| 3      | Displays refrigeration system status controlled by the PLC. A two-stage refrigeration system is shown in the display. Since the PLC controls the refrigeration system and its stages, users have no control over it. The display mainly provides information for the user how the refrigeration is being controlled and operated, in terms of power, discharge or evaporation temperature, gas pressure or temperature. |
+| 4      | Edit button: Select to edit the layout of this page. |
 
 ### 4.9.4 Monitor: Page 3
 
@@ -1228,7 +1267,7 @@ Page 3 of **Monitor** displays details of chamber operating mode: Standby, Const
 |---|----------------------------------------|
 | 1      | Displays current condition or operating mode |
 | 2      | Displays trend graph of recent data and set mode prior to current (operating) mode: Standby. Details of this display will be provided later. | 
-| 3      | Edit button: Click to edit the layout of this page. |
+| 3      | Edit button: Select to edit the layout of this page. |
 
 
 **Constant Mode:** The constant mode page.  
@@ -1239,7 +1278,7 @@ Page 3 of **Monitor** displays details of chamber operating mode: Standby, Const
 |---|----------------------------------------|
 | 1      | Displays detailed parameters of Constant mode. |
 | 2      | Displays trend graph of recent data and set mode prior to current (operating) mode: Constant. Details of this display will be provided later. | 
-| 3      | Edit button: Click to edit the layout of this page. |
+| 3      | Edit button: Select to edit the layout of this page. |
 
 ### 4.9.5 Monitor: Detailed Parameters 
 
@@ -1257,7 +1296,7 @@ Page 6 of **Monitor**, called _**Trend Graph**_, displays detailed scatter plot 
 
 ![Trend graph of collected data](https://espec.com/ewcimg/gl/figures/1180964563-S3_9_7-trend-graph-const-000.PNG)
 
-By default, the trend graph provides a scatter plot of data points collected during the last hour.  Various options of plot range of data accumulated more than one hour can be selected. Data points collected during operation are stored in the internal memory of the GL controller system; as a data log, it remains stored in internal memory regardless of a power outage or a system shutdown. Data can be downloaded (in whole or in portion) and stored on an external USB device (if connected) or on the local computer if the GL system was accessed remotely. 
+By default, the trend graph provides a scatter plot of data points collected during the last hour.  Various options of plot range of data accumulated more than one hour can be selected. Data points collected during operation are stored in the internal memory of the GWC; as a data log, it remains stored in internal memory regardless of a power outage or a system shutdown. Data can be downloaded (in whole or in portion) and stored on an external USB device (if connected) or on the local computer if the EWC V4.1 was accessed remotely. 
 
 Trend graph is made up of different components, as depicted in the following figure. Trend graph in program mode displays similar components (discussed in Chapter 5). 
 
@@ -1294,19 +1333,19 @@ The following is a detailed list of the **Manipulation Buttons**, item 2 in the 
 
 2. **Plot Range Selectors**: Default plot range is one hour. With this button (and its options), plot range can be configured up to 12 hours or 7 days. Custom set range is also available via the Custom Time Span option. 
 
-3. **Download Button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the GL controller system internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GL control system. Refer to Section 6.3 for details how to clear data file. 
+3. **Download Button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the EWC V4.1 internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GWC. Refer to Section 6.3 for details how to clear data file. 
 
 4. **Plot Configuration**: Elements of the trend graph can be configured via this button. 
 
 5. **Pan/Zoom Controls**: The collapsible Pan/Zoom Controls button allows the operator to control and adjust the viewable section in the trend graph. The up/down arrows can be used to collapse/expand the drop-down menu to manipulate the trend graph as follows. 
 
-    - **Zoom In**: The **Zoom In** button allows the operator to zoom into a small section of the trend graph. Depending on the degree of zooming, the display area will be confined to a small set of data points ranging between minutes to hours. To reset the trend graph, click the **Zoom Extents** button, select **Last Hour** from the drop-down menu, then click the **Auto Refresh** button. 
+    - **Zoom In**: The **Zoom In** button allows the operator to zoom into a small section of the trend graph. Depending on the degree of zooming, the display area will be confined to a small set of data points ranging between minutes to hours. To reset the trend graph, select the **Zoom Extents** button, select **Last Hour** from the drop-down menu, then select the **Auto Refresh** button. 
    
-    - **Zoom Out**: The **Zoom Out** button does the opposite by allowing the operator to zoom out on the trend graph, thereby giving the operator an expansive view of the trend graph. To reset the trend graph, click the **Zoom Extents** button, select **Last Hour** from the drop-down menu, then click the **Auto Refresh** button. 
+    - **Zoom Out**: The **Zoom Out** button does the opposite by allowing the operator to zoom out on the trend graph, thereby giving the operator an expansive view of the trend graph. To reset the trend graph, select the **Zoom Extents** button, select **Last Hour** from the drop-down menu, then select the **Auto Refresh** button. 
 
-    - **Move Up**: This button allows the operator to move up the graph along the vertical axis to adjust the viewable area of the scatter plot. To reset the trend graph, click the **Zoom Extents** button, select **Last Hour** from the drop-down menu, then click the **Auto Refresh** button.
+    - **Move Up**: This button allows the operator to move up the graph along the vertical axis to adjust the viewable area of the scatter plot. To reset the trend graph, select the **Zoom Extents** button, select **Last Hour** from the drop-down menu, then select the **Auto Refresh** button.
    
-    - **Move Down**: This button allows the operator to move down the trend graph along the vertical axis with the purpose to adjust the viewable area of the scatter plot. To reset the trend graph, click the **Zoom Extents** button, select **Last Hour** from the drop-down menu, then click the **Auto Refresh** button. 
+    - **Move Down**: This button allows the operator to move down the trend graph along the vertical axis with the purpose to adjust the viewable area of the scatter plot. To reset the trend graph, select the **Zoom Extents** button, select **Last Hour** from the drop-down menu, then select the **Auto Refresh** button. 
    
     - **Move Left**: This button allows the operator to pan left on the trend graph, offering a quick preview of a plot of data points tracing back the time in hours or days. With this feature, the operator can quickly gain a preview of past data points which the operator may have missed. 
    
@@ -1331,32 +1370,39 @@ Complete the following steps:
 
    1. Select **Trend** in the main menu bar 
 
-   2. Click the **Download** button (item 6 in the previous section) to download the data (current view or entire data) in CSV file
+   2. Select the **Download** button (item 6 in the previous section) to download the data (current view or entire data) in CSV file
 
    3. Launch MS Excel and start a new blank spreadsheet
 
-   4. Click the  **Data** ribbon
+   4. Select the  **Data** ribbon
 
-   5. Click **From Text/CSV** (that appears under the **Home** ribbon)
+   5. Select **From Text/CSV** (that appears under the **Home** ribbon)
 
-   6. In the **Import Data** Window explorer, open the **Downloads** folder and select the downloaded CSV file (in step 2) and click the **Import** button (in the bottom).
+   6. In the **Import Data** Window explorer, open the **Downloads** folder and select the downloaded CSV file (in step 2) and select the **Import** button (in the bottom).
 
-   7. Click the **Load** button to load data into the current spreadsheet. 
+   7. Select the **Load** button to load data into the current spreadsheet. 
 
-   8. To save the current spreadsheet as Excel Workbook, click **Save As** and follow the standard steps to complete the process.
+   8. To save the current spreadsheet as Excel Workbook, select **Save As** and follow the standard steps to complete the process.
 
 # 5 Program 
 
-This chapter describes the procedures for configuring program features and operation, including creating, editing, and managing programs; starting and stopping program operation; and monitoring program status. Program operation is explained in detail through **Set Mode**, **Operation Mode**, and **Monitor** on the Menu Bar.
+This chapter describes the complete program workflow in the GWC—from creating and configuring a program to running it and monitoring its progress. A program consists of one or more steps that define how chamber conditions change over time. Depending on the chamber configuration, a step can include temperature and humidity set points, duration, ramp or soak control, time signals, refrigeration settings, counters, and other operating parameters.
 
-Program-related features and functions are organized into two separate panels: Program Setup and Program Run. In Program Setup mode, the operator can create, open, view, edit, preview, rename, delete, move, download, and upload programs. The operator can also preview program output before execution, overwrite an existing program, download a program as a JSON file for backup or archival purposes, and upload a program from a USB drive or local computer to the GL Web Controller.
+The program workflow is divided among three areas of the EWC V4.1 UI:
 
-In Program Run mode, the operator can start, pause, or stop a program. Section 5.2 and Section 5.3 describe these functions for the GL controller. Examples for other controllers, such as SCP220, P300, and Watlow F4T, are also provided.
+* **Set Mode** is used to create, import, edit, preview, save, and manage programs.
+* **Operation Mode** is used to select, start, pause, resume, and stop programs.
+* **Monitor** is used to view the status and progress of a running program.
 
+Although the EWC V4.1 provides a common interface for program operation, available features, program-storage capacity, and operating behavior vary depending on the connected controller. Controller-specific differences and examples are identified where applicable.
+
+Sections 5.1 through 5.7 primarily describe the program features and procedures available for a GL Controller System. Sections 5.8 through 5.10 describe programming for SCP220, Watlow F4T, and T/EXT  chambers, respectively. Where a controller uses the same EWC V4.1 workflow as the GL Controller System, the applicable GL procedure is referenced and only controller-specific differences are described.
 
 ## 5.1 Program Operation 
 
-A program operation changes the settings of the temperature and humidity in the test area in accordance with the instructions and steps contained in the executed program. Instructions in the program control temperature and humidity operation based on the set or specified parameters. The following diagram shows the sequence of control operations, including the time, temperature, humidity, and ramp rate for each step.
+During program operation, the controller executes a sequence of programmed steps. Each step specifies the chamber conditions to be maintained or changed, such as temperature and humidity set points, step duration, and ramp or soak behavior. Additional settings can control time signals, refrigeration capacity, counters, and other chamber functions.
+
+The following diagram illustrates a step-wise program in which temperature and humidity change over time according to the settings defined for each step.
 
 ![Step-wise program operation](https://espec.com/ewcimg/gl/figures/714097117-S4_1-fig-001a.PNG)
 
@@ -1364,17 +1410,17 @@ A program operation changes the settings of the temperature and humidity in the 
 
 To open the Program Setup panel, select **Setup Mode** from the Menu Bar. If no programs have been created or retrieved from the controller, the panel contains no stored program information. The slots displayed in the panel depend on the controller type.
 
-The following figure shows the Program Setup panel for a GL or Qualmark T-Series controller. Initially, only Program #1 is available for creating or adding the first program. After a program is stored in this slot, the next slot, Program #2, is added automatically. Additional slots are added sequentially as programs are created. Each program is identified by its assigned program number and unique program name, as described later in this section.
+The following figure shows the Program Setup panel for a GL or T/EXT  controller. Initially, only Program #1 is available for creating or adding the first program. After a program is stored in this slot, the next slot, Program #2, is added automatically. Additional slots are added sequentially as programs are created. Each program is identified by its assigned program number and unique program name, as described later in this section.
 
 ![Initial Program Setup panel of GL controller](https://espec.com/ewcimg/gl/figures/1416653409-S4_2-prog-setup-panel-001.PNG)
 
-The following figure shows the Program Setup panel for a Watlow F4T controller. Unlike GL and Qualmark T-Series controllers, the Watlow F4T has a predefined number of program slots, all of which are displayed in the panel. The P300, SCP220, ES102, and Watlow F4 controllers use a similar fixed-slot arrangement.
+The following figure shows the Program Setup panel for a Watlow F4T controller. Unlike GL and T/EXT  controllers, the Watlow F4T has a predefined number of program slots, all of which are displayed in the panel. The P300, SCP220, ES102, and Watlow F4 controllers use a similar fixed-slot arrangement.
 
 ![Initial Program Setup panel of Watlow F4T controller](https://espec.com/ewcimg/gwc/figures/gwc-f4t-program-list-001.png)
 
-Program slots are arranged dynamically for GL and Qualmark T-Series controllers. The Program Setup panel displays all slots through the highest occupied slot, plus one additional empty slot for creating the next program. Initially, only **Program #1** is displayed. As programs are added, the panel adds slots sequentially. If an intermediate program is deleted, its slot remains displayed as long as a higher-numbered slot is occupied. If the highest-numbered program is deleted, any resulting trailing empty slots are removed, leaving one empty slot after the new highest occupied slot.
+Program slots are arranged dynamically for GL and T/EXT  controllers. The Program Setup panel displays all slots through the highest occupied slot, plus one additional empty slot for creating the next program. Initially, only **Program #1** is displayed. As programs are added, the panel adds slots sequentially. If an intermediate program is deleted, its slot remains displayed as long as a higher-numbered slot is occupied. If the highest-numbered program is deleted, any resulting trailing empty slots are removed, leaving one empty slot after the new highest occupied slot.
 
-For controllers such as the Watlow F4T, P300, SCP220, ES102, and Watlow F4, the slot arrangement is fixed. These controllers support a predefined number of program slots, and the Program Setup panel displays all of them regardless of whether they contain programs.
+For controllers such as the ESPEC P300, SCP220, ES102, and Watlow F4 and F4T, the slot arrangement is fixed. These controllers support a predefined number of program slots, and the Program Setup panel displays all of them regardless of whether they contain programs.
 
 The following figure illustrates the dynamic arrangement for a GL controller. Programs were initially stored in slots 1 through 4, causing slot 5 to be added for the next program. The program in slot 3 was then deleted. Consequently, slots 1, 2, and 4 contain programs, while slots 3 and 5 display plus symbols.
 
@@ -1386,127 +1432,127 @@ If **PAUL4** is deleted, slot 2 becomes the highest occupied slot. Slots 4 and 5
 
 ### 5.2.1 Program Storage Space  
 
-The controller manages program storage and enforces the maximum number of programs it can hold. The table below describes how programs are stored for each type of controller.
+Depending on the chamber system, program storage is managed by either the controller or the GWC.
 
-| Controller | How Programs are Stored |
-|------------|-------------------------------------------------------------|
-| GL         | program storage is limited by the internal storage capacity available on the GWC. |
-| T-Series   | program storage is limited by the internal storage capacity available on the GWC. | 
-| P300       | A total of 40 program slots are available, numbered from 1 to 40. The GWC uses a program identification code (ID) to identify each program. |
-|SCP220      | A total of 40 program slots are available, numbered from 1 to 40. Only the first 20 (numbered from 1 to 20) are available for profile storage. The GWC uses a program identification code (ID) to identify each program. | 
-| ES102      | ES102 has only one program file stored in it. The GWC uses a program identification code (ID) to identify each program. | 
-| Watlow F4  | The Watlow Series F4 can store up to 40 profiles, with a combined capacity of 256 steps across all profiles. The GWC uses a program identification code (ID) to identify each program. |
-| Watlow F4T | The Watlow F4T can store up to 40 profiles, with up to 50 steps in each profile—a theoretical maximum of 2,000 steps if all 40 profiles contain 50 steps. Watlow’s F4T manual states that up to 40 profiles can be created and up to 50 steps can be included in each profile. | 
+For GL and T/EXT controller systems, programs are stored in the EWC V4.1's internal storage. The current EWC V4.1 version provides 16 GB of storage shared by programs, configuration files, log files, and other data. A single data log file can occupy up to 1 GB. Therefore, the maximum number of programs that can be stored depends on program size and the space used by other files.
 
-On the GL controller or T-series system, program storage is limited by the internal storage capacity of the GL Web Controller. In the current model, the GL Web Controller provides 16 GB of available internal storage for programs and other files. Because storage is shared, the maximum number of programs can decrease as other files (such as configuration and log files) occupy space. Backing up and removing large files helps preserve the ability to store more programs.
+For example, a 499-step program containing temperature, humidity, time-signal, and other settings requires approximately 600 KB. Therefore, 10 GB of available storage can hold approximately 16,000 programs of this size. Although storage capacity is finite, it is sufficient for a large number of programs under typical operating conditions.
 
+Controllers such as the P300, SCP220, ES102, Watlow F4, and Watlow F4T manage program storage using their own internal storage systems. The following table identifies the storage type and available storage space for each controller.
+
+| Controller | Program storage   | Supported programs | Step capacity and notes | 
+|-------------|---------------|----------------------|---------------------------------------------------- |
+| **GL**  | EWC V4.1   | Storage-dependent | The practical limit depends on available EWC V4.1 storage. In the current model, the EWC V4.1 provides 16 GB of available internal storage for programs and other files. Up to 500 steps per program; programs can be chained to support number of steps > 500. |
+| **T/EXT** | EWC V4.1   | Storage-dependent | The practical limit depends on available EWC V4.1 storage. In the current model, the EWC V4.1 provides 16 GB of available internal storage for programs and other files.  |
+| **P300**  | P300 controller   | 40 | Up to 99 steps per program. Supports two nested loops, with repetition up to 999 times. Programs can be linked. |
+| **SCP220**  | SCP220 controller | 20 user-programmable programs, plus 10 ROM programs | Up to 99 steps per user program. ROM programs are predefined test programs that can be copied but not overwritten directly. |
+| **ES102**  | ES102 controller  | 1 | ES102 has only one program file stored in it. Saving another program overwrites the program currently stored in the controller. |
+| **Watlow F4T** | F4T controller | 40 | Up to 50 steps per profile. This corresponds mathematically to as many as 2,000 stored steps if all 40 profiles contain 50 steps, although Watlow specifies the limits as 40 profiles and 50 steps per profile—not as a separate 2,000-step capacity. |
+| **Watlow F4**  | F4 controller  | Up to 40 | Up to 256 total steps shared among all profiles. Profiles have variable lengths; therefore, describing the controller as having 40 “preallocated slots” may be misleading.  |
 
 ## 5.3 Creating a New Program 
 
-There are only two options for creating a new program: (1) create a new program in the selected slot, or (2) import a program from a USB device (or your computer) into the selected slot. Option (1) opens the program editor, while option (2) opens a file browser to import the program file from the USB device connected to the port (or from a local directory). 
+A program can be created or added using either of the following options: 
 
-The Program Setup panel contains three tabs (subpages) that provide programming features and options for the selected program, as shown in the figure below. These features are listed and described in the table that follows.
+1. **Editor**: Create a new program using the Program Editor.
+2. **Import**: Import an existing program file from a USB device connected to the controller or from a local directory on your computer.
+
+The following figure shows these options when an empty program slot is selected. 
+
+![Creating new program via Editor or Import](https://espec.com/ewcimg/gwc/figures/S5_3-new-program-001.png)
+
+When a program is open in the Program Editor, three tabs provide different methods for editing the program and configuring its settings. The numbered tabs in the following figure are described in the table. 
 
 ![Three tabs of the Program Setup panel](https://espec.com/ewcimg/gl/figures/640037717-S4_2_2-prgm-setup-page-002c.PNG)
 
-| No. | Name      | Description  |
+| No. | Tab      | Description  |
 |---|------------------|---------------------------------------------------|
-| 1      | Step-wise Programming  |  Program instructions can be created step by  step. Refer to Section 5.3.1 for details.  |
-| 2      | Table-wise Programming | Program instructions can be created by filling in the table elements. Refer to Section 5.3.2 for details. |
-| 3      | Details  | Details of each program operation mode can be configured. Refer to Section 5.3.3 for details. |
+| 1      | Step-wise Programming  |  Creates and edits a program one step at a time using a dedicated step editing panel. Refer to Section 5.3.1 for details.  |
+| 2      | Table-wise Programming | Creates and edits program steps row-wise in a table. Refer to Section 5.3.2 for details. |
+| 3      | Details  | Configures program-level operation modes, limits, and other settings. Refer to Section 5.3.3 for details. |
 
-**Step-Wise Programming**: A program can be put together by assembling instructions step by step. Parameters such as time, temperature/humidity, product temp control option, type of control mode (i.e., ramp, ramp rate or soak) can all be configured on the fly using the pop-up step panel that opens next to the selected step (see arrow). **_Note:_** The step panel (depicted in the following figure) is actually open and placed between the menu bar and Step 1; it is shown for illustration only. The next figure illustrates the actual layout of this pop-up panel. 
+### 5.3.1 Step-Wise Programming
+
+With Step-Wise Programming, a program is created one step at a time, with each step displayed as a separate column. The editing panel for each step provides options for configuring duration, temperature, humidity, product temperature control, control mode (ramp, ramp rate, or soak), and other settings.
+
+**_Note:_** For illustration purposes, the following figure positions the step editing panel beside the selected step, as indicated by the arrow. In the actual interface, the panel opens between the menu bar and the Step 1 column, as shown in the next figure.
 
 ![Creating program using step-wise option](https://espec.com/ewcimg/gl/figures/2110777582-S5_3-fig2-001a.PNG)
 
-The following figure depicts the layout and components (and parameters) of the selected step for editing. 
+The following figure shows the layout and components (and parameters) of the selected step for editing. 
 
 ![Components of program step](https://espec.com/ewcimg/gl/figures/3576817940-S5_3-step-wise-programming-001a.PNG)
 
 | No. | Name      | Description  |
 |---|------------------|---------------------------------------------------|
 | 1      | Step      |  Displays the step number being edited. |
-| 2      | Set Temp/Humi | Set point fields for temperature/humidity. **_Note:_** Humidity must be enabled first (via Item 3 below) in order to enter the set point. |
-| 3      | Enable    | Displays product temperature control button (i.e., **Product**) and humidity control (**Enable**) button. When the **Product** button is activated, product temperature control is turned On. If the chamber in question does not have product temperature control feature, this button is not available. When the **Enable** button is activated, humidity control is set to ON; otherwise, humidity is set to OFF. See Section 5.3.1 for details. |
-| 4      | Ramp Control  | Displays buttons to enable temperature and humidity ramp control. |
-| 5      | Soak Control | Displays buttons to enable temperature and humidity soak control. |
-| 6      | Duration  | Set the time duration of a step in hours, minutes and seconds for temperature and humidity. |
-| 7      | Time Signals | A list of Time Signals can be set to ON/OFF.  |
-| 8      | Details | Time Signals, refrigeration, and counter settings can be controlled here, in addition to the **Pause** button.  |
-| 9      | X | Displays cancel button.  |
-| 10      | Previous Button | Displays button to navigate to the previous step.   |
-| 11      | Accept Button   | Displays accept button to enter changes to the current step. |
-| 12      | Next Button | Displays button to navigate to the next step.   |
+| 2      | Set Temp/Humi | Sets the temperature and humidity set points. The humidity field accepts input only when humidity control is available and enabled. |
+| 3      | Product/Enable Buttons  | Controls product temperature and humidity operation. Select **Product** to turn product temperature control on or off. Select **Enable** to turn humidity control on or off. Button availability depends on the chamber’s installed options. |
+| 4      | Ramp Control  | Turns ramp control on or off for temperature and humidity. |
+| 5      | Soak Control | Turns soak control on or off for temperature and humidity. |
+| 6      | Duration  | Sets the step duration in hours, minutes, and seconds. |
+| 7      | Time Signals | Turns individual time signals on or off for the step.  |
+| 8      | Details | Provides additional settings for time signals, refrigeration, counters, and the Pause option.  |
+| 9      | Close (X) | Closes the step panel without applying changes. |
+| 10      | Previous Button | Navigates to the previous step.  |
+| 11      | Accept Button   | Applies changes to the current step. |
+| 12      | Next Button | Navigates to the next step. |
 
-
-**Table-Wise Programming**: A program can be put together by filling in the value for each parameter (such as time, temperature, humidity) and selecting control mode such as product temp, ramp, soak, refrigeration, and time signals can all be selected and configured in one step via this method.
-
-![Creating program using table option](https://espec.com/ewcimg/gl/figures/128661161-S4_2_2-create-prgm-table-wise-001a.PNG)
-
-**Details**: Program operation modes and other parameters (such as program start conditions, end mode, etc.) can be configured in the **Details** tab. The upper and lower limits of the input range are determined by the temperature (and/or humidity) range of the equipment associated with the Abs.High and Abs.Low limits specified in this tab. Deviation High/Low values, as well as Deviation Soak Control (Dev.Soak Ctrl.) are configured here. Section 5.3.3 discusses these features in detail. 
-
-![Detail page of program creation](https://espec.com/ewcimg/gl/figures/1432725829-S4_2_2-create-prgm-detail-wise-001a.PNG)
-
-### 5.3.1 Step-Wise Programming
-
-This section outlines the steps to create a program using the step-wise editor page.
-
-**_Note:_** The following procedure outlines the steps based on the HMI (touch-screen) operation.  For a remote access, the procedure is identical starting with Step 2 by replacing the word _press_ with _click_.
 
 **_Procedure_**:
 
-1. If the GL controller system is already on, proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the HMI will come on.
-2. Press **Set Mode** in the menu bar or the **Set Mode** button in the home page. 
-3. Press Program 1 slot (plus symbol), followed by the **Editor** button (pen icon) in the pop-up window. The X button can be used to cancel the action.
+1. If the GL chamber is off, set the main power breaker to ON. The HMI starts within approximately one minute. If the system is already on, proceed to Step 2.
+2. Select **Set Mode** on the menu bar or home page.
+3. Select the plus symbol in the Program 1 slot, and then select **Editor** (pen icon) in the pop-up window. Select X to cancel.
 
     ![Open program editor](https://espec.com/ewcimg/gl/figures/527372288-S5_3_1-step3-003a.PNG)
 
-4. Press the body of Step 1 (see arrow). To cancel the current setting, press the X button. We outline from top to bottom on how to apply each parameter as follows. 
+4. Select the body of Step 1 (see arrow) to open its editing panel. Configure the step from top to bottom as follows: 
 
     ![Edit step elemenets](https://espec.com/ewcimg/gl/figures/103026662-S5_3_1-step4-002a.PNG)
 
     - **Temperature:** Enter the temperature set point. 
-    - **Humidity:** Enable humidity using the **Enable** button (below the Humi set point field); then enter the set point value in the Humi field. **_Note:_** If humidity is not enabled, the numeric value in the Humi field does not take effect. A new numeric value can only be entered if the **Enable** button is activated. If **Ramp Ctrl** or **Soak Ctrl** (to be discussed below) is selected, humidity will be enabled.
-    - **Product Temperature Ctrl:** The chamber system used for this illustration (see above figure) does not have the Product Temperature Control feature. It is therefore empty and the enable button is blank. However, if the feature is available, to turn it on, simply select the **Product** button. When selected (i.e., set to ON), the system performs product temperature control. Refer to the special note at the end of this section for details on the Product Temperature Control operation.     
-    - **Ramp Ctrl:** Enable the ramp control for temperature and/or humidity, respectively using their appropriate buttons. When enabled (i.e., set to ON), ramp control is performed between the set point of the previous step and that of the current step. If ramp control is OFF, temperature (or humidity) is maintained based on the set point for this step. If ramp control is performed in Step 1 (such as in this example), the previous set point will be based on the start condition in the **Details** setup tab (see Section 5.3.3 for details). 
-    - **Ramp Rate:** Ramp rate measured in degree per minute is determined internally by the system based on the difference between the two set points and duration (hence, &deg;C/m). When a new time duration is entered, the value of ramp rate will change accordingly. Ramp rate value can be displayed down to three significant figures (e.g., 0.002). If these three digits rendered roughly to 0.000, the display will flag an error. This error will occur when the duration time is large and the difference between the two set points is small. 
-    - **Soak Ctrl:** When selected for temperature, soak time control will maintain operation at the temperature set point. When soak time control is set to ON, after the operation of the step is started, the equipment waits until the process value reaches the control attainment range, and it then starts counting the time. Thus, the soak time in the temperature set point is the same as the setting time. If disabled, the system does not perform soak time control, and the counting starts at the same time as the start of the step operation. **_Note:_** Soak control and ramp control cannot be performed together simultaneously. One or the other can be enabled, not both. If **Soak Ctrl** is selected, **Ramp Ctrl** which was previously selected will be disabled (deselected).   
-    - **Duration:** Enter duration in the format of hours, minutes and seconds. The system can accommodate hour value up to four digits, e.g., 9999. The range of values for minute and second is between 1 and 59. 
-    - **Time Signal:** Set the time signal contacts; signals 3 to 12 are optional. If an option is not installed, the time signal key (button) cannot be selected. Descriptive name can be assigned to each time signal to identify each contact; refer to Section 7.7 for details. For each available time signal, set the desired time signal to ON or OFF; when ON, the system outputs the time signal; immediately after the program moves to the next step, the time signal changes the contact output setting; when OFF, it does not output the time signal.  
-    - **Details:** Further control of the program step can be configured in this subpage. Press the **Details** button (see arrow in the figure above) to configure refrigeration capacity, time signals, loop counter, and pause function. Refer to the special note at the end of this section for details on *refrigeration* and *counter* controls. When **Pause** is set to ON, program execution is paused when this step is ended. The **Pause** icon also appears next to the time duration on the Step panel. To continue to the next step after the program is paused, select the **Resume/Play** button (see Section 5.6). When **Pause** is set to OFF, program continues to the next step. 
-    - **Apply Settings:** Press the checkmark button (see arrow, above) to apply the settings and close the current Step panel. **_Note:_** The previous (<) and next (>) buttons can be used to navigate between the previous and next steps without closing the Step panel.  
+    - **Humidity:** Select **Enable**, and then enter the humidity set point. The value takes effect only when humidity control is enabled. Selecting **Ramp Ctrl** or **Soak Ctrl** automatically enables humidity control.
+    - **Product Temperature Ctrl:** If product temperature control is available, select Product to turn it on or off. The button is blank when this option is not installed. See “Product Temperature Control” later in this section.     
+    - **Ramp Ctrl:** Turn ramp control on or off for temperature and humidity using the corresponding buttons. When enabled, the set point ramps from the previous step’s value to the current step’s value. For Step 1, the starting value is determined by the start condition configured on the Details tab. See Section 5.3.3.
+    - **Ramp Rate:** The system calculates the ramp rate from the difference between the two set points and the step duration. The value, displayed in degrees per minute, changes when the duration changes. An error occurs if the calculated rate rounds to 0.000.
+    - **Soak Ctrl:** When enabled, the step timer starts after the process value reaches the control attainment range. When disabled, the timer starts when the step begins. Ramp and soak control cannot be enabled simultaneously; selecting one disables the other.
+    - **Duration:** Enter the duration in hours, minutes, and seconds. Hours may contain up to four digits. Minutes and seconds range from 1 to 59.
+    - **Time Signal:** Turn each available time signal on or off. Signals 3 through 12 are optional and cannot be selected unless installed. When a signal is on, its contact remains active until the program advances to the next step. See Section 7.7 for information about assigning signal names.
+    - **Details:** Select Details to configure refrigeration capacity, time signals, counters, and the Pause option. When Pause is on, execution stops at the end of the step and resumes when Resume/Play is selected. See Section 5.6.
+    - **Apply Settings:** Select the checkmark to apply the settings and close the panel. Use the previous and next buttons to navigate between steps without closing the panel. Select X to cancel the changes. 
 
-5. To create Step 2, repeat the procedure in Step 4. Additional steps can be created using the same process.  
-6. To quickly create an empty step, press the body of the next available step (plus symbol), followed by the checkmark button. 
-7. To edit an existing step (say, Step 2), press the body of the step (see arrow). Modify the contents of Step 2 in the step panel (see arrow). Press the **Details** button to adjust any configuration. Press the checkmark button to apply the new settings. Press the Save button (which becomes visible after closing the step panel with the checkmark) to save the program. 
+5. To create Step 2, repeat Step 4. Use the smae process to create additional steps.  
+6. To create an empty step, select the plus symbol next to the next available step, and then select the checkmark. 
+7. To edit an existing step, select its body, modify its settings, and then select the checkmark. Select **Save** after the panel closes.
 
     ![Editing existing steps](https://espec.com/ewcimg/gl/figures/634398287-S5_3_1-step7-003a.PNG)
 
-8. To traverse between existing steps within the program, with Step 2 selected as the starting point (see arrow), press the left-arrow button (see arrow) or the right-arrow button (see arrow). Press the checkmark followed by the save button to save the new setting. 
+8. To navigate between existing steps without closing the panel, select the left- or right-arrow button. Select the checkmark, and then select **Save** to save the changes. 
 
     ![Traversing between existing steps](https://espec.com/ewcimg/gl/figures/3726944312-S5_3_1-step8-001a.PNG)
 
-9. A selected step may be moved backward or forward using the **Move Before** (<) or **Move After** (>) button. Press the Step 2 header (see arrow), then press the **Move Before** button to move Step 2 to before Step 1. As a result, the locations of Step 1 and Step 2 are swapped. To move Step 2 to the position after Step 3, press the Step 2 header (see arrow), then press the **Move After** button. As a result, the locations of Step 2 and Step 3 are swapped.
+9. To move a step, select its header and select Move Before (<) or Move After (>). For example, select Step 2 and select Move Before to place it before Step 1, or select Move After to place it after Step 3.
 
     ![Relocating a selected step](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
     
-10. To insert a step before or after Step 2, press the Step 2 header (see arrow), then press the **Insert Step Before** or **Insert Step After** button to insert a new step in the desired location. The **Delete Step(s)** button can be used to delete the selected step (Step 2, in this case).   
+10. To insert a step, select a step header and select **Insert Step Before** or **Insert Step After**. To delete the selected step, select **Delete Step(s)**.   
 
     ![Inserting a step between existing steps](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
 
-11. To copy contents of Step 2 into a new step between Step 2 and Step 3, press Step 2 header (see arrow) followed by **Copy Step(s)**, then press Step 2 header (again) to confirm the selection; press Step 3 header and press Yes to confirm the action. To cancel the operation, press **No** followed by **Cancel** in the lower corner. 
+11. To copy Step 2 between Steps 2 and 3, select the Step 2 header, select **Copy Step(s)**, and select **Step 2** again to confirm the selection. Select the Step 3 header as the destination, and then select **Yes**. To cancel, select **No**, and then select **Cancel**.
 
     ![Copying step contents](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
 
-12. To copy a range of steps (say, Step 1 through 2) and put them in between Step 2 and Step 3, press Step 1 header (1) followed by **Copy Step(s)**, then press Step 2 header (2) to confirm the range, press Step 3 header (3) and press Yes (4) to confirm the action. To cancel the operation, press **No** followed by **Cancel** in the lower corner. (Actual programming examples will be provided later.)  
+12. To copy a range of steps, select the first step and select **Copy Step(s)**. Select the last step in the range, select the destination step, and then select **Yes**. To cancel, select **No**, and then select **Cancel**.
  
     ![Copying a range of steps](https://espec.com/ewcimg/gl/figures/131982083-S4_3_1-step11b.PNG)
 
-13. To delete a range of steps (say, Step 2 through 3), press Step 2 header (1) followed by **Delete Step(s)**, then press Step 3 header (2) to confirm the range and press Yes (3) to confirm the action. To cancel the operation, press **No** followed by **Cancel** in the lower corner. **_Note:_** Operation can be done in reserve order, namely, starting with Step 2 as the initial step followed by Step 1. 
+13. To delete a range of steps, select the first step and select **Delete Step(s)**. Select the last step in the range, and then select **Yes**. The range may be selected in either direction. To cancel, select **No**, and then select **Cancel**.
 
     ![Deleting Step 2 and 3](https://espec.com/ewcimg/gl/figures/1018220975-S4_3_1-step13-000a.PNG)
 
-14. To save program (in the current slot), press the **Save** button in the secondary menu (see top arrow). To save program in the next slot, press the **Save** button in the secondary menu (see bottom arrow). 
+14. To save the program in the current slot, select the Save button indicated by the upper arrow. To save it in the next slot, select the Save button indicated by the lower arrow.
 
     ![Saving the program](https://espec.com/ewcimg/gl/figures/28056107-S4_2_2-step11-000a.PNG)
 
@@ -1566,7 +1612,7 @@ In actual programming, these two counters are nothing more than the combined num
 
 The following figure depicts the actual markings of these two separate counters intersecting their start steps and end steps which form a strange outcome during program execution.  
 
-![S5_3_1-counter-ex4-001a.PNG](https://espec.com/ewcimg/gl/figures/2270811692-S5_3_1-counter-ex4-001a.PNG) 
+![Counter markings that cross start-stop steps](https://espec.com/ewcimg/gl/figures/2270811692-S5_3_1-counter-ex4-001a.PNG) 
 
 The program starts from Step 1 to Step 5; these steps are marked by counter 1. When it reaches Step 5, it returns to Step 1 to repeat the cycle marked by that counter (loop 1). Once it completes the cycle at Step 5, it proceeds to Step 6 in the second counter and continues to Step 9. Then it returns to Step 3 to repeat its cycle marked by counter 2. Here is where weird things start to behave: when it reaches Step 5, it returns to Step 1 for counter 1 again until the number cycle is fulfilled (in this case one time). Then it moves to Step 6 and continues to Step 9 until its cycle is complete. It then continues to the next step (Step 10). This weird behavior is depicted in the following figure, with all the steps carried out during execution mapped at the bottom of the screenshot, where both counters repeat the loop once (a total of two cycles in each counter).        
 
@@ -1582,39 +1628,48 @@ Program starts with Step 1; when it reaches Step 3, it returns to Step 1 to comp
 
 ### 5.3.2 Table-Wise Programming
 
-This section outlines the steps to create a program using the table-wise editor page.
+With Table-Wise Programming, each program step is displayed as a separate row. The columns provide settings for duration, temperature, product temperature control, humidity, ramp and soak control, refrigeration, time signals, and counters.
 
-**_Note:_** The following procedure outlines the steps based on the HMI (touch-screen) operation.  For a remote access, the procedure is identical starting with Step 2 by replacing the word _press_ with _click_.
+![Creating program using table option](https://espec.com/ewcimg/gl/figures/128661161-S4_2_2-create-prgm-table-wise-001a.PNG)
+
+***Note:*** This procedure applies to both the GL controller HMI and the web-based UI. When using the web-based UI, begin with Step 2.
 
 **_Procedure_**:
 
-1. If the GL controller system is already on, proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on.
-2. Press **Set Mode** in the menu bar or the **Set Mode** button in the home page.
-3. Press Program 1 slot (plus symbol, first arrow), followed by the Editor button (pen icon, second arrow) in the pop-up window.
+1. If the GL Controller System is off, set the main power breaker to **ON**. The touchscreen starts within approximately one minute. If the system is already on, proceed to Step 2.
+
+2. Select **Set Mode** on the menu bar or home page.
+
+3. Select the plus symbol in the Program 1 slot (first arrow), and then select **Editor** (pen icon) in the pop-up window (second arrow).
 
     ![Selecting Table-wise program editor](https://espec.com/ewcimg/gl/figures/3607149254-S5_3_2-step3-002a.PNG)
 
-4. Press the **Table-Wise** subpage (1) to turn on the table-wise editor. The program begins with Step 1 with some preselected parameters, such as the High/Low Dev., preconfigured in the **Details** page.   
+4. Select the Table-Wise tab (1) to open the table-wise editor. The program begins with Step 1. Some parameters, such as **High/Low Dev.**, are predefined on the **Details** tab.
 
     ![Creating program using table option](https://espec.com/ewcimg/gl/figures/765730781-S4_3_2-step4-002b.PNG)
 
-5. Complete Step 1 by entering parameter values for temperature, humidity and operation time (hour, minute and second) in their designated fields. Click the radio button under Temperature Mode (see arrow) to select control mode from the list. Repeat the same procedure for humidity mode (see arrow) and refrigeration capacity mode (see arrow). Each time signal (TS) can be turned On by placing a checkmark in the box; press on the box under the desired TS. **_Note:_** Time signal control can be turned On/Off after the parameter values are entered. Therefore, Step 1 instructions involve a 2-step process, with time signal control being the last step to complete. 
+5. Configure Step 1 as follows:
+
+   * Enter the temperature and humidity set points.
+   * Enter the duration in hours, minutes, and seconds.
+   * Select the temperature, humidity, and refrigeration control modes.
+   * Select the checkbox for each time signal to be turned on. Clear the checkbox to turn the signal off.
 
     ![Complete instructions in Step 1](https://espec.com/ewcimg/gl/figures/2813460863-S4_3_2-step5-002a.PNG)
 
-6. Create Step 2 by pressing the **Append** button and filling in all the required fields with parameter values. Additional program steps can be repeated using the same process. A program consisting of five steps is depicted below. 
+6. Select **Append**, and then configure the required parameters for Step 2. Repeat this process to add more steps. The following figure shows a five-step program.
 
     ![Five program steps have been created.](https://espec.com/ewcimg/gl/figures/3810732043-S4_3_2-step6-002.PNG)
 
-7. A new step can be added (inserted) in between existing steps via the **step manipulation** menu, which can be invoked by pressing on an input field (e.g., Hrs field or Set Point field) in the selected step (until the menu appears). In the figure, the Hrs input field of Step 3 (see arrow) was momentarily depressed to bring up the **step manipulation** menu (red rectangle), which consists of **add above**, **delete (x)** and **add below** buttons. A new step can be inserted above or below an existing step using the (+) above or (+) below button. Press the (+) button at Step 2 to insert a new step in between Step 1 and Step 2.  Press the (+) button at Step 4 to insert a new step in between Step 4 and Step 5. 
+7. To insert a step, select an input field in the applicable row to open the **step manipulation** menu. Select **Add Above** (+) or **Add Below** (+) to insert a step above or below the selected step.
 
     ![Inserting steps in between existing steps](https://espec.com/ewcimg/gl/figures/3446697236-S4_3_2-step7-002a.PNG)
 
-8. The **step manipulation** menu can be shifted along existing steps with the **delete (x)** button on the selected step (see arrows). To delete Step 2, press the input field of Step 2 (see arrow), then press the **delete (x)** button. To delete Step 4, press the input field of Step 4 (see arrow), then press the **delete (x)** button.
+8. To delete a step, select an input field in the applicable row, and then select **Delete** (X) from the **step manipulation** menu.
 
     ![Deleting steps using the X button](https://espec.com/ewcimg/gl/figures/2061477884-S4_3_2-step8-003ab.PNG)
 
-9. To save program (in the current slot), press the **Save** button in the secondary menu (1). To save program in the next slot, press the **Save** button in the secondary menu (2).   
+9. To save the program in the current slot, select the **Save** button indicated by callout 1. To save the program in the next slot, select the **Save** button indicated by callout 2.
 
     ![Saving current program](https://espec.com/ewcimg/gl/figures/1955823295-S4_3_2-step9-003a.PNG)
 
@@ -1623,54 +1678,61 @@ This section outlines the steps to create a program using the table-wise editor 
 |-------------------------------------|
 | In the Table-Wise Program editor, each counter is created by the count number placed in the desired step marked as the end step for that counter (loop). The counter setup process is easier to manage than that for the Step-Wise Program Editor: select a desired step to mark the end step for the counter; input the number of repeat cycles, then set the start step. The principles of counter setup remain the same. Refer to Section 5.3.6 for examples on counter setup. |
     
-### 5.3.3 Program Details 
+### 5.3.3 Details 
+
+The Details tab provides program-level settings, including the program name, start conditions, end mode, absolute limits, deviation limits, and deviation soak control. The Abs. High and Abs. Low settings define the allowable input range within the temperature and humidity ranges supported by the equipment. The tab also provides Dev. High, Dev. Low, and Dev. Soak Ctrl. settings.
+
+![Detail page of program creation](https://espec.com/ewcimg/gl/figures/1432725829-S4_2_2-create-prgm-detail-wise-001a.PNG)
 
 The **Details** tab contains four separate panels to provide further control and operation of the program. 
 
 ![Configuring options in program features and modes](https://espec.com/ewcimg/gl/figures/3522713967-S4_3_3-details-page-001ab.PNG)
 
-**Program Name:** Enter or edit program name. The above figure depicts an example how to edit or enter program name and save the changes. **_Note:_** If program name is not specified, **Program #?** will be used, where ? will be the numeral in sequence of 1, 2, 3, etc.  
+**Program Name:** Enter or edit the program name, and then save the changes. If no name is entered, the system assigns a default name in the format Program #?, where ? is the program’s sequence number.
 
-**Program Start Conditions:** When you want to perform ramp operation for temperature and/or humidity in Step 1, the Temp and Humi must be enabled. Turn on **Process Value** when you want to start process control from the current temperature and humidity in the test area. Turn on **Set Point** and enter the desired value(s) when you want to set arbitrary temperature and humidity for ramp control. The following figure depicts Temp and Humi start conditions using set point values. 
+**Program Start Conditions:** Defines the starting values for ramp control in Step 1. Enable Temp and/or Humi, as applicable. Select Process Value to begin the ramp from the current temperature or humidity in the test area. Select Set Point and enter a value to begin the ramp from a specified temperature or humidity. The following figure shows the Temp and Humi start conditions configured with set-point values. 
 
 ![Set start conditions for Temp and/or Humi](https://espec.com/ewcimg/gl/figures/1759555740-temp-humi-start-conditions-001.PNG)
 
-When the **Set Point** option is selected, the start temperature and humidity can be changed. The ramp operation is to control the temperatures from set point of the previous step to that of the present step at a certain ramp. The following figure depicts graphically how ramp control operation is performed from Step 1. 
+During ramp operation, the temperature or humidity changes from the previous step’s set point to the current step’s set point at the calculated ramp rate. For Step 1, the previous set point is the value defined by the program start condition.
 
 ![Graphs of ramp operation and conditions from Step 1](https://espec.com/ewcimg/gl/figures/1123077062-S5_3_3-start-cond-001.PNG)
 
-Ramp control operation (temp or humi) will not be performed based on the following two conditions: 
+Ramp control is not performed under the following conditions:
 
-1. When the start condition (temp or humi) is set to OFF in Step 1.
-2. When the humidity control in the previous step is set to OFF in ramp control (humidity). 
+1. The corresponding Temp or Humi start condition is set to OFF for Step 1.
+2. Humidity control was set to OFF in the previous step when humidity ramp control is selected.
 
-**Program End Mode:** End mode condition can be set to control (i.e., instruct) the equipment what to do next after program operation is ended. Conditions include: Stop the chamber; hold the last step of the current program; start Constant 1, 2, or 3; start next program (with step number). 
+**Program End Mode:** Specifies the operation performed after the program ends. The available options are:
 
-By default, **Stop** is selected for end mode. In this mode, the chamber will stop the operation after the program is ended. A different end mode can be selected simply by activating the appropriate button, with the exception of program mode that involves several steps (explained next). 
+* Stop chamber operation.
+* Hold the conditions from the final step.
+* Start Constant 1, 2, or 3.
+* Start a selected step in another program.
 
-To start a new program after the current program is ended, proceed as follows. 
+The default end mode is Stop, which stops chamber operation when the program ends. To select another end mode, select the corresponding option.
+
+To start another program after the current program ends, perform the following procedure.
 
 **_Procedure_**: 
 
-1. Select the  **Program** button. 
-2. Select the "program name and step number" button. 
-3. From the **Select a Program** pop-up window, select the desired program and press **Accept** 
-4. From the **Select Program Step** pop-up window, select the step number to start and press **Accept**. By default, Step 1 is selected.    
-5. Press **Save** to update the changes.
+1. Select Program.
+2. Select the program name and step number button.
+3. In the Select a Program window, select the program, and then select **Accept**.
+4. In the Select Program Step window, select the starting step, and then select **Accept**. Step 1 is selected by default.
+5. Select Save.
 
-**High & Low Limits:** The values set with Abs.High and Abs.Low are the range of values in which data can be entered during programming in the Program Setup page. These values form the range in which temperature and humidity set point can be entered in Program Setup (similar to Constant Setup, see Section 4.4). These two values set the extreme high and extreme low set points in a chamber operation. Should a temperature in test area rise above the Abs High set point, alarm will be tripped. The same is true if it goes below the Abs Low set point. The following diagram depicts the behavior of these two situations. 
+**High & Low Limits:** The Abs. High and Abs. Low settings define the range of temperature and humidity set points that can be entered on the Program Setup page. These settings are similar to those on the Constant Setup page described in Section 4.4.
+
+The settings also establish the upper and lower protection limits for chamber operation. If the temperature in the test area rises above Abs. High or falls below Abs. Low, the system issues an alarm and stops operation. The following figure illustrates both conditions.
 
 ![High/Low limit setup condition](https://espec.com/ewcimg/gl/figures/1025545634-S3_4-HL-graph.PNG)
 
-Two different scenarios are described as follows. 
+The protection settings operate as follows:
 
-**Abs High and Abs Low**
+**Abs High and Abs Low:** Criteria used for performing protection in the test area. Set values greater than the temperature set points in the test area by 10 &deg;C or more. If the equipment detects a fault condition, the equipment stops operation after issuing an alarm. 
 
-Criteria used for performing protection in the test area. Set values greater than the temperature set points in the test area by 10 &deg;C or more. If the equipment detects a fault condition, the equipment stops operation after issuing an alarm. 
-
-**Upper Deviation**
-
-Criteria used for performing for specimens. Change the setting depending on the test specimen. If the equipment detects a deviation fault, the equipment stops the header (humidifier) after issuing a warning. When the temperature in the test area decreases to the temperature set point, the equipment returns to the normal control.
+**Upper Deviation:** Criteria used for performing for specimens. Change the setting depending on the test specimen. If the equipment detects a deviation fault, the equipment stops the header (humidifier) after issuing a warning. When the temperature in the test area decreases to the temperature set point, the equipment returns to the normal control.
 
 ### 5.3.4 Example 1: Creating Program using Step-Wise Method
 
@@ -1694,37 +1756,37 @@ The following procedure outlines the steps to create a program using the Step-Wi
 |14        | 83   | 10   | Auto   |
 |15        | 23   | OFF  | Auto   |
 
-The procedure assumes the chamber has already been turned On, and the GL controller system starts from its home page. If the chamber is not yet turned On, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (localhost) to operate the chamber. 
+The procedure assumes the chamber has already been turned On, and the GL Controller System starts from its home page. If the chamber is not yet turned On, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (localhost) to operate the chamber. 
 
 ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/2850490313-S6_2_3-step0.PNG)
 
 **_Procedure_**:
 
-1. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
+1. Select the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Select the keyboard (2) to enable it. Select **Set Mode** (3) to access the **Set Mode** page. 
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/4051585419-S6_2_3-step1.PNG)
 
-2. Press **Program 1** panel (see top arrow), then press the Edit button (see bottom arrow) in the pop-up window to access Program 1 edit page for programming. 
+2. Select **Program 1** panel (see top arrow), then select the Edit button (see bottom arrow) in the pop-up window to access Program 1 edit page for programming. 
 
     ![Select Program 1 for profile creation](https://espec.com/ewcimg/gl/figures/3607149254-S5_3_2-step3-002a.PNG)
 
-3. The step-wise editing page (intended for this example) is displayed by default with Step 1, unedited with 0 operation time and empty trend graph at the bottom. Press the Step 1 body (see arrow) to access its editing template.  
+3. The step-wise editing page (intended for this example) is displayed by default with Step 1, unedited with 0 operation time and empty trend graph at the bottom. Select the Step 1 body (see arrow) to access its editing template.  
 
     ![Accessing Step 1 of program](https://espec.com/ewcimg/gl/figures/3115392718-S6_2_3-step4.PNG)
 
-4. Press the **Temp** box (see arrow) and enter 85. Press **Enable** (see arrow) under Humi to turn it on and adjust set value (from 5) to 10 RH. Set operation time to 1 hour: **Hrs** to 1, **Mins** and **Secs** to 0. Step 1 summary page is shown in the right for reference. The first nine time signals are set to Off (unselected).  
+4. Select the **Temp** box (see arrow) and enter 85. Select **Enable** (see arrow) under Humi to turn it on and adjust set value (from 5) to 10 RH. Set operation time to 1 hour: **Hrs** to 1, **Mins** and **Secs** to 0. Step 1 summary page is shown in the right for reference. The first nine time signals are set to Off (unselected).  
 
     ![Creating Step 1; setting Temp value and duration](https://espec.com/ewcimg/gl/figures/2365826148-S4_3_4-step4-000c.PNG)
 
-5. By default, refrigeration is set to Auto and time signals are set to Off. Press the **Details** button at the bottom of Step 1 summary page (refer to the above figure and/or see arrow in the following figure) to confirm refrigeration and time signals settings. Press the checkmark (see arrow) to complete Step 1 programming. **_Note_**: The right/left buttons are for navigating through program steps forward or backward. Since only one step is being created thus far, these buttons are not yet fully operational. 
+5. By default, refrigeration is set to Auto and time signals are set to Off. Select the **Details** button at the bottom of Step 1 summary page (refer to the above figure and/or see arrow in the following figure) to confirm refrigeration and time signals settings. Select the checkmark (see arrow) to complete Step 1 programming. **_Note_**: The right/left buttons are for navigating through program steps forward or backward. Since only one step is being created thus far, these buttons are not yet fully operational. 
 
     ![Confirm refrigeration and time signals configuration](https://espec.com/ewcimg/gl/figures/680538036-S4_3_4-step5-003ab.PNG)
 
-6. Press the **Details Page** (see arrow) to access program details page for configuring program start/stop mode, Absolute High/Low limits for temperature and humidity. **_Note_**: The slider bar and left/right paging buttons are for traversing through program steps. 
+6. Select the **Details Page** (see arrow) to access program details page for configuring program start/stop mode, Absolute High/Low limits for temperature and humidity. **_Note_**: The slider bar and left/right paging buttons are for traversing through program steps. 
 
     ![Accessing detail page of Step 1](https://espec.com/ewcimg/gl/figures/1996146587-S4_3_4-step5-002a.PNG)
 
-7. The default program name is **Program 1**. Press the program name field (see arrow) and enter **Humidity Points** for program name. By default, program start mode consists of both temperature and humidity without initial set point values, which means the chamber will raise ambient temperature (inside the chamber) to the set point specified in Step 1. Program will stop when it completes all the steps. Adjust the Absolute High and Low Limits (see arrows) for temperature values as desired. **_Note_**: The High/Low limits only affect the current program being edited; they will not affect any other programs or constant modes. Press the **Save** button (see arrow) to save the settings. 
+7. The default program name is **Program 1**. Select the program name field (see arrow) and enter **Humidity Points** for program name. By default, program start mode consists of both temperature and humidity without initial set point values, which means the chamber will raise ambient temperature (inside the chamber) to the set point specified in Step 1. Program will stop when it completes all the steps. Adjust the Absolute High and Low Limits (see arrows) for temperature values as desired. **_Note_**: The High/Low limits only affect the current program being edited; they will not affect any other programs or constant modes. Select the **Save** button (see arrow) to save the settings. 
  
     ![Set Program name and temp/humi high/low limits](https://espec.com/ewcimg/gl/figures/87363343-S6_2_3-step8a.PNG)
 
@@ -1739,11 +1801,11 @@ The procedure assumes the chamber has already been turned On, and the GL control
     **Absolute high/low temperature limits**: These settings are designed to protect the specimens against humidity damage. When tripped, it triggers a safety device inside the chamber. Absolute high will cause the humidity heater to go to 0% output. When humidity returns within range, normal control is restored automatically. 
 
 8. The following table outlines the detailed elements for the remaining 14 steps. Repeat Steps 3 through 5 to complete these steps using values in the table. 
-9. The completed program is illustrated in the following figure. The slider bar and paging buttons can now to be used to traverse between program steps. The trend graph illustrates the output of the program, showing what the program will do when it is executed. This trend graph is extremely useful for previewing the program output to study its results. Press the **Save** button (top arrow) to save the program in the current slot (i.e., Program 1). **_Note_**: The **Save As** button (middle arrow) can be used to save the program in a different slot. The reverse button (last arrow) can be used to cancel or revert the action.  
+9. The completed program is illustrated in the following figure. The slider bar and paging buttons can now to be used to traverse between program steps. The trend graph illustrates the output of the program, showing what the program will do when it is executed. This trend graph is extremely useful for previewing the program output to study its results. Select the **Save** button (top arrow) to save the program in the current slot (i.e., Program 1). **_Note_**: The **Save As** button (middle arrow) can be used to save the program in a different slot. The reverse button (last arrow) can be used to cancel or revert the action.  
 
     ![Program 1 with 15 steps](https://espec.com/ewcimg/gl/figures/2752159224-S4_3_4-step9-000a.PNG)
 
-10. Press Yes to confirm the action (saving). Program 1 is now saved in slot 1.   
+10. Select Yes to confirm the action (saving). Program 1 is now saved in slot 1.   
 
     ![Saving Program 1](https://espec.com/ewcimg/gl/figures/2410566821-S4_3_4-step10-000.PNG)
 
@@ -1763,25 +1825,25 @@ The following procedure outlines the steps to create a program using the Table-W
 |7         | 15   | 98   | Auto   |
 |8         | 23   | OFF  | Auto   |
 
-The procedure assumes the chamber has already been turned On, and the GL controller system starts from its home page. If the chamber is not yet turned On, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (localhost) to operate the chamber. 
+The procedure assumes the chamber has already been turned On, and the GL Controller System starts from its home page. If the chamber is not yet turned On, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (localhost) to operate the chamber. 
 
 ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/2850490313-S6_2_3-step0.PNG)
 
 **_Procedure_**:
 
-1. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Set Mode** (3) to access the **Set Mode** page. 
+1. Select the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Select the keyboard (2) to enable it. Select **Set Mode** (3) to access the **Set Mode** page. 
 
     ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/4051585419-S6_2_3-step1.PNG)
 
-2. Press **Program 2** panel (see top arrow), then press the Edit button (see bottom arrow) in the pop-up window to access Program 2 edit page for programming. 
+2. Select **Program 2** panel (see top arrow), then select the Edit button (see bottom arrow) in the pop-up window to access Program 2 edit page for programming. 
 
     ![Select Program 2 for profile creation](https://espec.com/ewcimg/gl/figures/103476112-S5_3_5-step2-002a.PNG)
 
-3. Press the Table-wise editing page (see arrow) to display the program edit table. 
+3. Select the Table-wise editing page (see arrow) to display the program edit table. 
 
     ![Selecting Table-Wise programming method](https://espec.com/ewcimg/gl/figures/2698228481-S4_3_5-step3-000a.PNG)
 
-4. Edit Step 1 by entering the values as indicated by the four arrows. By default, humidity mode is set to Off. Press the down arrow icon (see arrow) to select On from the menu and enter 10 for humidity set point. The rest of the parameters are set by default. Press the **Append** button (see arrow) to add Step 2 and proceed to the next step. 
+4. Edit Step 1 by entering the values as indicated by the four arrows. By default, humidity mode is set to Off. Select the down arrow icon (see arrow) to select On from the menu and enter 10 for humidity set point. The rest of the parameters are set by default. Select the **Append** button (see arrow) to add Step 2 and proceed to the next step. 
 
     ![Edit Step 1 of Program 2](https://espec.com/ewcimg/gl/figures/482900626-S4_3_5-step4-001a.PNG)
 
@@ -1789,7 +1851,7 @@ The procedure assumes the chamber has already been turned On, and the GL control
 
     ![Complete Step 2 of the program](https://espec.com/ewcimg/gl/figures/2936436928-S4_3_5-step5-000.PNG)
 
-6. Use the values in the above table to complete the remaining 6 steps in the program, as depicted below. The default settings for program start/stop modes are identical to those in Section 5.3.4; and they will be used here also and therefore no need to access the **Details** page (with the exception if program name needs editing). The vertical slider bar and paging buttons (on the right) can be used to traverse through program steps for editing. The horizontal slider bar has two small arrows. The right arrow slides the table leftwards to display the remaining time signals; the left arrow slides back the table. Press the **Save** button to save the program.        
+6. Use the values in the above table to complete the remaining 6 steps in the program, as depicted below. The default settings for program start/stop modes are identical to those in Section 5.3.4; and they will be used here also and therefore no need to access the **Details** page (with the exception if program name needs editing). The vertical slider bar and paging buttons (on the right) can be used to traverse through program steps for editing. The horizontal slider bar has two small arrows. The right arrow slides the table leftwards to display the remaining time signals; the left arrow slides back the table. Select the **Save** button to save the program.        
 
     ![Program 2 completion](https://espec.com/ewcimg/gl/figures/2812727144-S4_3_5-step6-000a.PNG)
 
@@ -1819,26 +1881,26 @@ Refer to Section 5.3.4 on how to create a program that consists of 10 steps with
 
 **_Procedure_**: Step-Wise Method 
 
-1. Press/click the body of Step 3 (see arrow).
+1. Select the body of Step 3 (see arrow).
 
     ![Setting counter with Step 3 as the end step](https://espec.com/ewcimg/gl/figures/1447191847-S5_3_6-step2-table-wise-001a.PNG)
 
-2. Press/click the Details button (see arrow in figure below). 
+2. Select the Details button (see arrow in figure below). 
 3. Enter 1 in the Count field (see arrow). **_Note:_** By default Step 1 is selected for Start Step.
 
     ![Setting Counter 1 with repeat cycle at Step 3](https://espec.com/ewcimg/gl/figures/3059144716-S5_3_6-step3-step-wise-prog-001a.PNG)
  
-4. Press/click the checkmark button in the step panel (below the Details button).
-5. Press/click the body of Step 9, followed by the Details button. 
+4. Select the checkmark button in the step panel (below the Details button).
+5. Select the body of Step 9, followed by the Details button. 
 6. Enter 3 in the Count field (see arrow).
 
     ![Setting Counter 2 with repeat cycle at Step 9](https://espec.com/ewcimg/gl/figures/2869678099-S5_3_6-step6-step-wise-prog-001a.PNG) 
  
 7. Enter 5 in the Start Step field (see arrow in above figure). 
-8. Press/click the checkmark button.
-9. Press/click **Save**, followed by Yes, to save the changes. 
+8. Select the checkmark button.
+9. Select **Save**, followed by Yes, to save the changes. 
 
-**_Note:_** To remove a counter, open a program in the Step-Wise editor. Select the end step of the counter; access the Details page in the step panel, reset the number in the Count field to 0, select the checkmark button to apply the changes and save the program. For the above procedure, press/click the body of Step 3, followed by the Details button in the step panel, then reset the number in the Count field to 0 and press/click the checkmark button. Repeat the procedure for the next counter. Save the changes via the **Save** button. 
+**_Note:_** To remove a counter, open a program in the Step-Wise editor. Select the end step of the counter; access the Details page in the step panel, reset the number in the Count field to 0, select the checkmark button to apply the changes and save the program. For the above procedure, select the body of Step 3, followed by the Details button in the step panel, then reset the number in the Count field to 0 and select the checkmark button. Repeat the procedure for the next counter. Save the changes via the **Save** button. 
 
 **_Procedure_**: Table-Wise Method 
 
@@ -1846,24 +1908,24 @@ Refer to Section 5.3.4 on how to create a program that consists of 10 steps with
 
     ![Switching to table-wise editing](https://espec.com/ewcimg/gl/figures/2540780506-S5_3_6-example-step1-001a.PNG)
  
-2. Press/click the Count column (under Counter) on Step 3 and enter 1 in the cell (see arrow). **_Note:_** By default, 1 is selected for the start step (in the Step cell, see arrow).
+2. Select the Count column (under Counter) on Step 3 and enter 1 in the cell (see arrow). **_Note:_** By default, 1 is selected for the start step (in the Step cell, see arrow).
 
     ![Selecting end step of first counter](https://espec.com/ewcimg/gl/figures/2074568092-S5_3_6-example-step2-001a.PNG)
 
-3. Press/click the Count column (under Counter) on Step 9 and enter 2 in the cell (see arrow). Enter 5 in the Step cell for start step (see arrow).
+3. Select the Count column (under Counter) on Step 9 and enter 2 in the cell (see arrow). Enter 5 in the Step cell for start step (see arrow).
 
     ![selecting end step of second counter](https://espec.com/ewcimg/gl/figures/3200941779-S5_3_6-example-step3-001a.PNG)
 
-4. Press/click **Save** (in the secondary menu), followed by Yes to save the changes. 
+4. Select **Save** (in the secondary menu), followed by Yes to save the changes. 
 
 
-**_Note:_** To remove the counters, open the program in the Table-Wise editor and remove the count numbers 1 and 3, respectively, from under the Count fields and click **Save**.
+**_Note:_** To remove the counters, open the program in the Table-Wise editor and remove the count numbers 1 and 3, respectively, from under the Count fields and select **Save**.
 
 ## 5.4 Managing a Program: Export, Import and All That
 
 Several operation options are available for managing programs in the GL controller. They include Import, Export, Copy, Move or Swap, Rename, Edit, Preview and Delete. These operations can be performed during any chamber operating mode. 
 
-The following figure depicts a chamber operating in program mode, currently executing Program 1 (see Section 5.3.4). Technically, when a program is executed, the GL controller system loads that program into its memory for execution. This means Program 1 (saved in the secondary storage) can be manipulated as shown by the editing options in the pop-up menu. Notice how slot 3 provides only two options (Editor and Import) compared to slots 1 and 2. 
+The following figure depicts a chamber operating in program mode, currently executing Program 1 (see Section 5.3.4). Technically, when a program is executed, the GL Controller System loads that program into its memory for execution. This means Program 1 (saved in the secondary storage) can be manipulated as shown by the editing options in the pop-up menu. Notice how slot 3 provides only two options (Editor and Import) compared to slots 1 and 2. 
 
 ![Editing, Exporting, Importing options](https://espec.com/ewcimg/gl/figures/828421102-S5_4-import-export-opt-001a.PNG)
 
@@ -1900,26 +1962,26 @@ Program filename begins with chamber model and program slot number; e.g., **GL-E
 
     ![External ports](https://espec.com/ewcimg/gl/figures/1703896270-S5_4_1N-external-ports-001a.PNG)    
 
-2. Access (or press) **Set Mode** 
+2. Select **Set Mode** 
 
-3. Press **Program 1**
+3. Select **Program 1**
 
     ![Exporting Program 1](https://espec.com/ewcimg/gl/figures/692073832-S5_4_1-step4-001a.PNG)
 
 4. Export Options: 
 
-   - **JSON Format (ESPEC North America, Inc)**: Press (click) the export button (see arrow 1 in the previous figure). Program will be automatically stored in the external USB device. Program filename will be: **GL-model_program_1.json** 
+   - **JSON Format (ESPEC North America, Inc)**: Select the export button (see arrow 1 in the previous figure). Program will be automatically stored in the external USB device. Program filename will be: **GL-model_program_1.json** 
 
-   - **MS Excel**: Press (click) the Excel (X) icon to download the program in MS Excel file. Program will be saved with *.xlsx* extension. 
+   - **MS Excel**: Select the Excel (X) icon to download the program in MS Excel file. Program will be saved with *.xlsx* extension. 
 
-   - **ESPEC CORP. GL Compatibility mode**: Press (click) the JSON (<>) file icon to download the program. Program filename will be: **GL-model_program_1.json**
+   - **ESPEC CORP. GL Compatibility mode**: Select the JSON (<>) file icon to download the program. Program filename will be: **GL-model_program_1.json**
 
 
 ### 5.4.2 Importing a Program 
 
-Programs can be imported into the GL controller, as long as the format of the program structure is in the JSON format accepted by the GL controller system. To avoid loading issues, imported programs should be those that were originally exported out of the GL controller. 
+Programs can be imported into the GL controller, as long as the format of the program structure is in the JSON format accepted by the GL Controller System. To avoid loading issues, imported programs should be those that were originally exported out of the GL controller. 
 
-Imported programs can be created or edited outside of the GL controller in JSON format, as long as they bear the structure required by the GL controller programming system. For this reason, program(s) created by the GL controller system should be used as a template or a model to produce new programs for importing into the GL controller system. 
+Imported programs can be created or edited outside of the GL controller in JSON format, as long as they bear the structure required by the GL controller programming system. For this reason, program(s) created by the GL Controller System should be used as a template or a model to produce new programs for importing into the GL Controller System. 
 
 **_Procedure_**: 
 
@@ -1927,9 +1989,9 @@ Imported programs can be created or edited outside of the GL controller in JSON 
 
     ![External ports](https://espec.com/ewcimg/gl/figures/1703896270-S5_4_1N-external-ports-001a.PNG)
 
-2. Access (or press) **Set Mode** 
+2. Select **Set Mode** 
 
-3. Press **Program 3**
+3. Select **Program 3**
 
     ![Importing Program 3](https://espec.com/ewcimg/gl/figures/3508985049-S5_4_2-image-001a.PNG)
 
@@ -1947,11 +2009,11 @@ A program can be relocated (moved) into a new slot. For demonstration, Program 3
 
 **_Procedure_**: 
 
-1. Press Program 3 (see top arrow). Press **Move/Swap** button in the Program 3 drop-down panel (see arrow).  
+1. Select Program 3 (see top arrow). Select **Move/Swap** button in the Program 3 drop-down panel (see arrow).  
 
     ![Selecting Program 3 for Move/Swap operation](https://espec.com/ewcimg/gl/figures/2943978485-S5_4_3-step1-003a.PNG)
 
-2. The blue pop-up notification (in lower right) indicates Program 3 has been selected for Move/Swap operation. To cancel the action, press **Cancel** in the notification. **_Note:_** Moving over to a different menu will also cancel the Move/Swap action. Click Program 4 (see arrow) to move Program 3 in 4. 
+2. The blue pop-up notification (in lower right) indicates Program 3 has been selected for Move/Swap operation. To cancel the action, select **Cancel** in the notification. **_Note:_** Moving over to a different menu will also cancel the Move/Swap action. Select Program 4 (see arrow) to move Program 3 in 4. 
 
     ![Select Program 4 to move Program 3 in](https://espec.com/ewcimg/gl/figures/511542172-S5_4_3-step3-001a.PNG)
 
@@ -1970,11 +2032,11 @@ A program can be renamed to something more descriptive. For demonstration, Progr
 
 **_Procedure_**: 
 
-1. Press Program 2 (see arrow). Press **Rename** button in the Program 2 drop-down panel (see arrow). 
+1. Select Program 2 (see arrow). Select **Rename** button in the Program 2 drop-down panel (see arrow). 
 
     ![Rename Program 2](https://espec.com/ewcimg/gl/figures/2459717929-S5_4_4-step1-002a.PNG)
 
-2. Clear the "Program 2" and enter "TempTest", then press Ok. To cancel the action, press **Cancel**. **_Note:_** Moving over to a different menu will also cancel the Rename action.
+2. Clear the "Program 2" and enter "TempTest", then select Ok. To cancel the action, select **Cancel**. **_Note:_** Moving over to a different menu will also cancel the Rename action.
 
     ![Edit program name](https://espec.com/ewcimg/gl/figures/4022731286-S5_4_4-step2-002.PNG)
 
@@ -1988,15 +2050,15 @@ A program can be previewed using the **Preview** button in the program drop-down
 
 **_Procedure_**: 
 
-1. Press Program 4 (see arrow). Press **Preview** button in the Program 4 drop-down panel (see arrow). 
+1. Select Program 4 (see arrow). Select **Preview** button in the Program 4 drop-down panel (see arrow). 
 
     ![Selecting Program 4 for preview](https://espec.com/ewcimg/gl/figures/1150784192-S5_4_5-step1-002a.PNG)
 
-2. By default, contents of Program 4 are displayed for preview in Step-Wise mode. Click Table-Wise option to display Program 4 in that mode. **_Note:_** In preview mode, program and its contents cannot be edited or changed. 
+2. By default, contents of Program 4 are displayed for preview in Step-Wise mode. Select Table-Wise option to display Program 4 in that mode. **_Note:_** In preview mode, program and its contents cannot be edited or changed. 
 
     ![Program 4 in preview mode](https://espec.com/ewcimg/gl/figures/3001426492-S5_4_5-step2-001.PNG)
 
-3. Press the **Back** button (in the secondary menu) to return to Program Setup.  
+3. Select the **Back** button (in the secondary menu) to return to Program Setup.  
 
 ### 5.4.6 Deleting a Program 
 
@@ -2004,7 +2066,7 @@ A program can be deleted from the program list. For demonstration, Program 4 (Hu
 
 **_Procedure_**: 
 
-1. Press Program 4 (see arrow). Press **Delete** button in the Program 4 drop-down panel (see arrow). 
+1. Select Program 4 (see arrow). Select **Delete** button in the Program 4 drop-down panel (see arrow). 
 
     ![Selecting Program 4 for removal from the program list](https://espec.com/ewcimg/gl/figures/2644696631-S5_4_6-step1-002a.PNG)
 
@@ -2022,61 +2084,57 @@ Program steps can be removed as individual step or in a range of steps. For demo
 
 **_Note:_** To prepare Program 2 to contain 13 steps to follow along with this demonstration, refer to Section 5.3.4. It is not necessary to use slot 2 (Program 2); any available slot will work. 
 
-**_Note:_** The following procedure outlines the steps based on the HMI operation. For a remote access, the procedure is identical starting with Step 2 by replacing the word _press_ with _click_. 
-
-
 **_Procedure_**: Delete Step 2 in the Program
 
+1. If the GL Controller System is already on, proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the HMI will come on.
 
-1. If the GL controller system is already on, proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the HMI will come on.
+2. Select **Set Mode** in the menu bar or the **Set Mode** button in the home page.
 
-2. Press **Set Mode** in the menu bar or the **Set Mode** button in the home page.
-
-3. Press Program 2 (see top arrow), followed by the **Editor** button in the Program 2 drop-down panel. 
+3. Select Program 2 (see top arrow), followed by the **Editor** button in the Program 2 drop-down panel. 
 
     ![Selecting Program 2 for editing](https://espec.com/ewcimg/gl/figures/1494949465-S5_5_1-step3-002ab.PNG)
 
-4. Press Step 2 header (see top arrow), followed by the **Delete** button in the drop-down panel (bottom arrow).
+4. Select Step 2 header (see top arrow), followed by the **Delete** button in the drop-down panel (bottom arrow).
 
     ![Selecting Step 2 in the program](https://espec.com/ewcimg/gl/figures/442520040-S5_5_1-step4-001a.PNG)
 
-5. Press Step 2 header again (see top arrow) to mark the range of steps for deletion, as instructed in the blue pop-up notification (bottom right). Press Yes to confirm the action in the pop-up dialog box. To cancel the current action, press No in the dialog box, followed by the **Cancel** button in the blue pop-up notification (lower right). **_Note:_** Moving over to a different menu (e.g., Table-Wise editing page) will also cancel the current action.  
+5. Select Step 2 header again (see top arrow) to mark the range of steps for deletion, as instructed in the blue pop-up notification (bottom right). Select Yes to confirm the action in the pop-up dialog box. To cancel the current action, select No in the dialog box, followed by the **Cancel** button in the blue pop-up notification (lower right). **_Note:_** Moving over to a different menu (e.g., Table-Wise editing page) will also cancel the current action.  
     
     ![Marking Step 2 for deletion](https://espec.com/ewcimg/gl/figures/4207147614-S5_5_1-step5-001a.PNG)
 
-6. Step 2 is removed immediately; and Step 3 now becomes Step 2 (as can be verified by their parameters). Press the **Save** button, followed by Yes in the dialog box, to write the changes back into slot 2.   
+6. Step 2 is removed immediately; and Step 3 now becomes Step 2 (as can be verified by their parameters). Select the **Save** button, followed by Yes in the dialog box, to write the changes back into slot 2.   
 
     ![Saving the changes in Program 2](https://espec.com/ewcimg/gl/figures/1660515446-S5_5_1-step6-001a.PNG)
 
 
 **_Procedure_**: Delete Step 5 through 7 in the Program
 
-1. Continuing from the previous procedure, press Step 5 header (see arrow), followed by the **Delete** button in the drop-down panel. 
+1. Continuing from the previous procedure, select Step 5 header (see arrow), followed by the **Delete** button in the drop-down panel. 
 
     ![Selecting Step 5 to set range of step removal](https://espec.com/ewcimg/gl/figures/2020061316-S5_5_1-step1a-002a.PNG)
 
-2. Press Step 7 (see arrow) to mark the range of steps for deletion.  
+2. Select Step 7 (see arrow) to mark the range of steps for deletion.  
 
     ![Selecting Step 7 to mark selection](https://espec.com/ewcimg/gl/figures/2633614511-S5_5_1-step2a-002a.PNG)
 
-3. Press Yes to confirm the action. 
+3. Select Yes to confirm the action. 
 
     ![Confirm step 5-7 removal](https://espec.com/ewcimg/gl/figures/2810292390-S5_5_1-step3a-002a.PNG)
 
-4. Step 5 through 7 are removed immediately, as shown in the following figure. Press Save (see arrow) to save the changes in the program. 
+4. Step 5 through 7 are removed immediately, as shown in the following figure. Select Save (see arrow) to save the changes in the program. 
 
     ![Save changes to the program](https://espec.com/ewcimg/gl/figures/3179553772-S5_5_1-step4a-003a.PNG)
 
 ### 5.5.2 Moving Steps in a Program  
 
-Program step(s) can be moved to a different location, such as before or after a certain step in the program with the **Move Before** or **Move After** button. These buttons allow a selected step to be swapped with its neighboring steps. For example, if Step 3 is selected and the **Move After** button is pressed, Step 3 and Step 4 swap their positions (with Step 3 now becoming Step 4 and vice versa). If the **Move After** is pressed again, Step 4 and Step 5 are swapped. This process can be repeated until a desired location for Step 3 is met.  The procedure is straight-forward.
+Program step(s) can be moved to a different location, such as before or after a certain step in the program with the **Move Before** or **Move After** button. These buttons allow a selected step to be swapped with its neighboring steps. For example, if Step 3 is selected and the **Move After** button is selected, Step 3 and Step 4 swap their positions (with Step 3 now becoming Step 4 and vice versa). If the **Move After** is selected again, Step 4 and Step 5 are swapped. This process can be repeated until a desired location for Step 3 is met.  The procedure is straight-forward.
 
 **_Procedure_**:
 
 1. Access the **Set Mode** menu.
-2. Press the desired program on the program list, followed by the **Editor** button in the drop-down panel.
-3. Press the desired step to mark selection.
-4. Press the **Move Before** or **Move After** button in the drop-down panel to relocate the selected step.
+2. Select the desired program on the program list, followed by the **Editor** button in the drop-down panel.
+3. Select the desired step to mark selection.
+4. Select the **Move Before** or **Move After** button in the drop-down panel to relocate the selected step.
 5. Close the drop-down panel.
 6. Save the changes. 
 
@@ -2086,20 +2144,20 @@ Program 2 from Section 5.5.1 is used for demonstration. The original steps and t
 
 **_Procedure_**: Move Step 3 to after Step 6. 
 
-1. Assuming this activity is continued from Section 5.5.1, proceed to the next step (Step 2). Otherwise, if the GL system is already On, press **Set Mode** in the menu bar or the **Set Mode** button in the home page. Press **Program 2**, followed by the **Editor** button in the drop-down panel.
-2. Press Step 3 (see top arrow). The drop-down panel appears. **_Note:_** To cancel current operation, press X to close out the drop-down panel.
+1. Assuming this activity is continued from Section 5.5.1, proceed to the next step (Step 2). Otherwise, if the GL system is already On, select **Set Mode** in the menu bar or the **Set Mode** button in the home page. Select **Program 2**, followed by the **Editor** button in the drop-down panel.
+2. Select Step 3 (see top arrow). The drop-down panel appears. **_Note:_** To cancel current operation, select X to close out the drop-down panel.
 
     ![Selecting Step 3 to be moved](https://espec.com/ewcimg/gl/figures/1702048269-S5_5_2-step2-001a.PNG)
 
-3. Press **Move After** four times until Step 7 is highlighted as shown below; that is, Step 3 has moved into Step 7 (with Step 7 now becoming Step 6).  
+3. Select **Move After** four times until Step 7 is highlighted as shown below; that is, Step 3 has moved into Step 7 (with Step 7 now becoming Step 6).  
 
     ![Relocate Step 3 to after Step 7 with **Move After**](https://espec.com/ewcimg/gl/figures/722400340-S5_5_2-step3-001a.PNG)
 
-4. Press X close the drop-down panel. 
+4. Select X close the drop-down panel. 
 
     ![Close the drop-down panel](https://espec.com/ewcimg/gl/figures/3886719421-S5_5_2-step4-001a.PNG)
 
-5. Press the **Save** button (see arrow) to save the changes. 
+5. Select the **Save** button (see arrow) to save the changes. 
 
     ![Save the changes back in the original program](https://espec.com/ewcimg/gl/figures/840120071-S5_5_2-step5-001a.PNG)
 
@@ -2107,7 +2165,7 @@ Program 2 from Section 5.5.1 is used for demonstration. The original steps and t
 
 An existing program can be edited by inserting new steps. Similar to the preceding sections, Step-Wise or Table-Wise method can be used for the task (refer to Section 5.3.1 and 5.3.2). 
 
-With the Step-Wise method, the **Insert Before** or **Insert After** button can be used to insert a new step in desired location. If Step 3 is selected, for instance, pressing the **Insert Before** button will insert a new step to the left of Step 3; with **Insert After** a new step is inserted to the right of Step 3. Step panel for the new step is open with contents of Step 3 prefilled as the parameters. These parameters can be modified to meet the requirement. Use the **Check** button in the panel to apply settings to the inserted step.
+With the Step-Wise method, the **Insert Before** or **Insert After** button can be used to insert a new step in desired location. If Step 3 is selected, for instance, selecting the **Insert Before** button will insert a new step to the left of Step 3; with **Insert After** a new step is inserted to the right of Step 3. Step panel for the new step is open with contents of Step 3 prefilled as the parameters. These parameters can be modified to meet the requirement. Use the **Check** button in the panel to apply settings to the inserted step.
 
 With the Table-Wise method, the add above or add below button (see Section 5.3.2) can be used to insert the step. This approach is quite subtle since all the parameters can be entered once the new step has been created. 
 
@@ -2121,30 +2179,30 @@ The following procedure presents both methods using the following parameters for
 
 **_Procedure_**: Step-Wise Method
 
-1. Assuming this activity is continued from Section 5.5.2, press **Program 2**, followed by the **Editor** button in the drop-down panel. 
-2. Press Step 3 (see arrow), followed by the **Insert Before** button in the drop-down panel (see arrow). **_Note:_** To cancel the current action before committing to insert, press X.  
+1. Assuming this activity is continued from Section 5.5.2, select **Program 2**, followed by the **Editor** button in the drop-down panel. 
+2. Select Step 3 (see arrow), followed by the **Insert Before** button in the drop-down panel (see arrow). **_Note:_** To cancel the current action before committing to insert, select X.  
 
     ![Inserting new step before Step 3](https://espec.com/ewcimg/gl/figures/26673975-S5_5_2-step2-001a.PNG)
 
-3. Step panel is open with parameters prefilled. Modify the parameters using the contents in the above table. Press the **Check** button to apply the settings. **_Note:_** The left or right button in the step panel has the same effect as the **Check** button. However, the X button does not apply the changes; it instead uses (i.e., writes) the default parameters in the inserted step. 
+3. Step panel is open with parameters prefilled. Modify the parameters using the contents in the above table. select the **Check** button to apply the settings. **_Note:_** The left or right button in the step panel has the same effect as the **Check** button. However, the X button does not apply the changes; it instead uses (i.e., writes) the default parameters in the inserted step. 
 
     ![Editing contents for the new step](https://espec.com/ewcimg/gl/figures/2059538172-S5_5_2-step3-002a.PNG)
 
-4. Press **Save** to apply the changes in Program 2. 
+4. select **Save** to apply the changes in Program 2. 
 
 
 **_Procedure_**: Table-Wise Method
 
-1. Assuming this activity is continued from Section 5.5.2, press **Program 2**, followed by the **Editor** button in the drop-down panel. 
-2. Press the Table-Wise subpage (see arrow). 
+1. Assuming this activity is continued from Section 5.5.2, select **Program 2**, followed by the **Editor** button in the drop-down panel. 
+2. Select the Table-Wise subpage (see arrow). 
 
     ![Setting Table-wise editing mode](https://espec.com/ewcimg/gl/figures/1154104584-S5_5_2-step2a-001a.PNG) 
 
-3. Press Step 4 (see arrow), then press the add above icon on Step 3 (see arrow).
+3. Select Step 4 (see arrow), then select the add above icon on Step 3 (see arrow).
 
     ![Inserting new step above Step 3](https://espec.com/ewcimg/gl/figures/1635463010-S5_5_3-step3aa-001a.PNG) 
 
-3. Edit the parameters in Step 3 using the contents in the above table. Press **Save**, followed by Yes in the dialog (pop-up) box to apply the changes in Program 2. 
+3. Edit the parameters in Step 3 using the contents in the above table. select **Save**, followed by Yes in the dialog (pop-up) box to apply the changes in Program 2. 
 
     ![Saving changes in Program 2](https://espec.com/ewcimg/gl/figures/2418808331-S5_5_3-step4a-001a.PNG)
 
@@ -2155,27 +2213,27 @@ The cut-and-paste feature, available in the Step-Wise mode, allows certain steps
 **_Procedure_**:
 
 1. Select a program for editing, followed by the **Editor** button
-2. Select the initial step by its header (i.e., step number); press **Cut/Paste Step(s)**; select the last step to mark the range.
+2. Select the initial step by its header (i.e., step number); select **Cut/Paste Step(s)**; select the last step to mark the range.
 3. Select the step to mark the location for pasting. **_Note:_** The selected step(s) will be pasted in front of the chosen step.  
-4. Press Yes in the dialog box to confirm the action. 
+4. Select Yes in the dialog box to confirm the action. 
 The following procedure outlines the steps to cut Step 3-5 and paste them in front of Step 1.  
 
 **_Procedure_**:
 
-1. Assuming this activity is continued from Section 5.5.3, press **Program 2**, followed by the **Editor** button in the drop-down panel. 
-2. Press Step 3 header, followed by the **Cut/Paste Step(s)** button in the drop-down panel. 
+1. Assuming this activity is continued from Section 5.5.3, select **Program 2**, followed by the **Editor** button in the drop-down panel. 
+2. Select Step 3 header, followed by the **Cut/Paste Step(s)** button in the drop-down panel. 
 
     ![Selecting initial step](https://espec.com/ewcimg/gl/figures/2928284305-S5_5_4-step2-001a.PNG)
 
-3. Press Step 5 to mark the range. 
+3. Select Step 5 to mark the range. 
 
     ![Selecting final step to set the range](https://espec.com/ewcimg/gl/figures/2651171131-S5_5_4-step3-002a.PNG) 
 
-4. Press Step 1, followed by Yes in the dialog box to confirm the action.
+4. Select Step 1, followed by Yes in the dialog box to confirm the action.
 
     ![Selecting Step 1 to paste the selected steps](https://espec.com/ewcimg/gl/figures/2300914669-S5_5_4-step4-001a.PNG)
 
-5. Step 3-5 should now be pasted in front of Step 1. Press **Save** to save changes to the program, followed by Yes to confirm the action. 
+5. Step 3-5 should now be pasted in front of Step 1. Select **Save** to save changes to the program, followed by Yes to confirm the action. 
 
     ![Save the changes to the program](https://espec.com/ewcimg/gl/figures/2767006148-S5_5_4-step5-001a.PNG)
 
@@ -2207,7 +2265,7 @@ Any program available in the Program Run panel can be executed. The following fi
 
 ### 5.6.1 Executing a Program in the Program Run Panel
 
-To execute a program, press (or click on) the desired program in the panel. The following figure depicts the action to start Program 2. By default, execution begins with Step 1. However, any step can be selected to begin the execution, using the step selection field. The step pager can be used to page through the steps (back and forth). To start the execution, press (or click) **Start Program**. Press **Cancel** to cancel the action. 
+To execute a program, select (or click on) the desired program in the panel. The following figure depicts the action to start Program 2. By default, execution begins with Step 1. However, any step can be selected to begin the execution, using the step selection field. The step pager can be used to page through the steps (back and forth). To start the execution, select (or click) **Start Program**. Select **Cancel** to cancel the action. 
 
 ![Program execution options and features](https://espec.com/ewcimg/gl/figures/1159962881-S5_6_2-start-001a.PNG)
 
@@ -2224,22 +2282,22 @@ To execute a program, press (or click on) the desired program in the panel. The 
 
 **_Procedure_**:
 
-1. Press (or click) **Operation Mode**
-2. Press (or click) the desired program in the Program Run panel.
-3. Press (or click) **Start Program** to start the execution with Step 1.
-4. If a desired step is required to start the execution, enter step number in the Step Selection field or select the step in the program, then press **Start Program**. 
+1. Select **Operation Mode**
+2. Select the desired program in the Program Run panel.
+3. Select **Start Program** to start the execution with Step 1.
+4. If a desired step is required to start the execution, enter step number in the Step Selection field or select the step in the program, then select **Start Program**. 
 
-**_Note:_** If the GL controller and chamber are operated remotely (via a Web browser), the following error message will appear if the operator has insufficient privilege to execute the program or if the user did not log in to their account.  
+**_Note:_** On a Web-based UI, the following error message will appear if the operator has insufficient privilege to execute the program or if the user did not log in to their user account.  
 
 ![Program execution error messages and queue](https://espec.com/ewcimg/gl/figures/960069550-S5_6_2-exec-error-001.PNG)
 
 ### 5.6.2 Executing a Program from within the Home Page 
 
-To execute a program on the home page, press (or click) **Start Prog #** (see arrow), followed by Yes in the dialog box to commence the action. **_Note:_** If this option is not available, proceed to Section 5.6.3 for details how to pin a program. By default, the **Start Constant 1** is configured to provide the quick execute button. 
+To execute a program on the home page, select **Start Prog #** (see arrow) and select **Yes** in the dialog box to commence the action. **_Note:_** If this option is not available, proceed to Section 5.6.3 for details how to pin a program. By default, the **Start Constant 1** is configured to provide the quick execute button. 
 
 ![Executing a Program from within the Home Page](https://espec.com/ewcimg/gl/figures/3602099353-S5_6_3-execute-in-home-001a.PNG)
 
-**_Note:_** If the GL controller and chamber are operated remotely (via a Web browser), the following error message identical to that in Section 5.6.1 will appear if the operator has insufficient privilege to execute the program or if the user did not log in to their account. 
+**_Note:_** On a Web-based UI, the following error message identical to that in Section 5.6.1 will appear if the operator has insufficient privilege to execute the program or if the user did not log in to their user account. 
 
 ### 5.6.3 How to Pin a Program to the Home Page
 
@@ -2263,27 +2321,27 @@ The following procedure outlines the steps to pin Program 1 to the home page. St
 
 **_Procedure_**: 
 
-1. Press **Home** (see arrow), followed by the **Edit** button in the secondary menu (see arrow). 
+1. Select **Home** (see arrow), followed by the **Edit** button in the secondary menu (see arrow). 
 
     ![Activating home page edit mode](https://espec.com/ewcimg/gl/figures/3241351464-S5_6_3-execute-in-home-002a.PNG)
 
-2. Press the **Edit** button of **Start Constant 1** (see arrow). 
+2. Select the Edit button of **Start Constant 1** (see arrow). 
 
     ![Editing the Start/Stop button](https://espec.com/ewcimg/gl/figures/665574343-S5_6_3-step2-001a.PNG)
 
-3. Press **Operation Mode** (see arrow). **_Note:_** To cancel, press **Close**; to delete the current button, press **Delete**. Use the **Delete** button with caution as it requires adding the widget back into the spot. If you accidentally pressed **Delete**, press **Back** in the secondary menu to cancel this task. Refer to Section 6.12 for details.  
+3. Select **Operation Mode** (see arrow). **_Note:_** To cancel, select **Close**; to delete the current button, select **Delete**. Use the Delete button with caution as it requires adding the widget back into the spot. If you accidentally selected **Delete**, select **Back** in the secondary menu to cancel this task. Refer to Section 6.12 for details.  
 
     ![Accessing the Operation Mode](https://espec.com/ewcimg/gl/figures/1329716152-S5_6_3-step3-001a.PNG)
 
-4. Press **Program 1** (see arrow) to select Program 1 (Range Checker).   
+4. Select **Program 1** (see arrow) to select Program 1 (Range Checker).   
 
     ![Select Program 1](https://espec.com/ewcimg/gl/figures/2509727079-S5_6_3-step4-001a.PNG)
 
-5. Press **Start Program** (see arrow) to set execution with step 1 by default. A desired step may be selected before pressing **Start Program**. However, in this example, there is only one step; and therefore, step selection is defaulted to step 1.   
+5. Select **Start Program** (see arrow) to set execution with step 1 by default. A desired step may be selected before selecting **Start Program**. However, in this example, there is only one step; and therefore, step selection is defaulted to step 1.   
 
     ![Set default step to start execution](https://espec.com/ewcimg/gl/figures/1600152636-S5_6_3-step5-001a.PNG)
 
-6. Press the check mark (see arrow), followed by Yes in the Attention dialog box to save the current settings.  
+6. Select the check mark (see arrow), followed by Yes in the Attention dialog box to save the current settings.  
 
     ![Saving the changes to the home page](https://espec.com/ewcimg/gl/figures/4290535785-S5_6_3-step6-001a.PNG)
 
@@ -2382,7 +2440,7 @@ The following figure illustrates another program containing four steps with Step
 
 ### 5.7.6 Monitor: Trend Graph 
 
-Submonitor Page 6, called _**Trend Graph**_, displays detailed scatter plot of data points from the data log (past and present). This graph allows the operator to view a scatter plot of data collected during chamber operation. Data collection can occur in two distinct settings: **Always** and  **Running**. Default setting is **Always**, which means data will be collected during any operating mode. Section 6.3 ("Set Sampling") provides details of these settings.  
+Submonitor Page 6, called **_Trend Graph_**, displays detailed scatter plot of data points from the data log (past and present). This graph allows the operator to view a scatter plot of data collected during chamber operation. Data collection can occur in two distinct settings: **Always** and  **Running**. Default setting is **Always**, which means data will be collected during any operating mode. Section 6.3 ("Set Sampling") provides details of these settings.  
 
 ![Trend graph of collected data](https://espec.com/ewcimg/gl/figures/2746091548-S5_7_6-trend-003.PNG)
 
@@ -2401,7 +2459,6 @@ The trend graph is made up of different components are described as follows:
 7. **Legend of Trend Graph**: The legends provide identity of each item on the trend graph designated with color coding. 
 8. **Status Bar**: Displays progress bar of each operating mode.
 9. **Status Mode**: Displays chamber operating mode with date and time. If a program is being executed, program name, slot number and step number will be displayed.   
-
 
 ### 5.7.7 Trend Graph Manipulation Buttons
 
@@ -2431,277 +2488,892 @@ The following is a detailed list of the **Manipulation Buttons**, item 2 in the 
    
     - **Move Right**: This button does the opposite to **Move Left** by allowing the operator to pan right on the trend graph to the current time. To reconstruct the trend graph to contain the most recent data points, the **Auto Refresh** button allows the quickest operation.
 
-# 6 GL Setup Menu 
+## 5.8 Programming an SCP220 Chamber
 
-The **Setup** menu provides a wide range of configuration options for control and operation of the GL controller system and the chamber. As such, this menu should be off limit to regular users. To protect the GL controller system and chamber from accidental damages, the owner (supervisor or administrator) who manages this GL controller system must grant access to only the selected users to this menu. Access privileges can be enforced on all users under the **Users (Register User Password)** setup page. Refer to Section 7.4 for details. 
+Note: The examples throughout this section use the Web-based UI because an SCP220 Controller System does not include a EWC V4.1 HMI mounted on the chamber.
 
-According to Section 2.3.5, **Setup** can be accessed in two ways: (1) Menu bar, (2) Menu button.
+The EWC V4.1 provides a unified interface for creating, managing, executing, and monitoring programs stored in the SCP220 controller. Although the general programming workflow is similar to that described in Sections 5.1 through 5.7, the available program slots, step settings, and program-management operations are determined by the capabilities of the SCP220 controller.
 
-**Setup via Menu Bar**: This is the primary feature of the menu, where each submenu is accessible under the **Setup** page (depicted in the figure). 
+### 5.8.1 SCP220 Program Features and Storage
 
-![Setup menu in the menu bar](https://espec.com/ewcimg/gl/figures/1028195047-S5-main-setup-menu-000a.PNG)
+The SCP220 controller provides 20 user-programmable program slots and 10 predefined ROM program slots. Each user program can contain up to 99 steps. Because programs are stored in the SCP220 controller, the Program Setup panel uses a fixed-slot arrangement and displays all available program slots.
 
-**System Menu via Menu button**: **Setup** can be accessed via the Menu button in the status bar (see arrow). It provides a direct access via the system menu without affecting the standard display.   
+The predefined ROM programs contain standard test patterns. A ROM program cannot be overwritten directly; however, it can be copied to a user-programmable slot and then modified as needed.
 
-![Setup menu via the system menu of the Menu button](https://espec.com/ewcimg/gl/figures/1370477211-S5-main-setup-sys-menu-000ab.PNG)
+### 5.8.2 Creating an SCP220 Program
 
-**_Note_**: The **Setup** menu can also be accessed from within the Home page if it is custom configured to contain that menu. 
+An SCP220 program is created by selecting an available user-programmable slot in the Program Setup panel and opening the Program Editor. Program steps and their operating conditions can then be configured through the EWC V4.1 UI. The general programming workflow is similar to that described in Section 5.3, but the available parameters and step settings correspond to the functions supported by the SCP220 controller.
 
-The following sections describe these submenus in the order they appear according to the list in the system menu (via the Menu button), with the except of **Configuration**, to be discussed separately as it deserves a chapter of its own.  
+### 5.8.3 Editing and Managing an SCP220 Program
+
+Programs stored in user-programmable slots can be opened and modified through the Program Setup panel. The available program-management operations allow programs to be copied, renamed, previewed, imported, exported, or deleted, as supported by the SCP220 controller and GWC.
+
+The predefined ROM programs cannot be edited, renamed, deleted, or overwritten in their original slots. To modify a ROM program, first copy it to one of the 20 user-programmable slots and then edit the copied program.
+
+### 5.8.4 Executing an SCP220 Program
+
+An SCP220 program can be selected and started through the Program Run panel. The general execution procedure is the same as that described in Section 5.6. During program operation, the available controls can be used to stop, pause, or resume the program, subject to the operating functions supported by the SCP220 controller.
+
+### 5.8.5 Monitoring an SCP220 Program
+
+While an SCP220 program is running, the EWC V4.1 retrieves its operating information from the controller and displays it on the Monitor pages. The displayed information includes the program number, current step, run status, remaining time, set points, process values, and other available operating data. The monitoring workflow is generally the same as that described in Section 5.7, although the displayed parameters depend on the SCP220 chamber configuration.
+
+## 5.9 Programming a Watlow F4T Chamber
+
+**_Note:_** The examples throughout this section use the Web-based UI because a Watlow F4T Controller System generally does not include the EWC V4.1 HMI mounted on the chamber.
+
+Although the general programming workflow is similar to that described in Sections 5.1 through 5.7, the available program slots, step types, and program-management operations are determined by the capabilities of the F4T controller.
+
+### 5.9.1 Watlow F4T Program Features and Storage
+
+The Watlow F4T controller can store up to 40 profiles, with up to 50 steps in each profile. Because the profiles are stored in the F4T controller, the Program Setup panel uses a fixed-slot arrangement and displays all 40 program slots.
+
+The F4T refers to a stored sequence as a profile, whereas the EWC V4.1 UI uses the term program. Therefore, an F4T profile and its corresponding EWC V4.1 program refer to the same stored sequence.
+
+### 5.9.2 Creating a Watlow F4T Program
+
+A program can be created or added using either of the following options: 
+
+1. **Editor**: Create a new program using the Program Editor.
+2. **Import**: Import an existing program file from a USB device connected to the controller or from a local directory on your computer.
+
+The following figure shows these options when an empty program slot is selected. 
+
+![Creating new program via Editor or Import](https://espec.com/ewcimg/gwc/figures/S5_3-new-program-001.png)
+
+When a program is open in the Program Editor, three tabs provide different methods for editing the program and configuring its settings. The numbered tabs in the following figure are described in the table. 
+
+![Three tabs of the Program Setup panel](https://espec.com/ewcimg/gl/figures/640037717-S4_2_2-prgm-setup-page-002c.PNG)
+
+| No. | Tab      | Description  |
+|---|------------------|---------------------------------------------------|
+| 1      | Step-wise Programming  | Creates or edits each program step individually using a dedicated step editing panel. Selecting a step column opens the panel for that step. Refer to Section 5.3.1 for details. |
+| 2      | Table-wise Programming | Creates and edits program steps row-wise in a table. Refer to Section 5.3.2 for details. |
+| 3      | Details  | Configures program-level operation modes, limits, and other settings. Refer to Section 5.3.3 for details. |
+
+The following example explains how to create a program using the Step-wise Programming method. In this method, each program step is created or edited individually. Selecting a step column opens the dedicated step editing panel, where the settings for that step can be configured.
+
+**_Note:_** For illustration purposes, the following figure positions the step editing panel beside the selected step, as indicated by the arrow. In the actual interface, the panel opens between the menu bar and the Step 1 column, as shown in the next figure.
+
+![Creating program using step-wise option](https://espec.com/ewcimg/gwc/figures/S5_10_2-step-editor-000a.png)
+
+The following figure shows the layout and components (and parameters) of the selected step for editing. 
+
+![Components of program step for T/EXT chamber](https://espec.com/ewcimg/gwc/figures/S5_10_2-step-panel-descript-001a.png)
+
+| No. | Name      | Description  |
+|---|-------------|---------------------------------------------------|
+| 1   | Step   | Displays the number of the step being edited.      |
+| 2   | Step Type   | Selects the type of operation performed during the step. The available options are **Ramp Temp/Vibe**, **Ramp Temp**, **Ramp Vibe**, **Soak**, and **Go To**. In this example, **Ramp Temp/Vibe** is selected. |
+| 3   | Start Temp and Start Vibe | Specify the starting temperature and vibration values for the step.    |
+| 4   | Temp and Vibe   | Specify the target temperature and vibration setpoints for the step.   |
+| 5   | Rate   | Specify the rates of temperature and vibration change for the step.   |
+| 6   | Hours   | Specify the hours for the temperature and vibration durations independently.   |
+| 7   | Minutes  | Specify the minutes for the temperature and vibration durations independently.    |
+| 8   | Seconds   | Specify the seconds for the temperature and vibration durations independently.   |
+| 9   | Details    | Opens additional step settings for time signals, refrigeration, counters, and the **Pause** option.   |
+| 10  | Close (X)   | Closes the step editing panel without applying the changes.      |
+| 11  | Previous   | Opens the previous step in the step editing panel.      |
+| 12  | Accept     | Applies the changes to the current step.       |
+| 13  | Next    | Opens the next step in the step editing panel.      |
+
+**_Procedure_**:
+
+1. Turn on the T/EXT chamber and wait for the EWC V4.1 HMI to become ready. Alternatively, access the EWC V4.1 UI remotely through a Web browser and log in with your user account.
+
+2. Select **Set Mode** from the menu bar or the Home page.
+
+3. Select the plus symbol in the Program 1 slot. In the pop-up window, select Editor (pen icon) to open the Program Editor. To close the window without opening the editor, select X. 
+
+    ![Open program editor](https://espec.com/ewcimg/gwc/figures/S5_10_2-step3-editor-001a.png)
+
+4. Select the body of program Step 1, as indicated by the arrow. The step editing panel opens between the menu bar and the Step 1 column. The two arrows at the bottom of the figure identify the controls used to close the panel and open the additional step details. 
+
+    ![Edit step elemenets](https://espec.com/ewcimg/gwc/figures/S5_10_2-step4-editor-001a.png)
+
+5. Configure Step 1 as follows:
+
+   a. Select the Step Type drop-down arrow, and then select Ramp Temp/Vibe.
+
+   b. Under Temperature, enter the following values:
+
+      * Start Temp: Enter the temperature at which the ramp begins, in °C.
+      * Temp: Enter the target temperature setpoint, in °C.
+      * Rate: Enter the temperature ramp rate, in °C/min.
+      * Hrs, Mins, and Secs: Enter the temperature ramp duration.
+
+   c. Under Vibration, enter the following values:
+
+      * Start Vibe: Enter the vibration level at which the ramp begins, in Grms.
+      * Vibe: Enter the target vibration setpoint, in Grms.
+      * Rate: Enter the vibration ramp rate, in Grms/min.
+      * Hrs, Mins, and Secs: Enter the vibration ramp duration.
+
+| Setting              | Example value | Unit     |
+| -------------------- | ------------: | -------- |
+| Start Temp           |       [value] | °C       |
+| Temp                 |       [value] | °C       |
+| Rate                 |       [value] | °C/min   |
+| Temperature duration |    [HH:MM:SS] | —        |
+| Start Vibe           |       [value] | Grms     |
+| Vibe                 |       [value] | Grms     |
+| Rate                 |       [value] | Grms/min |
+| Vibration duration   |    [HH:MM:SS] | —        |
+
+6. To configure program Step 2, select the body of its column and configure its settings using the same process. Repeat this process for each additional program step. Three adidtional steps will be added to the program using **Ramp Temp**, **Soak** and **Go To** step type using the following parameters (refer to the figure in the next step).  
+
+| Setting              | Example value | Unit     |
+| -------------------- | ------------: | -------- |
+| **Step 2**               |               |          |
+| Step Type            |     Ramp Temp |          |
+| Temp                 |          90.0 | °C       |
+| Rate                 |            70 | °C/min   |
+| Temperature duration |     [00:1:00] | —        |
+| **Step 3**               |               |          |
+| Step Type            |          Soak |          |
+| Temp                 |          90.0 | °C       |
+| Rate                 |               | °C/min   |
+| Temperature duration |    [00:15:00] | —        |
+| **Step 4**               |               |          |
+| Step Type            |         Go To |          |
+| Start Step           |             3 | —        |
+| Counter              |             3 | —        |
+
+7. To add an empty program step, select the plus symbol beside the next available step, and then select the checkmark. The following figure shows an empty step was added in program Step 5; step type **Ramp Temp/Vibe** was selected by default. 
+
+    ![Editing existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step7-editor-001.png)
+
+8. To edit an existing program step, select the body of its column. Modify the settings, and then select the checkmark. The changes are applied to the current step, and the step editing panel closes automatically. Select Save at the bottom of the menu bar to save the program. 
+
+    ![Editing existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step8-editor-003a.png)
+
+9. To navigate between existing steps in the step editing panel, select the left- or right-arrow button (see arrows). The following figure depcits program Step 3 selection.  
+
+    ![Traversing between existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step9-editor-004a.png)
+
+10. Time signals associated with the Step Elapsed Start Time can be configured in the Details panel of the step editing panel. Navigate to program Step 1 and select Details to open the Step #1 Details panel, and then configure the time signals as follows:
+
+   a. Under Step Elapsed Start Time, locate the time signal to be configured (1 through 8).
+
+   b. Enter the elapsed time in the corresponding Hrs, Mins, and Secs fields. This value specifies when the time signal starts relative to the beginning of the current program step; it is not a clock time.
+
+   c. Repeat this process for each additional time signal required for the program step. Leave unused time signals at their default settings.
+
+   d. Select the checkmark. The settings are applied to the current program step, and the Step Details panel closes automatically. To cancel the changes, select X; the panel closes without applying them.
+
+   ![Traversing between existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step10-editor-001a.png)
+
+11. To move a step, select its header and select Move Before (<) or Move After (>). For example, select Step 2 and select Move Before to place it before Step 1, or select Move After to place it after Step 3.
+
+    ![Relocating a selected step](https://espec.com/ewcimg/gwc/figures/S5_10_2-step11-editor-001a.png)
+    
+12. To insert a step, select a step header, the Copy Step(s) is selected by default; select **Insert Step Before** or **Insert Step After**. The selected program step is inserted based on the selected position and the Details panel of the inserted step opens for editing. Changes to the inserted step will apply after selecting the checkmark button. To delete the selected step, select **Delete Step(s)**.   
+
+    ![Inserting a step between existing steps](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
+
+13. To copy Step 2 between Steps 2 and 3, select the Step 2 header, select **Copy Step(s)**, and select **Step 2** again to confirm the selection. Select the Step 3 header as the destination, and then select **Yes**. To cancel, select **No**, and then select **Cancel**.
+
+    ![Copying step contents](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
+
+14. To copy a range of steps, select the first step and select **Copy Step(s)**. Select the last step in the range, select the destination step, and then select **Yes**. To cancel, select **No**, and then select **Cancel**.
+ 
+    ![Copying a range of steps](https://espec.com/ewcimg/gl/figures/131982083-S4_3_1-step11b.PNG)
+
+15. To delete a range of steps, select the first step and select **Delete Step(s)**. Select the last step in the range, and then select **Yes**. The range may be selected in either direction. To cancel, select **No**, and then select **Cancel**.
+
+    ![Deleting Step 2 and 3](https://espec.com/ewcimg/gl/figures/1018220975-S4_3_1-step13-000a.PNG)
+
+16. To save the program in the current slot, select the Save button indicated by the upper arrow. To save it in the next slot, select the Save button indicated by the lower arrow.
+
+    ![Saving the program](https://espec.com/ewcimg/gl/figures/28056107-S4_2_2-step11-000a.PNG)
+
+### 5.9.3 Editing and Managing a Watlow F4T Program
+
+Programs stored in the F4T controller can be opened and modified through the Program Setup panel. The available program-management operations allow programs to be copied, renamed, previewed, imported, exported, or deleted, as supported by the F4T controller and GWC.
+
+Changes made through the EWC V4.1 are saved to the selected profile slot in the F4T controller. Because the controller provides a fixed number of profile slots, creating or copying a program requires an available slot.
+
+### 5.9.4 Executing a Watlow F4T Program
+
+A Watlow F4T program can be selected and started through the Program Run panel. The general execution procedure is the same as that described in Section 5.6. During program operation, the available controls can be used to stop, pause, or resume the program, subject to the profile-execution functions supported by the F4T controller.
+
+### 5.9.5 Monitoring a Watlow F4T Program
+
+While a Watlow F4T program is running, the EWC V4.1 retrieves its operating information from the controller and displays it on the Monitor pages. The displayed information includes the program number, current step, run status, remaining time, set points, process values, and other available operating data. The monitoring workflow is generally the same as that described in Section 5.7, although the displayed parameters depend on the F4T chamber configuration
+
+## 5.10 Programming a T/EXT Chamber
+
+**_Note:_** The examples throughout this section use the Web-based UI. The same EWC V4.1 UI is available locally through the EWC V4.1 HMI mounted on the T/EXT chamber. Because the GL and T/EXT programming workflows are similar, selected GL screenshots from Sections 5.2 through 5.7 are reused for demonstration. The principal display difference is that the GL programming screens contain humidity input fields, whereas the T/EXT programming screens contain vibration input fields. T/EXT-specific screenshots are provided where these differences affect the procedure.
+
+The following figure shows the Program Setup panel for the T/EXT chamber. Initially, only Program #1 is available for creating the first program. After a program is stored in this slot, Program #2 is added automatically. Additional slots are added sequentially as programs are created. Each program is identified by its assigned program number and unique program name, as described later in this section.
+
+![Program Setup Panel on T/EXT chamber](https://espec.com/ewcimg/gwc/figures/S5_10-Tseries-prog-panel-001.png)
+
+The following figure shows the Program Setup panel after several programs have been added and stored in the EWC V4.1 internal storage. The panel displays all program slots through the highest occupied slot, plus one additional empty slot for creating the next program.
+
+![Program Setup Panel on T/EXT chamber](https://espec.com/ewcimg/gwc/figures/S5_10-Tseries-prog-panel-001.png)
+
+### 5.10.1 T/EXT  Program Features and Storage
+
+T/EXT programs are stored in the EWC V4.1 internal storage space. The current EWC V4.1 version provides 16 GB of storage shared by programs, configuration files, log files, and other data. A single data log file can occupy up to 1 GB. Therefore, the maximum number of programs that can be stored depends on program size and the space used by other files.
+
+For example, a 499-step program containing temperature, vibration, time-signal, and other settings requires approximately 600 KB. Therefore, 10 GB of available storage can hold approximately 16,000 programs of this size. Although storage capacity is finite, it is sufficient for a large number of programs under typical operating conditions.
+
+### 5.10.2 Creating a T/EXT Program
+
+A program can be created or added using either of the following options: 
+
+1. **Editor**: Create a new program using the Program Editor.
+2. **Import**: Import an existing program file from a USB device connected to the controller or from a local directory on your computer.
+
+The following figure shows these options when an empty program slot is selected. 
+
+![Creating new program via Editor or Import](https://espec.com/ewcimg/gwc/figures/S5_3-new-program-001.png)
+
+When a program is open in the Program Editor, three tabs provide different methods for editing the program and configuring its settings. The numbered tabs in the following figure are described in the table. 
+
+![Three tabs of the Program Setup panel](https://espec.com/ewcimg/gl/figures/640037717-S4_2_2-prgm-setup-page-002c.PNG)
+
+| No. | Tab      | Description  |
+|---|------------------|---------------------------------------------------|
+| 1      | Step-wise Programming  | Creates or edits each program step individually using a dedicated step editing panel. Selecting a step column opens the panel for that step. Refer to Section 5.3.1 for details. |
+| 2      | Table-wise Programming | Creates and edits program steps row-wise in a table. Refer to Section 5.3.2 for details. |
+| 3      | Details  | Configures program-level operation modes, limits, and other settings. Refer to Section 5.3.3 for details. |
+
+The following example explains how to create a program using the Step-wise Programming method. In this method, each program step is created or edited individually. Selecting a step column opens the dedicated step editing panel, where the settings for that step can be configured.
+
+**_Note:_** For illustration purposes, the following figure positions the step editing panel beside the selected step, as indicated by the arrow. In the actual interface, the panel opens between the menu bar and the Step 1 column, as shown in the next figure.
+
+![Creating program using step-wise option](https://espec.com/ewcimg/gwc/figures/S5_10_2-step-editor-000a.png)
+
+The following figure shows the layout and components (and parameters) of the selected step for editing. 
+
+![Components of program step for T/EXT chamber](https://espec.com/ewcimg/gwc/figures/S5_10_2-step-panel-descript-001a.png)
+
+| No. | Name      | Description  |
+|---|-------------|---------------------------------------------------|
+| 1   | Step   | Displays the number of the step being edited.      |
+| 2   | Step Type   | Selects the type of operation performed during the step. The available options are **Ramp Temp/Vibe**, **Ramp Temp**, **Ramp Vibe**, **Soak**, and **Go To**. In this example, **Ramp Temp/Vibe** is selected. |
+| 3   | Start Temp and Start Vibe | Specify the starting temperature and vibration values for the step.    |
+| 4   | Temp and Vibe   | Specify the target temperature and vibration setpoints for the step.   |
+| 5   | Rate   | Specify the rates of temperature and vibration change for the step.   |
+| 6   | Hours   | Specify the hours for the temperature and vibration durations independently.   |
+| 7   | Minutes  | Specify the minutes for the temperature and vibration durations independently.    |
+| 8   | Seconds   | Specify the seconds for the temperature and vibration durations independently.   |
+| 9   | Details    | Opens additional step settings for time signals, refrigeration, counters, and the **Pause** option.   |
+| 10  | Close (X)   | Closes the step editing panel without applying the changes.      |
+| 11  | Previous   | Opens the previous step in the step editing panel.      |
+| 12  | Accept     | Applies the changes to the current step.       |
+| 13  | Next    | Opens the next step in the step editing panel.      |
+
+**_Procedure_**:
+
+1. Turn on the T/EXT chamber and wait for the EWC V4.1 HMI to become ready. Alternatively, access the EWC V4.1 UI remotely through a Web browser and log in with your user account.
+
+2. Select **Set Mode** from the menu bar or the Home page.
+
+3. Select the plus symbol in the Program 1 slot. In the pop-up window, select Editor (pen icon) to open the Program Editor. To close the window without opening the editor, select X. 
+
+    ![Open program editor](https://espec.com/ewcimg/gwc/figures/S5_10_2-step3-editor-001a.png)
+
+4. Select the body of program Step 1, as indicated by the arrow. The step editing panel opens between the menu bar and the Step 1 column. The two arrows at the bottom of the figure identify the controls used to close the panel and open the additional step details. 
+
+    ![Edit step elemenets](https://espec.com/ewcimg/gwc/figures/S5_10_2-step4-editor-001a.png)
+
+5. Configure Step 1 as follows:
+
+   a. Select the Step Type drop-down arrow, and then select Ramp Temp/Vibe.
+
+   b. Under Temperature, enter the following values:
+
+      * Start Temp: Enter the temperature at which the ramp begins, in °C.
+      * Temp: Enter the target temperature setpoint, in °C.
+      * Rate: Enter the temperature ramp rate, in °C/min.
+      * Hrs, Mins, and Secs: Enter the temperature ramp duration.
+
+   c. Under Vibration, enter the following values:
+
+      * Start Vibe: Enter the vibration level at which the ramp begins, in Grms.
+      * Vibe: Enter the target vibration setpoint, in Grms.
+      * Rate: Enter the vibration ramp rate, in Grms/min.
+      * Hrs, Mins, and Secs: Enter the vibration ramp duration.
+
+| Setting              | Example value | Unit     |
+| -------------------- | ------------: | -------- |
+| Start Temp           |       [value] | °C       |
+| Temp                 |       [value] | °C       |
+| Rate                 |       [value] | °C/min   |
+| Temperature duration |    [HH:MM:SS] | —        |
+| Start Vibe           |       [value] | Grms     |
+| Vibe                 |       [value] | Grms     |
+| Rate                 |       [value] | Grms/min |
+| Vibration duration   |    [HH:MM:SS] | —        |
+
+6. To configure program Step 2, select the body of its column and configure its settings using the same process. Repeat this process for each additional program step. Three adidtional steps will be added to the program using **Ramp Temp**, **Soak** and **Go To** step type using the following parameters (refer to the figure in the next step).  
+
+| Setting              | Example value | Unit     |
+| -------------------- | ------------: | -------- |
+| **Step 2**               |               |          |
+| Step Type            |     Ramp Temp |          |
+| Temp                 |          90.0 | °C       |
+| Rate                 |            70 | °C/min   |
+| Temperature duration |     [00:1:00] | —        |
+| **Step 3**               |               |          |
+| Step Type            |          Soak |          |
+| Temp                 |          90.0 | °C       |
+| Rate                 |               | °C/min   |
+| Temperature duration |    [00:15:00] | —        |
+| **Step 4**               |               |          |
+| Step Type            |         Go To |          |
+| Start Step           |             3 | —        |
+| Counter              |             3 | —        |
+
+7. To add an empty program step, select the plus symbol beside the next available step, and then select the checkmark. The following figure shows an empty step was added in program Step 5; step type **Ramp Temp/Vibe** was selected by default. 
+
+    ![Editing existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step7-editor-001.png)
+
+8. To edit an existing program step, select the body of its column. Modify the settings, and then select the checkmark. The changes are applied to the current step, and the step editing panel closes automatically. Select Save at the bottom of the menu bar to save the program. 
+
+    ![Editing existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step8-editor-003a.png)
+
+9. To navigate between existing steps in the step editing panel, select the left- or right-arrow button (see arrows). The following figure depcits program Step 3 selection.  
+
+    ![Traversing between existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step9-editor-004a.png)
+
+10. Time signals associated with the Step Elapsed Start Time can be configured in the Details panel of the step editing panel. Navigate to program Step 1 and select Details to open the Step #1 Details panel, and then configure the time signals as follows:
+
+   a. Under Step Elapsed Start Time, locate the time signal to be configured (1 through 8).
+
+   b. Enter the elapsed time in the corresponding Hrs, Mins, and Secs fields. This value specifies when the time signal starts relative to the beginning of the current program step; it is not a clock time.
+
+   c. Repeat this process for each additional time signal required for the program step. Leave unused time signals at their default settings.
+
+   d. Select the checkmark. The settings are applied to the current program step, and the Step Details panel closes automatically. To cancel the changes, select X; the panel closes without applying them.
+
+   ![Traversing between existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step10-editor-001a.png)
+
+11. To move a step, select its header and select Move Before (<) or Move After (>). For example, select Step 2 and select Move Before to place it before Step 1, or select Move After to place it after Step 3.
+
+    ![Relocating a selected step](https://espec.com/ewcimg/gwc/figures/S5_10_2-step11-editor-001a.png)
+    
+12. To insert a step, select a step header, the Copy Step(s) is selected by default; select **Insert Step Before** or **Insert Step After**. The selected program step is inserted based on the selected position and the Details panel of the inserted step opens for editing. Changes to the inserted step will apply after selecting the checkmark button. To delete the selected step, select **Delete Step(s)**.   
+
+    ![Inserting a step between existing steps](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
+
+13. To copy Step 2 between Steps 2 and 3, select the Step 2 header, select **Copy Step(s)**, and select **Step 2** again to confirm the selection. Select the Step 3 header as the destination, and then select **Yes**. To cancel, select **No**, and then select **Cancel**.
+
+    ![Copying step contents](https://espec.com/ewcimg/gl/figures/2445926883-S4_3_1-step9-001a.PNG)
+
+14. To copy a range of steps, select the first step and select **Copy Step(s)**. Select the last step in the range, select the destination step, and then select **Yes**. To cancel, select **No**, and then select **Cancel**.
+ 
+    ![Copying a range of steps](https://espec.com/ewcimg/gl/figures/131982083-S4_3_1-step11b.PNG)
+
+15. To delete a range of steps, select the first step and select **Delete Step(s)**. Select the last step in the range, and then select **Yes**. The range may be selected in either direction. To cancel, select **No**, and then select **Cancel**.
+
+    ![Deleting Step 2 and 3](https://espec.com/ewcimg/gl/figures/1018220975-S4_3_1-step13-000a.PNG)
+
+16. To save the program in the current slot, select the Save button indicated by the upper arrow. To save it in the next slot, select the Save button indicated by the lower arrow.
+
+    ![Saving the program](https://espec.com/ewcimg/gl/figures/28056107-S4_2_2-step11-000a.PNG)
+
+### 5.10.3 Table-Wise Programming 
+
+The procedure for Table-wise programming on a T/EXT chamber is the same as the procedure described in Section 5.3.2. The T/EXT table displays temperature and vibration settings instead of the controller-specific settings shown in the GL chamber examples.
+
+### 5.10.4 Program Details
+
+The Details panel contains settings that apply to the entire selected program rather than to an individual program step. It allows the user to assign a program name, specify the starting temperature and vibration conditions, and select the operation performed when the program ends.
+
+![Program Details of T/EXT chamber](https://espec.com/ewcimg/gwc/figures/S5_10_3-details-001.png)
+
+| Name                     | Description                                                  |
+| ------------------------ | ------------------------------------------------------------ |
+| Program Number           | Displays the number of the selected program.                 |
+| Program Name             | Specifies a unique name for the program.                     |
+| Program Start Conditions | Contains the starting conditions applied to the program.     |
+| Start Temp               | Specifies the program starting temperature, in °C.           |
+| Start Vibe               | Specifies the program starting vibration level, in Grms.     |
+| Program End Mode         | Selects the operation performed after the program completes. |
+
+### 5.10.5 Managing a Program: Export, Import and All That 
+
+The EWC V4.1 provides several options for managing programs on a T/EXT chamber. The available operations are Import, Export, Copy, Move or Swap, Rename, Edit, Preview, and Delete. These program-management operations are available regardless of the chamber’s current operating mode.
+
+These operations function as described for the GL Controller System in Section 5.4. Refer to that section for detailed instructions.
+
+### 5.10.6 Editring a Program 
+
+This section explains how to open an existing program for viewing or editing. Select Save to save the changes to the current program slot, or select Save As to save the modified program as a new program in another available slot.
+
+The Program Editor includes tools for deleting, moving, inserting, copying, cutting, and pasting individual steps or ranges of steps. These Table-wise editing tools function as described for the GL Controller System in Section 5.3.2. By default, the Program Editor opens in Step-wise Programming mode.
+
+### 5.10.7 Executing a T/EXT Program
+
+Programs on a T/EXT chamber are executed through the EWC V4.1 UI in the same manner as on other GWC-equipped Controller Systems. Refer to Section 5.6 for detailed instructions on selecting and running a program.
+
+The Operation Mode page is available from the menu bar (1), the Operation Mode button on the Home page (2), or the system menu opened with the Menu button (3).
+
+If the Home page has been customized, a program can also be started directly by selecting its Start Prog. # button (4). To add a program to the Home page, select the Edit button (pen icon) in the secondary menu, then pin the desired program from the Program Run panel. Refer to Section 5.6.3 for instructions.
+
+The following figure shows the Operation Mode page for a T/EXT chamber. Four operation icons are located between the menu bar and the Constant Run and Program Run panels. The door-control icon is specific to T/EXT chambers. It displays the door’s current open or closed position and allows the door to be opened or closed. Because the door must be closed before operation can begin, close it using this icon before starting Constant Mode or Program Mode.
+
+Other GWC-equipped Controller Systems do not display the door-control icon. Their Operation Mode pages include only the three operation-control icons: Stop, Pause/Resume, and Skip. The Program Run panel displays the program created in Section 5.10.3 with additional steps added.
+
+![Operating Mode page](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-001.png)
+
+The three operation-control icons function as follows:
+
+* Stop stops the current Constant Mode or Program Mode operation.
+* Pause/Resume pauses or resumes a running program.
+* Skip advances a running program to the next step.
+
+**_Procedure:_** To execute **PROG1** shown i nthe Program Run panel. 
+
+1. Confirm that the chamber door is closed with the lock icon. Or close the chamber door by selecting the door-control icon, as shwon in the following figure. 
+
+   ![Closing the T/EXT chamber door](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-002.png)
+
+2. Select **PROG1**, then:
+
+   * Select **Start Program** if program is to be excuted from Step 1, or
+   * Select the desired step in the columns, then select **Start Program**.  
+
+   ![Selecting program for execution](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-003.png)
+
+3. **PROG1** is executed, as shown in the following figure. 
+
+   ![T/EXT in program execution mode](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-004.png)
+
+   The three operation-control buttons can be used to control the operating mode. 
+
+### 5.10.8 Monitoring a T/EXT Program
+
+The EWC V4.1 UI provides the same program-monitoring functions for a T/EXT chamber as for other GWC-equipped Controller Systems. During program execution, the status bar displays the operating mode and program status. The Standard Display area and Monitor pages provide information about the running program, including:
+
+* program name and number;
+* current step and execution progress;
+* temperature and vibration set points and process values;
+* elapsed and remaining program time;
+* program completion date and time;
+* time-signal and refrigeration-system status; and
+* trend data recorded during chamber operation.
+
+The following figure shows the Monitor page for a T/EXT chamber. The displayed information may vary according to the chamber configuration and the available control functions.
+
+![Monitor page for a T/EXT program](https://espec.com/ewcimg/gwc/figures/S5_10_8-monitor-001.png)
+
+The Monitor pages, program preview, parameter summary, trend graph, and trend-graph controls operate as described in Section 5.7. Refer to the applicable subsections of Section 5.7 for detailed information about monitoring program execution and viewing recorded data.
+
+# 6 EWC V4.1 Setup Menu 
+
+The Setup menu provides configuration options for controlling and operating the controller and chamber. Since changes to these settings can affect system operation, access should be restricted to authorized users. The system owner, supervisor, or administrator should grant access only to users responsible for configuring the EWC V4.1 and controller system.
+
+As described in Section 2.3.5, **Setup** can be accessed from the Menu Bar, the System Menu, or a configured menu button on the Home page.
+
+**Setup via the Menu Bar**: This is the primary method for accessing **Setup**. Each setup submenu is available from the Setup page, as shown in the following figure.
+
+![Setup menu in the menu bar](https://espec.com/ewcimg/gwc/figures/S6-system-menu-000a.png)
+
+**Setup via the System Menu**: Select the Menu button (hamburger icon) on the status bar to open the System Menu, and then select **Setup**. This method provides direct access from the current display.
+
+![Setup menu via the system menu of the Menu button](https://espec.com/ewcimg/gwc/figures/S6-status-bar-001a.png)
+
+**_Note_**: **Setup** can also be accessed from the Home page if the page has been configured to include a Setup menu button. 
+
+The following sections describe the submenus in the order in which they appear in the System Menu. The Configuration submenu is covered in a separate chapter because of its scope 
 
 ## 6.1 Set Timers
 
-**_Note_**: **Set Timers** option cannot be operated via the HMI by the local user at the chamber. This feature must be operated remotely, where the GL controller system is be part of a network and the user accesses it from a PC via a Web browser. Refer to Chapter 8 for details on how to access the GL controller system remotely on a network.
+**Set Timers** provides three timing options: Quick Delay, One Time, and Weekly. Each timing option can be used with one of three Timer Actions: Stop Operation, Run Constant Mode, or Run Program Mode.
 
-The **Timers** tab provides a quick way to apply the Macro Editor to automate a simple macro action to extend the operating mode of the chamber. There are two timer types: One-time timer and repeated timer.  The one-time timer or one-shot timer allows an operator to set up a single (hence, one-time) operation on the chamber, while the repeated timer permits an operator to set up a repeated operation on the chamber. The repeated timer will operate indefinitely until it is disabled. The following figure depicts these two timer types. 
+To access **Set Timers**, select **Menu** on the menu bar, then select **Set Timers**. If no timers have been configured, the Set Timers page is blank, as shown in the first figure. The second figure shows two configured timers: one using **Run Constant Mode** with **One Time**, and the other using **Stop Operation** with **Quick Delay**.
 
-![Example of one-time and repeated timer operation](https://espec.com/ewcimg/gl/figures/4083199896-illustrationtimer--001a.PNG)
+![Set Timers page; no timers configured to run](https://espec.com/ewcimg/gwc/figures/S6_1-set-timer-000.png)
 
-1. **One-Time**: This timer fires the constant mode operation at 3:06:58 PM on 9/6/2023. The timer instruction and 3:06:58 PM must be configured ahead of time, later than the current time in order for the operation to take effect. For this reason, the GL controller date/time must synchronize with the current or local date/time (refer to **Date/Time Settings** under the **Settings** menu for detail). The one-shot timer is date/time dependent. 
+![Set Timers page; two Quick Delay timers](https://espec.com/ewcimg/gwc/figures/S6_1-set-timer-003a.png)
 
-2. **Repeated Daily/Weekly**: This line is added after the first line got executed. Since it is set to occur after the first line, it will trip at 3:15 PM on Wednesday and Thursday of the week (in reference to the current date/time of the GL controller). The action executes a program from slot 2 (also referenced by the program name). When program execution is complete, the chamber will be set in the operating mode specified by the instruction in the program. This timer type is date/time independent; the operation will recur until the timer itself is removed from the **Timers** list or disabled with the **Enabled** box unchecked. 
+The following table identifies and describes the elements in the above figure. 
 
-3. **Add Timer**: A new timer can be added using the **Add Timer** button, which will be added at the bottom of the list. 
+| Ref. No. | Element   |  Description      |
+|--------| ------------- | ---------------------------------------------- |
+| 1  | **Actions**  | Contains the **Edit** and **Delete** buttons for modifying or removing the timer.   |
+| 2  | **Timer Name**  | Displays the name assigned to the timer.  |
+| 3  | **Timer Action** | Displays the operation the timer will perform.  |
+| 4  | **Timing** | Displays the timer type and the applicable date and time information.  |
+| 5  | **Controls**  | Contains the **On** and **Off** buttons used to enable or disable the configured timer. |
 
-4. **Remove/Delete**: Each timer can be removed using the **X** button to its right.
+**_Note:_** The Set Timers feature operates the same across all controller systems covered in this manual. The EWC V4.1 UI and timer functions are consistent regardless of controller type. The examples throughout this section use a Watlow F4T controller to demonstrate EWC V4.1 operation. The operation is via the Web-based UI where a user logs in remotely. 
 
-5. **Save/Apply**: To start the timer, the **Save** or **Apply** button must be used. The two timer instructions (depicted above) are saved under the Macro Editor called **Operation Timer 1** and **Operation Timer 2**, respectively. If the timers are edited with new instructions and saved, the system generates a new name **Operation Timer 3** for the third timer, with a numeral incremented by one per each update. If the timer instructions are all removed from the **Timers** list, and a new timer is created and saved, the system starts over with **Operation Timer 1**, with its numeral incremented by one on each new update. This information can be viewed under the **Macros** submenu (under the **Settings** menu).
+### 6.1.1 Quick Delay
 
-### 6.1.1 Program Mode: One-Time Timer 
+The main function of **Quick (Delay)** is to delay the start or stop of chamber operation. You specify only the delay time rather than a specific start or stop time, making **Quick (Delay)** convenient for scheduling an action relative to the current time. For example, you can set Constant Mode to start in 10 minutes or 1 hour, stop the current operation in 30 minutes or 2 hours, or start a program in 15 minutes or 6 hours. When you configure and save a Quick (Delay) timer, the timer becomes active automatically, with **On** enabled. After the timer performs the scheduled action, it automatically switches to Off. To restart the timer, select **On**.
 
-A one-shot timer sets the **Timers** to fire a certain action once based on the set date and time. With this feature, a selected program can start at a certain day and time once. The running program can be paused, resumed or stopped by another (subsequent) one-shot timer. An operator can plan to stop a certain program and switch the chamber to a different mode with the one-shot timer. 
+The following procedures outline the steps to set **Quick (Delay)** to stop chamber operation after 2 hours, start constant mode within 30 minutes. The same procedure can apply to start a program.
 
-The following example illustrates how to set a one-shot timer to switch the chamber from **Standby** to **Program** and execute the said program starting with step 1.
+**_Procedure:_** Stop chamber operation after 2 hours
 
-1. Log in using the **admin** account
-2. Access the **Start Stop** menu
-3. Touch or click the **ADD TIMER** bar
-4. Select/confirm that **One Time** is selected from the drop-down list of the **Timer** type; by default, **One Time** is selected.
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-    ![Setting a one-time automation](https://espec.com/ewcimg/gl/figures/689094357-one-shot-timer-000a.PNG)
+    **_Note:_** When operating the EWC V4.1 from the HMI, you can use the localhost account. 
 
-5. Touch or click the date/time field under the **Timer Properties** and apply the calendar and time to set the desired time. **Note**: Date and time must be ahead of the current date and time on the GL controller system. 
+2. Select **Setup**
 
-    ![Set date/time for a one-shot action](https://espec.com/ewcimg/gl/figures/3455739059-date-time-001aaa.PNG)
+3. Select **Set Timers**
 
-    **Note**: For a one-time operation, it is easier to use the Offset button (on the right of the date/time field) to adjust the future time, as depicted by the arrows in the following figure. Here, the GL controller will add the time to the current time to calculate when this action will fire.
-   
-    ![Using the time-offset calculator](https://espec.com/ewcimg/gl/figures/2503503837-calendar-offset-001aa.PNG)
-   
-6. Under **Operation**, select **Program: Run Program**
+4. Select **Add** 
 
-7. Under **Program**, select from name (or slot number)
+5. In the Name field, enter *Quick Stop Op*.
 
-8. Under **Step**, select what step to start
+6. Select **Stop Operation**, or confirm it is selected by default.
 
-9. Apply the setting with the **APPLY** button
+7. Select **Quick (Delay)**, or confirm it is selected by default.
 
-    ![Program mode for a one-time start](https://espec.com/ewcimg/gl/figures/1332814146-set-program-mode-1.PNG)
+8. Enter 2 in the Hrs field, as shown in the following figure. **_Note:_** The maximum delay time is 9999 hours. 
 
-    **Note**: Both the **Save** and **APPLY** buttons provide the same effect. Either button can be used to save the settings and apply the action.  
+    ![Quick (Delay) to stop chamber oepration](https://espec.com/ewcimg/gwc/figures/quick-stopOp-001a.png)
 
-10. The program in slot 21 (as depicted in the example) will commence at 5:59:28PM (according to the GL controller local time). 
+9. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon.
 
-### 6.1.2 Removing or Adding a Timer
+10. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1).
 
-The one-shot or repeated timer can be removed from or added to the **Timers** list with the **X** or **ADD TIMER** button. Each new timer is added to the bottom of the list and takes effect after each update. 
+**_Procedure:_** Start Constant mode after 30 minutes
 
-To add a new timer and use it, simply apply the **ADD TIMER** button. The following figure illustrates how a second timer is added to switch the chamber from a program mode (activated by the first timer) to **Constant**. Here, program from slot 21 gets executed (by the timer in the first line) at 1:20:15 PM, with execution time to last several hours. The timer in line 2 will switch the chamber to **Constant** mode at 2:00:00 PM. 
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-![Setting additional one-shot timer after the first](https://espec.com/ewcimg/gl/figures/2397509582-set-new-timmer-003.PNG)
+    **_Note:_** When operating the EWC V4.1 from the HMI, you can use the localhost account. 
 
-Different timers on the list can be enabled or disabled using the **Enabled** box. Additional timer can be added to the **Timers** list and updated to take effect, provided the time is set for future time. 
+2. Select **Setup**
 
-### 6.1.3 Constant Mode: One-Time Timer 
- 
-The following example illustrates how to configure a one-shot timer to stop the current program and switch the chamber to **Constant** at a specific time. The timer is configured as a new instance with one line by itself, as depicted in the following figure. The action is instant and the program being executed will be stopped immediately; therefore, the action must be applied with care.  
+3. Select **Set Timers**
 
-**_Procedure_**:
+4. Select **Add** 
 
-1. Log in using the **admin** account
+5. In the Name field, enter *Start Const Op 1* for the timer name.
 
-2. Access the **Start Stop** menu
+6. Select **Run Constant Mode**. The Constant #1 panel appears at the bottom which will be used by default. **_Note:_** For GL and P300 chamber types, three Constant panels are available for selection.
 
-3. Clear all or current timer settings with the **X** button (if necessary).
+7. Select **Quick (Delay)**, or confirm it is selected by default
 
-4. Touch or click the **ADD TIMER** bar
+8. Enter 30 in the Mins field, as shown in the following figure. **_Note:_** The maximum delay time is 9999 hours. 
 
-5. Confirm that **One Time** is selected (or make selection from the drop-down list).
+    ![Quick (Delay) to start Constant mode](https://espec.com/ewcimg/gwc/figures/start-const-op-001a.png)
 
-6. Touch or click the date/time field under the **Timer Properties** and apply the calendar and time to set the desired time.
+9. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon.
 
-7. Under **Operation**, select **Standby: Stop Operation**
+10. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1). For the purpose of this demonstration to avoid starting the chamber, we select **Off**, as shown below.  
 
-8. Apply the setting with the **APPLY** button. The timer is now saved in the Macros list. 
+    ![Enable or disable Qucik (Delay) timer action](https://espec.com/ewcimg/gwc/figures/quickdelay-op-001a.png)
 
-    ![Scheduled a one-time timer to set chamber in Constant mode](https://espec.com/ewcimg/gl/figures/122092262-p300-timer-prog-to-const-001.PNG)
+### 6.1.2 Timer: One Time
 
-9. The timer is activated at the set time, as depicted in the Macros list under the Operation Timer 1 script. To view the Operation Timer 1 action, access the Settings menu and select Macros from the submenu. 
+The main function of **One Time** is to start or stop chamber operation once at a specified date and time. After the timer performs the scheduled action, it automatically switches to Off. To use the timer again, edit it to specify a new date and time. 
 
-    ![Macros action recorded on the one-time Timer](https://espec.com/ewcimg/gl/figures/4142389927-p300-timer-prog-to-const-001a.PNG)
+The following procedures explain how to configure three **One Time** timers: *Start Const 1*, which starts Constant Mode at a specified date and time, *Start Program 1*, which starts Program Mode at a specified date and time, and *Stop Const Mode*, which stops Constant mode at a specified data and time.
 
-### 6.1.4 Program Mode: Weekly Repetition  
+**_Procedure:_** Scheduling **One Time** Timer to start Constant mode
 
-With a weekly repeated timer, a program can start on a certain day, at a certain time. The following example illustrates how to execute a program on a weekly basis (one day during each week) at a certain time. Here, we set a program execute every Tuesday at 4:00 PM.  
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-**_Procedure_**:
+    **_Note:_** When operating the EWC V4.1 from the HMI, you can use the localhost account. 
 
-1. Log in using the **admin** account
+2. Select **Setup** 
 
-2. Access the **Start Stop** menu
+3. Select **Set Timers**
 
-3. Clear all or current timer settings with the **X** button (if necessary).
+4. Select **Add** 
 
-4. Touch or click the **ADD TIMER** bar
+5. In the Name field, enter *Start Const 1* for the timer name. The default name is *New Timer*. 
 
-5. Touch or click **Timer Type** and select **Repeated Daily/Weekly**
+6. Select **Run Constant Mode**. The Constant #1 panel appears at the bottom which will be used by default. **_Note:_** For GL and P300 chamber types, three Constant panels are available for selection.
 
-6. Edit the time to 4:00 PM
+7. Select **One Time**
 
-7. Check the box under T. The calendar format is Sunday(S) to Saturday (S). 
+8. Enter the month, date and year, or select the date using the calendar icon. The current date is selected by default. 
 
-8. Under **Operation**, select **Program: Run Program Mode**
+9. Enter the hour and minute, or select the time using the clock icon. The current time is selected by default. The following figure depicts an example of date and time setting. 
 
-9. Under **Program**, select program in the desired slot number (slot 8, PROGTEST8, was used as an example). 
+    ![Configure One Time timer to start Constant mode](https://espec.com/ewcimg/gwc/figures/S6_1_1-one-time-constop-001a.png)
 
-10. Set and select program step 1 to begin execution. 
+10. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon. 
 
-11. Apply the setting using the **APPLY** button. The complete configuration is depicted in the following example. 
+11. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1).
 
-    ![Single-day weekly timer](https://espec.com/ewcimg/gl/figures/2240313602-p300-timer-prog-repeatedly-001.PNG)
+**_Note:_** Before configuring a One Time timer to start Program Mode, create the program that you want to run. The program must be available for selection when you configure the timer. Refer to Chapter 5 for instructions on creating a program.
 
-This timer can be disabled or enabled by manipulating the **Enabled** box. If you stop the program or switch the chamber to a different mode (such as, **Constant**), while this timer is still enabled, the selected program will recur on Tuesday at 4:00 PM the following week. To disable the timer permanently, it must be removed from the list (with the X and APPLY button).
+**_Procedure:_** Scheduling Timer to start Program mode at a certain date and time
 
-### 6.1.5 Program Mode: Daily Repetition
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-The following example illustrates how to execute a program on a daily basis, from Monday through Friday, at 5:00 PM during each week. 
+    **_Note:_** When operating a GL or T-series chamber from the HMI, you can use the localhost account. 
 
-**_Procedure_**:
+2. Select **Setup**
+3. Select **Set Timers**
+4. Select **Add** 
 
-1. Log in using the **admin** account
+5. In the Name field, enter *Start Program 1* for the timer name. The default name is *New Timer*. 
 
-2. Access the **Start Stop** menu
+6. Configure Timer Action as follows: 
+    a. Select **Run Program Mode**. The **Select** button appears at the bottom of the screen.
+    b. Select **Select** and select a program from the list, as shown below. 
+    c. Select **Accept**, select the step number at which the program will start, and then select **Accept**.
 
-3. Clear all or current timer settings with the **X** button (if necessary).
+    ![Configure One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_1-start-prog1-004a.png) 
 
-4. Touch or click the **ADD TIMER** bar
+7. Select **One Time**, or confirm it is selected by default.
 
-5. Touch or click **Timer Type** and select **Repeated Daily/Weekly**
+8. Enter the month, date and year, or select the date using the calendar icon. The current date is selected by default. 
 
-6. Edit the time to 5:00 PM
+9. Enter the hour, minute, and second, or select the time using the clock icon. The current time is selected by default. 
 
-7. Check the boxes under M through F. The calendar format is Sunday(S) to Saturday (S). 
+10. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon.
 
-8. Under **Operation**, select **Program: Run Program Mode**
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_1-start-prog1-003.png)
 
-9. Under **Program**, select program from the desired slot number slot number (PROTEST7 from slot 8 was used as an example). Set and select program to begin at step 1. 
+**_Procedure:_** Scheduling **One Time** Timer to stop Constant mode
 
-10. Apply the settings with the **APPLY** button. The complete configuration is depicted in the following figure. 
+1. Log in using admin or an account with privilege to access the Setup menu. 
 
-    ![Timer setting for everyday of the week](https://espec.com/ewcimg/gl/figures/777446160-es102-prog-run-weekly-001b.PNG)
+    **_Note:_** When operating the EWC V4.1 from the HMI, you can use the localhost account. 
 
-The following trend graph is a result of the timer from a different chamber (used for illustration here) with its configuration set to run over several days. The trend graph was produced by extrapolating the data from the last three days (Friday through Sunday). It shows how program was repeated each day at 6:05 PM and ended shortly before 9:00 AM, as indicated by the status bar at the bottom of the graph. The chamber was put in a **Standby** mode until 6:05 PM, at which time the program recurred.
+2. Select **Setup** 
 
-![Trend graph of chamber controlled by a timer](https://espec.com/ewcimg/gl/figures/2656486419-ex10_7_4ab.PNG)
+3. Select **Set Timers**
 
-This timer can be disabled or enabled by manipulating the **Enabled** box. If you stop the program or switch the chamber to a different mode (such as, **Constant**), while this timer is still enabled, the selected program will recur on the next day. To disable it permanently, the timer can be removed from the list (with the X and APPLY button).  
+4. Select **Add** 
 
-### 6.1.6 Multiple Timers: One-Time or Repeat Daily/Weekly 
+5. In the Name field, enter *Stop Const 1* for the timer name. The default name is *New Timer*. 
 
-The **Timers** list may contain multiple timers with different instructions for a specific operation. Multiple timers allow for sequential activations, order of script execution or specific execution via the **enabled** box selection, etc.
+6. Select **Stop Operation**. 
 
-The following figure depicts a list of multiple timers, each with a specific function and operation, which has been prepared to execute in the top-to-bottom paradigm. 
+7. Select **One Time**
 
-![Multiple sequential timer oeprations](https://espec.com/ewcimg/gl/figures/3002991730-multiple-tiemrs-s1076.PNG)
+8. Enter the month, date and year, or select the date using the calendar icon. The current date is selected by default. 
 
-Each entry in the above figure is added after the previous one (above it) has been executed. All of which are enabled by default. Only timer 1 (top line) and timer 4 (bottom line) remain in effect, since the middle two are one-shot timers. In addition, the last timer is also a one-shot timer and it will end after the program it has executed has ended. Each timer causes action to take over the previous one. 
+9. Enter the hour, minute and AM/PM, or select the time using the clock icon. The current time is selected by default. 
+
+10. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer. **_Note:_** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon. 
+
+11. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1).
+
+### 6.1.3 Timer: Weekly  
+
+The main function of **Weekly** is to repeat a timer action on selected days and at specified times each week. This recurring schedule can be used to automate chamber operation, such as starting an operation mode at a designated time on a particular day of the week.  
+
+The following two procedures outline the steps to configure **Weekly** to start Constant mode and Program mode at a designated day and time. 
+
+**_Procedure:_** Setting **Weekly** to start Constant mode at 10 AM on Monday, Wednesday and Friday. 
+
+1. Log in using admin or an account with privilege to access the Setup menu. 
+
+    **_Note:_** When operating the EWC V4.1 from the HMI, you can use the localhost account. 
+
+2. Select **Setup** 
+
+3. Select **Set Timers**
+
+4. Select **Add** 
+
+5. In the Name field, enter *Start Weekly Const 1* for the timer name. The default name is *New Timer*. 
+
+6. Select **Run Constant Mode**. The Constant #1 panel appears at the bottom which will be used by default. **_Note:_** For GL and P300 chamber types, three Constant panels are available for selection.
+
+7. Select **Weekly**
+
+8. In the Time field, enter 10:00 AM, or select the time using the clock icon.
+
+9. Select **Mon**, **Wed** and **Fir**. Refer to the following figure for details. **_Note:_** For daily repetition, simply select all days of the week. 
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-const1-001.png)
+
+10. Select Save (checkmark icon) to save the configuration and start the timer. **_Note:_** To cancel the configuration without saving it, select the back arrow icon below the checkmark icon. 
+
+11. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1). Refer to the following figure for details. 
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-const1-002.png)
+
+**_Note:_** Before configuring a One Time timer to start Program Mode, create the program that you want to run. The program must be available for selection when you configure the timer. Refer to Chapter 5 for instructions on creating a program.
+
+**_Procedure:_** Setting **Weekly** to start Program mode at 10 AM on Tuesday, Thursday and Saturday. 
+
+1. Log in using admin or an account with privilege to access the Setup menu. 
+
+    **_Note:_** When operating a GL or T-series chamber from the HMI, you can use the localhost account. 
+
+2. Select **Setup**
+3. Select **Set Timers**
+4. Select **Add** 
+
+5. In the Name field, enter *Start Weekly Prog 1* for the timer name. The default name is *New Timer*. 
+
+6. Configure Timer Action as follows: 
+    a. Select **Run Program Mode**. The **Select** button appears at the bottom of the screen.
+    b. Select **Select** and select a program from the list, as shown below. 
+    c. Select **Accept**, select the step number at which the program will start, and then select **Accept**.
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-prog1-001.png)
+
+7. Select **Weekly**
+
+8. In the Time field, enter 10:00 AM, or select the time using the clock icon.
+
+9. Select **Tue**, **Thu** and **Sat**. Refer to the following figure for details. **_Note:_** For daily repetition, simply select all days of the week. 
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-prog1-002.png)
+
+10. Select the checkmark icon. When the **Attention** confirmation dialog box appears, select **Yes** to save the configuration and activate the timer.
+
+    ***Note:*** Select **No** to return to the timer configuration without saving. To cancel the configuration, select the back arrow icon below the checkmark icon.
+
+
+11. If you do not want the timer to remain active after saving it, select **Off** under **Controls** (refer to item 5 in the table in Section 6.1). Refer to the following figure for details. 
+
+    ![Scheduling of One Time timer to start Program mode](https://espec.com/ewcimg/gwc/figures/S6_1_3-weekly-start-prog1-003.png)
+
+
+### 6.1.4 How to Remove or Edit Timers
+
+A timer (**Quick (Delay)**, **One Time**, or **Weekly**) can be edited or removed from the Set Timers list at any time, including after it has initiated its scheduled action.
+
+Removing or editing a timer does not stop an action that it has already initiated. For example, if a **One Time** timer starts Program #1 and the timer is then edited or removed, the chamber continues running the program until the program is completed or stopped manually.
+
+After a **One Time** timer performs its scheduled action, it automatically switches to **Off**. To use the timer again, edit it, specify a new date and time, save the changes, and switch the timer to **On**.
+
+A Weekly timer repeats its scheduled action on the selected days and at the specified time each week. It continues following this schedule until it is switched to Off, edited, or removed. Switching the timer to Off prevents future scheduled actions but does not stop a chamber operation that the timer has already initiated.  
+
+The Edit and Delete buttons are described in the table in Section 6.1. To modify a timer, select its Edit button. To remove a timer, select its Delete button. When the confirmation dialog box appears, select **Yes** to delete the timer or **No** to cancel.
 
 ## 6.2 Firmware History 
 
-The **Firmware History** page can be used to check against the current release of GL controller system by ESPEC to ensure your system is current and up to date. This firmware can also be used to check against the original version shipped with the chamber.
+The EWC V4.1 UI follows the general interface layout developed by ESPEC Japan and retains the Firmware History page from that design. This page is intended for firmware version information associated with the GL Controller and does not display EWC V4.1 firmware history. Therefore, the page is grayed out and cannot be accessed. The EWC V4.1 provides its firmware information separately.
+
+For information about EWC V4.1 firmware versions and updates, refer to Chapter 10.
 
 ## 6.3 Set Sampling 
 
-Contents in the trend graph of the **Monitor** menu are dictated by the settings on this page. Data points collected from the chamber will bear a date/time stamp of the GL controller as shown in the status bar on the HMI display (see Section 2.4.2). For practical purposes, date/time of the GL controller should reflect the current date and local time zone. Refer to Section 7.2 for details on how to adjust date/time on the GL controller. 
+The settings on this page determine which data appear in the trend graph in the Monitor menu. Each data point collected from the chamber is assigned a date and time based on the clock displayed in the HMI status bar (see Section 2.4.2). To ensure accurate timestamps, set the EWC V4.1 to the current date, time, and local time zone. For instructions, refer to Section 7.2.
 
-The **Set Sampling** page consists of three main components: (1) data logging frequency, (2) data logging mode and (3) logging items. It is recommended to clear (i.e., delete) the data log regularly by applying the **Delete all logged Data** button, designated by arrow No. 4 in the following figure, to avoid mass data accumulation both to protect and maintain data storage space and the overall responsiveness of the GL controller system. Data log can be downloaded for archive. Refer to Section 4.9.8 or 5.7.7 for details.   
+The Set Sampling page contains three main components: (1) data-logging frequency, (2) data-logging mode, and (3) logging items.
+
+To prevent excessive data accumulation and maintain sufficient storage space and overall EWC V4.1 responsiveness, regularly delete unneeded log data by selecting **Delete all logged Data**, identified by arrow No. 4 in the following figure. Before deleting the data, it may be downloaded and archived. For download instructions, refer to Section 4.9.8 or 5.7.7.
 
 ![Options of the Set Sampling page](https://espec.com/ewcimg/gl/figures/3644375677-S5_3-set-sampling-001a.PNG)
 
 | No. | Name               |Description  |
 |---|------------------|---------------------------------------------------|
-| 1      | Sampling Frequency | Data logging interval selection  |
-| 2      | Logging Mode       | Data logging mode selection; available in **Always** and **Running**  |
-| 3      | Logging Item       | Data logging items; items to be included in data log |
-| 4      | Clear Data         | Clears data file for new data log |
+| 1      | Sampling Frequency | Selects the data-logging interval. |
+| 2      | Logging Mode       | Selects the data-logging mode: Always or Running. |
+| 3      | Logging Item       | Selects the items to include in the data log. |
+| 4      | Clear Data         | Clears the existing data log. |
 
-Data logging is controlled by the sampling frequency and chamber operating mode designated by Item 1 and Item 2 in the table, respectively. The default sampling frequency occurs at a 5-second interval. An arbitrary value can be used to set the sampling frequency in Item 1. Two operating modes are available to control data logging: **Always** and **Running**. When **Always** is selected, data will be logged at all time. When **Running** is selected, data will be logged only when the chamber is running, both in Constant and Program mode. 
+Data logging is controlled by the sampling frequency and logging mode, identified as Items 1 and 2 in the table, respectively. The default sampling interval is 5 seconds. To use a different interval, enter the desired value under Item 1.
 
-Data points and types (such as, temperature, humidity, etc.) can be manually selected to appear in the trend graph. Selection can be made based on the check mark placed in their respective boxes (see figure below). This page is scrollable to allow all available items be selected and included in the data log. Color decoration can be selected for plot legends. Different logs for a trend graph can be created using the (+) button. The y-axis (vertical) scaling can be adjusted via the Y Axis Max and Y Axis Min buttons. Detailed steps for these settings are discussed in the following sections. 
+Two logging modes are available: Always and Running. When Always is selected, data are logged continuously. When Running is selected, data are logged only while the chamber is operating in Constant or Program mode.
+
+Data points and measurement types, such as temperature and humidity, can be selected for display in the trend graph. To include an item in the data log, select its corresponding check box, as shown in the following figure. Scroll down the page to view and select additional items.
+
+A color can be assigned to each item to distinguish its plot in the trend graph. Additional trend graphs can be created using the + button. The vertical-axis scale can be adjusted using Y Axis Max and Y Axis Min. Detailed instructions for these settings are provided in the following sections.
 
 ![Item selection, data type and color options](https://espec.com/ewcimg/gl/figures/3968747127-S6_3-set-sampling-003a.PNG)
 
 | No. | Description |
 |---|----------------------------------------|
 | 1   | Default log name for trend graph preview. The first log is called *default*.  |
-| 2   | A new log can be created using the **+** button; default name is **_new_**. This name can be changed via Item No. 4 (below). |
-| 3   | Use this button to delete a log. The selected log is deleted when the trash bin is pressed (or clicked). |
-| 4   | Log name can be created or edited using this field. This option operates in concert with No. 2 (above). |
-| 5   | Lists available items selectable to include in log preview. |
-| 6   | Minimum and maximum vertical scaling can be adjusted using these two fields. |
-| 7   | Legends of different data points can be characterized with unique properties for easy identification. |
-| 8   | The **Save** button can be used to apply the new settings; use the **Back** button in the secondary menu to cancel the current action. | 
+| 2   | Creates a new log using the + button. The new log is initially named new and can be renamed using Item 4. |
+| 3   | Deletes the selected log using the trash-bin button. |
+| 4   | Specifies or edits the name of the selected log. |
+| 5   | Lists the data items available for inclusion in the selected log. |
+| 6   | Sets the minimum and maximum values of the trend graph’s vertical axis. |
+| 7   | Assigns a display color to each data item for identification in the trend graph. |
+| 8   | Applies the settings using Save. To discard the changes and return to the previous page, select Back from the secondary menu. | 
 
 
 ### 6.3.1 Set Data Log in any Mode
 
-The following procedure outlines the steps to configure data log in any operating mode with logging frequency at a 5-second interval; data points will be logged every five seconds. 
+The following procedure explains how to configure data logging in any operating mode using a 5-second sampling interval. With this setting, data points are logged every five seconds. The procedure uses the GL chamber's HMI as an example. The same general procedure applies to other supported chamber controllers when the EWC V4.1 is accessed remotely through a Web browser.
 
 **_Procedure_**:
 
-1. If the GL controller system is already on and its HMI is in sleep mode, tab your finger on the HMI and proceed to Step 2. From a cold start, set the main power breaker in the ON position. Within a minute, the HMI will come on. The system automatically logs in using the default localhost user account to operate the chamber.
+1. Ensure that the chamber is powered on:
 
-2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Setup** (3) followed by **Set Sampling** (4). 
+   * If the chamber is already on and the GL HMI is in sleep mode, tap the HMI screen to wake it, and then proceed to Step 2.
+
+   * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
+
+   On a GL chamber, the system automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the EWC V4.1 through a Web browser before proceeding to Step 2.
+
+2. Open the Set Sampling page:
+
+   * On the GL HMI, select the Menu button (1) in the status bar. Confirm that the floating keyboard is enabled. A diagonal bar across the keyboard icon indicates that it is disabled. If necessary, select the keyboard icon (2) to enable it.
+
+   * When accessing the EWC V4.1 through a Web browser, select the Menu button (1). The floating keyboard is not required.
+
+   Select **Setup** (3), followed by Set Sampling (4).
 
     ![Accessing the Set Sampling page](https://espec.com/ewcimg/gl/figures/2960242964-S5_3_1-step1-001a.PNG)
 
-3. Press the **Delete all Logged Data** button (see callout 1) to reset data log file. Press the sampling frequency field (see callout 2) and set the value to 5 via the pop-up keypad (not shown). Press the **Always** button (see callout 2). Press the **Save** button to save the current settings. 
- 
-    ![Setting up data log file](https://espec.com/ewcimg/gl/figures/3028734154-S5_3_1-step3-001aa.PNG)
+3. Configure the data-logging settings:
 
-4. Data points will consist of the selected items in the default setting. These items are depicted in the above figure with the check mark in their boxes.  
+   a. Select **Delete all Logged Data** (callout 1) to clear the existing log data.
+
+   b. Select the sampling-frequency field (callout 2) and enter 5:
+
+      * On the GL HMI, enter the value using the pop-up keypad.
+      * When accessing the EWC V4.1 through a web browser, enter the value using the computer keyboard.
+
+   c. Select Always to enable data logging in all operating modes.
+
+   d. Select Save to apply the settings.
+ 
+   ![Setting up data log file](https://espec.com/ewcimg/gl/figures/3028734154-S5_3_1-step3-001aa.PNG)
+
+4. Confirm that the required logging items are selected. A check mark in an item’s check box indicates that the item will be included in the data log. By default, the items shown with check marks in the preceding figure are selected.  
 
 ### 6.3.2 Set Data Log in Program Mode 
 
-The following procedure outlines the steps to configure data log in Program mode with logging frequency at a 5-second interval; data points will be logged every five seconds.
+The following procedure explains how to configure data logging during Program operation using a 5-second sampling interval. With this setting, selected data points are logged every five seconds while the chamber is running.
 
 **_Procedure_**:
 
-1. Repeat Step 1 and 2 in Section 6.3.1. 
+1. Complete Steps 1 and 2 of Section 6.3.1 to access the **Set Sampling** page. 
 
-2. Press the **Delete all Logged Data** button (see callout 1) to reset data log file. Press the sampling frequency field (see callout 2) and set the value to 5 via the pop-up keypad (not shown). Press the **Always** button (see callout 2). Press the **Save** button to save the current settings. 
+2. Configure the data-logging settings:
+
+   a. Select **Delete all Logged Data** (callout 1) to clear the existing log data.
+
+   b. Select the sampling-frequency field (callout 2) and enter 5:
+
+      * On the GL HMI, enter the value using the pop-up keypad.
+      * When accessing the EWC V4.1 through a Web browser, enter the value using the computer keyboard.
+
+   c. Select Running so that data are logged only while the chamber is operating.
+
+   d. Select Save to apply the settings. 
  
     ![Setting up data log file](https://espec.com/ewcimg/gl/figures/3028734154-S5_3_1-step3-001aa.PNG)
 
-3. Data points will consist of the selected items in the default setting. These items are depicted in the above figure with the check mark in their boxes.
+3. Confirm that the required logging items are selected. A check mark in an item’s check box indicates that the item will be included in the data log. By default, the items shown with check marks in the preceding figure are selected.
 
 ### 6.3.3 Example: Creating Custom Log 
 
-This section outlines the steps to create a custom log file for trend graph preview. In this example, we set the chamber to operate in program mode (using Program 2 discussed in Section 5.5). Our custom log will include program ID and name, program step, refrigeration system and alarm, as well as temp/humi SP and PV; these parameters will be checked against the *default* log. 
+This example explains how to create a custom log and compare its trend graph with that of the default log. The chamber will operate using Program 2, described in Section 5.5. The custom log will include the program status, step, ID, and name; temperature setpoints and process values; refrigeration status; and alarms.
 
 **_Procedure_**:
 
-1. Press **Setup**, followed by **Set Sampling**.
+1. Select **Setup**, followed by **Set Sampling**.
 
-2. Apply *default* setting and select *status*, *Temp Air SP*, *Temp Prod. SP*, and their counter PV, then save the settings with the **Save** button in the secondary menu. Access **Monitor** and select **Trend** subpage as shown below. 
+2. Select the default log. Confirm that Status, Temp Air SP, Temp Prod. SP, and their corresponding PV items are selected, as shown in the following figure. Select Save to apply the settings. Then select Monitor, followed by Trend, to view the default log.
 
     ![Default log setting](https://espec.com/ewcimg/gl/figures/2342323574-S6_3_3-step2-001.PNG)
 
-3. Press **Setup**, followed by **Set Sampling**.
+3. Select **Setup**, followed by **Set Sampling**.
 
-4. Create a new log called *custom1* as follows: Press **+**, enter *custom1* in the name field.
+4. Create a new log named custom1:
 
-5. Select the following items:
+   a. Select +.
+
+   b. Enter custom1 in the log-name field.
+
+5. Select the following items for the custom1 log:
 
     - *Status*
     - *PGM Step*
@@ -2711,15 +3383,15 @@ This section outlines the steps to create a custom log file for trend graph prev
     - *Refrig* 
     - *Alarms* 
 
-6. Press **Save**, followed by Yes in the dialog box. 
+6. Select **Save**, followed by Yes in the dialog box. 
 
-7. Press **Operation Mode**, then execute Program 2. 
+7. Select **Operation Mode**, then execute Program 2. 
 
-8. Press **Monitor**, followed by the **Trend** submonitor page. The log being displayed is the *default* log. 
+8. Select **Monitor**, followed by the **Trend** submonitor page. The log being displayed is the *default* log. 
 
     ![Trend of default log setting](https://espec.com/ewcimg/gl/figures/3813115736-S6_3_3-step8-002.PNG)
 
-9. Press the **Trend** icon in the upper-right (see arrow 1) and check the *custom1* box (arrow 2) to display *custom1* log.   
+9. Select the **Trend** icon in the upper-right (see arrow 1) and check the *custom1* box (arrow 2) to display *custom1* log.   
 
     ![Selecting custom log](https://espec.com/ewcimg/gl/figures/1616083375-S6_3_3-step9-0022a.PNG)
 
@@ -2729,61 +3401,70 @@ This section outlines the steps to create a custom log file for trend graph prev
 
 ## 6.4 Alarm/Operation History 
 
-The **Alarm/Operation History** page displays operation history of the chamber that includes alarms/warnings, operating modes and statistics. Any alarms or alerts tripped during the chamber operation (and logged in the data file) are displayed here. Information of the history log is linked to the data log. Therefore, history logs can go back to as far as the available data in the data log. This page therefore displays the chamber operation history based on the information extracted from the data log. 
+The Alarm/Operation History page displays a history of chamber operation, including alarms and warnings, operating modes, and operating statistics. 
 
-**_Note:_** Since the data log is recommended to be cleared regularly in order to maintain storage space as well as the overall performance of the GL controller, it is recommended that information of the **Alarm/Operation History** be reviewed or analyzed regularly prior to deleting and resetting the log file. 
+The operation history is generated from and linked to information stored in the data log. Therefore, the history log can extend as far back as the earliest available data in the data log.
 
-The quickest way to access and view **Alarm/Operation History** is as follows. 
+**_Note:_** To maintain available EWC V4.1 storage space and overall system responsiveness, clear unneeded log data regularly. Before clearing the data log, review or archive any required information from the Alarm/Operation History page. 
+
+The following procedure uses the GL chamber’s HMI as an example. The same general procedure applies to chambers equipped with other supported controllers when the EWC V4.1 is accessed remotely through a Web browser. 
 
 **_Procedure_**:
 
-1. If the GL controller system is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2 (below). From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.
+1. Ensure that the chamber is powered on:
 
-2. Press **Setup** in the menu bar (see arrow 1). Press the **Alarm/Operation History** tab (see arrow 2). 
+   * If the chamber is already on and the GL HMI is in sleep mode, tap the HMI screen to wake it, and then proceed to Step 2.
+   * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
+
+   On a GL controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the EWC V4.1 through a web browser before proceeding to Step 2.
+
+2. Select Setup from the menu bar (arrow 1), followed by the Alarm/Operation History tab (arrow 2) 
 
     ![Accessing the Alarm/Operation History page](https://espec.com/ewcimg/gl/figures/4247892763-S5_4-accessing-hist-page-001a.PNG)
 
-The **Alarm/Operation History** consists of three separate subpages, each providing different information of the operation history.
+The Alarm/Operation History page contains three tabs, each presenting a different type of chamber-operation information. The tabs are shown in the following figure and described in the accompanying table.
 
 ![Operation history of the chamber](https://espec.com/ewcimg/gl/figures/3791077674-S5_4-alarm-main-page-001aa.PNG)
 
 | No. | Name     | Description  | 
-|---|------------------|---------------------------------------------------|
-|   1    | Alarm/Warning | List of alarm and warning occurred during chamber operation | 
-|   2    | Operating Mode | List of operating modes taking place during chamber operation | 
-|   3    | Operation Statistics | List of operation statistics during chamber operation | 
+|---|----------|---------------------------------------------------|
+|  1  | Alarm | Lists alarms and warnings recorded during chamber operation. | 
+|  2  | Operations | Lists changes in the chamber’s operating mode. | 
+|  3  | Utilization | Displays statistical information about chamber operation. This tab is also called *Operation Statistics*. | 
 
+**_Note:_** The order of the Alarm, Operations, and Utilization tabs may vary depending on the EWC V4.1 software version. In the version illustrated above, the tabs appear in the following order: Alarm, Operations, and Utilization. In other versions, Operations may appear first, followed by Alarm and Utilization. The content and functions of the tabs remain the same; only their order and corresponding item numbers differ. 
 
 ### 6.4.1 Alarms and Warnings   
 
-Details of alarms and warnings that occurred during chamber operation are tabulated in five separate columns to provide specific information of each event. Events are listed in a top-down order, with recent ones at the top, earlier ones at the bottom.  The table can scroll up or down by swiping the touchscreen in the down/up direction, namely, swipe the touchscreen up to scroll down the table.
+Details of alarms and warnings recorded during chamber operation are presented in five columns. Events are listed in reverse chronological order, with the most recent event at the top. Use the scroll bar to view additional entries.
 
 ![List of Alarm/Warning](https://espec.com/ewcimg/gl/figures/2664764610-S5_4_1-alarm-list-002a.PNG)
 
 | No. | Name    | Description |
 |---|------------------|---------------------------------------------------|
-|  1     | Type    | Lists the type of alert as alarm (ALM) or warning (WAR); alarm or warning ID's are included in the list  |
-|  2     | Alarm   | List alarm or warning message to provide specific information |
-|  3     | Trip Time | List date and time when alarm or warning occurred | 
-|  4     | Clear Time | List date and time when the trip was resolved (cleared) | 
-|  5     | Trend Graph | Provides an access link to view the trend graph when the trip occurred | 
+|  1     | Type    |Identifies the event as an alarm (ALM) or warning (WAR) and displays its event ID. |
+|  2     | Alarm   | Displays the alarm or warning message. |
+|  3     | Trip Time | Displays the date and time when the alarm or warning occurred. | 
+|  4     | Clear Time | Displays the date and time when the alarm or warning was cleared. | 
+|  5     | Trend Graph | Opens the trend graph for the period in which the event occurred. | 
 
+The Trend Graph column provides a link to the trend graph associated with each event. The graph plots the selected data points and marks triggered events along a timeline, providing a visual overview of chamber conditions before, during, and after each event.
 
-Each entry in the table is attached to it a trend graph (in the last column) to provide a graphical overview in the timeline when an event occurred. 
-
-The following procedure outlines the steps to open a trend graph to view details of an overheating alarm that occurred during chamber operation, then return to the alarm/warning table. **Overheating Alarm** is selected for this example, since it may reflect real event during a production run. 
+The following example explains how to open and review the trend graph associated with an overheating alarm recorded during chamber operation. Overheating Alarm is used because it represents an event that may occur during a production run.
 
 **_Procedure_**: Example 
 
-1. Locate the **Overheating Alarm**, as depicted in the figure below. Press the trend graph icon (see arrow). 
+1. Locate Overheating Alarm, as shown in the following figure. Select its trend-graph icon (arrow). 
 
     ![Viewing trend graph and details of the selected alarm](https://espec.com/ewcimg/gl/figures/2310942176-S5_4_1-step1-002a.PNG) 
 
-2. The timeline in the trend graph indicated that **Overheating Alarm** occurred between 3:41 PM and 3:48 PM (see arrow 1) and was tripped by and during the constant operation. Overheating occurred when the Temp Air process value (PV) reached the SP value. For further analysis, data points of the trend graph may be downloaded via the trend graph manipulation buttons (see arrow 2). Refer to Section 4.9.7 for further details. This trend graph is essentially the trend graph invoked in the **Monitor** page. 
+2. Review the event details in the trend graph. In this example, the graph shows that Overheating Alarm was active from 3:41 p.m. to 3:48 p.m. (arrow 1) during Constant operation. At the time of the event, the Temp Air process value (PV) had reached its setpoint (SP).
+
+   For further analysis, use the trend-graph controls (arrow 2) to download the plotted data. For additional information, refer to Section 4.9.7. This is the same trend-graph interface available from the Monitor page.
 
     ![Details of the selected alarm](https://espec.com/ewcimg/gl/figures/3000926666-S5_4_1-step2-002a.PNG)
 
-3. Press the back button (see arrow 3 in above figure) to return to the Alarm/Warning table.
+3. Select the Back button (arrow 3 in the preceding figure) to return to the Alarm/Warning table.
    
 
 ### 6.4.2 List of Operating Modes
@@ -2804,7 +3485,7 @@ The following procedure outlines the steps to open a trend graph to view details
 
 **_Procedure_**: Example 
 
-1. Locate entry 135 (first column) for the **Alarm**, as depicted in the figure below. Press the trend graph icon (see arrow). 
+1. Locate entry 135 (first column) for the **Alarm**, as depicted in the figure below. Select the trend graph icon (see arrow). 
 
     ![Viewing trend graph and details of the selected alarm](https://espec.com/ewcimg/gl/figures/2676937678-S5_4_2-step1-002a.PNG)
 
@@ -2812,7 +3493,7 @@ The following procedure outlines the steps to open a trend graph to view details
 
     ![Details of the selected alarm](https://espec.com/ewcimg/gl/figures/3151710646-S5_4_2-step2-002ab.PNG)
 
-3. Press the back button (see arrow 3 in above figure) to return to the operating mode table.
+3. Select the back button (see arrow 3 in above figure) to return to the operating mode table.
 
 
 ### 6.4.3 Operation Statistics: Donut Chart 
@@ -2823,84 +3504,160 @@ Percentage of each operation mode according to the logged data is presented as a
 
 ## 6.5 Set Protection (User Settings)
 
-The **Set Protection** page allows the operator to protect the log-in process on the HMI. It has the On/Off option for the user to set HMI automatic login. By default, the HMI automatic login is On. To protect the user HMI login, set it to Off. 
+The Set Protection (User Settings) page provides settings for HMI automatic login, blocking changes made remotely through the Web-based UI, remote communication through TCP/IP and serial interfaces, HTTP/HTTPS access to the Web-based UI, Samba file sharing, and Multicast DNS (mDNS) name resolution.
 
-This page also offers other features to extend or limit control on the GL controller system for remote access. The GL controller system offers two unique remote-operation options when it is connected to the local network: (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL native text commands through TCP/IP (LAN communiation) or serial interface. These two options are configurable on the HMI. 
+The EWC V4.1 provides two distinct remote-access methods. The Web-based UI provides operating functions comparable to those available through the EWC V4.1 touchscreen HMI, allowing a remote user to operate the EWC V4.1 and control the chamber. In contrast, TCP/IP and serial communication use native text commands to communicate directly with the chamber controller, bypassing the EWC V4.1 user interface and its normal operating workflow. Protection settings for both methods are configured on the EWC V4.1 HMI.
 
-![Set Protection page with options to enable or disable remote access](https://espec.com/ewcimg/gl/figures/2021071933-S6_5-set-protection-001a.png)
+![Set Protection page with options to enable or disable remote access](https://espec.com/ewcimg/gwc/figures/S6_5-set-protect-001a.png)
 
-| No. | Description |
-|---|----------------------------------------|
-| 1 | HMI autologin; User has option to enable or disable HMI auto login as an extra protection.  |
-| 2 | Three control options are available for remote communication via TCP/IP or serial interface: (i) Disabled, (ii) Monitor Only, and (iii) Monitor and Control. When option (i) is selected (Disabled), remote communication is blocked; when option (ii) is selected (Monitor Only), only monitor commands can be issued; when option (iii) is selected (Monitor and Control), both monitor and set commands can be issued. | 
-| 3 | Remote access to the GL controller system with full control and operation via a Web-based device; e.g., access via a Web browser running on PC or handheld device on the local network.  |
-| 4 | Configuration options for Multicast DNS (mDNS) name resolution on the local network. mDNS provides a quick way to resolution hostname on the local network; access to a device via its hostname need only include the dot local (.local) attached to the target hostname. This option is secondary to No. 3.| 
+| No. | Description    |
+|-----|------------------------------------------------------------|
+|   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
+|   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI.  |
+|   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks all remote communication. **Monitor Only** permits monitoring commands, while **Monitor and Control** permits both monitoring and set commands. |
+|   4 | The EWC V4.1 can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the web browser and the GWC; HTTP does not. |
+|   5 | The EWC V4.1 supports file sharing through Samba and local network name resolution through Multicast DNS (mDNS). Each feature can be enabled or disabled using its Off/On button.  |
 
-**_Note:_** Configuration options No. 1, 3 and 4 (in the above table) can only be performed directly on the HMI. If the GL controller system is accessed via a Web browser, only remote TCP/IP or serial communication option is available, as depicted in the following figure. 
+**_Note:_** The EWC V4.1 uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the EWC V4.1 is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
 
-![Remote communication: TCP/IP and Serial](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
+Configure these options on the HMI before using the Web-based UI. Options 1, 4, and 5 can be configured only on the HMI; they are not available through the Web-based UI, as shown in the following figure.
+
+![Remote communication: TCP/IP and Serial](https://espec.com/ewcimg/gwc/figures/S6_5-set-protection-web-ui-003.png)
 
 The following procedures provide a quick way to enable (or disable) HMI autologin, remote TCP/IP or serial communication and remote access via a Web browser.      
 
 ### 6.5.1 HMI autologin
 
-The HMI automatic login feature can be disabled or enabled for extra protection.  
+*This corresponds to item 1 in the table in Section 6.5.*
 
-**_Procedure_**: 
+The HMI automatic login feature controls access to certain operating elements and buttons. When automatic login is enabled, the HMI automatically maintains access to the protected controls. 
 
-1. With the system already turned On, access the Home page. 
-2. Press the **Set Protection (User Settings)** button. 
-3. Press the Off button 
+When automatic login is disabled and no user is logged in, the protected controls are unavailable and appear grayed out, as shown in the following figure. 
 
-### 6.5.2 Remote TCP/IP or Serial Communication Options
+![No user logged in; most vital buttons are grayed out](https://espec.com/ewcimg/gwc/figures/S6_5-no-user-logged-in-001.png)
 
-Direct communication with the GL controller at the text-command level is achievable with the remote TCP/IP or serial communication protocol. Remote communication option can be set to issue only monitor commands or monitor and control commands; it can be disabled completely to lock out communication. By default, the GL controller uses TCP/IP for remote communication to offer both speed and convenience. If remote serial communication is desired and it is available as an optional feature on your GL controller system, it can be set via the appropriate button (refer to the previous figure in Section 6.5). 
+To regain access to the system, select the Log-in icon in the status bar (see arrow) and select the **Auto Login** button, also indicated by an arrow, as shown in the following figure.
 
-**_Procedure_**: 
+![Log back in via Auto Login on the HMI](https://espec.com/ewcimg/gwc/figures/S6_5-auto-log-in-001a.png)
 
-1. Log in as user with administrative privilege; the localhost user that the system uses is a viable option.
-2. Access the Home page and press **Set Protection (User Settings)** (see arrow). 
+**_Note:_** The Block Changes from HMI/HTTP option is also available on this screen. It provides the same options as those on the Set Protection (User Settings) page. 
+
+### 6.5.2 Block Changes from HMI/HTTP 
+
+*This corresponds to item 2 in the table in Section 6.5.* 
+
+The Block Changes from HMI/HTTP feature helps prevent conflicting changes when multiple users are operating the chamber. The user who enables the blocking mechanism retains control of the chamber settings, while users accessing the chamber through the other interface are prevented from making changes.
+
+The blocking mechanism works in both directions. A local user operating the chamber through the HMI can block changes from remote users accessing the Web-based UI. Similarly, a remote user can block changes from the HMI while operating the chamber through the Web-based UI.
+
+This control-locking mechanism is available on two different places: 
+
+1. Set Protection (User Settings): Refer to the figure and item 2 in the table in Section 6.5. To turn on the control-locking mechanism, select **On**. 
+2. Login page on the HMI
+
+The following figure shows the Login page on the HMI when the control-blocking mechanism has been set to **On**. This option will not appear if it has been set to **Off** (via the Set Protection page).  
+
+![Turn on Control-blocking mechanism on the log-in page](https://espec.com/ewcimg/gwc/figures/S6_5-control-blocking-mechanism-002.png)
+
+When one user enables the control-locking mechanism, a user who subsequently logs in through the other interface sees the chamber operation buttons on the Overview (Home) page grayed out and unavailable. The affected controls include the Start, Stop, and Pause buttons for Constant and Program operation, as shown in the following figure.
+
+![Control-locking mechanism limites control of the chamber](https://espec.com/ewcimg/gwc/figures/S6_5-lock-screen-000.png)
+
+For example, if a local HMI user has blocked changes from the Web-based UI, a remote user who attempts to change a chamber setting receives an Authentication Error message, as shown in the following figure.
+
+![Log back in via Auto Login on the HMI](https://espec.com/ewcimg/gwc/figures/S6_5-lock-screen-001.png)
+
+To prevent other users from changing chamber settings while you are working on an important project, enable the control-locking mechanism each time you log in.
+
+### 6.5.3 Remote TCP/IP or Serial Communication Options
+
+*This corresponds to item 4 in the table in Section 6.5.*
+
+The EWC V4.1 communicates with the supported chamber controllers over TCP/IP or a serial connection, as described in Section 2.1.3. The GL Controller System is an exception because its communication interface with the EWC V4.1 is internal. Section 2.1.3 describes how to operate and control the chamber through the GWC, either locally using its HMI or remotely using the web-based UI.
+
+The EWC V4.1 also provides access to the native text-command interface of the supported chamber controllers. Through the EWC V4.1's TCP/IP connection, you can send native text commands directly to the controller. Because the P300 supports multiple serial communication protocols, you can also communicate with it directly through its available serial interface, without using the GWC. Available communication interfaces depend on the controller model.
+
+**_Note:_** Although the P300 controller supports multiple serial communication interfaces, only one can be used at a time. The same rule applies to a Watlow F4T if both its Modbus RTU and Modbus TCP are used. 
+
+TCP/IP command communication is provided through the EWC V4.1's port-forwarding capability. For example, when the EWC V4.1 communicates with a Watlow F4T over its internal LAN, the F4T is not accessed directly from the main network. Instead, you send the F4T’s native commands to the EWC V4.1's IP address on TCP port 502. The EWC V4.1 then forwards the commands through its internal Ethernet connection to the F4T. Serial command communication is provided through the configured serial hardware using TCP port 10001. Both methods operate independently of the HMI and web-based UI.
+
+The following table summarizes the communication paths and command-handling methods for the supported controllers discussed in this manual. 
+
+| Controller | GWC-to-controller connection   | Command handling    |
+| -----------|----------------------|----------------------------------|
+| **GL Controller** | Internal | The EWC V4.1 applies the API script to handle the GL commands internally.  |
+| **P300**   | External: RS442, RS232, RS485 | The EWC V4.1 forwards commands through its serial connection to the P300 controller.    |
+| **SCP220** | External: RS232  | The EWC V4.1 forwards commands through its serial connection to the SCP220 controller.   |
+| **ES102**  | External: RS232 | The EWC V4.1 forwards commands through its serial connection to the ES102 controller.  |
+| **Watlow F4** | External: RS232 | The EWC V4.1 forwards commands through its serial connection to the F4 controller.  |
+| **Watlow F4T** | External: Modbus TCP/IP or Modbus RTU | The EWC V4.1 forwards commands through the internal Ethernet connection to the F4T controller via Modbus TCP/IP or through a serial connection iva Modbus RTU. |
+
+Remote communication can be assigned one of the following permission levels listed in the following table. Both TCP/IP and serial communication options are set to **Disabled** by default, as shown in the following figure.  
+
+| Communication Option | Description | 
+|------------------|----------------------------------------------|
+| **Disabled** |  Blocks remote command communication. |
+| **Monitor Only** |  Permits monitoring commands but prevents commands that change controller settings or operation. |
+| **Monitor and Control** | Permits both monitoring and control commands. | 
+
+![Selecting remote communication options](https://espec.com/ewcimg/gwc/figures/command-comm-options-001.png)
+
+For the GL Controller System, TCP/IP is the default interface for remote command communication. If the optional serial communication feature is installed, permission levels can be configured separately for TCP/IP and serial communication. For controllers connected to the EWC V4.1 through a serial interface, such as the SCP220, the EWC V4.1 provides a forwarding mechanism between its TCP/IP and serial connections. A remote device sends the controller’s native commands to the EWC V4.1's IP address on TCP port 10001, and the EWC V4.1 forwards them through its serial connection to the controller.
+
+The following procedure shows how to set a remote communication using TCP/IP so that the user can issue native text commands to the GL controller.  
+
+**_Procedure:_** Setting remote communication with the GL controller via TCP/IP using both Monitor and Control option on the HMI. 
+
+1. Log in using an account with administrative privileges. The system’s localhost user account is one option.
+2. Access the Home page, and then select **Set Protection (User Settings)** (see arrow). 
 
     ![Accessing **Set Protection**](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press the **Set Protection (User Settings)** button (see arrow).
+    **_Note:_** If this button is unavailable, select Setup on the menu bar, and then select **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Press **Monitor and Control** in the Remote TCP/IP Communication field (see arrow) 
+3. In the Remote TCP/IP Communication field, select **Monitor and Control** (see arrow). 
 
     ![Enabling remote TCP/IP communication](https://espec.com/ewcimg/gl/figures/936457416-SN2_10_1-step4-001a.png)
 
-Refer to Section 7.1.6 for details on how to use remote TCP/IP communication via an SSH terminal emulator, called PuTTY. 
+**_Note:_** The same procedure applies to other supported controllers. 
 
-**_Note:_** Remote TCP/IP communication protocol operation is unaffected by the setting of network remote access for a Web browser (discussed in the next section). Therefore, remote TCP/IP communication can be enabled and used independently of the Web-browser remote access setting (discussed below).  
+Details examples of remote communication for various controllers are presented in Section 7.1.6. 
 
-### 6.5.3 Network Remote Access
+### 6.5.4 Network Remote Access
 
-The following procedure provides steps to enable local network remote access for GL controller to be accessed remotely via a Web browser for control and operation of the chamber. 
+*This corresponds to item 4 in the table in Section 6.5, specifically for GL and T-series chambers.* 
+
+The HTTP/HTTPS Access option controls remote access to the EWC V4.1 UI through a Web browser. This option is enabled by default, allowing authorized users on the network to monitor and operate the chamber remotely. Browser access is particularly important for chambers without a EWC V4.1 HMI, where the Web-based UI is the primary interface for operating the GWC.
+
+The following procedure explains how to enable Web-browser access locally from the EWC V4.1 HMI. The figures show a EWC V4.1 installed on a GL chamber. The same procedure applies to a T-Series chamber.
 
 **_Procedure_**: 
 
-1. Log in as user with administrative privilege; the localhost user that the system uses is a viable option.
-2. Access the Home page and press the **Set Protection (User Settings)** (see arrow). 
+1. Log in using an account with administrative privileges. The localhost account can be used when operating directly from the EWC V4.1 HMI.
+
+2. From the Home page, select **Set Protection (User Settings)**.
 
     ![Accessing **Set Protection** settings option](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is not available, select **Setup** (in the menu bar), then press the **Set Protection (User Settings)** button (see arrow).
+    **_Note:_** If this button is unavailable on the Home page, select Setup from the Menu Bar, and then select **Set Protection (User Settings)**.
 
     ![Accessing **Set Protection** page from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
-3. Press the **HTTP/HTTPS Access** button (see arrow), followed by **Yes** to confirm the action.
+3. Select **HTTP/HTTPS Access**, and then select **Yes** to confirm the change.
 
     ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
 
-4. The GL controller system will reboot to apply the setting. 
+   The GL Controller system will proceed to reboot, which will take a few seocnds to complete. 
 
-5. To confirm the setting (if it was applied successfully) following the reboot, repeat Step 2. 
+4. Wait for the EWC V4.1 to reboot and display the Home page. The reboot is required to apply the setting. 
 
-6. To find out what IP address (or hostname) the GL controller system is using, refer to Section 7.1.4 for details. 
+5. To verify the setting after the reboot, return to Set Protection (User Settings) as described in Step 2.
 
-7. To access the GL controller system from a PC on the local network, launch a Web browser (e.g., Chromium, MS Edge, Firefox, Google Chrome), then in the URL field, enter: 
+6. Obtain the EWC V4.1 IP address or hostname as described in Section 7.1.4.
+
+7. From a PC on the local network, open a supported Web browser and enter one of the following addresses: 
 
     http://IP-address/ 
 
@@ -2908,89 +3665,109 @@ The following procedure provides steps to enable local network remote access for
 
     http://hostname.local/ 
 
-    where IP or hostname was obtained in Step 6 (above). 
+    Replace IP-address or hostname with the applicable value obtained in Step 6. 
 
-Here are two examples of GL controller UI on Google Chrome accessed via its IP address and its hostname, respectively.
+    **_Note:_** Access by hostname requires mDNS name resolution to be enabled and supported by the client device and network. If the hostname cannot be resolved, access the EWC V4.1 by its IP address. Refer to Section 6.5.5 for information about mDNS and its network limitations.
 
-The following figure is the GL controller UI accessed on Google Chrome via the IP address with: 
+The following figure shows the EWC V4.1 UI accessed in Google Chrome by its IP address:
 
-http://10.30.200.247/ 
+http://10.30.200.247/
 
-![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
+![EWC V4.1 via a Web-based UI](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
 
-The following figure is the GL controller UI accessed on Google Chrome via the hostname with: 
+The following figure shows the EWC V4.1 UI accessed in Google Chrome by its hostname:
 
 http://gl-epl-3.local/
 
-![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
+![EWC V4.1 via a Web-based UI](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
+
+### 6.5.5 File Sharing and Name Resolution 
+
+*This corresponds to item 5 in the table in Section 6.5.*
+
+The Windows File Share/Name option provides two network services: file sharing through Samba and local hostname resolution through Multicast DNS (mDNS).
+
+Samba enables the GWC, which runs GNU/Linux, to share files and folders with Windows computers using the Server Message Block (SMB) protocol. When file sharing is enabled, authorized users can access shared EWC V4.1 files and folders through Windows File Explorer. Samba manages SMB communication and user authentication in the background.
+
+The Windows File Share/Name option can be configured locally through the EWC V4.1 HMI or a monitor connected directly to the EWC V4.1 HDMI or video port.
+
+As defined in Section 1.6, mDNS allows devices on the same local network to locate the EWC V4.1 by its hostname instead of its IP address without requiring a conventional DNS server. For example, if the EWC V4.1 hostname is gl-epl-3, it can be accessed using:
+
+http://gl-epl-3.local/
+
+**_Note:_** Hostname access depends on the client device and network configuration. Because mDNS generally does not operate across routers, VLANs, or different network segments, the EWC V4.1 may need to be accessed by its IP address instead.
 
 ## 6.6 ROM/Firmware Information 
 
-The GL controller system is quite robust. It is designed with a dual-partition operating system (i.e., firmware) to complement one another. Should one firmware fail, the other one can be booted to operate in place of the failed one. Technically, the system keeps two versions of the firmware: (1) Current version of the operating firmware, (2) Previous stable version. Initially, the GL controller system is shipped with identical firmware on both partitions. These two partitions eventually hold different versions of the firmware as updates have been applied. In this process, one partition is active and the other is passive.
+The EWC V4.1 uses a dual-partition firmware architecture to improve system reliability and availability. It is initially shipped with identical firmware on both partitions. After firmware updates are applied, the partitions may contain different versions. The EWC V4.1 boots from and runs the firmware stored on one partition at a time.
 
-Firmware update with bug fixes or upgrade with new features can be performed in one of two approaches:
+Firmware updates containing bug fixes or new features can be installed using either of the following methods:
 
-1. Automatic firmware update,
-2. Offline (manual) firmware update.
+1. Over-the-air update
+2. Offline (manual) update 
 
-It incorporates a mechanism to protect its stable operation during a firmware update. 
+After a successful update, the EWC V4.1 restarts and runs the new firmware. Existing configuration settings and data log files are retained for use with the new firmware. If the EWC V4.1 cannot boot from the updated partition or detects a damaged software component, it automatically restarts and boots from the partition containing the previous stable firmware. This recovery mechanism prevents an unsuccessful update from leaving the EWC V4.1 inoperable and helps minimize downtime.
 
+The ROM/Firmware Information page consists of three tabs (or subpages): Version, Over-the-air Updates, Manual Updates. They wil lbe be discussed in the following subsections. 
 
-After a successful update, the GL controller system switches to run on the new firmware. All configuration and data log files are brought over to operate on the new firmware. If firmware update fails, the GL controller system returns to run on its previously known stable state version until the update issue is resolved. This process ensures that the GL controller system (and chamber) is always up and running without disruptions.
+### 6.6.1 Version
 
-The **ROM/Firmware Information** page consists of three subpages: (1) Installed Version, (2) Over-the-Air Update, and (3) Manual Update. They are described in the following sections.
+The Version tab, also referred to as Installed Version, displays information about the firmware and software components installed on the GWC. This information includes the package name, operating system ID, control software version, front-end version, and back-end version.
 
-### 6.6.1 Installed Version
+![Version page](https://espec.com/ewcimg/gl/figures/2028707115-S5_6_1-subpage1a.PNG)
 
-The **Installed Version** page displays information of the GL controller system that includes name of the package, operating system ID and control version, front-end and back-end versions. 
-
-![Installed version page](https://espec.com/ewcimg/gl/figures/2028707115-S5_6_1-subpage1a.PNG)
-
-Information on this page can be used to check against the version released by ESPEC.  
-
+Use the information on this tab to verify the installed versions against the versions released by ESPEC. 
 
 ### 6.6.2 Over-the-Air Update 
 
-The **Over-the-Air Update** page displays information about automatic update and remote management service. The process provides remote service support with risk tolerant and efficient over-the-air update via a cloud service provider (called Mender IO) through a unique registration number linked to each GL controller system (and chamber). 
+The **Over-the-Air Update** page displays information about automatic update and remote management service. The process provides remote service support with risk tolerant and efficient over-the-air update via a cloud service provider (called Mender IO) through a unique registration number linked to each EWC V4.1 (and chamber). 
 
 ![Over-the-Air Update setup page](https://espec.com/ewcimg/gl/figures/1079910449-S5_6_2-subpage2a.PNG)
 
-Automatic firmware update is enabled by default with the check mark in the box (depicted in the figure). Over-the-Air update can only happen if the target GL controller system has access to the Internet. This update option can be disabled by the customer by unchecking the box. If a new update package is available, update process will commence when the target chamber is in standby mode. 
+Automatic firmware update is enabled by default with the check mark in the box (depicted in the figure). Over-the-Air update can only happen if the target EWC V4.1 has access to the Internet. This update option can be disabled by the customer by unchecking the box. If a new update package is available, update process will commence when the target chamber is in standby mode. 
 
 The Remote Management Service is a feature that allows ESPEC software engineering team to access and troubleshoot the GL controller remotely through Mender. It is disabled by default indicated by the red triangle status icon, depicted in the figure. 
 
 Customer and their IT department have complete control and freedom to dictate the use of Mender cloud service and Remote Management Service. Should they decide to use the service, they must proceed as follows:
 
-1. Set GL controller system with access to the Internet
-2. Start the GL controller system
+1. Set EWC V4.1 with access to the Internet
+2. Start the EWC V4.1 or the GL Controller System
 3. Access the **Firmware** submenu under **Settings**
 4. Enable the Remote Management Service (check the ``Enabled'' box)
 5. Save the setting via the **Save** button (in the upper-right corner)
-6. Reboot the GL controller system via the **Accessory** page (refer to 6.11 for details)
+6. Reboot the EWC V4.1 or the GL Controller System via the **Accessory** page (refer to 6.11 for details)
 
 ### 6.6.3 Manual Update via HMI 
 
-Manual firmware update can be performed right on the chamber via its HMI. This option is made possible for the GL controller system that operates as a stand-alone system, isolated and not part of a network, where automatic Over-the-Air update cannot be completed over the Internet.
+A firmware update can be installed locally from a USB storage device through the EWC V4.1 HMI. This method is useful for a GL or T-Series chamber operating as a standalone system or whenever an over-the-air update cannot be obtained through the Internet.
+
+For a chamber without a EWC V4.1 HMI, such as a P300 chamber, the same update method can be performed using a monitor connected directly to the EWC V4.1 HDMI or video port.
+
+The following procedure explains how to perform a manual firmware update on a GL or T-Series chamber through the EWC V4.1 HMI.
 
 **_Procedure_**: 
 
-1. Obtain Firmware Update Package from ESPEC and put it on a USB device
+1. Obtain the firmware update package from ESPEC and copy it to a USB storage device.
 
-2. Set the chamber in Standby mode
+2. Place the chamber in Standby mode.
 
-3. Plug the USB device (from step 1) into the USB port as shown:
- 
+3. Insert the USB storage device into the external USB port shown in the following figure.
+
     ![External ports](https://espec.com/ewcimg/gl/figures/1703896270-S5_4_1N-external-ports-001a.PNG)
 
-4. Press **Setup** (see arrow 1) followed by **ROM/Firmware Information**; press **Manual Update** subpage (2), then press **Browse** (3) to select the update package from the list on the USB device and press **Accept**. 
+4. Select **Setup**, and then select **ROM/Firmware Information**.
 
     ![Apply firmware update](https://espec.com/ewcimg/gl/figures/2491955005-S5_6_3-ROM-info-p3-002ab.PNG)
 
-5. The system begins to upload the update file which will take several minutes. 
+5. Open the Manual Update page and select **Browse**.
 
-6. When update is complete, reboot the system with the **REBOOT** button.  
+6. Select the firmware update package on the USB storage device, and then select **Accept**.
 
-7. The GL controller system has been updated. Its new firmware version can be found under the **Installed Version** page. 
+7. Wait while the EWC V4.1 uploads and installs the update package. This process may take several minutes.
+
+8. When the update is complete, select REBOOT to restart the GWC.
+
+9. After the system restarts, open the Installed Version page and verify that the new firmware version is displayed.
 
 ### 6.6.4 Manual Update via Local Network
 
@@ -3000,7 +3777,7 @@ Manual firmware update via a local network is another alternative option. Instea
 
 1. Obtain Firmware Update Package from ESPEC and put it on the PC (or USB).
 
-2. Launch a Web browser on the PC. Access the GL controller system via its hostname or its IP address. Refer to Chapter 8 for details on the URL format. 
+2. Launch a Web browser on the PC. Access the GL Controller System via its hostname or its IP address. Refer to Chapter 8 for details on the URL format. 
 
 3. Set the chamber in standby mode. 
 
@@ -3028,23 +3805,29 @@ The GL controller can rollback its firmware to the previous stable state via the
 
 ## 6.7 Set Defrost
 
-Frost may form on the cooler in temperature operations below 40 &deg;C. Defrost the chamber in the following cases. 
+Frost may form on the cooler when the chamber operates at temperatures below 40 &deg;C. Manually defrost the chamber when any of the following conditions occurs:
 
-* If temperature inside the chamber is uncontrollable or rises slowly. 
-* If air blowing from the chamber is weak (when the door is opened).
-* If frost or ice forms on test area wall. 
+* The chamber temperature cannot be controlled or rises slowly.
+* Airflow from the chamber is weak when the door is open.
+* Frost or ice forms on the walls of the test area.
 
 ![Operate Defrost mode](https://espec.com/ewcimg/gl/figures/3827918121-S8_4_3-defrost-0001b.PNG)
 
-There is no automatic defrost operation; hence, this option is greyed out (see above figure). Defrost must be operated manually. The following procedure outlines the general steps to conduct defrost on GL chambers. Refer to your specific chamber manual for instructions on manual defrost operation. 
+The EWC V4.1 does not provide automatic defrost operation; therefore, the Set Defrost option is grayed out, as shown in the preceding figure. Defrost must be performed manually.
+
+The following procedure provides general instructions for manually defrosting a GL chamber. Refer to the applicable chamber manual for model-specific defrost instructions.
 
 **_Procedure_**:
 
-1.  Check the main power switch is in the ON position. If the GL controller system is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default user account (called localhost) to operate the chamber. 
+1. Verify that the main power breaker is in the ON position.
 
-    ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3959919147-S8_3_8-step1-001.PNG)
+   * If the GL Controller System is on and the touchscreen is in sleep mode, tap the touchscreen to wake it, and then proceed to Step 2.
 
-2. Press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it. Press **Configuration** (3); then press **Operation Process** (4). 
+   * If the system is off, set the main power breaker to the ON position. Within approximately one minute, the touchscreen turns on and the system automatically logs in using the localhost account.
+
+   ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3959919147-S8_3_8-step1-001.PNG)
+
+2. Select the Menu button (1) in the Status Bar. Verify that the floating keyboard is enabled. A diagonal bar over the Keyboard button indicates that it is disabled. If necessary, select the Keyboard button (2) to enable it. Select Configuration (3), and then select Operation Process (4).
 
     ![Accessing Operation Process configuration page](https://espec.com/ewcimg/gl/figures/3010205281-S8_3_7-step2-0001a.PNG)
 
@@ -3061,7 +3844,7 @@ There is no automatic defrost operation; hence, this option is greyed out (see a
 
 7. Return settings to their original configuration if modification was made in Step 3 (using the recorded notes).  
 
-**Power OFF**: Set the main power breaker in the OFF position. 
+**Power OFF**: If the chamber will not be used after defrosting, set the main power breaker to the OFF position.
 
 ## 6.8 Set Time Meters 
 
@@ -3081,11 +3864,11 @@ If a component has been serviced (or replaced), its record of operation time sho
 
 **_Procedure_**: 
 
-1. Press **Setup** in the (left) menu bar (see arrow 1). Press **Set Time Meters** (arrow 2). 
+1. Select **Setup** in the (left) menu bar (see arrow 1). Select **Set Time Meters** (arrow 2). 
 
     ![Steps to accessing Set Timer Meters from the Menu bar](https://espec.com/ewcimg/gl/figures/2310940074-S5_8-step1-001bba.PNG)
 
-2. Press the reset button of humidity system (arrow 1). Press Yes (arrow 2).  
+2. Select the reset button of humidity system (arrow 1). Select Yes (arrow 2).  
 
     ![Resetting time meters of humidity system](https://espec.com/ewcimg/gl/figures/1216486535-S5_8-step2-000a.PNG)
 
@@ -3096,42 +3879,48 @@ If a component has been serviced (or replaced), its record of operation time sho
 
 ## 6.9 Set Back Trace 
 
-The GL controller automatically records back trace data during operation. The data contain set points and process values of temperature/humidity and control value information of other components required to control the GL controller instrumentation. If an alarm occurs during operation, the GL controller completes the recording of the back trace data. The data can then be downloaded and sent over to Espec diagnostic service for analysis to determine the cause of equipment failure (if any) which lead to an alarm. The customer will be provided with the diagnostic results of the equipment before and after the occurrence of an alarm. 
+For supported chamber controller systems, including GL, T-series and P300 controller systems, the EWC V4.1 automatically records back-trace data during chamber operation. These data include temperature and humidity set points and process values, together with control values and operating information from other chamber components.
 
-Up to ten back trace data are kept on the list at all time. The first back trace data drops from the list to allow the next back trace data to take the spot; and this process repeats indefinitely in a first-in first-out queue. Back trace data can be manually generated via the **Manual Trigger** button (item 6, below). 
+When an alarm occurs, the EWC V4.1 completes and stores a back-trace record. The record can be downloaded and sent to ESPEC Diagnostic Service for analysis. The recorded conditions before and after the alarm can help identify the cause of the alarm and determine whether an equipment failure occurred. ESPEC then provides the customer with the diagnostic results.
+
+The EWC V4.1 retains up to ten back-trace records. When a new record is created after the list is full, the oldest record is automatically deleted. Records are therefore retained using a first-in, first-out sequence. A back-trace record can also be generated without an alarm by selecting **Manual Trigger** (item 6).
 
 ![Back trace page listing back trace data for each alarm occurrence](https://espec.com/ewcimg/gl/figures/2707886627-S5_9-back-trace-data-000a.PNG)
 
 | No. | Category | Description                     |
 |---|------------------|---------------------------------------------------|
-| 1   | Alarm     | Alarm notification              |
-| 2   | Alarm ID  | Lists ID number of alarm        |
-| 3   | Device    | Lists device or component that tripped an alarm   |
-| 4   | Date/Time | Lists date and time alarm occurred |
-| 5   | Download Button | Lists button to download back trace data  |
-| 6   | Manual Trigger  | This button allows a manual generation of the back trace data |
+| 1   | Alarm     | Displays the alarm notification.            |
+| 2   | Alarm ID  | Displays the identification number assigned to the alarm.    |
+| 3   | Device    | Identifies the device or component associated with the alarm. |
+| 4   | Date/Time | Displays the date and time when the alarm occurred. |
+| 5   | Download Button | Downloads the selected back-trace record. |
+| 6   | Manual Trigger  | Manually generates a back-trace record. |
 
 ### 6.9.1 Download Back Trace Data 
 
-The following procedure outlines the steps to access and download the back trace data associated with an overheating alarm ID 003-3000 (depicted in the previous figure) as an example. The data will be exported out to a USB device connected to the GL controller system.  
+The following procedure explains how to download the back-trace data associated with overheating alarm ID 003-3000, shown in the preceding figure. The data are exported to a USB storage device connected to the GL Controller System. 
 
 **_Procedure_**:
 
-1. If the GL controller system is already on and its touchscreen is in sleep mode, tab your finger on the touchscreen and proceed to Step 2 (below). From a cold start, set the main power breaker in the ON position. Within a minute, the touch-screen display will come on. The system automatically logs in using the default localhost user account to operate the chamber.
+1. Verify that the main power breaker is in the ON position.
 
-2. Plug in a USB device into the USB port (see arrow) at the front of the chamber. 
+   * If the GL Controller System is on and the touchscreen is in sleep mode, tap the touchscreen to wake it, and then proceed to Step 2.
+
+   * If the system is off, set the main power breaker to the ON position. Within approximately one minute, the touchscreen turns on and the system automatically logs in using the localhost account.
+
+2. Insert a USB storage device into the external USB port at the front of the chamber. 
 
     ![External ports](https://espec.com/ewcimg/gl/figures/1703896270-S5_4_1N-external-ports-001a.PNG)
 
-3. Press **Setup** in the menu bar (see arrow 1). Press the **Set Back Trace** tab (see arrow 2). 
+3. Select **Setup** from the Menu Bar (1), and then select **Set Back Trace** (2).
 
     ![Accessing the Back Trace page](https://espec.com/ewcimg/gl/figures/3438037417-S5_9-step1-001a.PNG)
 
-4. Locate alarm ID 003-3000 (see arrow 1). Press the export button (see arrow 2) to export the data file out to the USB device.   
+4. Locate alarm ID 003-3000 (1), and then select its Download button (2) to export the associated back-trace data to the USB storage device.
 
     ![Exporting back trace data for ALM 003-3000](https://espec.com/ewcimg/gl/figures/1226316684-S5_9_1-step3-000ab.PNG)
 
-5. Back trace data will be stored (automatically) in the external USB device as MS Excel format with extension **.xlsx** with with date/time stamp associated with the alarm.  
+5. Verify that the back-trace data have been saved on the USB storage device as a Microsoft Excel workbook with the .xlsx filename extension. The filename includes the date and time associated with the alarm.  
 
 
 ### 6.9.2 Create Back Trace Data 
@@ -3140,7 +3929,7 @@ The back trace data can be created manually in case a diagnostic analysis is nee
 
 **_Procedure_**: 
 
-1. Press the **Manual Trigger** button (see arrow 6). 
+1. Select the **Manual Trigger** button (see arrow 6). 
 
     ![Manually creating back trace data](https://espec.com/ewcimg/gl/figures/873379190-S5_9_2-step1-000a.PNG)
 
@@ -3148,64 +3937,98 @@ The back trace data can be created manually in case a diagnostic analysis is nee
 
     ![Rendering back trace data](https://espec.com/ewcimg/gl/figures/694942249-S5_9_2-step2-002a.PNG)
 
-3. Once data generation is complete, the data file is populated at the bottom of the list. To fetch the data, press the export button (see arrow).   
+3. Once data generation is complete, the data file is populated at the bottom of the list. To fetch the data, select the export button (see arrow).   
 
     ![Back trace data from manual rendering](https://espec.com/ewcimg/gl/figures/2413965673-S5_9_2-step3-001a.PNG)
 
-4. Data file will be exported out to the attached USB device. If this procedure is performed on a PC accessing the GL controller system remotely on a network, the data file will be downloaded and stored in the Downloads folder on the PC. Filename of the data is associated with the current date and the key word ``manual'' with extension **.xlsx**. The data can be open and viewed on MS Excel. 
+4. Data file will be exported out to the attached USB device. If this procedure is performed on a PC accessing the GL Controller System remotely on a network, the data file will be downloaded and stored in the Downloads folder on the PC. Filename of the data is associated with the current date and the key word ``manual'' with extension **.xlsx**. The data can be open and viewed on MS Excel. 
 
 ## 6.10 Data Download (Log Data Backup) 
 
-Data log can be archived as data backup using Samba. This feature (and this page) requires an administrator's privilege to configure the data backup. 
+EWC V4.1 acts as an SMB client and automatically copies logged data to a shared folder hosted by a Windows computer or Samba server. The backup can be performed every 5 minutes, once per hour, or once per day. To configure the destination, specify the network share path, authentication credentials, applicable workgroup or domain, and an SMB protocol version supported by the destination server.
 
 ![Data backup via Samba share](https://espec.com/ewcimg/gl/figures/2130403341-S6_10-data-download-001.PNG)
 
+The fields could be described as follows:
+
+| Setting | Description                 |
+|---------|-----------------------------|
+| **Enable**     | Enables or disables automatic backup of logged data.                                         |
+| **Frequency**  | Specifies whether logged data are backed up every 5 minutes, once per hour, or once per day. |
+| **Share Path** | Specifies the destination network share using the format `//hostname-or-IP/share-name`.      |
+| **User**       | Specifies the username used to authenticate with the destination server.                     |
+| **Password**   | Specifies the password used to authenticate with the destination server.                     |
+| **Domain**     | Specifies the workgroup or domain required for server authentication.                        |
+| **Version**    | Specifies the SMB protocol version used to communicate with the destination server.          |
+
+Before performing the following procedure, create a shared folder on the destination computer or server. The specified user account must have permission to write data to the shared folder.
+
+The following procedure explains how to configure automatic backup of logged data.
+
 **_Procedure_**:
 
-1. Log in as admin
+1. Log in using the admin account.
 
-2. Select the **Setup** menu (in the menu bar)
+2. Select **Setup** from the Menu Bar.
 
-3. Select the **Data Download (Log Data Backup)** submenu
+3. Select **Data Download (Log Data Backup)**.
 
-A shared folder must be created on the target server (or computer) that hosts a Samba share. Then complete the following steps:
-
-1. Turn on Samba with the check mark in the box to enable the feature. **_Note:_** If this box is not checked, all the required fields are grayed out (cf. previous figure). 
+4. Select the **Enable** check box to enable automatic backup. 
+   **_Note:_** When the Enable check box is cleared, the remaining configuration fields are grayed out and unavailable.
 
     ![Completing the required fields for Samba data backup](https://espec.com/ewcimg/gl/figures/2919750157-S6_10-data-download-002.PNG)
 
-2. Set the backup frequency via the drop-down menu. Three options are available: (1) every 5 minutes (default), (2) Once per hour, and (3) Once per day.  
+5. From the Frequency drop-down menu, select one of the following backup intervals:
 
-3. Enter the correct path to the shared folder on your server. 
+   * Every 5 minutes (default)
+   
+   * Once per Hour
 
-4. The shared folder requires the complete credentials (username and password). Enter them in the appropriate fields, along with the correct domain as may be part of the shared folder. 
+   * Once per Day
 
-5. Apply the **Save** button (red dot, bottom of menu bar) to save the settings.
+6. In the Share Path field, enter the path to the shared folder using the following format:
+
+   //hostname-or-IP/share-name
+
+7. Enter the username and password for an account authorized to write to the shared folder. If required by the destination server, enter the applicable workgroup or domain in the Domain field.
+
+8. From the Version drop-down menu, select an SMB protocol version supported by the destination server.
+
+9. Select **Save** at the bottom of the Menu Bar to save the settings.
  
 
-## 6.11 Accessory & GL Controller Power Management
+## 6.11 Accessory & EWC V4.1 Power Management
 
-The **Accessory** page allows the operator with two control options: (1) HMI screensaver and (2) GL controller power management. The HMI screensaver option is available (and visible) only when operated on the HMI. The following figure depicts both the HMI screensaver and power management options. The hour meter information is posted at the top of this page to indicate how long the instrumentation has been in operation. 
+The Accessory page displays operating-time information and provides controls for the HMI screensaver and EWC V4.1 power management.
+
+The Hour Meter at the top of the page displays the accumulated operating time of the chamber instrumentation in hours and minutes. The HMI Screensaver Timeout setting specifies how long the HMI can remain inactive before the screensaver starts. This setting must be configured directly from the EWC V4.1 HMI. When the Accessory page is accessed through the Web-based UI, the screensaver setting cannot be changed remotely, as shown below.
+
+![HMI setting restriction on Web-based UI](https://espec.com/ewcimg/gwc/figures/S6_11-Accessory-WebUI-001.png)
+
+The Controller Power area provides access to EWC V4.1 power-management controls. The following figure shows the Screensaver page displayed on the HMI. 
 
 ![Accessory page with HMI screensaver and power management options](https://espec.com/ewcimg/gl/figures/1616749110-S5_11-accessory-001ab.PNG)
 
-| No. | Name       | Description |
-|---|------------------|---------------------------------------------------|
-| 1   | Hour Meter | Displays hour meter information of the chamber  |
-| 2   | HMI Screensaver | Timeout screensaver; only available on HMI operation   |
-| 3   | Power Management | GL controller power management options |
+| No. | Name  | Description    |
+|---| ---------- | ----------------------------- |
+| 1   | Hour Meter  | Displays the accumulated operating time of the chamber instrumentation in hours and minutes.   |
+| 2   | HMI Screensaver Timeout | Specifies the period of HMI inactivity before the screensaver starts. This setting must be configured directly from the EWC V4.1 HMI and cannot be changed through the Web-based UI. |
+| 3   | Controller Power   | Provides access to EWC V4.1 power-management controls.  |
+
 
 ### 6.11.1 HMI Screensaver 
 
-The GL controller system has a screensaver feature to control the HMI display with timeout options in 10 minutes, 30 minutes and 1 hour, as depicted in the above figure. With a 10-min timeout setting, the HMI display goes to sleep if there are no activities on the HMI screen for 10 minutes. The GL controller system continues in its operating mode, while the HMI is in sleep mode. To turn the HMI display back on, simply tab the finger anywhere on the HMI screen once and wait for about four seconds for it to illuminate. 
+The HMI Screensaver Timeout setting determines how long the EWC V4.1 HMI can remain inactive before the screensaver starts. This setting affects only the HMI display; it does not stop chamber operation or turn off the GWC.
 
-### 6.11.2 Restart Services or Reboot GL Controller 
+The screensaver timeout must be configured directly from the EWC V4.1 HMI. When the Accessory page is accessed through the Web-based UI, the setting is unavailable for modification and the message Must be configured from the HMI directly is displayed.
 
-Sometimes, certain services of the GL controller system may stop working due to a momentary disruption, such as a network was unplugged; and that service refuses to restart automatically. The **Restart Services** button can be used to manually restart those services. 
+### 6.11.2 Restart Services or Reboot EWC V4.1 
 
-Sometimes, a certain setting may require rebooting the GL controller system. For example, if a firmware update is performed manually via the HMI screen, the GL controller requires rebooting via the **Reboot Controller** button. This action will reboot the operating system of the GL controller, while the chamber and its components remain powered on. 
+Sometimes, certain services of the EWC V4.1 related to the chamber may stop working due to a momentary disruption, such as a network was unplugged; and that service refuses to restart automatically. The **Restart Services** button can be used to manually restart those services. 
 
-During a reboot process, the operating system starts all processes to reconnect communication and verify the configuration on the GL controller and the chamber operation. Within in a minute, the HMI display comes on. The GL controller system automatically logs the localhost user in for operation.
+Sometimes, a certain setting may require rebooting the GWC. For example, if a firmware update is performed manually via the HMI on a GL chamber, rebooting the system is required. This action will reboot the operating system of the GWC, while the chamber and its components remain powered on. 
+
+During a reboot process, the operating system starts all processes to reconnect communication and verify the configuration on the GL controller and the chamber operation. Within in a minute, the HMI display comes on. The GL Controller System automatically logs the localhost user in for operation.
 
 ## 6.12 Display Customization: Home and Submonitor Pages 
 
@@ -3219,7 +4042,7 @@ The display and layout of Home and Submonitor Page 2 and Page 3 are customizable
 |---|------------------|---------------------------------------------------|
 | 1   | Add/Create | Create a new widget; a new widget is placed at the bottom of the current page. |
 | 2   | Save | Apply the changes to the current page | 
-| 3   | Back | Cancel; press this **Back** button, followed by Yes, to cancel the current settings and return to default setting.| 
+| 3   | Back | Cancel; select this **Back** button, followed by Yes, to cancel the current settings and return to default setting.| 
 
 A widget selection window appears when any widget button is activated (see arrows), as depicted in the following figure.
 
@@ -3267,19 +4090,19 @@ The following procedure outlines the general steps to edit the links on the Home
 
 2. Access the Home menu. 
 
-3. Press the edit button in the secondary menu (see arrow).
+3. Select the edit button in the secondary menu (see arrow).
 
     ![Set the Home page in edit mode](https://espec.com/ewcimg/gl/figures/1006079423-S6_12_2-step3-001a.PNG)
 
-4. Press the edit button of the desired widget to be edited (see arrow). Example: Edit the *Start Prog. 1* widget.   
+4. Select the edit button of the desired widget to be edited (see arrow). Example: Edit the *Start Prog. 1* widget.   
 
     ![Select a widget or link for editing](https://espec.com/ewcimg/gl/figures/4269976903-S6_12_2-step4-001a.PNG)
 
-5. Select a new widget to replace the current one. Example: Select *Set Sampling* (see arrow). **_Note:_** Program 2 or 3, etc., may be selected. This example illustrates that any widget can be used as a replacement. To remove the selected (current) widget, press **Delete**; to close the widget selection window, press **Close**. 
+5. Select a new widget to replace the current one. Example: Select *Set Sampling* (see arrow). **_Note:_** Program 2 or 3, etc., may be selected. This example illustrates that any widget can be used as a replacement. To remove the selected (current) widget, select **Delete**; to close the widget selection window, select **Close**. 
 
     ![Select a new widget or delete the current one](https://espec.com/ewcimg/gl/figures/4259717268-S6_12_2-step5-001aa.PNG)
 
-6. Press the check button, followed by Yes (in dialog box), to save the setting. Or, press the back button followed by Yes to cancel the editing task.
+6. Select the check button, followed by Yes (in dialog box), to save the setting. Or, select the back button followed by Yes to cancel the editing task.
 
     ![Save new settings or cancel entire operration](https://espec.com/ewcimg/gl/figures/4111005989-S6_12_2-step6-001a.PNG)
 
@@ -3293,21 +4116,21 @@ The following procedure outlines the general steps to create a new link on the H
 
 2. Access the Home menu.
 
-3. Press the edit button in the secondary menu (see arrow).
+3. Select the edit button in the secondary menu (see arrow).
 
     ![Set the Home page in edit mode](https://espec.com/ewcimg/gl/figures/1006079423-S6_12_2-step3-001a.PNG)
 
-4. Press the plus (+) button to create a new widget (see arrow). 
+4. Select the plus (+) button to create a new widget (see arrow). 
 
     ![Creating a new widget](https://espec.com/ewcimg/gl/figures/1671121483-S6_12_3-step4-001a.PNG)
 
 5. The new widget is placed at the bottom of the display area (scroll down if necessary to access it).
 
-6. Press (or Click) and drag the widget to a desired location. 
+6. Select (or Click) and drag the widget to a desired location. 
 
     ![Positioning the widget in the layout](https://espec.com/ewcimg/gl/figures/2751405702-S6_12_3-step6-001a.PNG)
 
-7. Press the edit button of the widget to create a new link (see arrow). 
+7. Select the edit button of the widget to create a new link (see arrow). 
 
     ![Editing the new widget](https://espec.com/ewcimg/gl/figures/2095987255-S6_12_3-step7-001a.PNG)
 
@@ -3316,95 +4139,186 @@ The following procedure outlines the general steps to create a new link on the H
 
 # 7 Configuration Menu 
 
-The GL Configuration menu, being part of the **Setup** menu outlined in Chapter 6, is the administration page where different settings and configuration options can be applied to the GL controller and the chamber. For this reason, this page should be off limit to regular users. User privileges can be enforced via the **Users (Register User Password)** setup page. Refer to Section 7.4 for details.
+The Configuration menu is part of the Setup menu described in Chapter 6. It provides administrative settings for configuring the EWC V4.1 and the connected chamber controller. Because changes to these settings can affect chamber communication, control, and operation, access should be limited to authorized users. Access privileges can be assigned through Users (Register User Password). Refer to Section 7.4 for details.
 
-Under this menu, the following can be configured: Set Communication, Operation Process, Control Attainment Range, Time Signal Names, Display Setup, Set Language, Set Sound, Set Date/Time, Users (register users and passwords), Sensor Offset, Set Chamber Details, Set Option, Email, Service and Macros. 
+The Configuration menu contains the following options:
 
+* Set Communication
+* Operation Process
+* Control Attainment Range
+* Time Signal Names
+* Display Setup
+* Set Language
+* Set Sound
+* Macros
+* Set Date/Time
+* Users (Register User Password)
+* Sensor Offset
+* Set Chamber Details
+* Set Option
+* Email
+* Service
+
+The available options may vary depending on the connected chamber controller, chamber configuration, and user privileges.
 
 ## 7.1 Set Communication 
 
-The GL controller system supports four different communication methods: RS485, RS232, GPIB and LAN. The LAN is the standard setting. 
+The **Set Communication** page contains two distinct areas:
 
-![The Set Communication page](https://espec.com/ewcimg/gl/figures/1213643087-S6_1-set-comm-003a.PNG)
+- **Communication Type**, which configures direct communication with the GL Controller in a GL Controller System.
+- **LAN/Network Status**, which displays network information for the GWC.
 
-| No. | Name | Description |
-|---|------------------|---------------------------------------------------|
-| 1   |Path indicator | Path to Set Communication; it indicates the path to the Set Communication via the Menu bar or the Menu button    |
-| 2   | Communication Type | Lists of types of supported communication: RS485, RS232, GPIB, LAN.  |
-| 3   | LAN Communication | Configuration page for LAN communication; it is the standard setting. | 
-| 4   | Network Status | Display network status, interface and configuration protocol | 
+**Communication Type:**
 
+The Communication Type area with four available communication options applies only to a GL Controller System. Because the GL Controller is software-based and runs on the GWC, it uses the EWC V4.1 hardware interfaces to communicate directly with external devices. TCP/IP is provided by default. Serial communication through RS-232 or RS-485 is also available when the required serial hardware is installed.
+
+This area does not configure communication interfaces provided directly by a separate chamber controller. For example, the serial communication interfaces of a P300 controller are provided by the serial ports on the P300. Similarly, serial communication with a Watlow F4T is provided through the communication module installed in the F4T. These controller-provided interfaces are configured separately and are not controlled by the Communication Type selections on this page.
+
+The Communication Type area also displays GPIB; however, GPIB is not currently supported by the GWC.
+
+**LAN/Network Status:**
+
+The LAN/Network Status area applies to all supported chamber controllers. It displays network identification and configuration information for the GWC, including:
+
+* IP address
+* Subnet mask
+* MAC address
+* Hostname
+* Default gateway
+* DNS server addresses
+* User Network (eth0) information
+* Internal Network (eth1) information, when configured
+
+The use of the EWC V4.1 Ethernet ports depends on the connected chamber controller and system configuration.
+
+| Controller | Communication Interface | Internal Network (**eth1**) |
+|------|----------|-------------------------|
+| **GL** | Internal software interface | Not used |
+| **T-Series** | Ethernet TCP/IP | Used  |
+| **P300** | RS-422 (default); RS-232 | Not used |
+| **Watlow F4T (TCP/IP)** | Modbus TCP/IP | Used  |
+| **Watlow F4T (Serial)** | Modbus RTU over RS-232 | Not used |
+| **Watlow F4 (Serial)** | Modbus RTU over RS-232 | Not used |
+| **SCP220** | RS-232 | Not used |
+| **ES102** | RS-232 | Not used |
+
+An Ethernet interface that is not configured may display its MAC address without displaying an IP address or subnet mask.
+
+The following three figures show the **Set Communication** pages for the GL Controller System, SCP220 Controller System, and T-Series Controller System, respectively.
+
+![Set Communication page for the GL Controller System](https://espec.com/ewcimg/gwc/figures/S7_1-GL-set-communication-page-001.png)
+
+![Set Communication page for the SCP220 Controller System](https://espec.com/ewcimg/gwc/figures/S7_1-scp220-set-communication-page-001.png)
+
+![Set Communication page for the T-Series Controller System](https://espec.com/ewcimg/gwc/figures/S7_1-T-series-set-communication-page-001.png)
+
+The **Set Communication** pages for the SCP220 and T-Series Controller Systems have similar layouts. However, the SCP220 Controller System uses only **eth0** for EWC V4.1 network communication, whereas the T-Series Controller System uses **eth0** for the user network and **eth1** for the internal Ethernet connection between the EWC V4.1 and the T-Series controller.
+
+The **Set Communication** page for the GL Controller System includes the **Communication Type** selections and an additional button (**LAN Communication Test**) on the right side of the page, as shown in the following figure. This button provides access to an interface for sending native commands directly to the GL Controller for testing (discussed in Section 7.1.5). Because the GL page contains all the major components of the **Set Communication** page, it is used in the following figure to identify and describe those components.
+
+![Components of the GL Set Communication page](https://espec.com/ewcimg/gwc/figures/S7_1-GL-set-communication-page-001a.png)
+
+| No.    |Name               | Description             |
+|---|--------------|---------------------------------------------------|
+| 1 | Path Indicator | Displays the current navigation path to the **Set Communication** page within the EWC V4.1 UI. |
+| 2 | Communication Type | Provides the communication selections for direct communication with the GL Controller: **RS-485**, **RS-232**, **GPIB**, and **LAN**. Selecting a supported interface makes the applicable configuration button available. Refer to Sections 7.1.1 through 7.1.4 for details. **GPIB** is displayed but is not currently supported. |
+| 3 | LAN Communication Test | Opens an interface for sending native text commands directly to the GL Controller and viewing the responses. Refer to Section 7.1.5. |
+| 4 | Network Status | Displays the EWC V4.1 network interfaces and their current configuration information, including the IP address, subnet mask, MAC address, hostname, default gateway, and DNS server addresses. |
+
+Sections 7.1.1 through 7.1.4 describe the communication interfaces and their configuration settings. Section 7.1.5 describes how to use LAN Communication Test to send native text commands directly to the GL Controller.
 
 ### 7.1.1 RS-485 Interface
 
-The following figure depicts the RS-485 setup screen. When attempting to communicate via the RS-485 protocol, make sure the configuration on the client side has a matching set of parameters illustrated in this figure (described in the accompanying table).  This setting overrides that on the client device.  RS-485 (Recommended Standard-485) is a serial interface standard for multipoint communication lines that was adopted by the Electronic Industries Association (EIA). 
+RS-485 (Recommended Standard 485) is a serial interface standard developed for multipoint communication. It allows multiple chambers or other devices to communicate over the same serial communication line.
 
-**_Note:_** The RS-485 setting used here is the standard protocol. Therefore, the **protocol** selection and **echo back** options are not available.    
+The following figure shows the RS-485 configuration page. To communicate through the RS-485 interface, configure the client device with communication parameters that match those specified on this page. The available parameters are described in the accompanying table.
 
-![RS-485 protocol and setting](https://espec.com/ewcimg/gl/figures/3989606209-S6_1-RS485-cfg-002a.PNG)
+***Note:*** The GL standard communication protocol is used for RS-485 communication. Therefore, the **Protocol** and **Echo Back** settings are fixed and cannot be changed.
 
-| No.  | Name   | Description | 
-|---|------------------|---------------------------------------------------|
-| 1    | Address | Specify the address number from 1 to 16. The address number is assigned to identify the chamber. Make sure that it is not the same as the address of other chambers connected. |
-| 2    | Delimiter  | End packet signal with delimiter with option CR, LF or CR+LF. Make sure to select CR+LF (default setting).  |
-| 3    | Baud Rate | Select from 4800, 9600, and 19200. Default setting is 9600.   |
-| 4    | Parity | Select from None, Odd, and Eve. Default setting is None.   |
-| 5    | Data Bits | Select from 8 and 7. Default setting is 8bits.  |
-| 6    | Stop Bits | Select from 1 and 2. Default setting is 1.    |
+![RS-485 configuration settings](https://espec.com/ewcimg/gl/figures/3989606209-S6_1-RS485-cfg-002a.PNG)
 
-### 7.1.2 RS-232C Interface 
+| No. | Name | Description |
+|---|------------|---------------------------------------------------|
+| 1 | Address | Specifies the chamber address from 1 through 16. Each chamber connected to the same multipoint communication line must have a unique address. |
+| 2 | Delimiter | Specifies the character or character sequence that terminates each command: **CR**, **LF**, or **CR+LF**. The default setting is **CR+LF**. |
+| 3 | Baud Rate | Specifies the communication speed: **4800**, **9600**, or **19200** baud. The default setting is **9600** baud. |
+| 4 | Parity | Specifies the parity setting: **None**, **Odd**, or **Even**. The default setting is **None**. |
+| 5 | Data Bits | Specifies a data length of **7** or **8** bits. The default setting is **8** bits. |
+| 6 | Stop Bits | Specifies **1** or **2** stop bits. The default setting is **1** stop bit. |
 
-RS-232C (Recommended Standard-232) is a serial interface widely adopted for transmission between computers and peripheral devices. It is based on a communication standard of the EIA. 
+### 7.1.2 RS-232C Interface
 
-The RS-232C setup screen follows the similar configuration protocol of the RS-485 with the exception that it does not have an address. When attempting to communicate via the RS-232 protocol, make sure the configuration on the client side has a matching parameter as illustrated in this screen; it overrides that on the client device. 
+RS-232C is a standard for point-to-point serial communication between devices.
+
+The Set RS-232C Interface page provides settings similar to those of the RS-485 interface, except that RS-232C does not require a chamber address. The available settings include the communication mode, delimiter, baud rate, parity, data bits, and stop bits.
+
+To communicate through the RS-232C interface, configure the client device with communication parameters that match those specified on this page, as shown in the following figure.
+
+![RS-232C configuration settings](https://espec.com/ewcimg/gwc/figures/S7_1_2-GL-RS232C-setting-001.png)
 
 ### 7.1.3 GPIB Interface 
 
 The General Purpose Interface Bus or GPIB is a standard parallel interface used for attaching sensors and programmable instruments to a computer. It is officially known as IEEE-488 (Standard No. 488 of the Institute of Electrical and Electronic Engineers [USA]) which was based on the HP-IB (Hewlett-Packard Interface Bus) standard of Hewlett-Packard Company, often referred to as GI-IB (IEEE-488/HP-IB). 
 
-The GPIB setup screen and its configuration option is currently unavailable/unsupported.
+This communication option is currently unsupported on the GL Controller System. 
 
-### 7.1.4 Set LAN: Network Interface & Setup
+### 7.1.4 Set LAN (Network Setup)
 
-With the GL controller instrumentation connected to LAN, you can access the chamber to control and operate it remotely, just as you would on the HMI.  The Set LAN setup screen displays the GL controller network protocol and its configuration. By default, the GL controller uses DHCP to join a LAN network. Its IP address will be provided by the DHCP server of that network. 
+The Set LAN (Network Setup) page contains settings for the EWC V4.1 network connection, native text-command communication with the GL Controller, and authentication for the legacy RESTful API.
 
-**_Note:_** Details of network configuration and Set LAN editing are provided in Chapter 8.  
+The Network Configuration settings determine how the EWC V4.1 connects to the User Network (eth0). When the EWC V4.1 is connected to the network, the EWC V4.1 UI can be accessed remotely through a Web browser using the EWC V4.1 hostname or IP address.
 
-![LAN network configuration and protocol](https://espec.com/ewcimg/gl/figures/3124032764-S7_1_4N-LAN-network-001a.PNG)
+By default, the EWC V4.1 uses DHCP to obtain its network configuration from a DHCP server. If the EWC V4.1 cannot obtain a DHCP lease, it uses the configured fallback IP address, subnet mask, and gateway. Alternatively, DHCP can be disabled, in which case these values are used as the static network configuration. The following figure shows the fallback network settings displayed when DHCP is enabled.
 
-| No. | Name     | Description  |
-|---|------------------|---------------------------------------------------|
-| 1   | Hostname | Displays the hostname of the GL controller system; it can be used to access the GL controller UI via a Web browser. | 
-| 2   | DHCP     | Protocol option; when DHCP box is checked, IP address provided by DHCP server is used; when unchecked, the GL controller uses a static IP configuration, as shown. Refer to Chapter 8 for details. |
-| 3  | IP Address | Displays the current IP address of the GL controller system|
-| 4  | Subnet Mask | Displays the network subnet mask of the system | 
-| 5  | Gateway | Displays the gateway address for network connection points | 
-| 6  | DNS1 | Displays the primary Domain Name System, DNS 1.  | 
-| 7  | DNS2 | Displays the secondary Domain Name System, DNS 2. | 
-| 8  | Communication Mode | Setting options to control communication mode. | 
-| 9  | Delimiter | Delimiter type to control communication and transmission.  | 
-| 10  | TCP/IP Socket | Communication port selection options. | 
+![Fallback network settings used when a DHCP lease cannot be obtained](https://espec.com/ewcimg/gwc/figures/S7_1_4-GWC-DHCP-fallIP-001.png)
 
-### 7.1.5 LAN Communication Test: HMI or Web Display
+The Communication Setup settings configure access to the native text-command interface of the GL Controller. These settings specify the communication mode, command delimiter, and TCP port. TCP port 57732 is used for direct TCP/IP command communication with the GL Controller. TCP port 10001 is used when the EWC V4.1 provides network access to the GL serial communication interface.
 
-With LAN connection, direct communication with the GL controller via its native text commands can be accomplished remotely that can bypass control on the HMI or the Web browser interface. This type of communication can take place via this LAN Communication Test page locally on the HMI or remotely on the Web display. 
+The available Communication Mode settings are Disabled, Monitor Only, and Monitor and Control. Disabled blocks native command communication. Monitor Only permits commands that retrieve chamber information but prevents commands that change chamber settings or operation. Monitor and Control permits both monitoring and control commands.
+
+The **Legacy RESTful API** setting specifies the authentication mode for the legacy RESTful API used with ESPEC North America Web Controller versions 2.1 through 2.5.
+
+***Note:*** For instructions on editing the EWC V4.1 network configuration, refer to Chapter 8.
+
+![Set LAN (Network Setup) page of GL Controller System using static network](https://espec.com/ewcimg/gl/figures/3124032764-S7_1_4N-LAN-network-001a.PNG)
+
+| No. | Name | Description |
+|---|-----------|----------------------------------------|
+| 1 | Hostname | Displays the EWC V4.1 hostname. The hostname can be used to access the EWC V4.1 UI through a Web browser. |
+| 2 | DHCP | Enables or disables DHCP. When DHCP is enabled, the network settings are assigned by a DHCP server. When DHCP is disabled, a static network configuration can be entered. Refer to Chapter 8 for details. |
+| 3 | IP Address | Displays or specifies the IP address assigned to the EWC V4.1 User Network interface. |
+| 4 | Subnet Mask | Displays or specifies the subnet mask for the User Network. |
+| 5 | Gateway | Displays or specifies the default gateway used to communicate with devices outside the local subnet. |
+| 6 | DNS1 | Displays or specifies the primary DNS server address. |
+| 7 | DNS2 | Displays or specifies the secondary DNS server address. |
+| 8 | Communication Mode | Specifies the operating mode for TCP/IP communication with the native command interface of the GL Controller. |
+| 9 | Delimiter | Specifies the character or character sequence used to terminate each native text command. |
+| 10 | TCP Port | Specifies the TCP port used for native-command communication with the GL Controller. |
+| 11 | Authentication Mode | Specifies the authentication mode for the legacy RESTful API used with ESPEC North America Web Controller versions 2.1 through 2.5. |
+
+### 7.1.5 LAN Communication Test: HMI or Web-based UI
+
+The LAN Communication Test page provides an interface for sending native text commands directly to the GL Controller and viewing the returned responses. The page can be accessed locally through the EWC V4.1 HMI or remotely through the Web-based UI.
+
+Commands sent from this page use the native command interface configured on the Set LAN (Network Setup) page. The applicable command syntax and delimiter must be used.
 
 ![Command prompt and response buffer of LAN Communication Test page](https://espec.com/ewcimg/gl/figures/3641070169-S6_1_5-cmd-prompt-001a.PNG)
 
 | No.  | Name  | Description  | 
 |---|------------------|---------------------------------------------------|
-| 1    | Command Prompt| Issue raw commands here; commands must contain command and delimiter, using the correct syntax of command structure. The prompt supports history commands; previous commands can be recalled with the up-arrow key for editing and reinvocation.  | 
-| 2    | Response Data | Displays responses returned by the GL controller; previously issued command may be re-executed (re-invoked) by clicking on it. | 
+| 1   | Command Prompt | Provides an entry field for native text commands. Each command must use the correct syntax and delimiter. Previously entered commands can be recalled with the up-arrow key, edited, and submitted again. |
+| 2   | Response Data  | Displays responses returned by the GL Controller. A previously submitted command can be selected to submit it again.                                                                                      |
+
 
 The following procedure outlines the steps to open the command prompt to issues raw text commands to the GL controller, locally or remotely from within the GL controller UI.   
 
 **_Procedure_**: LAN Communication Test on HMI or Web Display 
 
-1. Press/click **Setup** (in the menu bar or main home page); press/click Configuration; press/click Set Communication; press/click LAN Communication Test (see arrow).  
+1. Select **Setup** (in the menu bar or main home page); select Configuration; select Set Communication; select LAN Communication Test (see arrow).  
 
     ![Command prompt and response buffer](https://espec.com/ewcimg/gl/figures/911988068-S6_1_5-cmd-hmi-001a.PNG)
 
-2. In the command prompt (see arrow), enter: **date?** and press Enter; enter: **rom?** and press Enter; enter: **temp?** and press Enter. Results are shown as follows. 
+2. In the command prompt (see arrow), enter: **date?** and select Enter; enter: **rom?** and select Enter; enter: **temp?** and select Enter. Results are shown as follows. 
 
     ![Command data and response data](https://espec.com/ewcimg/gl/figures/609353641-S6_1_5-step2-001a.PNG)
 
@@ -3420,11 +4334,11 @@ Examples of GL controller text commands issued on the LAN Communication Test pag
 **_Procedure_**:  Remote control via PuTTY 
 
 
-1. Download the executable or installable package for the desired platform from the PuTTY official web site: https://www.putty.org. 
+1. Download the executable or installable package for the desired platform from the PuTTY official website: https://www.putty.org. 
 
 2. Look up the IP address of the GL controller on the Set Communication page, indicated by the IPv4 Address field, under the **eth0** column (see arrow).  
 
-    ![How to locate IP address of GL controller system](https://espec.com/ewcimg/gl/figures/3188314483-S6_1_5-network-status-001a.PNG)
+    ![How to locate IP address of GL Controller System](https://espec.com/ewcimg/gl/figures/3188314483-S6_1_5-network-status-001a.PNG)
 
 3. Launch PuTTY on your PC and follow the procedure  in the diagram to connect to the GL controller.
     - Enter IP address found in (2). Example: 10.30.200.247
@@ -3434,7 +4348,7 @@ Examples of GL controller text commands issued on the LAN Communication Test pag
 
     ![Network configuration on PuTTY](https://espec.com/ewcimg/gl/figures/2258019861-S6_1_5-putty-comm-001.PNG) 
  
-4. Enter "date?" and press Enter; enter "rom?" and press Enter; enter "temp?" and press Enter. Results are shown below.
+4. Enter "date?" and select Enter; enter "rom?" and select Enter; enter "temp?" and select Enter. Results are shown below.
 
     ![PuTTY input commands and output responses](https://espec.com/ewcimg/gl/figures/1264660407-S6_1_5-putty-cmds-001.PNG) 
  
@@ -3442,9 +4356,15 @@ Examples of GL controller text commands issued on the LAN Communication Test pag
 
 ## 7.2 Set Date/Time 
 
-To keep an accurate date/time of the data log, it is important to have the correct date/time on the GL controller. Data log will bear a date/time stamp used by the GL controller. By default, the GL controller date/time is synchronized using the Network Time Protocol (NTP) server provided by the Debian network time pool. 
+Accurate date and time settings are required to ensure that data logs, alarms, operations, and other recorded events receive the correct timestamps.
 
-Based on this setting, the synchronization can only occur if the GL controller has access to the Internet. Without Internet connection, the NTP server of the Debian network time pool does not work, and the date/time of the GL controller will be out of sync as it may drift from the real time. The purpose of NTP is to apply skewness to the date/time such that it always remains in sync. If your network has its own NTP server, the GL controller can use it. Without a local NTP server, you can still adjust the date/time manually or synchronize it using a local device such as your laptop or PC. 
+By default, the EWC V4.1 synchronizes its date and time through Network Time Protocol (NTP) servers in the Debian NTP pool. This synchronization requires access to those servers through the Internet. If Internet access is unavailable, the system clock may gradually drift from the correct time.
+
+If the local network provides an NTP server, its address can be entered on the Set Date/Time page. Up to four NTP servers can be configured. The EWC V4.1 attempts to use the configured servers to maintain the correct system time.
+
+The date and time can also be set from the EWC V4.1 UI. The page displays the date, time, and time zone obtained from the device accessing the EWC V4.1 UI and provides an option to apply them to the controller. Before applying the settings, verify that the displayed time zone is correct. Applying an incorrect time zone can result in incorrect timestamps.
+
+The HMI Time Zone must be configured directly from the EWC V4.1 HMI. It cannot be changed remotely through the Web-based UI.
  
 ### 7.2.1 Set Date/Time on HMI 
 
@@ -3464,15 +4384,15 @@ The following procedure outlines the steps to adjust date/time and local time zo
 
 **_Procedure_**:  Date/Time and local time zone adjustment on HMI
 
-1. To adjust the date, press the calendar icon (see item 1) and select a new date.  
-2. To adjust the time, press the clock icon (see item 1) and select a new time. 
-3. To adjust local time zone, press the radio button (see item 2) and select a desired time zone on the list. 
-4. Press the Save button in the secondary menu to apply the new setting. 
+1. To adjust the date, select the calendar icon (see item 1) and select a new date.  
+2. To adjust the time, select the clock icon (see item 1) and select a new time. 
+3. To adjust local time zone, select the radio button (see item 2) and select a desired time zone on the list. 
+4. select the Save button in the secondary menu to apply the new setting. 
 
 
-### 7.2.2 Set Date/Time on Remote Display 
+### 7.2.2 Set Date/Time on Web-based UI 
 
-On the Web display, this information can be found on the Set Date/Time page itself, as depicted in the figure. 
+On a WEb-based UI, this information can be found on the Set Date/Time page itself, as depicted in the figure. 
 
 ![Date/Time setting on Web display](https://espec.com/ewcimg/gl/figures/4068765571-S6_2-datetime-web-002a.PNG)
 
@@ -3546,32 +4466,44 @@ The following procedure outlines the steps to set the chamber to stop test after
 
 **_Procedure_**: 
 
-1. Press/click the **Stop Test** button
+1. Select the **Stop Test** button
 2. Enter x minutes in the minute field. Refer to Sections 2.4.4 and 2.4.5 on how to turn on the keyboard/keypad when operating on the HMI.   
-3. Press/click the **Save** icon/button to save the setting.
-4. Press/click the **Back** icon/button to exit. 
+3. Select the **Save** icon/button to save the setting.
+4. Select the **Back** icon/button to exit. 
 
 
 ## 7.4 Users (Register User Password) 
 
-The GL controller supports and allows multiple operators with separate user accounts to control and operate the instrumentation. Each user account has specific roles with read/write privileges to access and operate the system. By default, three user accounts exist on the system, as depicted in the figure. The layout of the **Users** page displays specific roles associated with these users; each may be assigned with specific roles according to the selection in the drop-down list.  
+The Users (Register User Password(s)) page is used to create and manage user accounts and assign access levels to EWC V4.1 functions. Separate accounts can be created for operators who require different levels of access to chamber monitoring, operation, and configuration.
+
+The page includes the following predefined entries:
+
+* admin is the administrator account.
+* localhost is the account used for local operation through the EWC V4.1 HMI or a monitor connected directly to the GWC.
+* Guest (No user logged in) defines the access available when no user is logged in.
+
+The localhost account is available only through the EWC V4.1 HMI or a directly connected monitor. To access the EWC V4.1 remotely through the Web-based UI, an operator must log in with a registered user account. The functions available to the operator depend on the access levels assigned to that account. 
 
 ![Users settings page](https://espec.com/ewcimg/gl/figures/795481158-S6_4-user-accnt-001a.PNG)
 
-For HMI operation, the localhost user has specific roles to operate and control the chamber, including settings in the configuration menu. Refer to the following table.  
+Each entry can be assigned one of the following access levels for each EWC V4.1 function:
 
-For remote access and operation via a network, each user with specific roles on read/write privileges can log in to the GL controller system to operate the chamber. Refer to the following table. 
+* NA (No Access) prevents access to the function.
+* RO (Read Only) permits the function or its information to be viewed but prevents operational or configuration changes.
+* RW (Read/Write) permits the function to be viewed and operated or modified.
 
 ![The nomenclature of the User Settings submenu](https://espec.com/ewcimg/gl/figures/1045510844-S6_4-user-accnt-002a.PNG)
 
 | No. | Name | Description | 
 |---|------------------|---------------------------------------------------|
-| 1    | Account Property | Displays account username and password | 
-| 2    | Access Properties | Displays read/write privileges associated with the five menus: Home, Operation Mode, Monitor, Set Mode and Setup. Each menu has three access privileges in the drop-down list: RO (Read-Only), RW (Read-Write), NA (No-Access). Different privileges can be assigned to each account using options from the drop-down list. |   
-| 3    | admin | Displays administrator (admin) account. Default credentials for this user account are username: admin, password: admin. This account is generally assigned with complete powers to the GL controller system. | 
-| 4    | localhost | User account granted with specific roles with read/write privileges to access and control the instrumentation | 
-| 5    | Add | Create new user account using this button | 
-| 6    | Delete | Remove user account using this trash bin | 
+| 1   | Account Properties   | Provides fields for entering the **User Name**, **Password**, and **Repeat Password**.   |
+| 2   | Access Properties   | Assigns **NA**, **RO**, or **RW** access to **Home Monitor**, **Start Stop**, **Features**, **Set-Mode Constant**, **Set-Mode Program**, and **Setup**. |
+| 3   | admin   | Identifies the administrator account. The default user name and password are both **admin**. By default, this account has access to all EWC V4.1 functions.  |
+| 4   | localhost    | Identifies the account used for local operation through the EWC V4.1 HMI or a monitor connected directly to the GWC.                                         |
+| 5   | Add   | Adds a user account.    |
+| 6   | Delete    | Marks the associated user account for deletion. Select **Save** to complete the deletion.    |
+
+**_Note:_**  **Guest (No user logged in)** (not identified in the table) specifies the access levels applied when no user is logged in. In general, this user has no access privilege to operate the GWC. 
 
 **_Note:_** Refer to Section 2.6.2 for details on the localhost and how to log in or out of the account. 
 
@@ -3593,7 +4525,7 @@ This new account will be available for use immediately after the **Save** button
 
 ### 7.4.2 Delete or Remove User Account 
 
-The following procedure outlines the steps to remove a user account from the GL controller system. 
+The following procedure outlines the steps to remove a user account from the GL Controller System. 
 
 **_Procedure_**: 
 
@@ -3642,8 +4574,8 @@ The purpose of this offset adjustment is to adjust the process values for the al
 
 **_Procedure_**:
 
-1. Press Set/Calibrate sensor on the Configuration screen. 
-2. Enter the correction values. Press an entered value to display a numeric keypad, and then enter the correction value. After you entered the value, the corrected sensor input value will be displayed under the 
+1. select Set/Calibrate sensor on the Configuration screen. 
+2. Enter the correction values. select an entered value to display a numeric keypad, and then enter the correction value. After you entered the value, the corrected sensor input value will be displayed under the 
 
 | **Reference** | 
 |---------------|
@@ -3692,13 +4624,13 @@ The **Display Setup** page provides a number of customization options for user i
 
 ### 7.9.1 Display Setup on HMI 
 
-The label associated with each button indicates its specific setting and behavior. As depicted in the following figure, the highligted buttons indicate the selected options. To customize the setting, press the desired button.
+The label associated with each button indicates its specific setting and behavior. As depicted in the following figure, the highligted buttons indicate the selected options. To customize the setting, select the desired button.
 
 ![Display options on HMI setting](https://espec.com/ewcimg/gl/figures/3796118120-S6_9-hmi-display-001.png)
 
 ### 7.9.2 Display Setup on Web Display  
 
-The label associated with each button indicates its specific setting and behavior. As depicted in the following figure, the highligted buttons indicate the selected options. To customize the setting, press the desired button. 
+The label associated with each button indicates its specific setting and behavior. As depicted in the following figure, the highligted buttons indicate the selected options. To customize the setting, select the desired button. 
 
 ![Display options on Web display setting](https://espec.com/ewcimg/gl/figures/1505897642-S6_3-web-001.PNG)
 
@@ -3712,9 +4644,9 @@ The **Set Option** has a few setting options on proportional band, integral and 
 
 The GL controller supports multiple languages. The following list outlines the different languages currently available in the GL controller user interface: *English*, *Spanish*, *Italian*, *Korean*, *Portuguese*, *Simplified Chinese*, *Traditional Chinese*, *German*, *French*, *Japanese*, *Polish*, *Vietnamese*. 
 
-The default language is English. The list of available and supported languages on the GL controller system is under the **Set Language** submenu, as depicted in the following figure: **Setup** -> **Configuration** -> **Set Language**. 
+The default language is English. The list of available and supported languages on the GL Controller System is under the **Set Language** submenu, as depicted in the following figure: **Setup** -> **Configuration** -> **Set Language**. 
 
-![A list of available and supported language on GL controller system](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
+![A list of available and supported language on GL Controller System](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
 
 Several options are available for selecting a language. The following procedures outline the steps to set and select a desired language for the GL controller user interface. Language selection can be set under any user account and via HMI or remote Web access. 
 
@@ -3724,7 +4656,7 @@ Select a language from within the Home page.
 
 **_Procedure 1:_**  
 
-1. Press the **Set Language** button in the home page (see arrow). 
+1. Select the **Set Language** button in the home page (see arrow). 
 
      ![Accessing the Set Language page](https://espec.com/ewcimg/gl/figures/602983469-S2_12-step1-Set-Language-button-001a.png)
 
@@ -3736,22 +4668,22 @@ Select a language via the menu bar.
 
 **_Procedure 2:_**  
 
-1. Press **Setup** in the menu bar.
+1. Select **Setup** in the menu bar.
 
-2. Press **Configuration**
+2. Select **Configuration**
 
-3. Press **Set Language**
+3. Select **Set Language**
 
 4. Select the desired language from the list.
 
 
-### 7.11.3 Set Language via the Hamburger Menu
+### 7.11.3 Set Language via the System Menu
 
 Select a language via the Menu button. 
 
 **_Procedure 3:_** 
 
-1. Press the Menu button (see callout 1); select **Configuration** (callout 2), followed by **Set Language** (callout 3)
+1. Select the Menu button (see callout 1); select **Configuration** (callout 2), followed by **Set Language** (callout 3)
 
     ![Accessing Set Language under the system menu](https://espec.com/ewcimg/gl/figures/2719949474-S2_12-procedure3a.png)
 
@@ -3759,7 +4691,7 @@ Select a language via the Menu button.
 
 ## 7.12 Set Email 
 
-Two most important features in the **Set Email** page, among other things, are the **admin** password recovery (i.e., revert to factory setting) and automatic alert emails to authorized users. Both features require that the GL controller system has access to the Internet.  
+Two most important features in the **Set Email** page, among other things, are the **admin** password recovery (i.e., revert to factory setting) and automatic alert emails to authorized users. Both features require that the GL Controller System has access to the Internet.  
 
 
 ![Email configuration page](https://espec.com/ewcimg/gl/figures/1708017426-S6_12-set-email-001ab.PNG)
@@ -3773,17 +4705,17 @@ Two most important features in the **Set Email** page, among other things, are t
 | 5   | SSL/TLS | Allows options to use encryption for outbound email |
 | 6   | User | Displays user for mail server authentication |
 | 7   | Password | Password field for outbound email authentication | 
-| 8   | Recovery email | Email address used for recovering administration password of the GL controller system | 
+| 8   | Recovery email | Email address used for recovering administration password of the GL Controller System | 
 | 9   | Alarm recipient | Enter email for each recipient to receive email alert from the GL controller | 
 | 10  | Save | Save and apply new settings using the **Save** icon in the secondary buttons | 
-| 11  | Test Email | Press/Click the button to test sending email alert; it requires access to SMTP Office365 on the Internet | 
+| 11  | Test Email | Select the button to test sending email alert; it requires access to SMTP Office365 on the Internet | 
 | 12  | Back | Returns to the previous page, thus exiting the current email page. | 
 
 ### 7.12.1 Account Recovery
 
 The administrator's account (username *admin*) and password play an important role in managing the GL system security and operation. With multiple accounts and users on the system, the admin account must be kept secure so that no unauthorized users have access to it. If the account is compromised or its password is forgotten, a password recovery option can help reset the admin account.
 
-To protect the GL controller system, the Account Recovery E-mail field must contain an email address of the administrator (or owner) who manages the GL controller system. This setup is to ensure that only the administrator who manages the GL controller can proceed with the password reset/recovery for the admin account. A one-time password will be sent to this e-mail address to recover the administrator's account.
+To protect the GL Controller System, the Account Recovery E-mail field must contain an email address of the administrator (or owner) who manages the GL Controller System. This setup is to ensure that only the administrator who manages the GL controller can proceed with the password reset/recovery for the admin account. A one-time password will be sent to this e-mail address to recover the administrator's account.
 
 To access the Email setup page, be sure to log in as admin (see Section 2.6.3), then access the Menu button (in the status bar), select Configuration, followed by Email. The figure below depicts the Email page. 
 
@@ -3795,7 +4727,7 @@ To access the Email setup page, be sure to log in as admin (see Section 2.6.3), 
 
 1. Enter the admin's email address in the **Account Recovery E-Mail** field (see callout 1, figure above). 
 
-2. Click/Press the **Save** icon (callout 2) to save the settings. 
+2. Select the **Save** icon (callout 2) to save the settings. 
 
 ### 7.12.2 Set Email Alert 
 
@@ -3805,19 +4737,19 @@ The following procedure outlines the steps to set up e-mail alert to receive not
 
 **_Procedure_**: 
 
-1. Click **Add** (in the field of **Alarm Recipient**)
+1. Select **Add** (in the field of **Alarm Recipient**)
 
 2. Enter the recipient's email address. 
 
-3. Additional email can be added by clicking the **Add** button. 
+3. Additional email can be added by selecting the **Add** button. 
 
     ![Setting alert email options](https://espec.com/ewcimg/gl/figures/40339246-S6_12_2-step4-email-setting-001a.PNG)
  
 4. The **X** button can be used to remove unwanted email address from the list.  
 
-5. Click Save (see callout 1) and confirm the action in the Yes/No pop-up window. 
+5. Select Save (see callout 1) and confirm the action in the Yes/No pop-up window. 
 
-6. Click the **Test Email** icon (see callout 2) to test the alert email. A test email message will be sent to all the recipients on the list. If the GL controller fails to reach the Office365 mail server, the test will fail, but the setting can still be saved.  
+6. Select the **Test Email** icon (see callout 2) to test the alert email. A test email message will be sent to all the recipients on the list. If the GL controller fails to reach the Office365 mail server, the test will fail, but the setting can still be saved.  
 
 ### 7.12.3 How to Recover Admin Account and Password
 
@@ -3826,11 +4758,11 @@ This section outlines the steps to recover the admin account and password. It sh
 **_Procedure:_** 
 
 1. Follow the procedure in Section 2.11.1, Step 1 through Step 3.   
-2. Enter the admin username (admin), then press the **Admin Account Recovery** button (see arrow). 
+2. Enter the admin username (admin), then select the **Admin Account Recovery** button (see arrow). 
 
     ![Accessing the account recovery page](https://espec.com/ewcimg/gl/figures/1890319025-S2_11_2-step2-001a.png) 
 
-3. (a) If you have set up an account recovery in Section 2.11.1 with your e-mail address, and your GL system is connected to the main network, select the **Send Recovery E-Mail** button (see callout 1). A link to reset the admin account is sent to your e-mail account; open the e-mail and click on the link to access the GL system and set the admin password. (b) If you did not set up an account recovery in Section 2.11.1, copy the contents in the **Message** box (see callout 2) and compose an e-mail based on the given instruction for **To** and **Subject**, ESPEC will respond with a link to access your GL system. (c) Or, with your smartphone, you can use the QR code (see callout 3) to send a message to ESPEC for account recovery. 
+3. (a) If you have set up an account recovery in Section 2.11.1 with your e-mail address, and your GL system is connected to the main network, select the **Send Recovery E-Mail** button (see callout 1). A link to reset the admin account is sent to your e-mail account; open the e-mail and select on the link to access the GL system and set the admin password. (b) If you did not set up an account recovery in Section 2.11.1, copy the contents in the **Message** box (see callout 2) and compose an e-mail based on the given instruction for **To** and **Subject**, ESPEC will respond with a link to access your GL system. (c) Or, with your smartphone, you can use the QR code (see callout 3) to send a message to ESPEC for account recovery. 
       
     ![Resetting the admin account based on the three options available to you](https://espec.com/ewcimg/gl/figures/2696323673-S2_11_2-step3-reset-admin-account-002a.png)
 
@@ -3886,7 +4818,7 @@ The submenu of **Macros** consists of four main operation buttons for managing a
 
 1. **Create New**: A new macro script can be created via this **Create New** button. 
 
-2. **List of Macro Actions**: A list of all macro scripted profiles on the system. Click on its name to display its contents in the macro editor page (item 3). 
+2. **List of Macro Actions**: A list of all macro scripted profiles on the system. Select on its name to display its contents in the macro editor page (item 3). 
 
 3. **Macro Scripts**: The first macro script on the list (item 2) is listed in the main display by default. Its contents can be viewed using the macro editor (main display). 
 
@@ -3896,7 +4828,7 @@ The submenu of **Macros** consists of four main operation buttons for managing a
 
 ### 7.15.1 Macro Editor and Trigger Options
 
-A macro script can be created to contain various trigger options. The **Create New** button, when clicked, launches the macro editor, within which the operator can compose the macro scripts to set different alert and trigger options. The components of the macro editor are listed as follows: 
+A macro script can be created to contain various trigger options. The **Create New** button, when selected, launches the macro editor, within which the operator can compose the macro scripts to set different alert and trigger options. The components of the macro editor are listed as follows: 
 
 ![Macro trigger modes/options](https://espec.com/ewcimg/gl/figures/3811481287-P300-macro-editor-trigger-type-001a.PNG)
 
@@ -3977,17 +4909,17 @@ The following example illustrates a simple macro script to send out an e-mail al
 
 **_Procedure_**: 
 
-1. Click **Macros** in the **Settings** submenu.
+1. Select **Macros** in the **Settings** submenu.
 
-2. Click **Create New**.
+2. Select **Create New**.
 
-3. Click the Name field in the macro editor, enter **ALARM01** for the macro name. Confirm that the trigger is enabled (with its box checked). 
+3. Select the Name field in the macro editor, enter **ALARM01** for the macro name. Confirm that the trigger is enabled (with its box checked). 
 
-4. Click the type field under the **Trigger** type and select **Alarm State** from the list (as shown).
+4. Select the type field under the **Trigger** type and select **Alarm State** from the list (as shown).
 
     ![Select Alarm State type from the list](https://espec.com/ewcimg/gl/figures/3382272209-P300-alarm-state-type-001.PNG)
 
-5. Click the **Alarm State** field and select **Tripped** from the drop-down list as its parameter (as shown). 
+5. Select the **Alarm State** field and select **Tripped** from the drop-down list as its parameter (as shown). 
 
     ![Set trip parameter for the Alarm State](https://espec.com/ewcimg/gl/figures/1086519463-P300-alarm-state-type-002.PNG)
 
@@ -3995,7 +4927,7 @@ The following example illustrates a simple macro script to send out an e-mail al
 
     ![Parameters of alarm trigger type](https://espec.com/ewcimg/gl/figures/3946241683-P300-alarm-state-type-003.PNG)
 
-7. Click **APPEND** to add the operations instructions. 
+7. Select **APPEND** to add the operations instructions. 
 
 8. Confirm that the logic **If** is selected by default to check the condition, and the condition type **Always** is select. This is to ensure that an alert will be sent out whenever an alarm is tripped.
 
@@ -4007,11 +4939,11 @@ The following example illustrates a simple macro script to send out an e-mail al
 
 12. Enter the message to be included in the e-mail in the **Message body** box. 
 
-13. Click the **Save** button. The macro list now has the macro script listed by its file name. If you attempt to exit the macro editor (by clicking on other submenus or menus), a warning message will appear (as shown below).
+13. Select the **Save** button. The macro list now has the macro script listed by its file name. If you attempt to exit the macro editor (by selecting other submenus or menus), a warning message will appear (as shown below).
 
     ![Macro script must be save before exiting the pane](https://espec.com/ewcimg/gl/figures/235526585-const-temp-setting-f4t-warning-00.PNG)
 
-14. To test the macro script, click the **person** icon. The operator should receive an e-mail alert from the GL controller. 
+14. To test the macro script, select the **person** icon. The operator should receive an e-mail alert from the GL controller. 
 
 The complete macro script is depicted in the following figure. 
 
@@ -4023,33 +4955,33 @@ Here is an example of the use of two logical **Or** conditions of the trigger ty
 
 **_Procedure_**: To construct the macro script, proceed as follows. 
 
-1. Click **Create New** on the **Macro** submenu.
+1. Select **Create New** on the **Macro** submenu.
 
-2. Click the Name field and enter **ALARM02**. 
+2. Select the Name field and enter **ALARM02**. 
 
 3. Confirm that the trigger is enabled (with its box checked). 
 
 4. Under **Trigger**:
-    * Click the Type field and select **Program State** from the drop-down list.
-    * Click the Program State field and select **Program Started** from the drop-down list.
-    * Click the Program field and select **PROG2TEST** on slot 2. **_Note:_**: **PROG2TEST** must be made available on the program list. 
+    * Select the Type field and select **Program State** from the drop-down list.
+    * Select the Program State field and select **Program Started** from the drop-down list.
+    * Select the Program field and select **PROG2TEST** on slot 2. **_Note:_**: **PROG2TEST** must be made available on the program list. 
     * The last option on step number is set as default for the trigger to apply at any step. 
-    * Click the (+/-) and select **Insert After** to add a new trigger type, as shown in the figure. 
+    * Select the (+/-) and select **Insert After** to add a new trigger type, as shown in the figure. 
 
         ![Inserting additional trigger type](https://espec.com/ewcimg/gl/figures/1688259577-macro-example-002a.PNG)
 
-    * Click the Type field and select **Or** from the drop-down list.
-    * Click the Type field and select **Program State** from the drop-down list.
-    * Click the Program State field and select **Program Started** from the drop-down list.
-    * Click the Program field and select **PROG3TEST** on slot 3. **_Note:_** **PROG3TEST** must be created and is available on the program list. 
+    * Select the Type field and select **Or** from the drop-down list.
+    * Select the Type field and select **Program State** from the drop-down list.
+    * Select the Program State field and select **Program Started** from the drop-down list.
+    * Select the Program field and select **PROG3TEST** on slot 3. **_Note:_** **PROG3TEST** must be created and is available on the program list. 
     * The last option on step number is set as default for the trigger to apply at any step.
     * Apply the (+/-) button to add two more trigger type steps to contain the logical **Or** and **Alarm State** as depicted in the following figure which depicts the complete configuration of the conditional statements in the trigger logic:
 
         ![Trigger setup logic](https://espec.com/ewcimg/gl/figures/1707337315-macro-example-003.PNG)
 
-5. Click **APPEND** under the **Operations** block to create the first step of the trigger operation. 
+5. Select **APPEND** under the **Operations** block to create the first step of the trigger operation. 
     * Confirm that **If** condition is selected (by default).
-    * Click the Type field and select **Always** from the list. This is to ensure that an e-mail alert will be sent out if the state of a specified program occurs. 
+    * Select the Type field and select **Always** from the list. This is to ensure that an e-mail alert will be sent out if the state of a specified program occurs. 
     * Confirm that **E-Mail: Send a custom email** is selected (by default) for Operation Type.
     * Enter the recipient's e-mail address in the Recipients block, one e-mail address per line.
     * Enter subject title in the Subject block.
@@ -4057,13 +4989,13 @@ Here is an example of the use of two logical **Or** conditions of the trigger ty
 
         ![Conditions for trigger actions](https://espec.com/ewcimg/gl/figures/2572712087-macro-example-step2-002.PNG)
     
-6.  Click the operation step number (number 1 in the circle, as shown below) and select **Insert After** to add a new step to the trigger operation.  
+6.  Select the operation step number (number 1 in the circle, as shown below) and select **Insert After** to add a new step to the trigger operation.  
 
     ![Inserting additional step of trigger operation](https://espec.com/ewcimg/gl/figures/786399888-macro-example-step2-003a.PNG)
 
     * Confirm that **If** condition is selected (by default).
-    * Click the Type field and select **Alarm State** from the list.
-    * Click the Program State field and select **Tripped** from the list.
+    * Select the Type field and select **Alarm State** from the list.
+    * Select the Program State field and select **Tripped** from the list.
     * Confirm that **Any** is selected by default under the Alarms field; it is to ensure any alarm will trigger this action. 
     * Confirm that **E-Mail: Send a custom email** is selected (by default) for Operation Type.
     * Enter the recipient's e-mail address in the Recipients block, one e-mail address per line.
@@ -4072,8 +5004,8 @@ Here is an example of the use of two logical **Or** conditions of the trigger ty
 
     ![Conditions for step trigger operation](https://espec.com/ewcimg/gl/figures/3090880437-macro-example-step2-003.PNG)
     
-7. Click **Save** to save this macro scripted profile. 
-8. **Testing the Macro Script**: Click the **person** icon to test and run the macro script. 
+7. Select **Save** to save this macro scripted profile. 
+8. **Testing the Macro Script**: Select the **person** icon to test and run the macro script. 
 
     * If the run is successful (that is, no errors are found in the script), a **Successful** message appears and an e-mail alert is sent to the recipient(s) listed in the Recipients block.
 
@@ -4084,175 +5016,209 @@ Here is an example of the use of two logical **Or** conditions of the trigger ty
         ![A macro script failed, errors found in the script](https://espec.com/ewcimg/gl/figures/349251575-run-macro-error-003.PNG)
 
 
-# 8 Network Setup & Remote Access
+# 8 Network Configuration
 
-This chapter discusses the networking features of the GL controller operation as a networked device. It explains how the GL controller can join a network, how to configure a different type of network protocol for the GL controller and how to access the GL controller via its hostname or its IP address on a Web browser.  
+This chapter explains how to connect the EWC V4.1 to the User Network through its eth0 interface and access the EWC V4.1 UI remotely through a Web browser. It describes compatible Web browsers and explains how to locate and use the EWC V4.1 hostname or IP address.
 
-## 8.1 GL Controller on a Network
+The chapter also provides procedures for connecting the EWC V4.1 to a DHCP network, using the fallback network configuration when a DHCP lease cannot be obtained, and configuring a custom static network connection. For a direct or private network connection, it explains how to configure a computer to communicate with the GWC.
 
-As stated in Section 2.1, the GL controller is capable of operating as a standalone system or as a networked system. When the GL controller is connected to a network, its UI can be accessed via a Web browser from any device (e.g., PC, laptop, handheld, smartphone) on the network using either the IP address or the hostname of the GL controller. The entire GL controller system and chamber can be controlled remotely via this Web browser. The following figure depicts the GL controller UI on Google Chrome Web browser, accessed via its IP address. 
+## 8.1 Network Access Overview
 
-![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)
+As described in Section 2.1, the EWC V4.1 can operate as part of a standalone or networked system. In a standalone system, the EWC V4.1 UI is accessed locally through the EWC V4.1 HMI or a directly connected monitor. In a networked system, the EWC V4.1 connects to the User Network through its eth0 interface, allowing the EWC V4.1 UI to be accessed remotely through a Web browser.
 
-The GL controller is programmed to join a DHCP (Dynamic Host Configuration Protocol) network using an IP address provided by the DHCP server.  On a network that does not support DHCP, the GL controller uses its preconfigured IP address (called fallback IP) to join the network; this fallback IP address is based on a Class C private network configuration. The GL controller can also be configured using a specific static protocol with static IP address to join any static network domain. 
+The Web-based UI can be opened from a supported device that has network access to the EWC V4.1 by entering the EWC V4.1 hostname or IP address in a Web browser. The monitoring, operation, and configuration functions available to the user depend on the access privileges assigned to the logged-in account. These network-access capabilities apply to all supported chamber-controller configurations connected to the GWC.
 
-| Network Type | Description |
+The following figure shows an example of the EWC V4.1 Web-based UI for a GL chamber accessed through a Web browser using the EWC V4.1 IP address.
+
+![GL Chamber as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)
+
+By default, the EWC V4.1 uses DHCP, as defined in Section 1.6, to obtain its network configuration from a DHCP server. If the EWC V4.1 cannot obtain a DHCP lease, it uses its preconfigured fallback IP address. Alternatively, DHCP can be disabled and a custom static network configuration can be entered. The following table summarizes these network configuration methods.
+
+| Network configuration | Description  |
 |-------|-----------------------|
-| DHCP         | By default, GL controller joins a DHCP network by requesting (and using) an IP address from the DHCP server. Refer to Section 8.3.| 
-| Default Static | By default, GL controller uses its preconfigured IP address (192.168.0.83) when DHCP server is not available. Refer to Section 8.4. | 
-| Custom Static | GL controller can be configured to use any static IP address in any network domain. Refer to Section 8.5. | 
+| DHCP                  | The EWC V4.1 requests its IP address and other network settings from a DHCP server. This is the default configuration. Refer to Section 8.3. |
+| Fallback IP           | If the EWC V4.1 cannot obtain a DHCP lease, it uses its preconfigured fallback IP address, **192.168.0.83**. Refer to Section 8.4.           |
+| Custom Static         | DHCP is disabled, and an IP address and other network settings are entered manually. Refer to Section 8.5.                              |
 
-Remote access to the GL controller system as a networked device offers many potential advantages. Here are few examples.
+Connecting the EWC V4.1 to a network provides the following capabilities:
 
-**_Summary:_** 
+* Authorized users can remotely monitor and operate the chamber through the Web-based UI.
+* Multiple users can simultaneously view the chamber operating status.
+* Data logs can be downloaded to a computer for storage and analysis.
+* A computer keyboard can be used for data entry instead of the floating keyboard or keypad displayed on the EWC V4.1 HMI.
+* User accounts and access privileges can be used to control access to monitoring, operation, and configuration functions.
+* Email notifications can be sent to designated recipients when specified chamber events, warnings, or alarms occur.
+* Firmware updates can be obtained through the Mender.IO cloud service when Internet access is available.
 
-- GL controller can be controlled and operated remotely
+## 8.2 Supported Web Browsers
 
-- Data logs can be downloaded and stored on the operator's PC for analysis
+The EWC V4.1 Web-based UI supports current versions of the following Web browsers:
 
-- Multiple users may access and view chamber operation status from their PC at the same time
+* Chromium
+* Google Chrome
+* Mozilla Firefox
+* Microsoft Edge
+* Safari
+* Opera
 
-- Only authorized users on the network can access and control the GL controller system
+Microsoft Internet Explorer 11 is not supported.
 
-- User interface and operation are made easier via a Web browser; no need to utilize the on-screen keyboard/keypad for control inputs.
+## 8.3 Connecting to a DHCP Network
 
-- Automatic Over-the-Air update via Mender IO cloud service is done without the user's intervention, thus keeping the GL controller system up to date.
-
-- GL controller system is kept secure and protected through the implementation of the user policy and separate user accounts.
-- Alert notifications via email can be sent out to all or specific operators about the status or conditions of the chamber, such as warning or alarm. 
-
-## 8.2 Web Browser Compatibility
-
-The GL controller supports the following Web browsers: Chromium, Google-Chrome, Mozilla Firefox, Microsoft Edge, Apple Safari and Opera. Microsoft Internet Explorer 11 can also be used to access and operate the GL controller. However, due to its slow performance, the use of Microsoft Internet Explorer 11 is strongly discouraged.
-
-## 8.3 DHCP Network
-
-The following procedure illustrates how to connect the GL controller system to a DHCP network, look up its hostname and its IP address, and access its UI via a Web browser from a laptop or PC on the network. 
+The following procedure explains how to connect the EWC V4.1 to a DHCP network, locate its hostname and assigned IP address, and access the EWC V4.1 Web-based UI from a computer on the network.
 
 **_Procedure_**: 
 
-1.  Plug a Cat5 or Cat6 Ethernet cable into the RJ-45 Ethernet port at the rear of the chamber (see arrow); this can be done while the GL controller system is still running. **_Note:_** Ethernet connection on the GL controller, like any other network devices, is hot-pluggable. 
+1. Connect a Category 5 or Category 6 Ethernet cable to the RJ-45 Ethernet port for the EWC V4.1 User Network at the rear of the chamber. The cable may be connected while the EWC V4.1 is operating.
 
     ![Connecting Ethernet cable](https://espec.com/ewcimg/gl/figures/4166753972-S7-step2-001a.PNG)
 
-2.  Plug the other end of the cable into an Ethernet port (or a router) that connects to the main network.
+2. Connect the other end of the cable to a network switch, network wall outlet, or LAN port that provides access to the DHCP network.
 
     ![DHCP network setup](https://espec.com/ewcimg/gl/figures/1766916705-S8_3N-step2-001a.PNG)
     
 
-3.  After about 30 seconds, press the Menu buttonin the status bar (1), followed by Configuration (2) and Set Communication (3) in the system menu, as depicted in the following figure.
+3. Allow approximately 30 seconds for the EWC V4.1 to obtain its network configuration from the DHCP server.
+
+4. On the EWC V4.1 HMI, select the Menu button in the Status Bar (1), select Configuration (2), and then select Set Communication (3), as shown in the following figure.
 
     ![Looking up GL controller hostname and IP address](https://espec.com/ewcimg/gl/figures/2575102693-S7_3_1-step3-002a.PNG)
 
-4. The hostname of this GL controller system is **GL-EPL-3-P300**, indicated by callout (1). The hostname of your GL controller will be different and unique, which is associated with the registered serial number. The IP address of the GL controller is listed next to **IPv4 Address**, indicated by callout (2); it is shown as **10.30.100.190**. **_Note:_** The IP address of the GL controller is assigned to **eth0**. Thus, the IP address under the **eth0** column is the one used by the GL controller to join the main network. The IP address (192.168.1.100) assigned to (and listed under) **eth1** is for internal communication between the GL controller and the PLC.
+5. Locate the EWC V4.1 hostname and IP address on the Set Communication page. In the following example:
 
-    ![Hostname and IP address of GL controller](https://espec.com/ewcimg/gl/figures/1833686550-S7_3_1-step4-002a.PNG)
+   * The IP address is 10.30.200.247 (**eth0**), indicated by callout (1).
+   * The hostname is GL-EPL-3-RD, indicated by callout (2). Each EWC V4.1 on aproduction unit has a unique hostname associated with its registered serial number.
 
-5.  Connect a PC or a laptop based on the diagram illustrated in step 2. Turn on the computer and confirm that it is connected to the same network that the GL controller is a part of. 
+    ![Set Communication page for the GL Controller System](https://espec.com/ewcimg/gwc/figures/S8_3-step4-001a.png)
 
-6.  Launch a Web browser on the computer. 
+6. Confirm that the computer has network access to the GWC, and then open a supported Web browser.
 
-    - To access the GL controller via its IP address, enter: http://10.30.100.190/ in the URL of the Web browser and press Enter. The home page of the GL controller will appear.
-    
-    - To access the GL controller via its hostname, enter: http://GL-EPL-3-P300.local/ in the URL of the Web browser and press Enter. The home page of the GL controller will appear.
+7. Enter either of the following addresses in the browser address bar:
 
-7.  The general URL of the GL controller is:
+   * Using the IP address: http://10.30.200.247/
+   * Using the hostname: http://GL-EPL-3-RD.local/
 
-    - http://IP-address/ 
-    - http://hostname.local/ 
+   Replace the example IP address or hostname with the value displayed for the GWC. The EWC V4.1 Login page appears.
+
+The general address formats are:
+
+* http://IP-address/
+* http://hostname.local/
 
 
-## 8.4 Static Network using Fallback IP
+## 8.4 Using the Fallback IP Address
 
-This section outlines the steps to set up a private static network connection between the GL controller system and a PC or a group of PC's via a network hub where no DHCP is available. The goal is that the GL controller UI can be accessed from any PC on the network. 
+This section outlines the steps to set up a private static network connection between the EWC V4.1 and a PC or a group of PC's via a network hub where no DHCP is available. The goal is that the EWC V4.1 UI can be accessed from any PC on the network. 
 
-### 8.4.1 Static Network Connection and Configuration
+### 8.4.1 Direct Conenction to a Computer
 
-By default, if the GL controller detects a network signal on its **eth0** Ethernet port, it first applies DHCP protocol to request an IP address. If the request fails, the  preconfigured IP address 192.168.0.83, called fallback IP, is used to join the network.
+By default, the network configuration fields contain the fallback IP address 192.168.0.83 and its associated network parameters. When DHCP is enabled, the EWC V4.1 first attempts to obtain its network configuration from a DHCP server. If a DHCP lease cannot be obtained, the EWC V4.1 uses the parameters displayed in these fields as its fallback network configuration.
+
+When DHCP is disabled, the EWC V4.1 immediately uses the parameters displayed in these fields as its static network configuration. If the default values have not been changed, the EWC V4.1 uses 192.168.0.83 as its static IP address. Alternatively, custom network parameters can be entered, as described in Section 8.5.
+
+This dual-purpose configuration allows the EWC V4.1 to remain accessible at 192.168.0.83 when connected directly to a computer, whether DHCP is enabled and no lease is available or DHCP has been disabled without changing the default network parameters.
 
 ![Fallback IP address](https://espec.com/ewcimg/gl/figures/2985967273-S7_4_1-gl-fallback-cfg-001a.PNG)
 
-| No. | Category | Description                   |
+| No. | Item  | Description                   |
 |---|------------------|---------------------------------------------------|
-| 1   | DHCP   | DHCP is enabled by default (from factory). Fallback IP address is used in DHCP mode. Refer to Section 8.5 for custom static setting. |
-| 2   | Network protocol | Displays factory settings for fallback IP network configuration; they must not be changed. Refer to Section 8.5 for custom static network setting. |
-| 3   | Fallback setting  | Displays notification of the fallback IP address when DHCP request failed.|
+| 1   | DHCP    | Enables or disables DHCP. When enabled, the EWC V4.1 requests its network configuration from a DHCP server and uses the displayed network settings if a lease cannot be obtained. When disabled, the EWC V4.1 immediately applies the displayed settings as its static network configuration. |
+| 2   | Network configuration | Displays the IP address, subnet mask, gateway, and DNS settings used as the fallback configuration when DHCP is enabled and as the static configuration when DHCP is disabled. The default IP address is **192.168.0.83**. Refer to Section 8.5 to enter custom network settings.   |
+| 3   | Fallback status    | Indicates that DHCP is enabled but a lease could not be obtained and that the EWC V4.1 is using the displayed network configuration.    |
 
-The client PC must be configured to use the same Class C network with the same subnet mask and gateway as follows.
+For a direct connection, the computer must be assigned an IP address on the same IPv4 subnet as the GWC. The following settings are used in this procedure:
 
-| Category    | Parameter     |
+| Netowrk Setting  | Value    |
 |-----|---------------|
-|IP Address | 192.168.0.84 (recommended)|
-|Subnet Mask | 255.255.255.0 |
-| Gateway | 192.168.0.1 |
-| Preferred DNS server | 8.8.8.8 |
-| Alternate DNS server | 8.8.4.4 |
+| IP address           | `192.168.0.84` (recommended) |
+| Subnet mask          | `255.255.255.0`              |
+| Default gateway      | `192.168.0.1`                |
+| Preferred DNS server | `8.8.8.8`                    |
+| Alternate DNS server | `8.8.4.4`                    |
 
-The following procedure outlines the steps to configuration a static network protocol on a PC running MS Windows 8/10/11. 
-
-
+The following procedure explains how to configure a static IPv4 address on a computer running Windows 8, Windows 10, or Windows 11. 
 
 **_Procedure_**:
 
+1. Connect an Ethernet cable to the EWC V4.1 User Network port as described in step 1 of Section 8.3. 
 
-1. Repeat step 1 in the procedure of Section 8.3 (above).  
-
-2. Set up Ethernet connection as depicted in the diagram. 
+2. Connect the other end of the cable directly to the computer, as shown in the following diagram.
 
     ![Static network configuration](https://espec.com/ewcimg/gl/figures/3958540732-S8_4_1N-gl-static-class-C-network-001a.PNG)
 
-3. With the PC turned on, hold down the **Windows** key and press **R** to launch the Run Command dialog box.
+3. On the computer, select Windows+R to open the Run dialog box.
 
-4. In the Run dialog box, enter **ncpa.cpl** into the Open box field and press **Enter**.
+4. Enter ncpa.cpl in the Open field, and then select OK or select Enter.
 
-5. Point and Right-Click the “Local Area Connection” icon, then click Properties from the drop-down menu (follow the arrows in the figure). **_Note:_** The Local Area Connection icon is the one connected to the GL controller (or a hub). It is important to access the correct icon in case the PC has multiple Ethernet ports.
+5. Right-click the network connection connected to the GWC, and then select Properties.
+
+   **_Note:_** Depending on the Windows version, the connection may be identified as Ethernet or Local Area Connection. If the computer has multiple network interfaces, verify that the correct connection is selected.
 
     ![Selecting the right Local Area Connection](https://espec.com/ewcimg/gl/figures/316319689-static-cfg-1a.PNG)
 
-6.  In the “Local Area Connection Properties” window, confirm that the check mark is placed in front of “Internet Protocol Version 4 (TCP/IPv4)”, as depicted in the figure. If not, check it. Click to highlight “Internet Protocol Version 4 (TCP/IPv4)” and then click Properties in the lower-right corner.
+6.  In the connection properties, select Internet Protocol Version 4 (TCP/IPv4), and then select Properties.
 
     ![Setting TCP/IPv4 properties](https://espec.com/ewcimg/gl/figures/2493799905-static-cfg-2a.PNG)
 
-7. In the “Internet Protocol Version (TCP/IPv4) Properties” window, turn on the radio button for “Use the following IP address:” and enter the IP address (192.168.0.84), subnet mask (255.255.255.0) and gateway (192.168.0.1), as shown in the following figure.
+7. Select Use the following IP address, and enter:
 
-8. In the “Use the following DNS server addresses:” section, enter the following DNS server values (also shown in the following figure):
+   * IP address: 192.168.0.84
+   * Subnet mask: 255.255.255.0
+   * Default gateway: 192.168.0.1
 
-    -   **Preferred DNS server**: 8.8.8.8
+8. Select Use the following DNS server addresses, and enter:
 
-    -   **Alternate DNS server**: 8.8.4.4
+   * Preferred DNS server: 8.8.8.8
+   * Alternate DNS server: 8.8.4.4
 
-9. Turn on “Validate settings upon exit” with a check mark and click OK, as illustrated in the following figure.
+9. Select Validate settings upon exit, and then select OK.
 
     ![The complete static IP config on the TCP/IPv4 connection](https://espec.com/ewcimg/gl/figures/2958266862-static-cfg-3a.PNG)
 
-10.  Click OK to close “Local Area Connection Properties” window. Close out the Network window.
+10. Select OK to close the connection properties, and then close the Network Connections window.
 
-11. Returning to the GL controller: On the GL controller HMI, press the Menu buttonin the status bar (1), followed by Configuration (2) and Set Communication (3) in the system menu, as depicted below.
+11. On the EWC V4.1 HMI, select the Menu button in the Status Bar (1), select Configuration (2), and then select Set Communication (3).
 
     ![Looking up GL controller hostname and IP address](https://espec.com/ewcimg/gl/figures/3032867281-S7_4_1-step11-001a.PNG)
 
-12. The fallback IP address used by the GL controller is listed next to **IPv4 Address** under **eth0** (see arrow), shown as **192.168.0.83**. **_Note:_** The GL controller IP address is assigned to **eth0**. The IP address (192.168.1.100) assigned to (and listed under) **eth1** is for internal communication between the GL controller and the PLC.
+12. Confirm that 192.168.0.83 is displayed as the IPv4 address under eth0.
+
+    The IPv4 address under eth0 is the address used to access the EWC V4.1 through the User Network. In the illustrated GL chamber configuration, the address under eth1 is assigned to the controller-side Ethernet network used for communication between the GL Controller software and the Ethernet-based GL I/O boards. The eth1 address is not used for User Network access.
 
     ![Fallback IP address used by GL](https://espec.com/ewcimg/gl/figures/993438973-S7_4_1-fallback-ip-001a.PNG)
 
-13. To access the GL controller, open a Web browser on your PC and navigate to:  http://192.168.0.83/
+13. On the computer, open a supported Web browser and enter:
+
+   http://192.168.0.83/
+
+The EWC V4.1 Login page appears.
 
 
-### 8.4.2 Static Network via Network Hub
+### 8.4.2 Connection through a Network Switch
 
-If multiple PCs are required to access and control the chamber, a network hub can be used to connect all PCs with the GL controller, as depicted in the diagram. The GL controller system will use its fallback IP 192.168.0.83. All PCs on the network must use IP address 192.168.0.x, where x is unique for each PC.
+To allow multiple computers to access the GWC, connect the EWC V4.1 and the computers through a network switch, as shown in the following diagram. The EWC V4.1 uses its default fallback IP address, 192.168.0.83.
+
+Each computer must be configured with a unique IP address on the 192.168.0.0/24 network. For example, the first computer can use 192.168.0.84, the second can use 192.168.0.85, and so forth. Do not assign the EWC V4.1 address, 192.168.0.83, to a computer.
+
+The chamber functions available to each user depend on the access privileges assigned to the logged-in account.
 
 ![GL controller static network with multiple PCs](https://espec.com/ewcimg/gl/figures/414296829-S8_4_2N-gl-fallback-static-IP-001a.PNG)
 
 **_Procedure_**:
 
-1. Repeat step 1 in the procedure of Section 8.3 (above) and set up Ethernet connection as depicted in the above diagram. 
-2. Follow steps 3-10 in Section 8.4.1 to set up IP address for each PC on the network. 
-3. To access the GL controller on each PC, open a Web browser on the PC and navigate to: http://192.168.0.83/
+1. Connect the EWC V4.1 User Network port and each computer to the network switch, as shown in the preceding diagram.
 
-## 8.5 Custom Static Network
+2. Follow steps 3 through 10 in Section 8.4.1 to configure a unique static IP address for each computer. Use the same subnet mask, gateway, and DNS settings shown in Section 8.4.1. 
 
-For security reasons and to limit access to the network domain, your IT may control what device can join the network. This means no device can simply join the network without IT's approval. Each device must have a unique static IP address assigned by the IT team. The GL controller system can be configured with a unique static IP address to join such a network; it uses a custom static IP address with network settings given by your IT, as depicted in the following table.  
+3. On each computer, open a supported Web browser and enter:
+
+   http://192.168.0.83/
+
+The EWC V4.1 Login page appears.
+
+## 8.5 Configuring a Custom Static IP Address
+
+For security reasons and to limit access to the network domain, your IT may control what device can join the network. This means no device can simply join the network without IT's approval. Each device must have a unique static IP address assigned by the IT team. The GL Controller System can be configured with a unique static IP address to join such a network; it uses a custom static IP address with network settings given by your IT, as depicted in the following table.  
 
 | Category | Parameter |
 |-------|-----------------------|
@@ -4274,11 +5240,11 @@ The fallback IP configuration in the Set LAN page will be replaced with that giv
 
     ![Static network configuration](https://espec.com/ewcimg/gl/figures/2178670663-S8_5N-gl-custom-static-step2-001a.PNG)
 
-3. On the GL controller HMI, press the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled under the system menu. A diagonal bar over the keyboard indicates it is disabled. Press the keyboard (2) to enable it; press Configuration (3), followed by Set Communication (4), as depicted in the figure.
+3. On the GL controller HMI, select the Menu button (1) in the status bar. Check to confirm the floating keyboard is enabled under the system menu. A diagonal bar over the keyboard indicates it is disabled. Select the keyboard (2) to enable it; select Configuration (3), followed by Set Communication (4), as depicted in the figure.
 
     ![Looking up GL controller hostname and IP address](https://espec.com/ewcimg/gl/figures/956115099-S7_5-step3-002a.PNG)
 
-4. Press Set LAN (Network Setup) page, then uncheck the DHCP box (see arrow 1); enter **10.30.200.247** in IP address field (see arrow 2). Enter the rest of the parameters listed in the table above, as depicted in the figure. Press Save (arrow 3) and confirm the action. 
+4. Select Set LAN (Network Setup) page, then uncheck the DHCP box (see arrow 1); enter **10.30.200.247** in IP address field (see arrow 2). Enter the rest of the parameters listed in the table above, as depicted in the figure. Select Save (arrow 3) and confirm the action. 
 
     ![Configure custom static IP](https://espec.com/ewcimg/gl/figures/3913041737-S7_5-step4-custom-static-001aa.PNG)
 
@@ -4288,23 +5254,29 @@ The fallback IP configuration in the Set LAN page will be replaced with that giv
 
 6. Confirm that the computer on the network uses the same network protocol. Launch a Web browser on the computer. 
 
-    - To access the GL controller via its IP address, enter: http://10.30.200.247/ in the URL of the Web browser and press Enter. The home page of the GL controller will appear.
+    - To access the GL controller via its IP address, enter: http://10.30.200.247/ in the URL of the Web browser and select Enter. The home page of the GL controller will appear.
     
-    - If your static network has a DNS to resolve hostnames, enter: http://hostname.local/ in the URL of the Web browser and press Enter. The home page of the GL controller will appear.
+    - If your static network has a DNS to resolve hostnames, enter: http://hostname.local/ in the URL of the Web browser and select Enter. The home page of the GL controller will appear.
 
 
-# 9 Network Monitor 
+# 9 Network Monitor (Web-based UI Only)
 
-GL controller can communicate with each other on the local network. The hostname in the status bar itself is a clickable link; when clicked, a drop-down menu displays a list of clickable links to other GL controller or ESPEC Web Controller systems detected on the local network.
+The Network Monitor allows GWCs on the same local network to communicate with and detect one another, regardless of the chamber-controller configuration connected to each GWC. For example, a EWC V4.1 in a GL Controller System can detect a EWC V4.1 connected to an SCP220, P300, ES102, Watlow F4/F4T, or T/EXT controller. The EWC V4.1 can also detect EWC systems connected to the same local network.
+
+The Network Monitor is available only through the Web-based UI. It is not available on the EWC V4.1 HMI, even when the EWC V4.1 is connected to the local network.
+
+When the EWC V4.1 UI is accessed through a Web browser, the EWC V4.1 hostname displayed in the Status Bar serves as the Network Monitor button. Selecting the hostname opens a drop-down menu containing links to the other EWC V4.1 systems detected on the local network. Selecting a link opens the Web-based UI of the corresponding EWC V4.1 system.
+
+**_Note:_** On the EWC V4.1 HMI, the EWC V4.1 UI runs in a dedicated Electron application with browser navigation disabled. Network Monitor links are therefore unavailable on the HMI to prevent the local display from navigating away from the EWC V4.1 UI.
 
 ![List of GL Controller on the local network](https://espec.com/ewcimg/gl/figures/2210352599-S8-network-monitor-001aa.PNG)
 
 | No. | Name | Description | 
 |---|------------------|---------------------------------------------------|
-| 1   | Network Monitor | A clickable link that opens in a new page to manage all GL controller systems detected on the local network. Operation of the Network Monitor is bound to user privileges; a user must therefore have specific privileges to use it. |
-| 2   | List of GL Controllers | Displays a list of all GL controller systems (hostname and URL via IP address) detected on the local network. Any GL controller system on the list can be accessed directly by clicking on its hostname/IP. The back button of the Web browser can be used to return to the GL controller that initiated the call. |
+| 1   | Network Monitor | A clickable link that opens in a new page to manage all GL Controller Systems detected on the local network. Operation of the Network Monitor is bound to user privileges; a user must therefore have specific privileges to use it. |
+| 2   | List of GL Controllers | Displays a list of all GL Controller Systems (hostname and URL via IP address) detected on the local network. Any GL Controller System on the list can be accessed directly by clicking on its hostname/IP. The back button of the Web browser can be used to return to the GL controller that initiated the call. |
 
-**_Note:_** The **Network Monitor** feature is not operational on the HMI. The GL controller system must be part of a network and its UI must be accessed remotely via a control PC on the network. 
+**_Note:_** The **Network Monitor** feature is not operational on the HMI. The GL Controller System must be part of a network and its UI must be accessed remotely via a control PC on the network. 
 
 ## 9.1 Network Monitor Page
 
@@ -4320,8 +5292,8 @@ To access and manage the Network Monitor page,
 
 
 1. Log in as admin or as a user with permission to control the Network Monitor page
-2. Click the E logo or the hostname of EWC
-3. Click the Network Monitor link on the drop-down menu
+2. Select the E logo or the hostname of EWC
+3. Select the Network Monitor link on the drop-down menu
 
 The following figure illustrates the layout of the Network Monitor page with seven (7) important components. Each is listed and described as follows:  
 
@@ -4330,7 +5302,7 @@ The following figure illustrates the layout of the Network Monitor page with sev
 1. **Back Button**: This button closes the Network Monitor page and returns to the **Overview** of EWC. 
 2. **Refresh Button**: The refresh button updates the display of the Network Monitor page to apply any new configuration. 
 3. **Monitor Tab**: By default, only one tab with default name **ALL CHAMBERS** is active and ready to populate the selected EWC devices (as depicted in the above figure). Multiple tabs with unique and descriptive names can be created to display different groups of EWC devices. 
-4. **EWC on the Network**: By default, each EWC is displayed with its hostname for identification, but a unique name may be created in place of the hostname.  As shown in the above figure, each EWC is displayed based on its operating status, such as Standby, Constant or Program, using it's default color. Each EWC can be accessed directly and displayed inside the Monitor tab as shown in the following figure for F4T-EP-RD.  To close  F4T-EP-RD, click the X button on the top right. To open it entirely in a new Web browser tab, click the expand button next to its hostname.
+4. **EWC on the Network**: By default, each EWC is displayed with its hostname for identification, but a unique name may be created in place of the hostname.  As shown in the above figure, each EWC is displayed based on its operating status, such as Standby, Constant or Program, using it's default color. Each EWC can be accessed directly and displayed inside the Monitor tab as shown in the following figure for F4T-EP-RD.  To close  F4T-EP-RD, select the X button on the top right. To open it entirely in a new Web browser tab, select the expand button next to its hostname.
 
     ![EWC displayed inside the Network Monitor tab](https://espec.com/ewcimg/gl/figures/2622322270-ewc-open-inside-monitor-page-001.PNG)
 
@@ -4378,16 +5350,16 @@ In this section, we provide a step-by-step example how to set up and configure a
 
 1. Select one EWC on the network to host a Network Monitor page. 
 2. Log in as admin or as a user with Network Monitor privilege. 
-3. Click the E logo or the hostname of EWC. 
+3. Select the E logo or the hostname of EWC. 
 
     ![Accessing the Network Monitor page](https://espec.com/ewcimg/gl/figures/3817190245-example1-001.PNG)
 
-4. Click the **Network Monitor** link on the drop-down menu.
-5. Click **Edit Layout** (pen icon) in the Network Monitor page.
+4. Select the **Network Monitor** link on the drop-down menu.
+5. Select **Edit Layout** (pen icon) in the Network Monitor page.
 
     ![Accessing the Edit Layout option](https://espec.com/ewcimg/gl/figures/756686761-ex1-step5.PNG)
 
-6. Click the **Add Chamber/Device** button. Two options are available for adding the EWC device into the Monitor tab: (1) Create New and (2) Select from the drop-down list. The first option is for a manual configuration; the second option applies the default configuration. Option 2 will be used for this example. From the drop-down menu, click to select the desired EWC to populate the Monitor tab. 
+6. Select the **Add Chamber/Device** button. Two options are available for adding the EWC device into the Monitor tab: (1) Create New and (2) Select from the drop-down list. The first option is for a manual configuration; the second option applies the default configuration. Option 2 will be used for this example. From the drop-down menu, select to select the desired EWC to populate the Monitor tab. 
 
     ![Selecting EWC to populate the Monitor tab](https://espec.com/ewcimg/gl/figures/3877497672-ex-2-step6.PNG)
     
@@ -4395,7 +5367,7 @@ In this section, we provide a step-by-step example how to set up and configure a
     
     ![Accept default setting](https://espec.com/ewcimg/gl/figures/3454823858-ex-2a-step6.PNG)
     
-    Click **ACCEPT** to populate this device in the Monitor tab. 
+    select **ACCEPT** to populate this device in the Monitor tab. 
 
     ![First EWC populated in the Monitor tab](https://espec.com/ewcimg/gl/figures/3453184212-ex-2b-step6.PNG)
 
@@ -4403,15 +5375,15 @@ In this section, we provide a step-by-step example how to set up and configure a
 
     ![Adding a second EWC](https://espec.com/ewcimg/gl/figures/460455672-ex-2-step7.PNG)
 
-8. The pen icon appearing in each EWC object indicates that the Monitor tab is still in edit mode. Click and drag to relocate or arrange each EWC in the Monitor tab, as shown below.    
+8. The pen icon appearing in each EWC object indicates that the Monitor tab is still in edit mode. select and drag to relocate or arrange each EWC in the Monitor tab, as shown below.    
 
     ![Rearranging EWC devices in the Monitor tab](https://espec.com/ewcimg/gl/figures/3732380629-ex-2-step8.PNG)
 
-9. Click **Save** to apply the settings. The Network Monitor page configuration is complete with three EWC devices in the Monitor tab (called **ALL CHAMBERS**). 
+9. Select **Save** to apply the settings. The Network Monitor page configuration is complete with three EWC devices in the Monitor tab (called **ALL CHAMBERS**). 
 
     ![Selected EWC devices in the Monitor tab](https://espec.com/ewcimg/gl/figures/4243869309-ex-2-step9.PNG)
 
-10. Each EWC in the Monitor tab is a clickable link that, when clicked, opens the selected EWC inside the Network Monitor page, as depicted below. 
+10. Each EWC in the Monitor tab is a clickable link that, when selected, opens the selected EWC inside the Network Monitor page, as depicted below. 
 
     ![EWC opened inside the Monitor tab](https://espec.com/ewcimg/gl/figures/2251353925-scp220-001.PNG)
 
@@ -4434,21 +5406,21 @@ In this section, four more examples are given to illustrate the practical applic
 This short example illustrates how to create and add a new Monitor tab (called **TESTS**). It is then populated with two EWC devices. 
 
 1. Log into EWC as admin or as a user with Network Monitor privilege.
-2. Click the E logo (or the hostname). 
-3. Click **Network Monitor** link on the drop-down menu.
-4. Click **Edit Layout** (pen icon).
+2. Select the E logo (or the hostname). 
+3. Select **Network Monitor** link on the drop-down menu.
+4. Select **Edit Layout** (pen icon).
 
     ![Access the Edit Layout option](https://espec.com/ewcimg/gl/figures/3613019116-ex2-step4.PNG)
 
-5. Click **Edit Tabs**; then, click **+** in the **Tab Editor** window and edit the Display Name field with **TESTS**, and click **CLOSE**.
+5. Select **Edit Tabs**; then, select **+** in the **Tab Editor** window and edit the Display Name field with **TESTS**, and select **CLOSE**.
 
     ![Creating TESTS in Tab Editor](https://espec.com/ewcimg/gl/figures/2058622900-ex2-step4b.PNG)
 
-6. Click the **TESTS** tab, then click **Add Chamber/Device** to select and populate two EWC devices. 
+6. Select the **TESTS** tab, then select **Add Chamber/Device** to select and populate two EWC devices. 
 
     ![Populating two EWC devices in TESTS](https://espec.com/ewcimg/gl/figures/3482745320-ex2-step6.PNG)
 
-    Rearrange the layout and click **Save** to complete the configuration.  
+    Rearrange the layout and select **Save** to complete the configuration.  
     
 7. **TESTS** tab and **ALL CHAMBERS** tab can be toggled to display two groups of EWC devices, as illustrated in the following figure. An active tab is highlighted and underlined in blue (as indicated by the arrows). 
 
@@ -4462,26 +5434,26 @@ This short example illustrates how to create and add a new Monitor tab (called *
 
 This short example illustrates how to remove an EWC device from a Monitor tab. As a concrete example, WebDev25 will be removed from the **ALL CHAMBERS** tab.
 
-1. Starting from the Network Monitor page, click the **ALL CHAMBERS** tab.
-2. Click the **Edit Layout** (pen icon).
-3. Click the pen icon of the WebDev25 object, then click **DELETE** in the Chamber/Device Editor window as shown in the following figure. 
+1. Starting from the Network Monitor page, select the **ALL CHAMBERS** tab.
+2. Select the **Edit Layout** (pen icon).
+3. Select the pen icon of the WebDev25 object, then select **DELETE** in the Chamber/Device Editor window as shown in the following figure. 
 
     ![Deleting WebDev25](https://espec.com/ewcimg/gl/figures/1239063280-ex3-step3.PNG)
 
-4. Click **Save** to apply new settings to this tab. Only two EWC devices remain in this tab.
+4. Select **Save** to apply new settings to this tab. Only two EWC devices remain in this tab.
 
 ### 9.4.3 Adding a New EWC Device
 
 This short example illustrates how to manually add a new EWC device (using WebDev25 as an example) to the **TESTS** tab using the **Create New** button. 
 
-1. Starting from the Network Monitor page, click the **ALL CHAMBERS** tab. **_Note:_** It is not necessary to select **ALL CHAMBERS**, but selecting it allows a complete manual configuration (as will be apparent at step 4).  
-2. Click the **Edit Layout** (pen icon).
-3. Click the **Add Chamber/Device** button and click **Create New**.
+1. Starting from the Network Monitor page, select the **ALL CHAMBERS** tab. **_Note:_** It is not necessary to select **ALL CHAMBERS**, but selecting it allows a complete manual configuration (as will be apparent at step 4).  
+2. Select the **Edit Layout** (pen icon).
+3. Select the **Add Chamber/Device** button and select **Create New**.
 4. Apply the following steps to the Chamber/Device Editor: 
 
     ![Editing the Monito Tab](https://espec.com/ewcimg/gl/figures/1146931544-ex4-step4.PNG)
 
-    * Click the **Show on Tab** spin button to select **TESTS** from the list.
+    * Select the **Show on Tab** spin button to select **TESTS** from the list.
 
     * Enter **MyWebDev25** in the Display Name field. **_Note:_** To display the EWC device by its hostname, **WebDev25** may be entered here. This field cannot be left blank or an **INVALID NAME** will be displayed. 
 
@@ -4489,12 +5461,12 @@ This short example illustrates how to manually add a new EWC device (using WebDe
 
     * Enter its IP address (10.30.200.239).
 
-    * Click the Device Version field to select 2.?.? from the list. The selected EWC is known to have version 2.x.x. The correct version must be selected or an error will occur. 
+    * Select the Device Version field to select 2.?.? from the list. The selected EWC is known to have version 2.x.x. The correct version must be selected or an error will occur. 
 
-    * Click **ACCEPT**. 
+    * Select **ACCEPT**. 
 
-5. Click **Save**.
-6. Click the **TESTS** tab to view its new display and notice that WebDev25 is now identified as **MyWebDev25**. 
+5. Select **Save**.
+6. Select the **TESTS** tab to view its new display and notice that WebDev25 is now identified as **MyWebDev25**. 
 
     ![Viewing new display of TESTS tab](https://espec.com/ewcimg/gl/figures/356898404-ex4-step11.PNG)
 
@@ -4508,23 +5480,23 @@ To remove a misconfigured EWC device, such as **MYTEST2**, refer to the previous
 
 This short example illustrates how to remove **TESTS** from the Monitor tab.  
 
-1. Starting from the Network Monitor page, click the **Edit Layout** button (from within any active tab).
-3. Click **Edit Tabs**.
-4. In the Tab Editor window, click to select **TESTS** in the tab list, then click the trash bin (to remove it) and click CLOSE. 
+1. Starting from the Network Monitor page, select the **Edit Layout** button (from within any active tab).
+3. Select **Edit Tabs**.
+4. In the Tab Editor window, select to select **TESTS** in the tab list, then select the trash bin (to remove it) and select CLOSE. 
 
     ![Removing TESTS tab from the list](https://espec.com/ewcimg/gl/figures/402015291-ex3-step4-5.PNG)
   
-5. Click **Save** to apply the changes. **TESTS** tab is now removed from the Monitor tab and no longer appears in the tab bar.
+5. Select **Save** to apply the changes. **TESTS** tab is now removed from the Monitor tab and no longer appears in the tab bar.
 
 
 # 10 About/License Terms
 
-**About/License Terms** is the submenu accessible only via the system menu (i.e., hamburger menu) in the status bar. It contains important information about the GL controller software version, License and Terms of Agreements for end-users and a link to ESPEC online support page. The following procedure outlines the steps to access **About/License Terms**.
+**About/License Terms** is the submenu accessible only via the system menu in the status bar. It contains important information about the GL controller software version, License and Terms of Agreements for end-users and a link to ESPEC online support page. The following procedure outlines the steps to access **About/License Terms**.
 
 **_Procedure_**: 
 
-1. Click the Menu button(see arrow) to access the System Menu.
-2. Click the **About/License Terms** submenu (see arrow)
+1. Select the Menu button(see arrow) to access the System Menu.
+2. Select the **About/License Terms** submenu (see arrow)
 3. The first subpage of **About/License Terms** appears and the System Menu collapses (refer to Figure in Section 10.1).
 
 ![Accessing About/License Terms in the status bar](https://espec.com/ewcimg/gl/figures/3073468097-gl-status-bar-sys-menu-000a.PNG)
@@ -4533,11 +5505,11 @@ This submenu provides three subpages, as depicted in the following figure, with 
 
 ![Subpage 1: Software Information of GL Controller](https://espec.com/ewcimg/gl/figures/3200454759-system-menu-firmware-002a.PNG)
 
-## 10.1 GWC Software Information & ESPEC Support Page
+## 10.1 EWC V4.1 Software Information & ESPEC Support Page
 
 The first page (by default) displays general information of the GL controller software, namely, its current firmware version, installed version, package name and version number, date and time firmware was created/installed, etc.
 
-![GWC information and ESPEC support page](https://espec.com/ewcimg/gl/figures/2495806591-system-menu-001a.PNG)
+![EWC V4.1 information and ESPEC support page](https://espec.com/ewcimg/gl/figures/2495806591-system-menu-001a.PNG)
 
 | No. | Description |
 |----|-------------------------|
@@ -4547,11 +5519,11 @@ The first page (by default) displays general information of the GL controller so
 
 The firmware version number (see arrow No. 1) can be used to check against the current release of the GL controller software to ensure your system is current and up to date. This firmware can also be used to check against the original version shipped with the chamber to determine whether a firmware update is needed.
 
-If your GL controller is part of a network system with access to the Internet and the GL controller is accessed via a Web browser from a PC, the *Web Controller Support Page* link (see arrow No. 2), when clicked, points to the support page  on ESPEC website for software download or other support on chamber/software related questions, as depicted in the following figure. Click the back-arrow button (in the upper-left page) to return to the GL controller system.
+If your GL controller is part of a network system with access to the Internet and the GL controller is accessed via a Web browser from a PC, the *Web Controller Support Page* link (see arrow No. 2), when Selected, points to the support page  on ESPEC website for software download or other support on chamber/software related questions, as depicted in the following figure. Select the back-arrow button (in the upper-left page) to return to the GL Controller System.
 
 ![ESPEC customer support page](https://espec.com/ewcimg/gl/figures/254095340-system-menu-support-page-001.PNG)
 
-**_Note:_** On the HMI, *Web Controller Support Page* link is blocked (inoperative), even when the GL controller system has access to the Internet. 
+**_Note:_** On the HMI, *Web Controller Support Page* link is blocked (inoperative), even when the GL Controller System has access to the Internet. 
 
 ## 10.2 End-User Agreement and Copyright Notice
 
@@ -4563,19 +5535,19 @@ The main focus of this page is on end-user agreement and terms of service. It li
 
 ## 10.3 Embedded GL Operation Manual
 
-The GL controller operation manual is available in two different formats: online and PDF. Both formats are available via the support link in Section 10.1 for download (PDF format) or online view via the wiki page. The embedded manual (i.e., PDF format) is made available from within the GL controller system without having to access the online manual via the ESPEC support page.
+The GL controller operation manual is available in two different formats: online and PDF. Both formats are available via the support link in Section 10.1 for download (PDF format) or online view via the wiki page. The embedded manual (i.e., PDF format) is made available from within the GL Controller System without having to access the online manual via the ESPEC support page.
 
 **_Procedure_**: 
 
-1. Click the document menu button (see arrow)
-2. Click the **About/License Terms** submenu (see arrow)
-3. Click subpage 3 (see red arrow in the following figure)
+1. Select the document menu button (see arrow)
+2. Select the **About/License Terms** submenu (see arrow)
+3. Select subpage 3 (see red arrow in the following figure)
 
 ![Embedded ESPEC GL Controller Software, User's Manual](https://espec.com/ewcimg/gl/figures/2864348590-system-menu-p3-embedded-manual-001b.PNG)
 
-By default, the first page (or title page) of the document is displayed (see callout No. 1). To access a specific chapter or section, click the table of contents (callout No. 2).   
+By default, the first page (or title page) of the document is displayed (see callout No. 1). To access a specific chapter or section, select the table of contents (callout No. 2).   
 
-**_Note:_** The embedded manual is not viewable on the HMI; the GL controller system does not have a PDF viewer to display the manual. 
+**_Note:_** The embedded manual is not viewable on the HMI; the GL Controller System does not have a PDF viewer to display the manual. 
 
 # APPENDIX
 
@@ -4674,8 +5646,7 @@ The following figure depicts the loops created by the program in the above table
 
 ## C.1 Specification of AAEON Up2Board 
 
-The GL controller software is an embedded computer powered by Debian
-GNU/Linux distribution running as the operating system (OS). The embedded computer hardware is an x86 64-bit architecture system board, called AAEON UP2Board, designed by AEEON. The following figure depicts the top view of the system board. 
+The EWC V4.1 uses embedded computer hardware based on an x86-64 system board called the AAEON UP2 Board. The hardware runs Debian GNU/Linux as its operating system, which provides the platform for the GWC. The following figure shows a top view of the system board.
 
 ![Top view of the AAEON Up2Square Board](https://espec.com/ewcimg/gl/figures/3394677708-up2board.PNG)
 
@@ -4711,13 +5682,13 @@ Answers to frequently asked questions (FAQ) are compiled, summarized and display
 |---|-----------|------------|------|
 | 1   |I want to change the buzzer operation in the event of the occurrence of an "alarm or warning." | ON/OFF switch can be controlled via [Setup] → [Configuration] → [Set Sound]. If the beep is turned off, alarm and warning are indicated only with red notifications on the HMI.  | 2.8 Setting the Alarm and Warning Buzzer |
 | 2   | What should I do when a system abnormality has occurred? | Notify the sales representative or customer support for assistance. |     |  
-| 3   | I want to turn off the HMI immediately. | To turn off the HMI immediately, press [Setup] → [Configuration] → [Display Setup], then press **Turn Off Display**. To turn it back on, tab your finger on the screen. | 7.9.1 Display Setup on HMI |
-| 4   | I want to set the HMI in sleep mode. | Several options are available for setting the HMI in sleep mode. Press [Setup] → [Configuration] → [Display Setup], then select **HMI Screensaver timeout**. To turn it back on, tab your finger on the screen. | 7.9.1 Display Setup on HMI |
+| 3   | I want to turn off the HMI immediately. | To turn off the HMI immediately, select [Setup] → [Configuration] → [Display Setup], then select **Turn Off Display**. To turn it back on, tab your finger on the screen. | 7.9.1 Display Setup on HMI |
+| 4   | I want to set the HMI in sleep mode. | Several options are available for setting the HMI in sleep mode. Select [Setup] → [Configuration] → [Display Setup], then select **HMI Screensaver timeout**. To turn it back on, tab your finger on the screen. | 7.9.1 Display Setup on HMI |
 | 5   | "OFF" is displayed for a setup value. | When the equipment is stopped or the humidity control is set to OFF, "OFF" is displayed. | 2.3.3 Monitor     |
 | 6   | "---" is displayed as the temperature (humidity) process value. | If the temperature (humidity) process value is abnormal or the humidity control is set to OFF, "---" is displayed. | 2.3.3 Monitor   |
 | 7   | I want to change the refrigeration setup from Auto to Manual (arbitrary state). | Access [Set Mode], select a Constant setup, then apply refrigeration manual setting as needed. When you want to change the mode from Auto to Manual during operation, make the manual setting first. | 4.3 Refrigeration Setting |
 | 8     | When is the setting of time enabled? | At the moment when the time signal is set, the contact output in question changes Contact rating: 250VAC, 5A |    |
-| 9     | Is the trend graph data erased when the circuit breaker is turned off or when power failure occurs? | Data are stored in the non-volatile memory of the GL controller system; they cannot not be erased by power failure or shutdown. | 4.9.7 Monitor: Trend; 4.9.8 Trend Graph Manipulation Buttons |
+| 9     | Is the trend graph data erased when the circuit breaker is turned off or when power failure occurs? | Data are stored in the non-volatile memory of the GL Controller System; they cannot not be erased by power failure or shutdown. | 4.9.7 Monitor: Trend; 4.9.8 Trend Graph Manipulation Buttons |
 | 10     | What is the ramp operation? | The ramp operation is to control the temperatures from the set point of the previous step to that of the present step at a certain ramp. | 5.3.1 Step-Wise Programming |
 | 11 | What is the soak time control? | After the operation of the step is started, the equipment waits until the process value attains the attainment range of the set point, and then starts the counting of time. Thus, the soak time in the temperature set point is the same as the setup time. | 5.3.1 Step-Wise Programming |
 | 12 | Can the soak time and ramp control be set simultaneously? | The ramp control and soak time cannot be set simultaneously. | 5.3.1 Step-Wise Programming |
@@ -4728,6 +5699,6 @@ Answers to frequently asked questions (FAQ) are compiled, summarized and display
 | 17 | Can I set my GL chamber to use a static IP address on the network? | Your GL chamber can use a static IP address on a static network | 8.5 Custom Static Network | 
 | 18 | Can I access other GL chambers on the network? | Working with multiple GL chambers on the network, you can choose one GL controller (on the network) to monitor other GL chambers on the network. | 2.1 GL Controller Operation Options; 9 Network Monitor |
 | 19 | When I issue set command to set a new temp value via TCP/IP communication, the system responds with PROTECT ON. | If remote TCP/IP communication was set to Monitor only, set command cannot be issued. Enable remote TCP/IP communication with Monitor and Control. | 2.10.1 Remote Communication Options; 6.5 Set Protection |
-| 20 | How do I enter the password to log in on the HMI? | To enter the password to log in on the HMI, the floating input keyboard must be enabled via the hamburger menu. | 2.6.3 How to Log in via HMI |
-| 21 | What is the maximum number of test profiles (i.e., programs) can I store? | The controller manages program storage and limits the maximum number of programs it can hold. | 5.2.1 Program Sotrage Space |
-| 22 | What is the maximum number of steps in each test profile? | The controller manages the maximum number of steps in each test profile. For the GL, each test profile can have a maximum number of 500 steps. | 5.4 How to Log in via HMI |
+| 20 | How do I enter the password to log in on the HMI? | To enter the password to log in on the HMI, the floating input keyboard must be enabled via the system menu. | 2.6.3 How to Log in via HMI |
+| 21 | What is the maximum number of test profiles (programs) can I store? | The controller manages program storage and limits the maximum number of programs it can hold. | 5.2.1 Program Storage Space |
+| 22 | What is the maximum number of steps in each test profile? | The controller manages the maximum number of steps in each test profile. For the GL, each test profile can have a maximum number of 500 steps. | 5.2.1 Program Storage Space |

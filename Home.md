@@ -15,7 +15,7 @@ The following link provides the EWC V4.1 operation manual:
 
 ## EWC V4.1 Development History 
 
-ESPEC Web Controller Version 4.1 (EWC V4.1) is an expanded software platform built upon the software implementation originally developed for the GL Controller System. The original GL Controller System used HMI Software Version 4.0.0, ran the GL control software, and communicated directly with the GL I/O boards. It supported only the GL Controller in the Platinous series chambers.
+The EWC V4.1 is an expanded software platform built upon the software implementation originally developed for the GL Controller System. The original GL Controller System, using HMI Software Version 4.0.0, ran the GL control software and communicated directly with the GL I/O boards. It supported only the GL Controller in the Platinous series chambers.
 
 EWC V4.1 uses HMI Software Version 4.1.0 and expands the original GL Controller System implementation into a unified, multi-controller Web Controller platform. Its development includes substantial software improvements and updated implementations of the controller interfaces previously supported by EWC V3.3. As a result, EWC V4.1 retains the integrated GL Controller functionality while extending support to the P300, SCP220, ES102, T/EXT (T-series) models, and Watlow F4/F4T controller families. 
 
