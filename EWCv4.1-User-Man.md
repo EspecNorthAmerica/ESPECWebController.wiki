@@ -2624,17 +2624,17 @@ The following figure shows the layout and components (and parameters) of the sel
 
 | Setting              | Example value | Unit     |
 | -------------------- | ------------: | -------- |
-| **Step 2**               |               |          |
+| **Step 2**           |               |          |
 | Step Type            |     Ramp Temp |          |
 | Temp                 |          90.0 | °C       |
 | Rate                 |            70 | °C/min   |
 | Temperature duration |     [00:1:00] | —        |
-| **Step 3**               |               |          |
+| **Step 3**           |               |          |
 | Step Type            |          Soak |          |
 | Temp                 |          90.0 | °C       |
 | Rate                 |               | °C/min   |
 | Temperature duration |    [00:15:00] | —        |
-| **Step 4**               |               |          |
+| **Step 4**           |               |          |
 | Step Type            |         Go To |          |
 | Start Step           |             3 | —        |
 | Counter              |             3 | —        |
