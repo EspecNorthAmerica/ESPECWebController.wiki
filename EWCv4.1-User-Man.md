@@ -2,19 +2,17 @@
 
 # 1 Introduction
 
-This manual provides instructions for using the ESPEC Web Controller, HMI Software Version 4.1.0 (EWC V4.1), to monitor, configure, and operate environmental test chambers equipped with supported current and legacy chamber controllers.
-
-EWC V4.1 is a unified Web Controller platform comprising embedded computer hardware, a GNU/Linux operating system, and Web Controller software. It provides a common user interface for local and remote chamber operation.
+This manual provides instructions for using the ESPEC Web Controller, HMI Software Version 4.1 (EWC V4.1), to monitor, configure, and operate environmental test chambers equipped with the GL Controller or other supported chamber controllers. EWC V4.1 provides a common user interface for local and remote chamber operation. The user interface can be accessed locally through the dedicated HMI, where provided, or through a monitor connected directly to an EWC V4.1 video port. It can be accessed remotely through the Web-based UI using a Web browser.
 
 In this manual, the term **chamber** refers to the complete environmental test chamber, including its enclosure, sensors, actuators, conditioning equipment, I/O hardware, and installed controller, as defined in Section 1.6. This manual is intended primarily for trained technicians and engineers.
 
 EWC V4.1 supports the following controller families:
 
 * ESPEC GL, P300, SCP220, and ES102
-* Allen-Bradley CompactLogix 5370 L3 (1769-L30ER), used in T/EXT chambers
+* Allen-Bradley CompactLogix 5370 L3 (1769-L30ER), used in T/EXT (T-series) chambers
 * Watlow F4 and F4T
 
-In a GL Controller System (GL chamber), as described in Section 1.6, the GL control software runs on the EWC embedded computer and communicates with the GL I/O boards through the EWC hardware I/O ports; communication between the EWC V4.1 and it GL controller is internal. With other controllers, the EWC communicates with the controller through a serial or Ethernet TCP/IP connection.
+In a GL Controller System (GL Chamber), as described in Section 1.6, the GL control software runs on the EWC V4.1 embedded computer and communicates with the GL I/O board through the EWC V4.1 hardware I/O ports. Communication between EWC V4.1 and the GL Controller is therefore internal. In systems equipped with other supported chamber controllers, EWC V4.1 communicates with the installed controller through a serial or Ethernet TCP/IP connection, using communication methods similar to those of EWC V3.3.
 
 ## 1.1 For restricted use
 
@@ -72,7 +70,7 @@ The following figure shows the EWC V4.1 User Interface (EWC V4.1 UI) displayed o
 
 ![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
 
-The EWC V4.1 UI is the same software interface whether it is displayed on the EWC V4.1 HMI, accessed through a Web browser as the Web-based UI, or displayed on a touchscreen or conventional monitor connected directly to the EWC V4.1's HDMI port. On a non-GL chamber without a EWC V4.1 HMI, the EWC V4.1 UI is normally accessed through a Web browser but can also be displayed on a touchscreen or conventional monitor connected directly to the GWC.
+The same EWC V4.1 UI is available locally through the EWC V4.1 HMI, remotely as the Web-based UI through a Web browser, or on a touchscreen or conventional monitor connected directly to the EWC V4.1 HDMI or video display port. On a non-GL chamber without an EWC V4.1 HMI, the UI is normally accessed through a Web browser; however, it can also be displayed on a touchscreen or conventional monitor connected directly to either display port.
 
 The following figure shows the EWC V4.1 UI for a chamber equipped with an SCP220 controller, accessed remotely through a Web browser as the Web-based UI.
 
@@ -91,7 +89,7 @@ The following list provides examples of reference materials that may be included
 | Manual | Description |
 |---|---|
 | **GL Chamber Manual** | Describes the operation, features, and specifications of an environmental-test chamber equipped with a GL Controller. |
-| **ESPEC Web Controller (EWC) Manual** | Describes how to use the EWC V4.1 to monitor, configure, and operate the chamber. This is the manual you are currently reading. |
+| **ESPEC Web Controller: HMI Software, Version 4.1** | Describes how to use the EWC V4.1 to monitor, configure, and operate the chamber. This is the manual you are currently reading. |
 | **GL Controller Communications Manual** | Describes the GL Controller communication commands, protocols, and available communication interfaces. |
 | **GL Chamber Options Manual** | Describes the optional equipment and features available for an environmental-test chamber equipped with a GL Controller. |
 
@@ -99,7 +97,7 @@ The following list provides examples of reference materials that may be included
 | Manual | Description |
 |---|---|
 | **P300 Chamber Manual** | Describes the operation, features, and specifications of an environmental-test chamber equipped with a P300 Controller. |
-| **ESPEC Web Controller (EWC) Manual** | Describes how to use the EWC V4.1 to monitor, configure, and operate the chamber. This is the manual you are currently reading. |
+| **ESPEC Web Controller: HMI Software, Version 4.1** | Describes how to use the EWC V4.1 to monitor, configure, and operate the chamber. This is the manual you are currently reading. |
 | **P300 Controller Communications Manual** |  Describes the P300 Controller communication commands, protocols, and available communication interfaces. |
 | **P300 Chamber Options Manual** | Describes the optional equipment and features available for an environmental-test chamber equipped with a GL Controller.  |
 
@@ -114,13 +112,13 @@ The following table defines the terminology used throughout this manual.
 | Term | Definition |
 |----------|----------------------|
 | **Environmental test chamber (chamber)** | An enclosed system used to expose a test specimen to controlled environmental conditions. It includes the chamber enclosure and associated components, such as sensors, actuators, conditioning equipment, I/O hardware, and the installed chamber controller. The shortened term *chamber* is used throughout this manual. |
-| **T/EXT Controller System (T/EXT chamber)** | A T/EXT chamber equipped with a EWC V4.1 and a dedicated EWC V4.1 HMI mounted on the chamber. The EWC V4.1 communicates with the T/EXT chamber controller and displays the EWC V4.1 UI on the EWC V4.1 HMI for local chamber operation. The EWC V4.1 UI can also be accessed remotely through a Web browser when the chamber is connected to a network. T/EXT is the current designation for the chamber models formerly known as Qualmark T-Series chambers.  |
+| **T/EXT Controller System (T/EXT chamber)** | A T/EXT chamber equipped with a EWC V4.1 and a dedicated EWC V4.1 HMI mounted on the chamber. The EWC V4.1 communicates with the T/EXT chamber controller via TCP/IP (internal network) and displays the EWC V4.1 UI on the EWC V4.1 HMI for local chamber operation. The EWC V4.1 UI can also be accessed remotely through a Web browser when the chamber is connected to a network. T/EXT is the current designation for the chamber models formerly known as Qualmark T-Series chambers.  |
 | **Qualmark T-series chamber** |The former designation for the chamber models originally manufactured by Qualmark. After ESPEC acquired Qualmark and its products, the Qualmark T-Series name was retained during the product transition. These chamber models are now designated T/EXT models or T/EXT chambers. |
-| **ESPEC Web Controller Version 3 (EWC V3)** | ESPEC’s embedded chamber monitoring and operation system, consisting of x86 embedded computer hardware, a GNU/Linux operating system, and Web Controller software. EWC communicates with a supported chamber controller through a serial or Ethernet TCP/IP connection and provides a Web-based user interface for controlling and monitoring the chamber without using the controller’s dedicated HMI. The interface can be accessed locally through a touchscreen or monitor connected directly to an EWC video port, or remotely through a Web browser over a network. The connected chamber controller performs the underlying chamber-control functions. The last release of this version was V3.3.17. Therefore, the terms EWC V3 or EWC V3.3 will be used in this manual. | 
-| **GL Controller** |ESPEC’s flagship chamber controller, consisting of GL control software and separate physical GL I/O boards. GL is a software-based programmable logic controller (PLC) implemented using the CODESYS runtime. The software runs on the EWC V4.1 and controls the chamber through the GL I/O boards, which communicate with the software through the EWC V4.1 hardware’s I/O ports. In short, GL Controller is GL software and GL I/O boards. | 
-| **GL Controller System** (**GL Chamber**) | A complete environmental-test chamber that incorporates a GL Controller and a GL Web Controller (GWC). The EWC V4.1 runs the GL control software and communicates with the GL I/O boards through the EWC V4.1 hardware’s I/O ports. A dedicated EWC V4.1 HMI is mounted on the chamber and displays the EWC V4.1 UI for local chamber operation. The EWC V4.1 UI can also be accessed remotely through a Web browser when the chamber is connected to a network. |
+| **ESPEC Web Controller Version 3 (EWC V3.3)** | ESPEC’s third-generation embedded chamber monitoring and operation system, consisting of x86 embedded computer hardware, a GNU/Linux operating system, and Web Controller software. It supports chambers equipped with P300, SCP220, ES102, Watlow F4 or F4T, and Qualmark T-Series controllers. The last release of this version was V3.3.17. The terms EWC V3.3 or EWC V3 will be used in this manual. | 
+| **ESPEC Web Controller Version 4.1 (EWC V4)** | ESPEC’s next-generation Web Controller platform, developed from the EWC V3 with a new user interface and expanded capabilities specifically designed to support the GL Controller. Also known as EWC V4.1 (Global Web Controller), the EWC V4 also provides an enhanced user interface for monitoring, configuring, and operating chambers equipped with P300, SCP220, ES102, Watlow F4/F4T, and supported Qualmark control systems. It allows the chamber to be operated locally through the EWC V4.1 HMI, where provided, or remotely through the Web-based UI, as an alternative to using the chamber controller’s own HMI. In a GL Controller System, the GL control software runs on the EWC V4.1 and communicates with the GL s through the EWC V4.1 hardware’s I/O ports. With a non-GL controller, the EWC V4.1 operates as a separate system and communicates with the controller through an external serial or Ethernet TCP/IP connection. |
+| **GL Controller** |ESPEC’s flagship chamber controller, consisting of GL control software and separate physical GL I/O board. GL is a software-based programmable logic controller (PLC) implemented using the CODESYS runtime. The software runs on the EWC V4.1 and controls the chamber through the GL I/O board, which communicate with the software through the EWC V4.1 hardware’s I/O ports. In short, GL Controller is GL software and GL I/O board. | 
+| **GL Controller System** (**GL Chamber**) | Complete environmental test chamber with a GL Controller, EWC V4.1, and a dedicated HMI for local operation; remote access is provided through the Web-based UI when the chamber is connected to a network. |
 | **X Controller System (X Chamber)** | A naming convention used in this manual for a P300, SCP220, ES102, Watlow F4, or Watlow F4T chamber equipped with a GWC. The letter X is replaced with the controller name; for example, P300 Controller System, SCP220 Controller System, or Watlow F4T Controller System. These systems do not include a EWC V4.1 HMI mounted on the chamber. The chamber may instead have the controller’s own HMI, where provided. The EWC V4.1 UI is normally accessed remotely through a Web browser, although it can be displayed locally on a monitor connected directly to the EWC V4.1's HDMI port. In this manual, X Controller System does not refer to a GL or T/EXT Controller System. |
-| **ESPEC Web Controller Version 4.1 (EWC V4)** | ESPEC’s next-generation Web Controller platform, developed from the EWC V3 with a new user interface and expanded capabilities specifically designed to support the GL Controller. Also known as EWC V4.1 (Global Web Controller), the EWC V4 also provides an enhanced user interface for monitoring, configuring, and operating chambers equipped with P300, SCP220, ES102, Watlow F4/F4T, and supported Qualmark control systems. It allows the chamber to be operated locally through the EWC V4.1 HMI, where provided, or remotely through the Web-based UI, as an alternative to using the chamber controller’s own HMI. In a GL Controller System, the GL control software runs on the EWC V4.1 and communicates with the GL I/O boards through the EWC V4.1 hardware’s I/O ports. With a non-GL controller, the EWC V4.1 operates as a separate system and communicates with the controller through an external serial or Ethernet TCP/IP connection. |
 | **EWC V4.1 User Interface (EWC V4.1 UI)** | The software interface provided by the EWC V4.1 for monitoring, configuring, and operating the chamber. On a GL or T/EXT chamber, the EWC V4.1 UI is displayed locally on the EWC V4.1 HMI and can also be accessed remotely through a Web browser as the Web-based UI. On a chamber without a EWC V4.1 HMI, the EWC V4.1 UI can be accessed through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the EWC V4.1's HDMI port. An example of the EWC V4.1 UI is shown in Section 1.4.1. |
 | **EWC V4.1 HMI (HMI)**   | The dedicated 10-inch touchscreen mounted on a GL or T/EXT chamber. It displays the EWC V4.1 UI for local chamber monitoring, configuration, and operation. The EWC V4.1 HMI is distinct from the controller-specific HMI mounted on other chambers, such as the HMI supplied with the P300 controller. In short, EWC V4.1 HMI displays the EWC V4.1 UI. Unless otherwise specified, HMI refers to the EWC V4.1 HMI. |
 | **Web-based UI (Web display)**  | The EWC V4.1 UI accessed through a Web browser using the EWC V4.1's IP address or hostname. It allows authorized EWC V4.1 users to monitor, configure, and operate the chamber remotely.  |
@@ -138,7 +136,7 @@ The following table defines the terminology used throughout this manual.
 | **LAN (Local Area Network)** | A computer network that connects devices within a limited geographical area, such as a home, office, school, or building, allowing them to communicate and share resources. | 
 | **WAN (Wide Area Network)** | A computer network that connects devices or smaller networks across a large geographical area, such as cities, countries, or the entire world. The internet is the largest example of a WAN.  | 
 | **Profile (Program)** | A stored sequence of steps that defines chamber operation during a test. Each step specifies operating parameters such as duration, temperature, humidity, ramp rate, and control actions. The terms profile and program are used interchangeably in this manual. | 
-| **Home page (Overview page)** |The main overview screen of the EWC V4.1 UI. It is displayed on the HMI after the EWC V4.1 completes startup and is the initial screen presented when the EWC V4.1 UI is accessed through a Web browser. It is also called the Overview page in this manual. |
+| **Home page (Overview page)** | The main overview screen of the EWC V4.1 UI. It is displayed on the HMI after the EWC V4.1 completes startup and is the initial screen presented when the EWC V4.1 UI is accessed through a Web browser. It is also called the Overview page in this manual. |
 | **SMB (Server Message Block)** | A network file-sharing protocol that allows computers and other devices to access shared files and folders on a network. The EWC V4.1 uses SMB as a client to copy logged data automatically to a shared folder hosted by a Microsoft Windows computer or Samba server. |
 | **Samba** | A software implementation of the SMB protocol commonly used on GNU/Linux and other Unix-like systems. A Samba server can provide a shared network folder to which the EWC V4.1 copies logged data. |
 | **RS-232C (RS-232)** | A standard for point-to-point serial communication between devices. RS-232C designates revision C of the RS-232 standard published by the Electronic Industries Association (EIA). In this manual, **RS-232C**, **RS-232**, and **RS232** refer to the same serial communication interface. |
@@ -2624,17 +2622,17 @@ The following figure shows the layout and components (and parameters) of the sel
 
 | Setting              | Example value | Unit     |
 | -------------------- | ------------: | -------- |
-| **Step 2**           |               |          |
+| **Step 2**               |               |          |
 | Step Type            |     Ramp Temp |          |
 | Temp                 |          90.0 | °C       |
 | Rate                 |            70 | °C/min   |
 | Temperature duration |     [00:1:00] | —        |
-| **Step 3**           |               |          |
+| **Step 3**               |               |          |
 | Step Type            |          Soak |          |
 | Temp                 |          90.0 | °C       |
 | Rate                 |               | °C/min   |
 | Temperature duration |    [00:15:00] | —        |
-| **Step 4**           |               |          |
+| **Step 4**               |               |          |
 | Step Type            |         Go To |          |
 | Start Step           |             3 | —        |
 | Counter              |             3 | —        |
@@ -5183,7 +5181,7 @@ The following procedure explains how to configure a static IPv4 address on a com
 
 12. Confirm that 192.168.0.83 is displayed as the IPv4 address under eth0.
 
-    The IPv4 address under eth0 is the address used to access the EWC V4.1 through the User Network. In the illustrated GL chamber configuration, the address under eth1 is assigned to the controller-side Ethernet network used for communication between the GL Controller software and the Ethernet-based GL I/O boards. The eth1 address is not used for User Network access.
+    The IPv4 address under eth0 is the address used to access the EWC V4.1 through the User Network. In the illustrated GL chamber configuration, the address under eth1 is assigned to the controller-side Ethernet network used for communication between the GL Controller software and the Ethernet-based GL I/O board. The eth1 address is not used for User Network access.
 
     ![Fallback IP address used by GL](https://espec.com/ewcimg/gl/figures/993438973-S7_4_1-fallback-ip-001a.PNG)
 
@@ -5505,11 +5503,11 @@ This submenu provides three subpages, as depicted in the following figure, with 
 
 ![Subpage 1: Software Information of GL Controller](https://espec.com/ewcimg/gl/figures/3200454759-system-menu-firmware-002a.PNG)
 
-## 10.1 EWC V4.1 Software Information & ESPEC Support Page
+## 10.1 EWC V4.1 and Chamber Information
 
 The first page (by default) displays general information of the GL controller software, namely, its current firmware version, installed version, package name and version number, date and time firmware was created/installed, etc.
 
-![EWC V4.1 information and ESPEC support page](https://espec.com/ewcimg/gl/figures/2495806591-system-menu-001a.PNG)
+![EWC V4.1 and Chamber Information](https://espec.com/ewcimg/gl/figures/2495806591-system-menu-001a.PNG)
 
 | No. | Description |
 |----|-------------------------|
@@ -5702,3 +5700,4 @@ Answers to frequently asked questions (FAQ) are compiled, summarized and display
 | 20 | How do I enter the password to log in on the HMI? | To enter the password to log in on the HMI, the floating input keyboard must be enabled via the system menu. | 2.6.3 How to Log in via HMI |
 | 21 | What is the maximum number of test profiles (programs) can I store? | The controller manages program storage and limits the maximum number of programs it can hold. | 5.2.1 Program Storage Space |
 | 22 | What is the maximum number of steps in each test profile? | The controller manages the maximum number of steps in each test profile. For the GL, each test profile can have a maximum number of 500 steps. | 5.2.1 Program Storage Space |
+| 23 | How to determine what type of chamber we have? | The firmware page display information about the chamber and its controller type. | 10.1 EWC V4.1 and Chamber Information |
