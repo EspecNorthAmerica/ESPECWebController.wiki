@@ -248,7 +248,7 @@ Whether accessed through a Web browser or on the HMI, the EWC V4.1 UI has the sa
 
 The UI layout includes the Menu Bar along the left side and the Status Bar across the top, both of which remain fixed during operation. On the HMI, the touchscreen provides interactive control. When text or numeric input is required, a floating keyboard or keypad automatically appears over the lower portion of the screen. On a Web display, users navigate and select items with the mouse and enter text or numeric values using the computer keyboard.
 
-**CAUTION** When operating the HMI on a GL Controller System or T/EXT chamber, use only your fingers on the touchscreen. Never use hard or sharp objects, as they may damage the screen.
+**CAUTION:** When operating the HMI on a GL Controller System or T/EXT chamber, use only your fingers on the touchscreen. Never use hard or sharp objects, as they may damage the screen.
 
 **_Note:_** Throughout the remainder of this chapter, the GL Controller System HMI is used for illustration. Except for controller-specific naming, the information applies equally to the Web-based UI for the controller installed in your chamber.
 
@@ -440,8 +440,7 @@ The GL Controller System (defined in Section 1.6) and the test chamber are power
 
 ### 2.5.1 Turning On the Power 
 
-Turn on the GL Controller System and chamber by performing the following procedure. 
-
+Turn on the GL Controller System by performing the following procedure. 
 
 **_Procedure_**:
 
@@ -454,7 +453,7 @@ Turn on the GL Controller System and chamber by performing the following procedu
 
 ### 2.5.2 Turning Off the Power 
 
-Turning off the GL Controller System and chamber requires the opposite procedure of the previous section, namely by setting the main power breaker (on the back of the chamber) in the OFF position. 
+Turning off the GL Controller System requires the opposite procedure of the previous section, namely by setting the main power breaker (on the back of the chamber) in the OFF position.
 
 ## 2.6 User Accounts, System Menu and Login Status
 
@@ -526,9 +525,17 @@ As indicated in the table, the password for the localhost account is stored inte
 1. Select the **Auto login** button below the login prompt to log back in to the localhost account.  
 2. Log in with the admin account or another user account. Refer to Section 2.6.3 for details.   
 
-### 2.6.3 How to Log in via HMI
+### 2.6.3 Logging In Through the HMI
 
-This section explains how to log in to the EWC V4.1 with the admin account on the HMI after logging out of the localhost account. The default admin login credentials are listed in the preceding table.
+After logging out of the localhost account on the HMI, you can log back in using one of the following options:
+
+1. Select **Auto Login** to return to the localhost account. **Note:** If the **Auto Login** button is not available, the **HMI Automatic Login** option (on the Set Protection page) has been disabled. Log in using option 2 (below), then turn on **HMI Automatic Login**. After logging out of the administratove account, you can switch to the localhost account using the **Auto Login** button
+
+2. Enter the credentials for an existing user account, such as the
+   administrator account. The default administrator credentials are provided in the preceding table.
+
+The following procedure describes how to log in using the administrator
+account. To return to the localhost account, select **Auto Login**, which is located below the username and password fields.
 
 **_Procedure_**: 
 
@@ -553,8 +560,8 @@ This section explains how to log in to the EWC V4.1 with the admin account on th
     ![Successful login; system is ready for operation](https://espec.com/ewcimg/gl/figures/3945223490-S1_6_3-step5-001a.PNG)
 
 
-**_Note:_** This procedure can be used to log in to any existing user account except the localhost account. Refer to Section 7.4 for details on managing user accounts.
-
+**Note:** This procedure can be used to log in to any existing user account except the localhost account. To return to the localhost account, select **Auto Login**. Auto Login is available only through the HMI and is not available through the remote Web-based UI. Refer to Section 7.4 for
+information about managing user accounts.
 
 ### 2.6.4 Remote Access: How to Log in via Web-based UI 
 
