@@ -520,22 +520,20 @@ Only authorized users can log in to the system and operate the chamber. Two user
 
 **_Note:_** To protect the EWC V4.1 and chamber, the default admin password must be changed to a strong, unique password.
 
-As indicated in the table, the password for the localhost account is stored internally and is not accessible to users. Login to this account is performed automatically by the system; therefore, an em dash appears in the Password column. If an operator logs out of the localhost account, either intentionally or accidentally, there are two ways to log back in.
-
-1. Select the **Auto login** button below the login prompt to log back in to the localhost account.  
-2. Log in with the admin account or another user account. Refer to Section 2.6.3 for details.   
+The localhost account uses a system-managed password and is logged in automatically; therefore, an em dash appears in the Password column. If an operator logs out of this account on the HMI, refer to Section 2.6.3 for instructions on logging back in.  
 
 ### 2.6.3 Logging In Through the HMI
 
-After logging out of the localhost account on the HMI, you can log back in using one of the following options:
+After logging out of the localhost account on the HMI, you can log back in using either of the following options:
 
-1. Select **Auto Login** to return to the localhost account. **Note:** If the **Auto Login** button is not available, the **HMI Automatic Login** option (on the Set Protection page) has been disabled. Log in using option 2 (below), then turn on **HMI Automatic Login**. After logging out of the administratove account, you can switch to the localhost account using the **Auto Login** button
+1. Select **Auto Login** to return to the localhost account. 
 
 2. Enter the credentials for an existing user account, such as the
    administrator account. The default administrator credentials are provided in the preceding table.
 
-The following procedure describes how to log in using the administrator
-account. To return to the localhost account, select **Auto Login**, which is located below the username and password fields.
+**Note:** If the **Auto Login** button is not available, the **HMI Automatic Login** option (on the Set Protection page) has been disabled. Log in to the administrator account, then turn on **HMI Automatic Login**. After logging out of the administratove account, you can switch to the localhost account using the **Auto Login** button
+
+The following procedure describes how to log in to an existing user account:
 
 **_Procedure_**: 
 
