@@ -563,7 +563,7 @@ The following procedure describes how to log in to an existing user account on t
 
 3. Select the User Name field under the Please Login prompt (see arrow), the keyboard will appear at the bottom; enter **admin** in the User Name field on the keyboard (see arrow) and select the check-mark button (see arrow). Repeat the process for the password. **_Note:_** To cancel login, select the X button at any time while entering the user name or password. 
  
-    ![Log in using the admin user account](https://espec.com/ewcimg/gwc/figures/S263-step3-001b.png)
+    ![Log in using the admin user account](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step3-001a.png)
 
 4. Select **Submit** to log in.  
 
