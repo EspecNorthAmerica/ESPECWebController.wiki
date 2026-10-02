@@ -531,31 +531,47 @@ After logging out of the localhost account on the HMI, you can log back in using
 2. Enter the credentials for an existing user account, such as the
    administrator account. The default administrator credentials are provided in the preceding table.
 
-**Note:** If the **Auto Login** button is not available, the **HMI Automatic Login** option (on the Set Protection page) has been disabled. Log in to the administrator account, then turn on **HMI Automatic Login**. After logging out of the administratove account, you can switch to the localhost account using the **Auto Login** button
+The following procedure describes how to log in to an existing user account on the home page:
 
-The following procedure describes how to log in to an existing user account:
+![Home page of GL Controller System](https://espec.com/ewcimg/gwc/figures/ewcv4-s263-001.png)
 
-**_Procedure_**: 
+
+**_Procedure_**: Logging back in to the localhost account.  
+
+1. Select the User button in the Status Bar (see arrow).
+
+    ![Access the Login Option](https://espec.com/ewcimg/gwc/figures/ewcv4-auto-log-step1-001a.png)
+
+2. Select Auto Login (see arrow) to log back in to the localhost user account. If the Auto Login button is unavailable, the HMI Automatic Login option on the Set Protection page has been disabled. Follow the next procedure to log in to the administrator account. After logging in as the administrator, you can enable the HMI Automatic Login option.
+
+    ![Selecting the Auto Login option](https://espec.com/ewcimg/gwc/figures/ewcv4-auto-log-step2-001a.png)
+
+3. After logging the localhost user back in, the home page is displayed. 
+ 
+    ![Home page of the GL Controller System](https://espec.com/ewcimg/gwc/figures/ewcv4-s263-003.png)
+
+
+**_Procedure_**: Logging in to the administrator's account. 
 
 1. Select the Menu button in the Status Bar (see arrow).
 
-    ![Access the system menu](https://espec.com/ewcimg/gl/figures/661183384-S1_6_3-system-menu-001a.PNG)
+    ![Access the system menu](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step1-001b.png)
 
 2. Verify that the floating keyboard/keypad is enabled. If a diagonal bar appears over the keyboard icon, select the Keyboard button to enable it (see arrow). Once the keyboard/keypad is enabled, select **User** to open the login prompt (see arrow).  
 
-    ![Enable the keyboard and log in via the User login prompt](https://espec.com/ewcimg/gl/figures/895746391-S1_6_3-step2-001a.PNG)
+    ![Enable the keyboard and log in via the User login prompt](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step2-001a.png)
 
 3. Select the User Name field under the Please Login prompt (see arrow), the keyboard will appear at the bottom; enter **admin** in the User Name field on the keyboard (see arrow) and select the check-mark button (see arrow). Repeat the process for the password. **_Note:_** To cancel login, select the X button at any time while entering the user name or password. 
  
-    ![Log in using the admin user account](https://espec.com/ewcimg/gl/figures/701013834-S1_6_3-step3-login-cridens-001a.PNG)
+    ![Log in using the admin user account](https://espec.com/ewcimg/gwc/figures/S263-step3-001b.png)
 
 4. Select **Submit** to log in.  
 
-    ![Select Submit to log in](https://espec.com/ewcimg/gl/figures/2383628226-S1_6_3-step4-001b.PNG)
+    ![Select Submit to log in](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step4-001a.png)
 
 5. Verify that the admin account is logged in. The system is now ready for operation.
 
-    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gl/figures/3945223490-S1_6_3-step5-001a.PNG)
+    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step5-007.png)
 
 
 **Note:** This procedure can be used to log in to any existing user account except the localhost account. To return to the localhost account, select **Auto Login**. Auto Login is available only through the HMI and is not available through the remote Web-based UI. Refer to Section 7.4 for
