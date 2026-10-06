@@ -435,8 +435,7 @@ The floating keypad is a numeric input device used to enter parameter values. It
 
 ## 2.5 Turning the Power ON/OFF 
 
-The GL Controller System (defined in Section 1.6) and the test chamber are powered by the same main power switch. The same arrangement applies to chambers in which the EWC V4.1 operates with other types of controllers.
-
+The GL Controller System (defined in Section 1.6) and the test chamber hardware are powered by the same main power switch. The same arrangement applies to chambers in which the EWC V4.1 operates with other types of controllers.
 
 ### 2.5.1 Turning On the Power 
 
@@ -579,7 +578,7 @@ information about managing user accounts.
 
 ### 2.6.4 Remote Access: How to Log in via Web-based UI 
 
-This section explains how to log in remotely to the EWC V4.1 with the **admin** account through a Web browser. In this example, the EWC V4.1 is connected to a chamber equipped with an ESPEC SCP220 controller. The default **admin** login credentials are provided in Section 2.6.2.
+This section explains how to log in remotely to the EWC V4.1 with the **admin** account through a Web browser. The default **admin** login credentials are provided in Section 2.6.2.
 
 **_Note:_** Logging in via a Web browser (for remote access), the keyboard and mouse of the PC on which the browser was launched can be used to enter the admin credentials. No need to enable the on-screen keyboard as described in Section 2.6.3. 
 
@@ -587,15 +586,15 @@ This section explains how to log in remotely to the EWC V4.1 with the **admin** 
 
 1. Select the user icon on the Status Bar (see arrow).
 
-    ![Access the user login dialog](https://espec.com/ewcimg/gwc/figures/S2_6_4-step1-remote-login-001a.png)
+    ![Access the user login dialog](https://espec.com/ewcimg/gwc/figures/ewc4-S264-step1-000a.png)
 
 2. Select the User Name field and enter **admin** (see arrow). Select the Password field and enter the password for **admin** (see arrow), then select Enter or select the Submit button to log in (see arrow).
 
-    ![Entering the admin login credentials](https://espec.com/ewcimg/gwc/figures/S2_6_4-step2-remote-login-002a.png)
+    ![Entering the admin login credentials](https://espec.com/ewcimg/gwc/figures/ewc4-S264-step2-001a.png)
 
 3. The system is now ready for operation under the admin user account.
 
-    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/S2_6_4-step3-remote-login-002.png)
+    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/ewc4-S264-step3-001.png)
     
 
 ## 2.7 Accessing EWC V4.1 Menus 
@@ -610,17 +609,17 @@ The Menu Bar remains fixed along the left side of the EWC V4.1 UI and is availab
 
 ![System menu via menu bar](https://espec.com/ewcimg/gl/figures/3531631476-S1_6_1-menubar-000.PNG)
 
-### 2.7.2 System Menu via Menu Button 
+### 2.7.2 Menus via Menu Buttons 
 
 The four Menu Buttons on the Home page provide access to the same main menus available from the Menu Bar. These buttons are available only on the Home page.
 
-After a cold start—that is, after the main power breaker is set to ON—the EWC V4.1 displays the Home page when the system is ready for operation.
+After a cold start—-that is, after the main power breaker is set to ON—-the EWC V4.1 displays the Home page when the system is ready for operation.
 
 ![System menu via menu buttons](https://espec.com/ewcimg/gl/figures/3652124681-S1_6_1-system-menu-buttons-001a.PNG)
 
 ### 2.7.3 System Menu via the Menu button  
 
-The Menu button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. The button corresponding to the active page is highlighted.
+The Menu (Hamburger) button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. The button corresponding to the active page is highlighted.
 
 In the following figure, the system menu on the left is opened from the Home page, while the system menu on the right is opened from the Setup page.
 
@@ -851,6 +850,25 @@ The following procedures explain three methods for selecting a language.
 
 2. Select the desired language from the Set Language page.
 
+## 2.13 UI Theme 
+
+## 2.13 UI Theme
+
+EWC V4.1 provides seven user interface themes to suit user preferences and viewing conditions. Each theme changes the colors and overall appearance of the interface.
+
+To select a theme, navigate to **Setup → Configuration → Display Setup** and choose an option under **User Interface Theme**. The following table shows the seven available themes as displayed on the Display Setup page.
+
+For detailed information about Display Setup settings, refer to **Section 7.9**.
+
+| **Theme**  | **Preview**                                             |
+|--------|-----------------------------------------------------|
+| Device | ![Device theme](https://espec.com/ewcimg/gwc/figures/ewcv4-device-theme-001.png) |
+| Light  | ![Light theme](https://espec.com/ewcimg/gwc/figures/ewcv4-light-theme-001.png) |
+| Dark   | ![Dark theme](https://espec.com/ewcimg/gwc/figures/ewcv4-dark-theme-001.png) |
+| Night  | ![Night theme](https://espec.com/ewcimg/gwc/figures/ewcv4-night-theme-001.png) |
+| Coporate | ![Coporate theme](https://espec.com/ewcimg/gwc/figures/ewcv4-corporate-theme-001.png) |
+| Aqua   | ![Aqua theme](https://espec.com/ewcimg/gwc/figures/ewcv4-aqua-theme-001.png) |
+| Retro  | ![Retro theme](https://espec.com/ewcimg/gwc/figures/ewcv4-retro-theme-001.png) |
 
 # 3 Convenient Functions 
 
@@ -4637,15 +4655,17 @@ The **Set Chamber Details** page is not available via the GL controller software
 
 ## 7.9 Display Setup 
 
-The **Display Setup** page provides a number of customization options for user interface theme, startup display tab/menu, HMI screensaver timeout, user interface zooming and sub-tab (submenu) position memory. 
+**Display Setup** allows users to customize the EWC V4.1 interface, including the startup display tab, sub-tab position retention, top-bar details, and user interface theme. User Interface Zoom and HMI Screensaver Timeout must be configured directly from the HMI.
 
 **_Note:_** Customization options differ slightly between the HMI display and the remote Web display.  Only three options--startup display tab, user interface theme and sub-tab position memorization--are available for customization via the remote operation on the Web display (see Section 7.9.2). 
 
 ### 7.9.1 Display Setup on HMI 
 
-The label associated with each button indicates its specific setting and behavior. As depicted in the following figure, the highligted buttons indicate the selected options. To customize the setting, select the desired button.
+Each button is labeled to identify its setting or function. Highlighted buttons indicate the currently selected options. To change a setting, select the desired button.
 
-![Display options on HMI setting](https://espec.com/ewcimg/gl/figures/3796118120-S6_9-hmi-display-001.png)
+The User Interface Theme setting allows users to change the colors and overall appearance of the interface. Refer to Section 2.13 for the available themes. The following figure shows the Display Setup page with the Retro theme selected.
+
+![Display options on HMI setting](https://espec.com/ewcimg/gwc/figures/ewcv4-S791-002.png)
 
 ### 7.9.2 Display Setup on Web Display  
 
