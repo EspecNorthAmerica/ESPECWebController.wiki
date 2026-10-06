@@ -854,9 +854,10 @@ The following procedures explain three methods for selecting a language.
 
 EWC V4.1 provides seven user interface themes to suit user preferences and viewing conditions. Each theme changes the colors and overall appearance of the interface.
 
-To select a theme, navigate to **Setup → Configuration → Display Setup** and choose an option under **User Interface Theme**. The following table shows the seven available themes as displayed on the Display Setup page.
+To select a theme, navigate to **Setup → Configuration → Display Setup** and choose an option under **User Interface Theme**. For detailed information about Display Setup settings, refer to **Section 7.9**. 
 
-For detailed information about Display Setup settings, refer to **Section 7.9**.
+The following table shows the seven available themes as displayed on the Display Setup page.
+
 
 | **Theme**  | **Preview**                                             |
 |--------|-----------------------------------------------------|
