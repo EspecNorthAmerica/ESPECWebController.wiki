@@ -850,8 +850,6 @@ The following procedures explain three methods for selecting a language.
 
 2. Select the desired language from the Set Language page.
 
-## 2.13 UI Theme 
-
 ## 2.13 UI Theme
 
 EWC V4.1 provides seven user interface themes to suit user preferences and viewing conditions. Each theme changes the colors and overall appearance of the interface.
