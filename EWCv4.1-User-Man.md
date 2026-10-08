@@ -109,7 +109,7 @@ Documentation packages for chambers equipped with other supported controllers—
 
 The following table defines the terminology used throughout this manual.
 
-| Term | Definition |
+| **Term** | **Definition** |
 |----------|----------------------|
 | **Environmental test chamber (chamber)** | An enclosed system used to expose a test specimen to controlled environmental conditions. It includes the chamber enclosure and associated components, such as sensors, actuators, conditioning equipment, I/O hardware, and the installed chamber controller. The shortened term *chamber* is used throughout this manual. |
 | **T/EXT Controller System (T/EXT chamber)** | A T/EXT chamber equipped with a EWC V4.1 and a dedicated EWC V4.1 HMI mounted on the chamber. The EWC V4.1 communicates with the T/EXT chamber controller via TCP/IP (internal network) and displays the EWC V4.1 UI on the EWC V4.1 HMI for local chamber operation. The EWC V4.1 UI can also be accessed remotely through a Web browser when the chamber is connected to a network. T/EXT is the current designation for the chamber models formerly known as Qualmark T-Series chambers.  |
@@ -121,13 +121,13 @@ The following table defines the terminology used throughout this manual.
 | **X Controller System (X Chamber)** | A naming convention used in this manual for a P300, SCP220, ES102, Watlow F4, or Watlow F4T chamber equipped with a GWC. The letter X is replaced with the controller name; for example, P300 Controller System, SCP220 Controller System, or Watlow F4T Controller System. These systems do not include a EWC V4.1 HMI mounted on the chamber. The chamber may instead have the controller’s own HMI, where provided. The EWC V4.1 UI is normally accessed remotely through a Web browser, although it can be displayed locally on a monitor connected directly to the EWC V4.1's HDMI port. In this manual, X Controller System does not refer to a GL or T/EXT Controller System. |
 | **EWC V4.1 User Interface (EWC V4.1 UI)** | The software interface provided by the EWC V4.1 for monitoring, configuring, and operating the chamber. On a GL or T/EXT chamber, the EWC V4.1 UI is displayed locally on the EWC V4.1 HMI and can also be accessed remotely through a Web browser as the Web-based UI. On a chamber without a EWC V4.1 HMI, the EWC V4.1 UI can be accessed through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the EWC V4.1's HDMI port. An example of the EWC V4.1 UI is shown in Section 1.4.1. |
 | **EWC V4.1 HMI (HMI)**   | The dedicated 10-inch touchscreen mounted on a GL or T/EXT chamber. It displays the EWC V4.1 UI for local chamber monitoring, configuration, and operation. The EWC V4.1 HMI is distinct from the controller-specific HMI mounted on other chambers, such as the HMI supplied with the P300 controller. In short, EWC V4.1 HMI displays the EWC V4.1 UI. Unless otherwise specified, HMI refers to the EWC V4.1 HMI. |
-| **Web-based UI (Web display)**  | The EWC V4.1 UI accessed through a Web browser using the EWC V4.1's IP address or hostname. It allows authorized EWC V4.1 users to monitor, configure, and operate the chamber remotely.  |
+| **Web-based UI (Web display)**  | EWC V4.1 allows authorized users to access its user interface remotely through a Web browser using the system’s IP address or hostname. This browser-accessed interface is referred to as the Web-based UI. |
 | **Controller HMI**  |The controller-specific touchscreen mounted on a non-GL chamber, such as the touchscreen provided with the P300 controller. It displays the controller’s own user interface for local monitoring, configuration, and operation of the chamber. Unlike the EWC V4.1 HMI, which displays the EWC V4.1 UI, the Controller HMI displays the user interface of the chamber controller. In short, Controller HMI displays the chamber controller’s own UI. |
 | **Standalone system** | A configuration in which the chamber is operated locally through the EWC V4.1 HMI or another display connected directly to the GWC, without a network connection. |
 | **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
 | **Setup** | The Setup button on the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
-| **Menu**  | The button on the Status Bar identified by the hamburger icon (three horizontal lines). Selecting it opens the System Menu. |
-| **System Menu** | The drop-down menu opened by the Menu button. It provides access to the complete system menus and submenus, including additional items not available through the Setup menu. | 
+| **System Menu button** | The button in the Status Bar represented by an icon with three horizontal lines. Selecting it opens the System Menu. |
+| **System Menu** | The drop-down menu opened by the System Menu button. It provides access to system menus and submenus, including additional items not available through the Setup menu. | 
 | **admin** | The username for the EWC V4.1 administrator account. |
 | **localhost account** | A special user account for operating the EWC V4.1 locally through the EWC V4.1 HMI or another display connected directly to the EWC V4.1's HDMI port. |
 | **TCP/IP** | Transmission Control Protocol/Internet Protocol is a set of communication protocols used to transmit data between devices over a network, including a local network or the Internet.  | 
@@ -209,7 +209,7 @@ The EWC V4.1 provides multiple methods for accomplishing the same task. This des
 
 | Menu   | Description                               |
 |--------|-------------------------------------------|
-| **Home** | Displays the main overview screen (home page), including the chamber operating status and navigation buttons. |
+| **Home** | Displays the main overview screen (Home page), including the chamber operating status and navigation buttons. |
 | **Operation Mode** | **Constant Run:** Start, Stop. <br> **Program Run:** Start, Pause, Step, Stop |
 | **Monitor** | Temperature/Humidity, Details, Program, External Output, Trend Graph |
 | **Set Mode** | **Constant Setup (Nos. 1, 2, and 3):** Equipment Control Options, Refrigeration, Time Signals, Others. <br> **Program Setup:** New PRGM, Import, Export, Copy, Move/Swap, Rename, Edit, Preview, Delete |
@@ -225,7 +225,7 @@ Configuration under **Setup** has its own submenu with extensive options as list
 
 ## 2.3 Operating Panel
 
-On a GL Controller System or T/EXT chamber, the EWC V4.1 operating panel is the 10-inch touchscreen HMI that provides the user interface (UI) for chamber control and operation.
+On a GL Chamber or a T/EXT Chamber, the EWC V4.1 operating panel is the 10-inch touchscreen HMI that provides the user interface (UI) for chamber control and operation.
 
 ![EWC V4.1 Operation panel on GL Controller](https://espec.com/ewcimg/gl/figures/3932870397-S1_3-main-monitor-001.jpg)
 
@@ -530,7 +530,7 @@ After logging out of the localhost account on the HMI, you can log back in using
 2. Enter the credentials for an existing user account, such as the
    administrator account. The default administrator credentials are provided in the preceding table.
 
-The following procedure describes how to log in to an existing user account on the home page:
+The following procedure describes how to log in to an existing user account on the Home page:
 
 ![Home page of GL Controller System](https://espec.com/ewcimg/gwc/figures/ewcv4-s263-001.png)
 
@@ -545,7 +545,7 @@ The following procedure describes how to log in to an existing user account on t
 
     ![Selecting the Auto Login option](https://espec.com/ewcimg/gwc/figures/ewcv4-auto-log-step2-001a.png)
 
-3. After logging the localhost user back in, the home page is displayed. 
+3. After logging the localhost user back in, the Home page is displayed. 
  
     ![Home page of the GL Controller System](https://espec.com/ewcimg/gwc/figures/ewcv4-s263-003.png)
 
@@ -601,7 +601,7 @@ This section explains how to log in remotely to the EWC V4.1 with the **admin** 
 
 The EWC V4.1 UI provides three ways to access its operation and configuration menus: the Menu Bar, the Menu Buttons on the Home page, and the system menu opened from the Status Bar. The following figure shows these navigation methods. Each method is described in the following sections.
 
-![GL system menu; viewed from within the main home page](https://espec.com/ewcimg/gl/figures/2771776335-S1_6_1-system-menus.PNG)
+![GL system menu; viewed from within the main Home page](https://espec.com/ewcimg/gl/figures/2771776335-S1_6_1-system-menus.PNG)
 
 ### 2.7.1 Menus via Menu Bar 
 
@@ -634,7 +634,7 @@ The following procedure outlines the steps to manage the beep volume in the even
 
 **_Procedure_**:
 
-1. From the main home page, select the Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
+1. From the main Home page, select the Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
 
     ![Accessing sound setting options](https://espec.com/ewcimg/gl/figures/3588522138-S1_7-step1.PNG)
 
@@ -781,7 +781,7 @@ This section outlines steps to set up an e-mail account recovery.
 
     ![Logging in to admin account](https://espec.com/ewcimg/gl/figures/579487506-S2_11_1-step4-logging-into_admin-001a.png)
 
-5. Select the Menu button in the status bar (see callout 1), select **Configuration** (see callout 2), followed by **Email** (see callout 3). _**Note:** Alternatively, select **Setup** in the main home page or **Setup** in the menu bar, then select **Configuration**, followed by **Email**._ Our approach here is more direct.
+5. Select the Menu button in the status bar (see callout 1), select **Configuration** (see callout 2), followed by **Email** (see callout 3). _**Note:** Alternatively, select **Setup** in the main Home page or **Setup** in the menu bar, then select **Configuration**, followed by **Email**._ Our approach here is more direct.
 
     ![Accessing the Email setup page](https://espec.com/ewcimg/gl/figures/1911056020-S2_11_1-step5-system-menu-001ab.png)
 
@@ -1051,7 +1051,7 @@ The following procedure outlines the steps to adjust Abs High, Abs Low and Upper
 **_Procedure_**: 
 
 1. Confirm that the floating keyboard has been enabled. Refer to Section 2.4.4.
-2. From within the main home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
+2. From within the main Home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
 
     ![Constant 1 configuration page](https://espec.com/ewcimg/gl/figures/1005458508-S3_4a-step2-000a.PNG)
 
@@ -1156,7 +1156,7 @@ The following procedure outlines the steps to adjust Product Temperature Control
 **_Procedure_**:
 
 1. Confirm that the floating keyboard has been enabled. Refer to Section 2.4.4.
-2. From within the main home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
+2. From within the main Home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
 
     ![Constant 1 configuration page](https://espec.com/ewcimg/gl/figures/382946587-S3_7-step2-002a.PNG)
 
@@ -1203,7 +1203,7 @@ The following procedure outlines the steps to start a constant operation mode fo
 
 **_Procedure_**:
 
-1. From within the main home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details.  
+1. From within the main Home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details.  
 
     ![Accessing Constant Operation Mode](https://espec.com/ewcimg/gl/figures/4158085756-S3_8_1-step1-main-home-page.PNG)
 
@@ -1220,7 +1220,7 @@ The following procedure outlines the steps to stop a constant operation mode for
 
 **_Procedure_**:
 
-1. From within the main home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details. 
+1. From within the main Home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details. 
 
     ![Accessing the Operation Mode page](https://espec.com/ewcimg/gl/figures/4273468635-S3_8_2-step1.PNG)    
 
@@ -2329,7 +2329,7 @@ To execute a program, select (or click on) the desired program in the panel. The
 
 ### 5.6.2 Executing a Program from within the Home Page 
 
-To execute a program on the home page, select **Start Prog #** (see arrow) and select **Yes** in the dialog box to commence the action. **_Note:_** If this option is not available, proceed to Section 5.6.3 for details how to pin a program. By default, the **Start Constant 1** is configured to provide the quick execute button. 
+To execute a program on the Home page, select **Start Prog #** (see arrow) and select **Yes** in the dialog box to commence the action. **_Note:_** If this option is not available, proceed to Section 5.6.3 for details how to pin a program. By default, the **Start Constant 1** is configured to provide the quick execute button. 
 
 ![Executing a Program from within the Home Page](https://espec.com/ewcimg/gl/figures/3602099353-S5_6_3-execute-in-home-001a.PNG)
 
@@ -2337,29 +2337,29 @@ To execute a program on the home page, select **Start Prog #** (see arrow) and s
 
 ### 5.6.3 How to Pin a Program to the Home Page
 
-The following procedure outlines the steps to pin a specific program to the home page. By default, **Constant 1** is pinned to the home page (see figure below). The entire home page can be customized using the pin/unpin action via the **Edit** button in the secondary menu (see above figure). 
+The following procedure outlines the steps to pin a specific program to the Home page. By default, **Constant 1** is pinned to the Home page (see figure below). The entire Home page can be customized using the pin/unpin action via the **Edit** button in the secondary menu (see above figure). 
 
-![Default home page pin setting](https://espec.com/ewcimg/gl/figures/3611225745-S5_6_4-home-page-001a.PNG)
+![Default Home page pin setting](https://espec.com/ewcimg/gl/figures/3611225745-S5_6_4-home-page-001a.PNG)
 
-The following figure depicts the home page in edit mode. In general, home page editing can be performed during any operating mode. However, it is recommended to perform this action during the standby mode. 
+The following figure depicts the Home page in edit mode. In general, Home page editing can be performed during any operating mode. However, it is recommended to perform this action during the standby mode. 
 
 ![Home page in edit mode](https://espec.com/ewcimg/gl/figures/3605228041-S5_6_4-home-page-002a.PNG)
 
 | No. | Name   | Description |
 |---|------------------|---------------------------------------------------|
 | 1   | Edit   | Use this button to edit the selected widget or link. |
-| 2   | Add    | Use this **(+)** button to add a new component and pin it to the home page. A new widget is added to the bottom of the standard display area; it can be moved to a desired location. Refer to Section 6.12 for details. |
-| 3   | Apply  | Use this **Check** mark to confirm and apply new settings to the home page. |
+| 2   | Add    | Use this **(+)** button to add a new component and pin it to the Home page. A new widget is added to the bottom of the standard display area; it can be moved to a desired location. Refer to Section 6.12 for details. |
+| 3   | Apply  | Use this **Check** mark to confirm and apply new settings to the Home page. |
 | 4   | Cancel | Use this **Back** button to cancel the operation. |
 
 
-The following procedure outlines the steps to pin Program 1 to the home page. Step 1 of the program will be the default step to start the execution.  
+The following procedure outlines the steps to pin Program 1 to the Home page. Step 1 of the program will be the default step to start the execution.  
 
 **_Procedure_**: 
 
 1. Select **Home** (see arrow), followed by the **Edit** button in the secondary menu (see arrow). 
 
-    ![Activating home page edit mode](https://espec.com/ewcimg/gl/figures/3241351464-S5_6_3-execute-in-home-002a.PNG)
+    ![Activating Home page edit mode](https://espec.com/ewcimg/gl/figures/3241351464-S5_6_3-execute-in-home-002a.PNG)
 
 2. Select the Edit button of **Start Constant 1** (see arrow). 
 
@@ -2379,11 +2379,11 @@ The following procedure outlines the steps to pin Program 1 to the home page. St
 
 6. Select the check mark (see arrow), followed by Yes in the Attention dialog box to save the current settings.  
 
-    ![Saving the changes to the home page](https://espec.com/ewcimg/gl/figures/4290535785-S5_6_3-step6-001a.PNG)
+    ![Saving the changes to the Home page](https://espec.com/ewcimg/gl/figures/4290535785-S5_6_3-step6-001a.PNG)
 
-7. Program 1 is now pinned to the home page as shown. 
+7. Program 1 is now pinned to the Home page as shown. 
 
-    ![Program 1 pinned to the home page](https://espec.com/ewcimg/gl/figures/2745408708-S5_6_3-step7-001a.PNG)
+    ![Program 1 pinned to the Home page](https://espec.com/ewcimg/gl/figures/2745408708-S5_6_3-step7-001a.PNG)
 
 ### 5.6.4 Manipulating a Program during its Execution
 
@@ -4070,7 +4070,7 @@ During a reboot process, the operating system starts all processes to reconnect 
 
 The display and layout of Home and Submonitor Page 2 and Page 3 are customizable by manipulating the elements of the UI, called *widgets*, via the edit button in the secondary menu. With this feature, the user can personalize the widgets on these pages to streamline the operation and functionality, such as creating a shortcut. The entire layout of the Home and Submonitor Page 2 is customizable; only a few elements or widgets on Submonitor Page 3 are customizable. 
 
-**Home:** The following figure depicts the home page in edit mode. All customizable widgets are indicated by the edit button (see arrow). **_Note:_** Submonitor Page 2 and 3 are similar.
+**Home:** The following figure depicts the Home page in edit mode. All customizable widgets are indicated by the edit button (see arrow). **_Note:_** Submonitor Page 2 and 3 are similar.
 
 ![Home page in edit mode](https://espec.com/ewcimg/gl/figures/251006935-S6_12-home-003a.PNG)
 
@@ -4350,7 +4350,7 @@ The following procedure outlines the steps to open the command prompt to issues 
 
 **_Procedure_**: LAN Communication Test on HMI or Web Display 
 
-1. Select **Setup** (in the menu bar or main home page); select Configuration; select Set Communication; select LAN Communication Test (see arrow).  
+1. Select **Setup** (in the menu bar or main Home page); select Configuration; select Set Communication; select LAN Communication Test (see arrow).  
 
     ![Command prompt and response buffer](https://espec.com/ewcimg/gl/figures/911988068-S6_1_5-cmd-hmi-001a.PNG)
 
@@ -4694,7 +4694,7 @@ Select a language from within the Home page.
 
 **_Procedure 1:_**  
 
-1. Select the **Set Language** button in the home page (see arrow). 
+1. Select the **Set Language** button in the Home page (see arrow). 
 
      ![Accessing the Set Language page](https://espec.com/ewcimg/gl/figures/602983469-S2_12-step1-Set-Language-button-001a.png)
 
@@ -5292,9 +5292,9 @@ The fallback IP configuration in the Set LAN page will be replaced with that giv
 
 6. Confirm that the computer on the network uses the same network protocol. Launch a Web browser on the computer. 
 
-    - To access the GL controller via its IP address, enter: http://10.30.200.247/ in the URL of the Web browser and select Enter. The home page of the GL controller will appear.
+    - To access the GL controller via its IP address, enter: http://10.30.200.247/ in the URL of the Web browser and select Enter. The Home page of the GL controller will appear.
     
-    - If your static network has a DNS to resolve hostnames, enter: http://hostname.local/ in the URL of the Web browser and select Enter. The home page of the GL controller will appear.
+    - If your static network has a DNS to resolve hostnames, enter: http://hostname.local/ in the URL of the Web browser and select Enter. The Home page of the GL controller will appear.
 
 
 # 9 Network Monitor (Web-based UI Only)
@@ -5431,7 +5431,7 @@ In this section, we provide a step-by-step example how to set up and configure a
 
     ![Returning to the **Overview** page](https://espec.com/ewcimg/gl/figures/3640026851-ex2-step11.PNG)
 
-    ![The host EWC in **Overview** home page](https://espec.com/ewcimg/gl/figures/3504587795-original-ewc-001.PNG)
+    ![The host EWC in **Overview** Home page](https://espec.com/ewcimg/gl/figures/3504587795-original-ewc-001.PNG)
 
     The E logo (in the **Overview** page) and the back button (in the Network Monitor page) can be used to toggle back and forth between the EWC's Overview page and its Network Monitor page to monitor other EWC devices on the network. The toggle operation can be performed during any operating mode of the host EWC, not just in Standby as shown in the figure. 
 
