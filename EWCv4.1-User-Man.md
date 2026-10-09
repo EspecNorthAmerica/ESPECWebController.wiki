@@ -359,16 +359,16 @@ The UI includes a Menu Bar along the left side and a Status Bar across the top. 
 
 ![Task bar showing common operation buttons and components](https://espec.com/ewcimg/gl/figures/1559059139-status-bar-hmi-n-web-001a.PNG)
 
-| No.| Name           | Description   |
-|---|------------------|---------------------------------------------------|
-| 1  | Home           | The home page of EWC V4.1; it is the overview page when EWC V4.1 first starts up and is ready for operation |
-| 2  | Alarm          | Alarm notifications and a list of alarm issues |
+| No.| Name        | Description   |
+|---|--------------|---------------------------------------------------|
+| 1  | Home        | Opens the Home page, which provides an overview of EWC V4.1 and the current chamber operating status. This page appears on the HMI after system startup and serves as the landing page when EWC V4.1 is accessed through a Web browser.  |
+| 2  | Alarm       | Alarm notifications and a list of alarm issues |
 | 3  | Information    | Displays information of chamber operation history |
-| 4  | Operating Mode | Displays current operating mode; <br> **On HMI:** (1) select and hold for 2 seconds to take screenshot of the current display (USB device plug-in required), (2) select to quickly access the Operation Mode; <br> **On Web display page:** select this area to quickly access the Operation Mode.     |
-| 5  | Date/Time      | Displays current date/time; select and hold to access **Set Timers**    | 
-| 6  | Login Status   | Displays login status; the diagonal bar over the person icon indicates no user has logged in; Section 4.5 explains how to log in to the system. |
-| 7  | Menu button    | Opens the complete list of menus and submenus for system operation.  |
-| 8  | Hostname | Displays GL controller hostname; select to launch Network Monitor page | 
+| 4  | Operating Mode |  Displays the current operating mode. Select to open the Operation Mode page. On the HMI: Select and hold for 2 seconds to capture a screenshot of the current display. A USB storage device must be connected to save the screenshot.   |
+| 5  | Date/Time      | Displays current date and time; select and hold to access **Set Timers**    | 
+| 6  | Login Status   | Displays the current login status. A diagonal bar across the person icon indicates that no user is logged in. Refer to Section 2.6 for login instructions. |
+| 7  | System Menu button  | Opens the complete list of system menus and submenus for system operation.  |
+| 8  | Hostname | Displays the EWC V4.1 hostname. On the Web-based UI only: Select to open the Network Display page, which lists EWC V4.1 systems and their associated chambers connected to the local network. | 
 
 ### 2.4.3 Standard Display 
 
