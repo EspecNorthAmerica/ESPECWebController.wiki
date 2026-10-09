@@ -126,7 +126,7 @@ The following table defines the terminology used throughout this manual.
 | **Standalone system** | A configuration in which the chamber is operated locally through the EWC V4.1 HMI or another display connected directly to the GWC, without a network connection. |
 | **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
 | **Setup** | The Setup button on the Menu Bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
-| **System Menu button** | The button in the Status Bar represented by an icon with three horizontal lines. Selecting it opens the System Menu. |
+| **System Menu button** | The button in the Status Bar represented by an icon with three horizontal lines (also called the hamburger button). Selecting it opens the System Menu. |
 | **System Menu** | The drop-down menu opened by the System Menu button. It provides access to system menus and submenus, including additional items not available through the Setup menu. | 
 | **admin** | The username for the EWC V4.1 administrator account. |
 | **localhost account** | A special user account for operating the EWC V4.1 locally through the EWC V4.1 HMI or another display connected directly to the EWC V4.1's HDMI port. |
@@ -306,7 +306,7 @@ The Set Mode page allows the operator to configure constant mode options and to 
 
 ### 2.3.5 Setup 
 
-The Setup page provides access to system-wide configuration settings. Its twelve submenus support system configuration, operation, maintenance, and data management. The chamber owner or system administrator should restrict access to the Setup menu and its submenus according to each user’s assigned privileges. Refer to Chapter 6 for details on user policies and access privileges.
+The Setup page provides access to twelve submenus for configuring GL Chamber settings and additional functions. To prevent unauthorized changes, the owner or system administrator of the chamber should configure user permissions so that only authorized users can access these submenus and modify their settings. Refer to Chapter 6 for details on user policies and access privileges.
 
 ![The Setup page](https://espec.com/ewcimg/gl/figures/1269155203-S4_3_5-setup-menu-001a.png)
 
@@ -325,31 +325,33 @@ The Setup page provides access to system-wide configuration settings. Its twelve
 | 11 | Set Back Trace | Provides downloadable alarm-condition data for analysis. |
 | 12 | Accessory | Displays system runtime information and provides options for the HMI screensaver, controller power, system reboot, and service restart. |
 
-The Setup menu and its submenus can be accessed from the Menu Bar or by selecting the Menu button in the Status Bar, as shown below.
+The Setup Menu and its submenus can be accessed from the Menu Bar or by selecting the System Menu button in the Status Bar, as shown below.
 
 **_Procedure_**:
 
-1. Select the Menu button (1) in the Status Bar to open the system menu. Verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled.
+1. Select the System Menu button (1) in the Status Bar to open the system menu. Verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled.
 2. If the floating keyboard is disabled, select the Keyboard button (2) to enable it.
 3. Select Setup (3) to open the list of Setup submenus.
 
     ![System menu via the Menu button](https://espec.com/ewcimg/gl/figures/3886512048-S4_3_5-system-menu-001c.PNG)
 
-**_Note:_** The system menu via the Menu button lists **Configuration** and **User** as separate menus for their quick access. This option provides a shortcut to administer the system, such as adding new user accounts or performing a system-wide configuration.  
+**_Note:_** The System Menu via the System Menu button lists **Configuration** and **User** as separate menus for their quick access. This option provides a shortcut to administer the system, such as adding new user accounts or performing a system-wide configuration.  
 
 ## 2.4 Operating Panel: Elements and Controls
 
 ### 2.4.1 Menu and Common Operation Buttons
 
-The primary control and operation features of the GL Controller System and EWC V4.1-equipped chambers using other supported controllers are accessible through the menus in the Menu Bar, the menu buttons on the Home page, and the system menu opened from the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
+The Menu Bar, the menu buttons on the Home page, and the System Menu provide access to chamber operating controls and system functions for the GL Controller System and chambers equipped with EWC V4.1 and other supported controllers. To open the System Menu, select the System Menu button on the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
 
 ![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/gl/figures/1373510695-menubar-buttons-002.PNG)
 
-1. **Menu Bar:** Provides access to system operation and configuration menus. **Home** opens the main overview page of the EWC V4.1 UI. **Operation Mode** provides controls to start or stop Constant or Program mode operation. **Monitor** displays details about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode options and create or modify program profiles. **Setup** provides access to system-wide configuration settings.
-2. **Menu buttons:** Available only on the Home page, these four buttons provide quick access to menus that are also available through the Menu Bar.
-3. **Secondary buttons:** Provides navigation or dismissal actions, such as Back and Cancel, and additional operations, such as Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor Pages 1 and 2.
-4. **Operation buttons:** Provides quick access to start or stop Constant mode operation and to start, pause, or stop a profile during Program mode operation.
-5. **Setting buttons:** Provides quick access to three commonly used settings: date/time, language, and user settings.
+| No.  | Name |  Function |
+|----|--------|------------------------|
+| 1  | **Menu Bar** | Provides access to system operation and configuration menus. **Home** opens the main overview page of the EWC V4.1 UI. **Operation Mode** provides controls to start or stop Constant or Program mode operation. **Monitor** displays details about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode options and create or modify program profiles. **Setup** provides access to system-wide configuration settings. |
+| 2  | **Menu buttons** | Available only on the Home page, these four buttons provide quick access to menus that are also available through the Menu Bar. |
+| 3  | **Secondary buttons** | Provides navigation or dismissal actions, such as Back and Cancel, and additional operations, such as Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor Pages 1 and 2. |
+| 4  | **Operation buttons** | Provides quick access to start or stop Constant mode operation and to start, pause, or stop a profile during Program mode operation. |
+| 5  | **Setting buttons** | Provides quick access to three commonly used settings: date/time, language, and user settings. | 
 
 ### 2.4.2 Status Bar
 
