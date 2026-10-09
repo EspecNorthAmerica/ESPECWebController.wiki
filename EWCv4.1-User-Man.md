@@ -365,7 +365,7 @@ The UI includes a Menu Bar along the left side and a Status Bar across the top. 
 | 2  | Alarm       | Alarm notifications and a list of alarm issues |
 | 3  | Information    | Displays information of chamber operation history |
 | 4  | Operating Mode |  Displays the current operating mode. Select to open the Operation Mode page. On the HMI: Select and hold for 2 seconds to capture a screenshot of the current display. A USB storage device must be connected to save the screenshot.   |
-| 5  | Date/Time      | Displays current date and time; select and hold to access **Set Timers**    | 
+| 5  | Date/Time      | Displays current date and time; select and hold to access **Set Timers**  | 
 | 6  | Login Status   | Displays the current login status. A diagonal bar across the person icon indicates that no user is logged in. Refer to Section 2.6 for login instructions. |
 | 7  | System Menu button  | Opens the complete list of system menus and submenus for system operation.  |
 | 8  | Hostname | Displays the EWC V4.1 hostname. On the Web-based UI only: Select to open the Network Display page, which lists EWC V4.1 systems and their associated chambers connected to the local network. | 
