@@ -109,7 +109,7 @@ Documentation packages for chambers equipped with other supported controllers—
 
 The following table defines the terminology used throughout this manual.
 
-| Term | Definition |
+| **Term** | **Definition** |
 |----------|----------------------|
 | **Environmental test chamber (chamber)** | An enclosed system used to expose a test specimen to controlled environmental conditions. It includes the chamber enclosure and associated components, such as sensors, actuators, conditioning equipment, I/O hardware, and the installed chamber controller. The shortened term *chamber* is used throughout this manual. |
 | **T/EXT Controller System (T/EXT chamber)** | A T/EXT chamber equipped with a EWC V4.1 and a dedicated EWC V4.1 HMI mounted on the chamber. The EWC V4.1 communicates with the T/EXT chamber controller via TCP/IP (internal network) and displays the EWC V4.1 UI on the EWC V4.1 HMI for local chamber operation. The EWC V4.1 UI can also be accessed remotely through a Web browser when the chamber is connected to a network. T/EXT is the current designation for the chamber models formerly known as Qualmark T-Series chambers.  |
@@ -121,13 +121,13 @@ The following table defines the terminology used throughout this manual.
 | **X Controller System (X Chamber)** | A naming convention used in this manual for a P300, SCP220, ES102, Watlow F4, or Watlow F4T chamber equipped with a GWC. The letter X is replaced with the controller name; for example, P300 Controller System, SCP220 Controller System, or Watlow F4T Controller System. These systems do not include a EWC V4.1 HMI mounted on the chamber. The chamber may instead have the controller’s own HMI, where provided. The EWC V4.1 UI is normally accessed remotely through a Web browser, although it can be displayed locally on a monitor connected directly to the EWC V4.1's HDMI port. In this manual, X Controller System does not refer to a GL or T/EXT Controller System. |
 | **EWC V4.1 User Interface (EWC V4.1 UI)** | The software interface provided by the EWC V4.1 for monitoring, configuring, and operating the chamber. On a GL or T/EXT chamber, the EWC V4.1 UI is displayed locally on the EWC V4.1 HMI and can also be accessed remotely through a Web browser as the Web-based UI. On a chamber without a EWC V4.1 HMI, the EWC V4.1 UI can be accessed through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the EWC V4.1's HDMI port. An example of the EWC V4.1 UI is shown in Section 1.4.1. |
 | **EWC V4.1 HMI (HMI)**   | The dedicated 10-inch touchscreen mounted on a GL or T/EXT chamber. It displays the EWC V4.1 UI for local chamber monitoring, configuration, and operation. The EWC V4.1 HMI is distinct from the controller-specific HMI mounted on other chambers, such as the HMI supplied with the P300 controller. In short, EWC V4.1 HMI displays the EWC V4.1 UI. Unless otherwise specified, HMI refers to the EWC V4.1 HMI. |
-| **Web-based UI (Web display)**  | The EWC V4.1 UI accessed through a Web browser using the EWC V4.1's IP address or hostname. It allows authorized EWC V4.1 users to monitor, configure, and operate the chamber remotely.  |
+| **Web-based UI (Web display)**  | EWC V4.1 allows authorized users to access its user interface remotely through a Web browser using the system’s IP address or hostname. This browser-accessed interface is referred to as the Web-based UI. |
 | **Controller HMI**  |The controller-specific touchscreen mounted on a non-GL chamber, such as the touchscreen provided with the P300 controller. It displays the controller’s own user interface for local monitoring, configuration, and operation of the chamber. Unlike the EWC V4.1 HMI, which displays the EWC V4.1 UI, the Controller HMI displays the user interface of the chamber controller. In short, Controller HMI displays the chamber controller’s own UI. |
 | **Standalone system** | A configuration in which the chamber is operated locally through the EWC V4.1 HMI or another display connected directly to the GWC, without a network connection. |
 | **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
-| **Setup** | The Setup button on the Menu bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
-| **Menu**  | The button on the Status Bar identified by the hamburger icon (three horizontal lines). Selecting it opens the System Menu. |
-| **System Menu** | The drop-down menu opened by the Menu button. It provides access to the complete system menus and submenus, including additional items not available through the Setup menu. | 
+| **Setup** | The Setup button on the Menu Bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
+| **System Menu button** | The button in the Status Bar represented by an icon with three horizontal lines (also called the hamburger button). Selecting it opens the System Menu. |
+| **System Menu** | The drop-down menu opened by the System Menu button. It provides access to system menus and submenus, including additional items not available through the Setup menu. | 
 | **admin** | The username for the EWC V4.1 administrator account. |
 | **localhost account** | A special user account for operating the EWC V4.1 locally through the EWC V4.1 HMI or another display connected directly to the EWC V4.1's HDMI port. |
 | **TCP/IP** | Transmission Control Protocol/Internet Protocol is a set of communication protocols used to transmit data between devices over a network, including a local network or the Internet.  | 
@@ -174,7 +174,6 @@ The following figure shows the EWC V4.1 UI accessed through the Google Chrome We
 
 A T/EXT chamber (T/EXT Controller System), as defined in Section 1.6, includes a separate chamber controller and EWC V4.1. The EWC V4.1 communicates with the chamber controller through an Ethernet TCP/IP connection and provides the EWC V4.1 UI for monitoring and operating the chamber.
 
-
 By default, the T/EXT chamber operates as a standalone system. In this configuration, the chamber is monitored and operated locally through the EWC V4.1 HMI mounted on the chamber, as shown in the following figure.
 
 ![T/EXT chamber with EWC V4.1 and its touchscreen](https://espec.com/ewcimg/ewc/figures/1106427816-Tseries-and-EWC-standalone-001.PNG)
@@ -209,7 +208,7 @@ The EWC V4.1 provides multiple methods for accomplishing the same task. This des
 
 | Menu   | Description                               |
 |--------|-------------------------------------------|
-| **Home** | Displays the main overview screen (home page), including the chamber operating status and navigation buttons. |
+| **Home** | Displays the main overview screen (Home page), including the chamber operating status and navigation buttons. |
 | **Operation Mode** | **Constant Run:** Start, Stop. <br> **Program Run:** Start, Pause, Step, Stop |
 | **Monitor** | Temperature/Humidity, Details, Program, External Output, Trend Graph |
 | **Set Mode** | **Constant Setup (Nos. 1, 2, and 3):** Equipment Control Options, Refrigeration, Time Signals, Others. <br> **Program Setup:** New PRGM, Import, Export, Copy, Move/Swap, Rename, Edit, Preview, Delete |
@@ -225,7 +224,7 @@ Configuration under **Setup** has its own submenu with extensive options as list
 
 ## 2.3 Operating Panel
 
-On a GL Controller System or T/EXT chamber, the EWC V4.1 operating panel is the 10-inch touchscreen HMI that provides the user interface (UI) for chamber control and operation.
+On a GL Chamber or a T/EXT Chamber, the EWC V4.1 operating panel is the 10-inch touchscreen HMI that provides the user interface (UI) for chamber control and operation.
 
 ![EWC V4.1 Operation panel on GL Controller](https://espec.com/ewcimg/gl/figures/3932870397-S1_3-main-monitor-001.jpg)
 
@@ -245,7 +244,6 @@ Whether accessed through a Web browser or on the HMI, the EWC V4.1 UI has the sa
 | 2 | Status Bar | Displays system information, alarms, the current operating mode, date/time, and user login status. It also provides access to the system menu and accessories. |
 | 3 | Standard Display | Displays detailed information, controls, and configuration options for the selected menu. |
 
-
 The UI layout includes the Menu Bar along the left side and the Status Bar across the top, both of which remain fixed during operation. On the HMI, the touchscreen provides interactive control. When text or numeric input is required, a floating keyboard or keypad automatically appears over the lower portion of the screen. On a Web display, users navigate and select items with the mouse and enter text or numeric values using the computer keyboard.
 
 **CAUTION:** When operating the HMI on a GL Controller System or T/EXT chamber, use only your fingers on the touchscreen. Never use hard or sharp objects, as they may damage the screen.
@@ -264,12 +262,11 @@ The EWC V4.1 Home page is the first screen displayed on the HMI after the system
 |---|------------------|---------------------------------------------------|
 | 1 | Menu Bar | Provides access to commonly used operation menus of the EWC V4.1. |
 | 2 | Status Bar | Displays system information, alarms, the current operating mode, date/time, and user login status. It also provides access to the system menu and accessories, such as Screenshot, Set Timers, and Network Monitor. |
-| 3 | Menu Buttons | Provides quick access to commonly used operation menus available in the Menu Bar. These buttons are available only on the Home page. |
-| 4 | Operation Buttons | Provides controls to start or stop Constant mode and to start, pause, or stop Program mode. |
-| 5 | Set Buttons | Provides quick access to settings for user login protection, date/time, and language selection. |
-| 6 | Secondary Buttons | Provides secondary controls for the selected menu. The Edit button (pen icon) allows the user to customize the layout by replacing any of the four Menu Buttons with a button from another menu. |
+| 3 | Menu buttons | Provides quick access to commonly used operation menus available in the Menu Bar. These buttons are available only on the Home page. |
+| 4 | Operation buttons | Provides controls to start or stop Constant mode and to start, pause, or stop Program mode. |
+| 5 | Set buttons | Provides quick access to settings for user login protection, date/time, and language selection. |
+| 6 | Secondary buttons | Provides secondary controls for the selected menu. The Edit button (pen icon) allows the user to customize the layout by replacing any of the four Menu buttons with a button from another menu. |
 | 7 | Standard Display | Displays detailed information, controls, and settings for the selected menu. |
-
 
 ### 2.3.2 Operation Mode 
 
@@ -279,11 +276,10 @@ The Operation Mode page contains four groups of components in the Standard Displ
 
 | No.| Name             | Description  |
 |---|------------------|---------------------------------------------------|
-| 1 | Operation Buttons | Provides controls to start, stop, or pause Constant or Program mode operation. |
+| 1 | Operation buttons | Provides controls to start, stop, or pause Constant or Program mode operation. |
 | 2 | Constant Run | Allows Constant 1, 2, or 3 to be selected for Constant mode operation. |
 | 3 | Program Run | Allows a profile to be selected from the program list for Program mode operation. |
-| 4 | Paging Buttons | Moves up or down through the program list by row or page, or jumps to the last page. |
-
+| 4 | Paging buttons | Moves up or down through the program list by row or page, or jumps to the last page. |
 
 ### 2.3.3 Monitor 
 
@@ -306,11 +302,11 @@ The Set Mode page allows the operator to configure constant mode options and to 
 |---|------------------|---------------------------------------------------|
 | 1 | Constant Set Mode | Displays the available Constant mode options. Constant 1, 2, or 3 can be selected for configuration. |
 | 2 | Program Set Mode | Displays the profiles in the program list and provides tools to import, export, edit, copy, move or relocate, view, rename, and delete profiles. |
-| 3 | Paging Buttons | Moves up or down through the program list by row or page, or jumps to the last page. |
+| 3 | Paging buttons | Moves up or down through the program list by row or page, or jumps to the last page. |
 
 ### 2.3.5 Setup 
 
-The Setup page provides access to system-wide configuration settings. Its twelve submenus support system configuration, operation, maintenance, and data management. The chamber owner or system administrator should restrict access to the Setup menu and its submenus according to each user’s assigned privileges. Refer to Chapter 6 for details on user policies and access privileges.
+The Setup page provides access to twelve submenus for configuring GL Chamber settings and additional functions. To prevent unauthorized changes, the owner or system administrator of the chamber should configure user permissions so that only authorized users can access these submenus and modify their settings. Refer to Chapter 6 for details on user policies and access privileges.
 
 ![The Setup page](https://espec.com/ewcimg/gl/figures/1269155203-S4_3_5-setup-menu-001a.png)
 
@@ -329,32 +325,33 @@ The Setup page provides access to system-wide configuration settings. Its twelve
 | 11 | Set Back Trace | Provides downloadable alarm-condition data for analysis. |
 | 12 | Accessory | Displays system runtime information and provides options for the HMI screensaver, controller power, system reboot, and service restart. |
 
-The Setup menu and its submenus can be accessed from the Menu Bar or by selecting the Menu button in the Status Bar, as shown below.
+The Setup Menu and its submenus can be accessed from the Menu Bar or by selecting the System Menu button in the Status Bar, as shown below.
 
 **_Procedure_**:
 
-1. Select the Menu button (1) in the Status Bar to open the system menu. Verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled.
+1. Select the System Menu button (1) in the Status Bar to open the system menu. Verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled.
 2. If the floating keyboard is disabled, select the Keyboard button (2) to enable it.
 3. Select Setup (3) to open the list of Setup submenus.
 
     ![System menu via the Menu button](https://espec.com/ewcimg/gl/figures/3886512048-S4_3_5-system-menu-001c.PNG)
 
-**_Note:_** The system menu via the Menu button lists **Configuration** and **User** as separate menus for their quick access. This option provides a shortcut to administer the system, such as adding new user accounts or performing a system-wide configuration.  
-
+**_Note:_** The System Menu via the System Menu button lists **Configuration** and **User** as separate menus for their quick access. This option provides a shortcut to administer the system, such as adding new user accounts or performing a system-wide configuration.  
 
 ## 2.4 Operating Panel: Elements and Controls
 
 ### 2.4.1 Menu and Common Operation Buttons
 
-The primary control and operation features of the GL Controller System and EWC V4.1-equipped chambers using other supported controllers are accessible through the menus in the Menu Bar, the menu buttons on the Home page, and the system menu opened from the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
+The Menu Bar, the menu buttons on the Home page, and the System Menu provide access to chamber operating controls and system functions for the GL Controller System and chambers equipped with EWC V4.1 and other supported controllers. To open the System Menu, select the System Menu button on the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
 
-![Menu bar, Menu Buttons and Secondary Buttons](https://espec.com/ewcimg/gl/figures/1373510695-menubar-buttons-002.PNG)
+![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/gl/figures/1373510695-menubar-buttons-002.PNG)
 
-1. **Menu Bar:** Provides access to system operation and configuration menus. **Home** opens the main overview page of the EWC V4.1 UI. **Operation Mode** provides controls to start or stop Constant or Program mode operation. **Monitor** displays details about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode options and create or modify program profiles. **Setup** provides access to system-wide configuration settings.
-2. **Menu Buttons:** Available only on the Home page, these four buttons provide quick access to menus that are also available through the Menu Bar.
-3. **Secondary Buttons:** Provides navigation or dismissal actions, such as Back and Cancel, and additional operations, such as Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor Pages 1 and 2.
-4. **Operation Buttons:** Provides quick access to start or stop Constant mode operation and to start, pause, or stop a profile during Program mode operation.
-5. **Setting Buttons:** Provides quick access to three commonly used settings: date/time, language, and user settings.
+| No.  | Name |  Function |
+|----|--------|------------------------|
+| 1  | **Menu Bar** | Provides access to system operation and configuration menus. **Home** opens the main overview page of the EWC V4.1 UI. **Operation Mode** provides controls to start or stop Constant or Program mode operation. **Monitor** displays details about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode options and create or modify program profiles. **Setup** provides access to system-wide configuration settings. |
+| 2  | **Menu buttons** | Available only on the Home page, these four buttons provide quick access to menus that are also available through the Menu Bar. |
+| 3  | **Secondary buttons** | Provides navigation or dismissal actions, such as Back and Cancel, and additional operations, such as Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor Pages 1 and 2. |
+| 4  | **Operation buttons** | Provides quick access to start or stop Constant mode operation and to start, pause, or stop a profile during Program mode operation. |
+| 5  | **Setting buttons** | Provides quick access to three commonly used settings: date/time, language, and user settings. | 
 
 ### 2.4.2 Status Bar
 
@@ -362,20 +359,20 @@ The UI includes a Menu Bar along the left side and a Status Bar across the top. 
 
 ![Task bar showing common operation buttons and components](https://espec.com/ewcimg/gl/figures/1559059139-status-bar-hmi-n-web-001a.PNG)
 
-| No.| Name           | Description   |
-|---|------------------|---------------------------------------------------|
-| 1  | Home           | The home page of EWC V4.1; it is the overview page when EWC V4.1 first starts up and is ready for operation |
-| 2  | Alarm          | Alarm notifications and a list of alarm issues |
+| No.| Name        | Description   |
+|---|--------------|---------------------------------------------------|
+| 1  | Home        | Opens the Home page, which provides an overview of EWC V4.1 and the current chamber operating status. This page appears on the HMI after system startup and serves as the landing page when EWC V4.1 is accessed through a Web browser.  |
+| 2  | Alarm       | Alarm notifications and a list of alarm issues |
 | 3  | Information    | Displays information of chamber operation history |
-| 4  | Operating Mode | Displays current operating mode; <br> **On HMI:** (1) select and hold for 2 seconds to take screenshot of the current display (USB device plug-in required), (2) select to quickly access the Operation Mode; <br> **On Web display page:** select this area to quickly access the Operation Mode.     |
-| 5  | Date/Time      | Displays current date/time; select and hold to access **Set Timers**    | 
-| 6  | Login Status   | Displays login status; the diagonal bar over the person icon indicates no user has logged in; Section 4.5 explains how to log in to the system. |
-| 7  | Menu Button    | Opens the complete list of menus and submenus for system operation.  |
-| 8  | Hostname | Displays GL controller hostname; select to launch Network Monitor page | 
+| 4  | Operating Mode |  Displays the current operating mode. Select to open the Operation Mode page. On the HMI: Select and hold for 2 seconds to capture a screenshot of the current display. A USB storage device must be connected to save the screenshot.   |
+| 5  | Date/Time      | Displays current date and time; select and hold to access **Set Timers**  | 
+| 6  | Login Status   | Displays the current login status. A diagonal bar across the person icon indicates that no user is logged in. Refer to Section 2.6 for login instructions. |
+| 7  | System Menu button  | Opens the complete list of system menus and submenus for system operation.  |
+| 8  | Hostname | Displays the EWC V4.1 hostname. On the Web-based UI only: Select to open the Network Display page, which lists EWC V4.1 systems and their associated chambers connected to the local network. | 
 
 ### 2.4.3 Standard Display 
 
-Contents associated with each menu in the menu bar are displayed in the standard display area. The selected menu is highlighted and marked by the left vertical bar to indicate its active status. Each menu has different display contents associated with their features and control options.  Two menus (**Home** and **Monitor**) are selected for illustration as follows. 
+Contents associated with each menu in the Menu Bar are displayed in the standard display area. The selected menu is highlighted and marked by the left vertical bar to indicate its active status. Each menu has different display contents associated with their features and control options.  Two menus (**Home** and **Monitor**) are selected for illustration as follows. 
 
 **Home** page and Standard Display: 
 
@@ -402,8 +399,8 @@ The floating keyboard is an on-screen input tool used to enter login credentials
 | No. | Name         | Description  |
 |---|------------------|---------------------------------------------------|
 | 1   | Input Field  | Use this input field to enter alpha-numeric values  |
-| 2   | Apply Button | Apply input values                |
-| 3   | Close Button | Close keyboard after submission or cancel input   |
+| 2   | Apply button | Apply input values                |
+| 3   | Close button | Close keyboard after submission or cancel input   |
 | 4   | Backspace    | Deletes one character to its left each time the key is selected |
 | 5   | CLR          | Clears all characters in the input field |
 
@@ -428,8 +425,8 @@ The floating keypad is a numeric input device used to enter parameter values. It
 |---|------------------|---------------------------------------------------|
 | 1    | Input Field   | Use this input field to enter numerical values for the input parameter |
 | 2    | Value Range   | Displays available and permissible range of input values                |
-| 3    | Apply Button  | Apply input values                       |
-| 4    | Close Button  | Close keypad after submission or cancel input     |
+| 3    | Apply button  | Apply input values                       |
+| 4    | Close button  | Close keypad after submission or cancel input     |
 | 5    | Backspace | Deletes one character to its left each time the key is selected | 
 | 6    | CLR           | Clears all numerical values in the input field   |
 
@@ -472,11 +469,11 @@ The system menu provides full access to the system operation and configuration m
 
 | No.| Name             | Description  |
 |---|------------------|---------------------------------------------------|
-| 1 | Show/Hide Button | Closes the system menu when the right-arrow button is selected. |
+| 1 | Show/Hide button | Closes the system menu when the right-arrow button is selected. |
 | 2 | Keyboard | Enables or disables the floating keyboard/keypad. A diagonal bar over the icon indicates that it is disabled. The keyboard/keypad must be enabled to enter information through the HMI. |
 | 3 | Home | Opens the EWC V4.1 Home page. When highlighted, it indicates that the Home page is active in the Standard Display. |
 | 4 | Notification | Displays system notifications, including alarms, errors, and information messages. |
-| 5 | Main Menu | Provides access to the same operation menus available from the Menu Bar or the Menu Buttons on the home page |
+| 5 | Main Menu | Provides access to the same operation menus available from the Menu Bar or the Menu buttons on the home page |
 | 6 | HASS Test Interface | Provides quick access to test operations for HASS T/EXT chambers. **_Note:_** This menu appears in the system menu on all chamber models but is applicable only to HASS T/EXT chambers. Because some screenshots were captured before this feature was added, the menu may not appear in all figures in this manual. |
 | 7 | Configuration | Provides quick access to the Configuration submenu under **Setup**, which contains commonly used system configuration options. |
 | 8 | User | Opens the user login prompt, which can also be accessed through the user icon in the Status Bar. |
@@ -506,7 +503,7 @@ When an operator logs out of the GL Controller System through either the HMI or 
 | 4 | Monitor | Displays the current chamber operating status, which remains viewable when no user is logged in. |
 | 5 | Set Mode | When no user is logged in, the contents of Constant Setup and Program Setup remain viewable in read-only mode but cannot be modified. |
 | 6 | Setup | When no user is logged in, only a limited number of submenus remain accessible; all others are locked. |
-| 7 | Operation/Set Buttons | These buttons are locked and grayed out when no user is logged in. |
+| 7 | Operation/Set buttons | These buttons are locked and grayed out when no user is logged in. |
 
 Only authorized users can log in to the system and operate the chamber. Two user accounts, localhost and admin, are configured by default before the chamber is shipped. The following table summarizes these accounts, and the figure shows them in the Users (Register User Password) submenu. Refer to Section 7.4 for instructions on managing user accounts and assigning access privileges.
 
@@ -530,7 +527,7 @@ After logging out of the localhost account on the HMI, you can log back in using
 2. Enter the credentials for an existing user account, such as the
    administrator account. The default administrator credentials are provided in the preceding table.
 
-The following procedure describes how to log in to an existing user account on the home page:
+The following procedure describes how to log in to an existing user account on the Home page:
 
 ![Home page of GL Controller System](https://espec.com/ewcimg/gwc/figures/ewcv4-s263-001.png)
 
@@ -545,7 +542,7 @@ The following procedure describes how to log in to an existing user account on t
 
     ![Selecting the Auto Login option](https://espec.com/ewcimg/gwc/figures/ewcv4-auto-log-step2-001a.png)
 
-3. After logging the localhost user back in, the home page is displayed. 
+3. After logging the localhost user back in, the Home page is displayed. 
  
     ![Home page of the GL Controller System](https://espec.com/ewcimg/gwc/figures/ewcv4-s263-003.png)
 
@@ -599,27 +596,27 @@ This section explains how to log in remotely to the EWC V4.1 with the **admin** 
 
 ## 2.7 Accessing EWC V4.1 Menus 
 
-The EWC V4.1 UI provides three ways to access its operation and configuration menus: the Menu Bar, the Menu Buttons on the Home page, and the system menu opened from the Status Bar. The following figure shows these navigation methods. Each method is described in the following sections.
+The EWC V4.1 UI provides three ways to access its operation and configuration menus: the Menu Bar, the Menu buttons on the Home page, and the system menu opened from the Status Bar. The following figure shows these navigation methods. Each method is described in the following sections.
 
-![GL system menu; viewed from within the main home page](https://espec.com/ewcimg/gl/figures/2771776335-S1_6_1-system-menus.PNG)
+![GL system menu; viewed from within the main Home page](https://espec.com/ewcimg/gl/figures/2771776335-S1_6_1-system-menus.PNG)
 
 ### 2.7.1 Menus via Menu Bar 
 
 The Menu Bar remains fixed along the left side of the EWC V4.1 UI and is available from every page. It provides access to the four main operation and configuration menus. The Home button at the top of the Menu Bar returns the user to the Home page.
 
-![System menu via menu bar](https://espec.com/ewcimg/gl/figures/3531631476-S1_6_1-menubar-000.PNG)
+![System Menu via Menu Bar](https://espec.com/ewcimg/gl/figures/3531631476-S1_6_1-menubar-000.PNG)
 
 ### 2.7.2 Menus via Menu Buttons 
 
-The four Menu Buttons on the Home page provide access to the same main menus available from the Menu Bar. These buttons are available only on the Home page.
+The four Menu buttons on the Home page provide access to the same main menus available from the Menu Bar. These buttons are available only on the Home page.
 
 After a cold start—-that is, after the main power breaker is set to ON—-the EWC V4.1 displays the Home page when the system is ready for operation.
 
 ![System menu via menu buttons](https://espec.com/ewcimg/gl/figures/3652124681-S1_6_1-system-menu-buttons-001a.PNG)
 
-### 2.7.3 System Menu via the Menu button  
+### 2.7.3 System Menu via the System Menu Button  
 
-The Menu (Hamburger) button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. The button corresponding to the active page is highlighted.
+The System Menu button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. The button corresponding to the active page is highlighted.
 
 In the following figure, the system menu on the left is opened from the Home page, while the system menu on the right is opened from the Setup page.
 
@@ -634,7 +631,7 @@ The following procedure outlines the steps to manage the beep volume in the even
 
 **_Procedure_**:
 
-1. From the main home page, select the Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
+1. From the main Home page, select the Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
 
     ![Accessing sound setting options](https://espec.com/ewcimg/gl/figures/3588522138-S1_7-step1.PNG)
 
@@ -781,7 +778,7 @@ This section outlines steps to set up an e-mail account recovery.
 
     ![Logging in to admin account](https://espec.com/ewcimg/gl/figures/579487506-S2_11_1-step4-logging-into_admin-001a.png)
 
-5. Select the Menu button in the status bar (see callout 1), select **Configuration** (see callout 2), followed by **Email** (see callout 3). _**Note:** Alternatively, select **Setup** in the main home page or **Setup** in the menu bar, then select **Configuration**, followed by **Email**._ Our approach here is more direct.
+5. Select the Menu button in the status bar (see callout 1), select **Configuration** (see callout 2), followed by **Email** (see callout 3). _**Note:** Alternatively, select **Setup** in the main Home page or **Setup** in the Menu Bar, then select **Configuration**, followed by **Email**._ Our approach here is more direct.
 
     ![Accessing the Email setup page](https://espec.com/ewcimg/gl/figures/1911056020-S2_11_1-step5-system-menu-001ab.png)
 
@@ -789,7 +786,7 @@ This section outlines steps to set up an e-mail account recovery.
 
     ![Entering e-mail address for admin account recovery](https://espec.com/ewcimg/gl/figures/3932164582-S2_11_1-step6-email-setting-001a.png)
 
-7. If the GL system is connected the your main network which has access to the Internet, an e-mail test can be done by applying the e-mail button in the bottom of the menu bar (see arrow). If e-mail settings are all correct, apply the **Save** button to save the setting. **_Note:_** *To cancel the Email setup procedure, apply the back-arrow button in the menu bar.* 
+7. If the GL system is connected the your main network which has access to the Internet, an e-mail test can be done by applying the e-mail button in the bottom of the Menu Bar (see arrow). If e-mail settings are all correct, apply the **Save** button to save the setting. **_Note:_** *To cancel the Email setup procedure, apply the back-arrow button in the Menu Bar.* 
 
 8. Log out of the admin account.  
 
@@ -1051,7 +1048,7 @@ The following procedure outlines the steps to adjust Abs High, Abs Low and Upper
 **_Procedure_**: 
 
 1. Confirm that the floating keyboard has been enabled. Refer to Section 2.4.4.
-2. From within the main home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
+2. From within the main Home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
 
     ![Constant 1 configuration page](https://espec.com/ewcimg/gl/figures/1005458508-S3_4a-step2-000a.PNG)
 
@@ -1156,7 +1153,7 @@ The following procedure outlines the steps to adjust Product Temperature Control
 **_Procedure_**:
 
 1. Confirm that the floating keyboard has been enabled. Refer to Section 2.4.4.
-2. From within the main home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
+2. From within the main Home page, select the **Set Mode** button and select **Constant 1** title bar to open its configuration page (see arrow). 
 
     ![Constant 1 configuration page](https://espec.com/ewcimg/gl/figures/382946587-S3_7-step2-002a.PNG)
 
@@ -1203,7 +1200,7 @@ The following procedure outlines the steps to start a constant operation mode fo
 
 **_Procedure_**:
 
-1. From within the main home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details.  
+1. From within the main Home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details.  
 
     ![Accessing Constant Operation Mode](https://espec.com/ewcimg/gl/figures/4158085756-S3_8_1-step1-main-home-page.PNG)
 
@@ -1220,7 +1217,7 @@ The following procedure outlines the steps to stop a constant operation mode for
 
 **_Procedure_**:
 
-1. From within the main home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details. 
+1. From within the main Home page, select the **Operation Mode** menu (1) or button (2). Refer to Section 2.3.2 for details. 
 
     ![Accessing the Operation Mode page](https://espec.com/ewcimg/gl/figures/4273468635-S3_8_2-step1.PNG)    
 
@@ -1342,7 +1339,7 @@ The nine (9) components called out in the trend graph (above) are described as f
 
 1. **Trend Graph**: Data collected from the chamber are rendered as trend graph via scatter plot methodology; data points of temperature, air temperature, product temperature control and humidity are plotted as a function of time. The y-axis represents the scale of these values. The x-axis represents the data logging runtime. 
 
-2. **Trend Graph Manipulation Buttons**: Control and management of trend graph are provided by the manipulation buttons. Detailed functionality and operation of these buttons are discussed in a separate section (Section 4.9.8).
+2. **Trend Graph Manipulation buttons**: Control and management of trend graph are provided by the manipulation buttons. Detailed functionality and operation of these buttons are discussed in a separate section (Section 4.9.8).
 
 3. **Line Graph**: Different styles of graph--solid lines, dashed lines and color--are used to designate each type of data points for visualization. Solid lines represent process values, dashed lines set values, etc.   
 
@@ -1361,7 +1358,7 @@ The nine (9) components called out in the trend graph (above) are described as f
 
 ### 4.9.8 Trend Graph Manipulation Buttons
 
-The following is a detailed list of the **Manipulation Buttons**, item 2 in the previous figure (Section 4.9.7). 
+The following is a detailed list of the **Manipulation buttons**, item 2 in the previous figure (Section 4.9.7). 
 
 ![Trend Graph manipulation buttons](https://espec.com/ewcimg/gl/figures/3772339018-trend-graph-manip-buttons-001abc.PNG)
 
@@ -1369,7 +1366,7 @@ The following is a detailed list of the **Manipulation Buttons**, item 2 in the 
 
 2. **Plot Range Selectors**: Default plot range is one hour. With this button (and its options), plot range can be configured up to 12 hours or 7 days. Custom set range is also available via the Custom Time Span option. 
 
-3. **Download Button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the EWC V4.1 internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GWC. Refer to Section 6.3 for details how to clear data file. 
+3. **Download button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the EWC V4.1 internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GWC. Refer to Section 6.3 for details how to clear data file. 
 
 4. **Plot Configuration**: Elements of the trend graph can be configured via this button. 
 
@@ -1404,7 +1401,7 @@ The proper way to handle this CSV file is to import it using the following proce
 
 Complete the following steps: 
 
-   1. Select **Trend** in the main menu bar 
+   1. Select **Trend** in the main Menu Bar 
 
    2. Select the **Download** button (item 6 in the previous section) to download the data (current view or entire data) in CSV file
 
@@ -1511,7 +1508,7 @@ When a program is open in the Program Editor, three tabs provide different metho
 
 With Step-Wise Programming, a program is created one step at a time, with each step displayed as a separate column. The editing panel for each step provides options for configuring duration, temperature, humidity, product temperature control, control mode (ramp, ramp rate, or soak), and other settings.
 
-**_Note:_** For illustration purposes, the following figure positions the step editing panel beside the selected step, as indicated by the arrow. In the actual interface, the panel opens between the menu bar and the Step 1 column, as shown in the next figure.
+**_Note:_** For illustration purposes, the following figure positions the step editing panel beside the selected step, as indicated by the arrow. In the actual interface, the panel opens between the Menu Bar and the Step 1 column, as shown in the next figure.
 
 ![Creating program using step-wise option](https://espec.com/ewcimg/gl/figures/2110777582-S5_3-fig2-001a.PNG)
 
@@ -1523,22 +1520,22 @@ The following figure shows the layout and components (and parameters) of the sel
 |---|------------------|---------------------------------------------------|
 | 1      | Step      |  Displays the step number being edited. |
 | 2      | Set Temp/Humi | Sets the temperature and humidity set points. The humidity field accepts input only when humidity control is available and enabled. |
-| 3      | Product/Enable Buttons  | Controls product temperature and humidity operation. Select **Product** to turn product temperature control on or off. Select **Enable** to turn humidity control on or off. Button availability depends on the chamber’s installed options. |
+| 3      | Product/Enable buttons  | Controls product temperature and humidity operation. Select **Product** to turn product temperature control on or off. Select **Enable** to turn humidity control on or off. Button availability depends on the chamber’s installed options. |
 | 4      | Ramp Control  | Turns ramp control on or off for temperature and humidity. |
 | 5      | Soak Control | Turns soak control on or off for temperature and humidity. |
 | 6      | Duration  | Sets the step duration in hours, minutes, and seconds. |
 | 7      | Time Signals | Turns individual time signals on or off for the step.  |
 | 8      | Details | Provides additional settings for time signals, refrigeration, counters, and the Pause option.  |
 | 9      | Close (X) | Closes the step panel without applying changes. |
-| 10      | Previous Button | Navigates to the previous step.  |
-| 11      | Accept Button   | Applies changes to the current step. |
-| 12      | Next Button | Navigates to the next step. |
+| 10      | Previous button | Navigates to the previous step.  |
+| 11      | Accept button   | Applies changes to the current step. |
+| 12      | Next button | Navigates to the next step. |
 
 
 **_Procedure_**:
 
 1. If the GL chamber is off, set the main power breaker to ON. The HMI starts within approximately one minute. If the system is already on, proceed to Step 2.
-2. Select **Set Mode** on the menu bar or home page.
+2. Select **Set Mode** on the Menu Bar or home page.
 3. Select the plus symbol in the Program 1 slot, and then select **Editor** (pen icon) in the pop-up window. Select X to cancel.
 
     ![Open program editor](https://espec.com/ewcimg/gl/figures/527372288-S5_3_1-step3-003a.PNG)
@@ -1674,7 +1671,7 @@ With Table-Wise Programming, each program step is displayed as a separate row. T
 
 1. If the GL Controller System is off, set the main power breaker to **ON**. The touchscreen starts within approximately one minute. If the system is already on, proceed to Step 2.
 
-2. Select **Set Mode** on the menu bar or home page.
+2. Select **Set Mode** on the Menu Bar or home page.
 
 3. Select the plus symbol in the Program 1 slot (first arrow), and then select **Editor** (pen icon) in the pop-up window (second arrow).
 
@@ -2124,7 +2121,7 @@ Program steps can be removed as individual step or in a range of steps. For demo
 
 1. If the GL Controller System is already on, proceed to Step 2. Otherwise, set the main power breaker in the ON position. Within a minute, the HMI will come on.
 
-2. Select **Set Mode** in the menu bar or the **Set Mode** button in the home page.
+2. Select **Set Mode** in the Menu Bar or the **Set Mode** button in the home page.
 
 3. Select Program 2 (see top arrow), followed by the **Editor** button in the Program 2 drop-down panel. 
 
@@ -2180,7 +2177,7 @@ Program 2 from Section 5.5.1 is used for demonstration. The original steps and t
 
 **_Procedure_**: Move Step 3 to after Step 6. 
 
-1. Assuming this activity is continued from Section 5.5.1, proceed to the next step (Step 2). Otherwise, if the GL system is already On, select **Set Mode** in the menu bar or the **Set Mode** button in the home page. Select **Program 2**, followed by the **Editor** button in the drop-down panel.
+1. Assuming this activity is continued from Section 5.5.1, proceed to the next step (Step 2). Otherwise, if the GL Chamber is already On, select **Set Mode** in the Menu Bar or the **Set Mode** button in the home page. Select **Program 2**, followed by the **Editor** button in the drop-down panel.
 2. Select Step 3 (see top arrow). The drop-down panel appears. **_Note:_** To cancel current operation, select X to close out the drop-down panel.
 
     ![Selecting Step 3 to be moved](https://espec.com/ewcimg/gl/figures/1702048269-S5_5_2-step2-001a.PNG)
@@ -2276,13 +2273,13 @@ The following procedure outlines the steps to cut Step 3-5 and paste them in fro
 
 ## 5.6 Executing a Program   
 
-Programs are executed in the Program Run panel under the **Operation Mode** menu, which is accessible via the menu bar (1), the button in the home page (2), or the system menu via the Menu button (3), as depicted in the following figure. Depending on how the home page is configured (i.e., customized), a program may be executed directly from within the home page via the **Start Prog. #** button (4). Any program available in the Program Run panel can be pinned to the home page using the edit button (pen icon) in the secondary menu. Section 5.6.3 explains in detail how to pin a program.
+Programs are executed in the Program Run panel under the **Operation Mode** menu, which is accessible via the Menu Bar (1), the button in the home page (2), or the system menu via the Menu button (3), as depicted in the following figure. Depending on how the home page is configured (i.e., customized), a program may be executed directly from within the home page via the **Start Prog. #** button (4). Any program available in the Program Run panel can be pinned to the home page using the edit button (pen icon) in the secondary menu. Section 5.6.3 explains in detail how to pin a program.
 
 ![How to execute a program](https://espec.com/ewcimg/gl/figures/3645024435-S5_6-start-stop-program-001a.PNG)
 
 | No. | Name | Description  |
 |---|------------------|---------------------------------------------------|
-| 1   | Operation Mode | Direct access to the **Operation Mode** in the menu bar |
+| 1   | Operation Mode | Direct access to the **Operation Mode** in the Menu Bar |
 | 2   | Operation Mode button | Direct access to the **Operation Mode** via a button in the home page | 
 | 3   | Operation Mode under System Menu | Alternative method to accessing the **Operation Mode** via the system menu | 
 | 4   | Start Prog | Short cut to executing a program pinned on the home page; any program can be pinned for a direct and quick execution. | 
@@ -2329,7 +2326,7 @@ To execute a program, select (or click on) the desired program in the panel. The
 
 ### 5.6.2 Executing a Program from within the Home Page 
 
-To execute a program on the home page, select **Start Prog #** (see arrow) and select **Yes** in the dialog box to commence the action. **_Note:_** If this option is not available, proceed to Section 5.6.3 for details how to pin a program. By default, the **Start Constant 1** is configured to provide the quick execute button. 
+To execute a program on the Home page, select **Start Prog #** (see arrow) and select **Yes** in the dialog box to commence the action. **_Note:_** If this option is not available, proceed to Section 5.6.3 for details how to pin a program. By default, the **Start Constant 1** is configured to provide the quick execute button. 
 
 ![Executing a Program from within the Home Page](https://espec.com/ewcimg/gl/figures/3602099353-S5_6_3-execute-in-home-001a.PNG)
 
@@ -2337,29 +2334,29 @@ To execute a program on the home page, select **Start Prog #** (see arrow) and s
 
 ### 5.6.3 How to Pin a Program to the Home Page
 
-The following procedure outlines the steps to pin a specific program to the home page. By default, **Constant 1** is pinned to the home page (see figure below). The entire home page can be customized using the pin/unpin action via the **Edit** button in the secondary menu (see above figure). 
+The following procedure outlines the steps to pin a specific program to the Home page. By default, **Constant 1** is pinned to the Home page (see figure below). The entire Home page can be customized using the pin/unpin action via the **Edit** button in the secondary menu (see above figure). 
 
-![Default home page pin setting](https://espec.com/ewcimg/gl/figures/3611225745-S5_6_4-home-page-001a.PNG)
+![Default Home page pin setting](https://espec.com/ewcimg/gl/figures/3611225745-S5_6_4-home-page-001a.PNG)
 
-The following figure depicts the home page in edit mode. In general, home page editing can be performed during any operating mode. However, it is recommended to perform this action during the standby mode. 
+The following figure depicts the Home page in edit mode. In general, Home page editing can be performed during any operating mode. However, it is recommended to perform this action during the standby mode. 
 
 ![Home page in edit mode](https://espec.com/ewcimg/gl/figures/3605228041-S5_6_4-home-page-002a.PNG)
 
 | No. | Name   | Description |
 |---|------------------|---------------------------------------------------|
 | 1   | Edit   | Use this button to edit the selected widget or link. |
-| 2   | Add    | Use this **(+)** button to add a new component and pin it to the home page. A new widget is added to the bottom of the standard display area; it can be moved to a desired location. Refer to Section 6.12 for details. |
-| 3   | Apply  | Use this **Check** mark to confirm and apply new settings to the home page. |
+| 2   | Add    | Use this **(+)** button to add a new component and pin it to the Home page. A new widget is added to the bottom of the standard display area; it can be moved to a desired location. Refer to Section 6.12 for details. |
+| 3   | Apply  | Use this **Check** mark to confirm and apply new settings to the Home page. |
 | 4   | Cancel | Use this **Back** button to cancel the operation. |
 
 
-The following procedure outlines the steps to pin Program 1 to the home page. Step 1 of the program will be the default step to start the execution.  
+The following procedure outlines the steps to pin Program 1 to the Home page. Step 1 of the program will be the default step to start the execution.  
 
 **_Procedure_**: 
 
 1. Select **Home** (see arrow), followed by the **Edit** button in the secondary menu (see arrow). 
 
-    ![Activating home page edit mode](https://espec.com/ewcimg/gl/figures/3241351464-S5_6_3-execute-in-home-002a.PNG)
+    ![Activating Home page edit mode](https://espec.com/ewcimg/gl/figures/3241351464-S5_6_3-execute-in-home-002a.PNG)
 
 2. Select the Edit button of **Start Constant 1** (see arrow). 
 
@@ -2379,11 +2376,11 @@ The following procedure outlines the steps to pin Program 1 to the home page. St
 
 6. Select the check mark (see arrow), followed by Yes in the Attention dialog box to save the current settings.  
 
-    ![Saving the changes to the home page](https://espec.com/ewcimg/gl/figures/4290535785-S5_6_3-step6-001a.PNG)
+    ![Saving the changes to the Home page](https://espec.com/ewcimg/gl/figures/4290535785-S5_6_3-step6-001a.PNG)
 
-7. Program 1 is now pinned to the home page as shown. 
+7. Program 1 is now pinned to the Home page as shown. 
 
-    ![Program 1 pinned to the home page](https://espec.com/ewcimg/gl/figures/2745408708-S5_6_3-step7-001a.PNG)
+    ![Program 1 pinned to the Home page](https://espec.com/ewcimg/gl/figures/2745408708-S5_6_3-step7-001a.PNG)
 
 ### 5.6.4 Manipulating a Program during its Execution
 
@@ -2498,7 +2495,7 @@ The trend graph is made up of different components are described as follows:
 
 ### 5.7.7 Trend Graph Manipulation Buttons
 
-The following is a detailed list of the **Manipulation Buttons**, item 2 in the previous figure (Section 5.7.6). 
+The following is a detailed list of the **Manipulation buttons**, item 2 in the previous figure (Section 5.7.6). 
 
 ![Trend Graph manipulation buttons](https://espec.com/ewcimg/gl/figures/3772339018-trend-graph-manip-buttons-001abc.PNG)
 
@@ -2506,7 +2503,7 @@ The following is a detailed list of the **Manipulation Buttons**, item 2 in the 
 
 2. **Plot Range Selectors**: Default plot range is one hour. With this button (and its options), plot range can be configured up to 12 hours or 7 days. Custom set range is also available via the Custom Time Span option. 
 
-3. **Download Button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. It is strongly recommended to download and clear data regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GL control system. Refer to Section 6.3 for details how to clear data file. 
+3. **Download button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. It is strongly recommended to download and clear data regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GL control system. Refer to Section 6.3 for details how to clear data file. 
 
 4. **Plot Configuration**: Elements of the trend graph can be configured via this button. 
 
@@ -2589,7 +2586,7 @@ When a program is open in the Program Editor, three tabs provide different metho
 
 The following example explains how to create a program using the Step-wise Programming method. In this method, each program step is created or edited individually. Selecting a step column opens the dedicated step editing panel, where the settings for that step can be configured.
 
-**_Note:_** For illustration purposes, the following figure positions the step editing panel beside the selected step, as indicated by the arrow. In the actual interface, the panel opens between the menu bar and the Step 1 column, as shown in the next figure.
+**_Note:_** For illustration purposes, the following figure positions the step editing panel beside the selected step, as indicated by the arrow. In the actual interface, the panel opens between the Menu Bar and the Step 1 column, as shown in the next figure.
 
 ![Creating program using step-wise option](https://espec.com/ewcimg/gwc/figures/S5_10_2-step-editor-000a.png)
 
@@ -2617,13 +2614,13 @@ The following figure shows the layout and components (and parameters) of the sel
 
 1. Turn on the T/EXT chamber and wait for the EWC V4.1 HMI to become ready. Alternatively, access the EWC V4.1 UI remotely through a Web browser and log in with your user account.
 
-2. Select **Set Mode** from the menu bar or the Home page.
+2. Select **Set Mode** from the Menu Bar or the Home page.
 
 3. Select the plus symbol in the Program 1 slot. In the pop-up window, select Editor (pen icon) to open the Program Editor. To close the window without opening the editor, select X. 
 
     ![Open program editor](https://espec.com/ewcimg/gwc/figures/S5_10_2-step3-editor-001a.png)
 
-4. Select the body of program Step 1, as indicated by the arrow. The step editing panel opens between the menu bar and the Step 1 column. The two arrows at the bottom of the figure identify the controls used to close the panel and open the additional step details. 
+4. Select the body of program Step 1, as indicated by the arrow. The step editing panel opens between the Menu Bar and the Step 1 column. The two arrows at the bottom of the figure identify the controls used to close the panel and open the additional step details. 
 
     ![Edit step elemenets](https://espec.com/ewcimg/gwc/figures/S5_10_2-step4-editor-001a.png)
 
@@ -2679,7 +2676,7 @@ The following figure shows the layout and components (and parameters) of the sel
 
     ![Editing existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step7-editor-001.png)
 
-8. To edit an existing program step, select the body of its column. Modify the settings, and then select the checkmark. The changes are applied to the current step, and the step editing panel closes automatically. Select Save at the bottom of the menu bar to save the program. 
+8. To edit an existing program step, select the body of its column. Modify the settings, and then select the checkmark. The changes are applied to the current step, and the step editing panel closes automatically. Select Save at the bottom of the Menu Bar to save the program. 
 
     ![Editing existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step8-editor-003a.png)
 
@@ -2778,7 +2775,7 @@ When a program is open in the Program Editor, three tabs provide different metho
 
 The following example explains how to create a program using the Step-wise Programming method. In this method, each program step is created or edited individually. Selecting a step column opens the dedicated step editing panel, where the settings for that step can be configured.
 
-**_Note:_** For illustration purposes, the following figure positions the step editing panel beside the selected step, as indicated by the arrow. In the actual interface, the panel opens between the menu bar and the Step 1 column, as shown in the next figure.
+**_Note:_** For illustration purposes, the following figure positions the step editing panel beside the selected step, as indicated by the arrow. In the actual interface, the panel opens between the Menu Bar and the Step 1 column, as shown in the next figure.
 
 ![Creating program using step-wise option](https://espec.com/ewcimg/gwc/figures/S5_10_2-step-editor-000a.png)
 
@@ -2806,13 +2803,13 @@ The following figure shows the layout and components (and parameters) of the sel
 
 1. Turn on the T/EXT chamber and wait for the EWC V4.1 HMI to become ready. Alternatively, access the EWC V4.1 UI remotely through a Web browser and log in with your user account.
 
-2. Select **Set Mode** from the menu bar or the Home page.
+2. Select **Set Mode** from the Menu Bar or the Home page.
 
 3. Select the plus symbol in the Program 1 slot. In the pop-up window, select Editor (pen icon) to open the Program Editor. To close the window without opening the editor, select X. 
 
     ![Open program editor](https://espec.com/ewcimg/gwc/figures/S5_10_2-step3-editor-001a.png)
 
-4. Select the body of program Step 1, as indicated by the arrow. The step editing panel opens between the menu bar and the Step 1 column. The two arrows at the bottom of the figure identify the controls used to close the panel and open the additional step details. 
+4. Select the body of program Step 1, as indicated by the arrow. The step editing panel opens between the Menu Bar and the Step 1 column. The two arrows at the bottom of the figure identify the controls used to close the panel and open the additional step details. 
 
     ![Edit step elemenets](https://espec.com/ewcimg/gwc/figures/S5_10_2-step4-editor-001a.png)
 
@@ -2868,7 +2865,7 @@ The following figure shows the layout and components (and parameters) of the sel
 
     ![Editing existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step7-editor-001.png)
 
-8. To edit an existing program step, select the body of its column. Modify the settings, and then select the checkmark. The changes are applied to the current step, and the step editing panel closes automatically. Select Save at the bottom of the menu bar to save the program. 
+8. To edit an existing program step, select the body of its column. Modify the settings, and then select the checkmark. The changes are applied to the current step, and the step editing panel closes automatically. Select Save at the bottom of the Menu Bar to save the program. 
 
     ![Editing existing steps](https://espec.com/ewcimg/gwc/figures/S5_10_2-step8-editor-003a.png)
 
@@ -2947,11 +2944,11 @@ The Program Editor includes tools for deleting, moving, inserting, copying, cutt
 
 Programs on a T/EXT chamber are executed through the EWC V4.1 UI in the same manner as on other GWC-equipped Controller Systems. Refer to Section 5.6 for detailed instructions on selecting and running a program.
 
-The Operation Mode page is available from the menu bar (1), the Operation Mode button on the Home page (2), or the system menu opened with the Menu button (3).
+The Operation Mode page is available from the Menu Bar (1), the Operation Mode button on the Home page (2), or the system menu opened with the Menu button (3).
 
 If the Home page has been customized, a program can also be started directly by selecting its Start Prog. # button (4). To add a program to the Home page, select the Edit button (pen icon) in the secondary menu, then pin the desired program from the Program Run panel. Refer to Section 5.6.3 for instructions.
 
-The following figure shows the Operation Mode page for a T/EXT chamber. Four operation icons are located between the menu bar and the Constant Run and Program Run panels. The door-control icon is specific to T/EXT chambers. It displays the door’s current open or closed position and allows the door to be opened or closed. Because the door must be closed before operation can begin, close it using this icon before starting Constant Mode or Program Mode.
+The following figure shows the Operation Mode page for a T/EXT chamber. Four operation icons are located between the Menu Bar and the Constant Run and Program Run panels. The door-control icon is specific to T/EXT chambers. It displays the door’s current open or closed position and allows the door to be opened or closed. Because the door must be closed before operation can begin, close it using this icon before starting Constant Mode or Program Mode.
 
 Other GWC-equipped Controller Systems do not display the door-control icon. Their Operation Mode pages include only the three operation-control icons: Stop, Pause/Resume, and Skip. The Program Run panel displays the program created in Section 5.10.3 with additional steps added.
 
@@ -3008,7 +3005,7 @@ As described in Section 2.3.5, **Setup** can be accessed from the Menu Bar, the 
 
 **Setup via the Menu Bar**: This is the primary method for accessing **Setup**. Each setup submenu is available from the Setup page, as shown in the following figure.
 
-![Setup menu in the menu bar](https://espec.com/ewcimg/gwc/figures/S6-system-menu-000a.png)
+![Setup menu in the Menu Bar](https://espec.com/ewcimg/gwc/figures/S6-system-menu-000a.png)
 
 **Setup via the System Menu**: Select the Menu button (hamburger icon) on the status bar to open the System Menu, and then select **Setup**. This method provides direct access from the current display.
 
@@ -3022,7 +3019,7 @@ The following sections describe the submenus in the order in which they appear i
 
 **Set Timers** provides three timing options: Quick Delay, One Time, and Weekly. Each timing option can be used with one of three Timer Actions: Stop Operation, Run Constant Mode, or Run Program Mode.
 
-To access **Set Timers**, select **Menu** on the menu bar, then select **Set Timers**. If no timers have been configured, the Set Timers page is blank, as shown in the first figure. The second figure shows two configured timers: one using **Run Constant Mode** with **One Time**, and the other using **Stop Operation** with **Quick Delay**.
+To access **Set Timers**, select **Menu** on the Menu Bar, then select **Set Timers**. If no timers have been configured, the Set Timers page is blank, as shown in the first figure. The second figure shows two configured timers: one using **Run Constant Mode** with **One Time**, and the other using **Stop Operation** with **Quick Delay**.
 
 ![Set Timers page; no timers configured to run](https://espec.com/ewcimg/gwc/figures/S6_1-set-timer-000.png)
 
@@ -3454,7 +3451,7 @@ The following procedure uses the GL chamber’s HMI as an example. The same gene
 
    On a GL controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the EWC V4.1 through a web browser before proceeding to Step 2.
 
-2. Select Setup from the menu bar (arrow 1), followed by the Alarm/Operation History tab (arrow 2) 
+2. Select Setup from the Menu Bar (arrow 1), followed by the Alarm/Operation History tab (arrow 2) 
 
     ![Accessing the Alarm/Operation History page](https://espec.com/ewcimg/gl/figures/4247892763-S5_4-accessing-hist-page-001a.PNG)
 
@@ -3649,7 +3646,7 @@ The following procedure shows how to set a remote communication using TCP/IP so 
 
     ![Accessing **Set Protection**](https://espec.com/ewcimg/gl/figures/3119455434-SN2_10_1-set-protection-001.png)
 
-    **_Note:_** If this button is unavailable, select Setup on the menu bar, and then select **Set Protection (User Settings)** (see arrow).
+    **_Note:_** If this button is unavailable, select Setup on the Menu Bar, and then select **Set Protection (User Settings)** (see arrow).
 
     ![Accessing **Set Protection** from the Setup menu](https://espec.com/ewcimg/gl/figures/1571179245-SN2_10_1-step3-001a.png)
 
@@ -3894,15 +3891,15 @@ Running time meters (i.e., accumulation of operation time) of the vital hardware
 |  2   | Device Name          | Lists all vital devices in operation by name   |
 |  3   | Total Elapsed Time   | Lists total runtime of each device in operation|
 |  4   | Total Since Service  | Lists total runtime since previous service maintenance | 
-|  5   | Reset Button         | Lists reset button for each listed device     |
+|  5   | Reset button         | Lists reset button for each listed device     |
 
 If a component has been serviced (or replaced), its record of operation time should be reset. The following procedure outlines the steps to reset the meter on the Humidity System (item 4 in the previous figure). 
 
 **_Procedure_**: 
 
-1. Select **Setup** in the (left) menu bar (see arrow 1). Select **Set Time Meters** (arrow 2). 
+1. Select **Setup** in the (left) Menu Bar (see arrow 1). Select **Set Time Meters** (arrow 2). 
 
-    ![Steps to accessing Set Timer Meters from the Menu bar](https://espec.com/ewcimg/gl/figures/2310940074-S5_8-step1-001bba.PNG)
+    ![Steps to accessing Set Timer Meters from the Menu Bar](https://espec.com/ewcimg/gl/figures/2310940074-S5_8-step1-001bba.PNG)
 
 2. Select the reset button of humidity system (arrow 1). Select Yes (arrow 2).  
 
@@ -4070,7 +4067,7 @@ During a reboot process, the operating system starts all processes to reconnect 
 
 The display and layout of Home and Submonitor Page 2 and Page 3 are customizable by manipulating the elements of the UI, called *widgets*, via the edit button in the secondary menu. With this feature, the user can personalize the widgets on these pages to streamline the operation and functionality, such as creating a shortcut. The entire layout of the Home and Submonitor Page 2 is customizable; only a few elements or widgets on Submonitor Page 3 are customizable. 
 
-**Home:** The following figure depicts the home page in edit mode. All customizable widgets are indicated by the edit button (see arrow). **_Note:_** Submonitor Page 2 and 3 are similar.
+**Home:** The following figure depicts the Home page in edit mode. All customizable widgets are indicated by the edit button (see arrow). **_Note:_** Submonitor Page 2 and 3 are similar.
 
 ![Home page in edit mode](https://espec.com/ewcimg/gl/figures/251006935-S6_12-home-003a.PNG)
 
@@ -4350,7 +4347,7 @@ The following procedure outlines the steps to open the command prompt to issues 
 
 **_Procedure_**: LAN Communication Test on HMI or Web Display 
 
-1. Select **Setup** (in the menu bar or main home page); select Configuration; select Set Communication; select LAN Communication Test (see arrow).  
+1. Select **Setup** (in the Menu Bar or main Home page); select Configuration; select Set Communication; select LAN Communication Test (see arrow).  
 
     ![Command prompt and response buffer](https://espec.com/ewcimg/gl/figures/911988068-S6_1_5-cmd-hmi-001a.PNG)
 
@@ -4694,7 +4691,7 @@ Select a language from within the Home page.
 
 **_Procedure 1:_**  
 
-1. Select the **Set Language** button in the home page (see arrow). 
+1. Select the **Set Language** button in the Home page (see arrow). 
 
      ![Accessing the Set Language page](https://espec.com/ewcimg/gl/figures/602983469-S2_12-step1-Set-Language-button-001a.png)
 
@@ -4702,11 +4699,11 @@ Select a language from within the Home page.
 
 ### 7.11.2 Set Language via the Setup Menu
 
-Select a language via the menu bar.
+Select a language via the Menu Bar.
 
 **_Procedure 2:_**  
 
-1. Select **Setup** in the menu bar.
+1. Select **Setup** in the Menu Bar.
 
 2. Select **Configuration**
 
@@ -5292,9 +5289,9 @@ The fallback IP configuration in the Set LAN page will be replaced with that giv
 
 6. Confirm that the computer on the network uses the same network protocol. Launch a Web browser on the computer. 
 
-    - To access the GL controller via its IP address, enter: http://10.30.200.247/ in the URL of the Web browser and select Enter. The home page of the GL controller will appear.
+    - To access the GL controller via its IP address, enter: http://10.30.200.247/ in the URL of the Web browser and select Enter. The Home page of the GL controller will appear.
     
-    - If your static network has a DNS to resolve hostnames, enter: http://hostname.local/ in the URL of the Web browser and select Enter. The home page of the GL controller will appear.
+    - If your static network has a DNS to resolve hostnames, enter: http://hostname.local/ in the URL of the Web browser and select Enter. The Home page of the GL controller will appear.
 
 
 # 9 Network Monitor (Web-based UI Only)
@@ -5337,8 +5334,8 @@ The following figure illustrates the layout of the Network Monitor page with sev
 
 ![Components and menu options of the Network Monitor page](https://espec.com/ewcimg/gl/figures/3312785380-network-monitor-page-001a1.PNG)
 
-1. **Back Button**: This button closes the Network Monitor page and returns to the **Overview** of EWC. 
-2. **Refresh Button**: The refresh button updates the display of the Network Monitor page to apply any new configuration. 
+1. **Back button**: This button closes the Network Monitor page and returns to the **Overview** of EWC. 
+2. **Refresh button**: The refresh button updates the display of the Network Monitor page to apply any new configuration. 
 3. **Monitor Tab**: By default, only one tab with default name **ALL CHAMBERS** is active and ready to populate the selected EWC devices (as depicted in the above figure). Multiple tabs with unique and descriptive names can be created to display different groups of EWC devices. 
 4. **EWC on the Network**: By default, each EWC is displayed with its hostname for identification, but a unique name may be created in place of the hostname.  As shown in the above figure, each EWC is displayed based on its operating status, such as Standby, Constant or Program, using it's default color. Each EWC can be accessed directly and displayed inside the Monitor tab as shown in the following figure for F4T-EP-RD.  To close  F4T-EP-RD, select the X button on the top right. To open it entirely in a new Web browser tab, select the expand button next to its hostname.
 
@@ -5431,7 +5428,7 @@ In this section, we provide a step-by-step example how to set up and configure a
 
     ![Returning to the **Overview** page](https://espec.com/ewcimg/gl/figures/3640026851-ex2-step11.PNG)
 
-    ![The host EWC in **Overview** home page](https://espec.com/ewcimg/gl/figures/3504587795-original-ewc-001.PNG)
+    ![The host EWC in **Overview** Home page](https://espec.com/ewcimg/gl/figures/3504587795-original-ewc-001.PNG)
 
     The E logo (in the **Overview** page) and the back button (in the Network Monitor page) can be used to toggle back and forth between the EWC's Overview page and its Network Monitor page to monitor other EWC devices on the network. The toggle operation can be performed during any operating mode of the host EWC, not just in Standby as shown in the figure. 
 
@@ -5726,7 +5723,7 @@ Answers to frequently asked questions (FAQ) are compiled, summarized and display
 | 6   | "---" is displayed as the temperature (humidity) process value. | If the temperature (humidity) process value is abnormal or the humidity control is set to OFF, "---" is displayed. | 2.3.3 Monitor   |
 | 7   | I want to change the refrigeration setup from Auto to Manual (arbitrary state). | Access [Set Mode], select a Constant setup, then apply refrigeration manual setting as needed. When you want to change the mode from Auto to Manual during operation, make the manual setting first. | 4.3 Refrigeration Setting |
 | 8     | When is the setting of time enabled? | At the moment when the time signal is set, the contact output in question changes Contact rating: 250VAC, 5A |    |
-| 9     | Is the trend graph data erased when the circuit breaker is turned off or when power failure occurs? | Data are stored in the non-volatile memory of the GL Controller System; they cannot not be erased by power failure or shutdown. | 4.9.7 Monitor: Trend; 4.9.8 Trend Graph Manipulation Buttons |
+| 9     | Is the trend graph data erased when the circuit breaker is turned off or when power failure occurs? | Data are stored in the non-volatile memory of the GL Controller System; they cannot not be erased by power failure or shutdown. | 4.9.7 Monitor: Trend; 4.9.8 Trend Graph Manipulation buttons |
 | 10     | What is the ramp operation? | The ramp operation is to control the temperatures from the set point of the previous step to that of the present step at a certain ramp. | 5.3.1 Step-Wise Programming |
 | 11 | What is the soak time control? | After the operation of the step is started, the equipment waits until the process value attains the attainment range of the set point, and then starts the counting of time. Thus, the soak time in the temperature set point is the same as the setup time. | 5.3.1 Step-Wise Programming |
 | 12 | Can the soak time and ramp control be set simultaneously? | The ramp control and soak time cannot be set simultaneously. | 5.3.1 Step-Wise Programming |
