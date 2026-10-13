@@ -614,9 +614,9 @@ After a cold start—-that is, after the main power breaker is set to ON—-the 
 
 ![System menu via menu buttons](https://espec.com/ewcimg/gl/figures/3652124681-S1_6_1-system-menu-buttons-001a.PNG)
 
-### 2.7.3 System Menu via the Menu Button  
+### 2.7.3 System Menu via the System Menu Button  
 
-The Menu (Hamburger) button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. The button corresponding to the active page is highlighted.
+The System Menu button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. The button corresponding to the active page is highlighted.
 
 In the following figure, the system menu on the left is opened from the Home page, while the system menu on the right is opened from the Setup page.
 
