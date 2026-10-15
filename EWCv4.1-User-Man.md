@@ -5268,6 +5268,8 @@ EWC V4.1 can be configured with these settings regardless of the connected chamb
 | DNS1 | Primary DNS server used by EWC V4.1 to resolve hostnames. | 10.30.30.31 | 
 | DNS2 | Secondary DNS server used when the primary server is unavailable. | 10.30.30.23 | 
 
+**_Note:_** Use the DNS server addresses provided by your IT team. Public DNS servers, such as **1.1.1.1** or **8.8.8.8**, may be used if permitted by IT and accessible from the network, but they generally cannot resolve internal company hostnames.
+
 DNS settings are not required to access EWC V4.1 directly by its IP address. However, they may be needed for EWC V4.1 features that communicate with services by hostname, such as email.
 
 The following procedure uses the example values above. Replace them with the settings provided by your IT team. Once saved, the custom static IP configuration becomes the active configuration in place of the fallback address. 
@@ -5303,41 +5305,36 @@ The following procedure uses the example values above. Replace them with the set
 
 # 9 Network Monitor (Web-based UI Only)
 
-The Network Monitor allows GWCs on the same local network to communicate with and detect one another, regardless of the chamber-controller configuration connected to each GWC. For example, a EWC V4.1 in a GL Controller System can detect a EWC V4.1 connected to an SCP220, P300, ES102, Watlow F4/F4T, or T/EXT controller. The EWC V4.1 can also detect EWC systems connected to the same local network.
+**_Note:_** **Network Monitor** is available only through the Web-based UI accessed from a computer on the network. It cannot be accessed or operated from the EWC V4.1 HMI, even when the system is connected to the local network.
 
-The Network Monitor is available only through the Web-based UI. It is not available on the EWC V4.1 HMI, even when the EWC V4.1 is connected to the local network.
+**Network Monitor** provides access to other EWC V4.1 systems detected on the local network, regardless of their connected chamber controllers. These may include GL Controller Systems and EWC V4.1 systems connected to SCP220, P300, ES102, Watlow F4/F4T, or T/EXT chamber controllers.
 
-When the EWC V4.1 UI is accessed through a Web browser, the EWC V4.1 hostname displayed in the Status Bar serves as the Network Monitor button. Selecting the hostname opens a drop-down menu containing links to the other EWC V4.1 systems detected on the local network. Selecting a link opens the Web-based UI of the corresponding EWC V4.1 system.
-
-**_Note:_** On the EWC V4.1 HMI, the EWC V4.1 UI runs in a dedicated Electron application with browser navigation disabled. Network Monitor links are therefore unavailable on the HMI to prevent the local display from navigating away from the EWC V4.1 UI.
+In the Web-based UI, the EWC V4.1 hostname on the Status Bar serves as the Network Monitor button. Select the hostname to open a drop-down menu containing the Network Monitor link and a list of detected systems. Select a system’s hostname or IP address to open its Web-based UI.
 
 ![List of GL Controller on the local network](https://espec.com/ewcimg/gl/figures/2210352599-S8-network-monitor-001aa.PNG)
 
 | No. | Name | Description | 
 |---|------------------|---------------------------------------------------|
-| 1   | Network Monitor | A clickable link that opens in a new page to manage all GL Controller Systems detected on the local network. Operation of the Network Monitor is bound to user privileges; a user must therefore have specific privileges to use it. |
-| 2   | List of GL Controllers | Displays a list of all GL Controller Systems (hostname and URL via IP address) detected on the local network. Any GL Controller System on the list can be accessed directly by clicking on its hostname/IP. The back button of the Web browser can be used to return to the GL controller that initiated the call. |
+| 1   | Network Monitor | Opens a separate page for monitoring and managing EWC V4.1 systems detected on the local network. Access to Network Monitor and its functions depends on the privileges assigned to the logged-in account. |
+| 2   | Detected EWC V4.1 Systems | Lists the hostname and IP address of each detected EWC V4.1 system. Select a hostname or IP address to open the corresponding Web-based UI. If it opens in the same browser tab, use the browser’s Back button to return to the previous system. |
 
-**_Note:_** The **Network Monitor** feature is not operational on the HMI. The GL Controller System must be part of a network and its UI must be accessed remotely via a control PC on the network. 
+**_Note:_** On the EWC V4.1 HMI, the EWC V4.1 UI runs in a dedicated Electron application with browser navigation disabled. Network Monitor links are therefore unavailable on the HMI to prevent the local display from navigating away from the EWC V4.1 UI.
 
 ## 9.1 Network Monitor Page
 
-The Network Monitor page can operate as a central server monitor where all the GL controller and ESPEC Web Controller systems on the local network can be displayed on a single monitor, as depicted in the following figure. An operator can remotely monitor and manage all the GL controller and ESPEC Web Controller systems from a centralized location. In this discussion, we will refer to both the GL controller and other ESPEC Web Controller systems as **_EWC devices_** or **_EWC_**.
+The Network Monitor page provides a centralized interface for monitoring and accessing EWC systems detected on the local network. It displays multiple chambers on a single screen, allowing an authorized operator to monitor their status and access their operating controls from one location. Throughout this chapter, these systems are referred to as EWC devices, regardless of the connected chamber controller.
 
 ![Network Monitor page displaying all EWC devices on the local network](https://espec.com/ewcimg/gl/figures/3981361552-network-monitor-001aa.PNG)
 
-To access and manage the Network Monitor page, 
-
-
-
 **_Procedure_**: 
 
+1. Log in through the Web-based UI as admin or as a user with permission to access Network Monitor.
 
-1. Log in as admin or as a user with permission to control the Network Monitor page
-2. Select the E logo or the hostname of EWC
-3. Select the Network Monitor link on the drop-down menu
+2. Select the E logo or the EWC hostname on the Status Bar.
 
-The following figure illustrates the layout of the Network Monitor page with seven (7) important components. Each is listed and described as follows:  
+3. Select Network Monitor from the drop-down menu.
+
+The following figure identifies the seven main controls and display areas of the Network Monitor page.  
 
 ![Components and menu options of the Network Monitor page](https://espec.com/ewcimg/gl/figures/3312785380-network-monitor-page-001a1.PNG)
 
