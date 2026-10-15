@@ -5262,11 +5262,11 @@ EWC V4.1 can be configured with these settings regardless of the connected chamb
 
 | Parameter | Description | Example |
 |-------|-----------------------|-----------|
-| IP Address | Unique IP address for the GL Controller, assigned by IT. | 10.30.200.247 | 
-| Subnet Mask | Correct subnet to help identify the network and host device on the network. | 255.255.0.0 | 
-| Gateway | Correct default gateway to allow network access. | 10.30.0.1 | 
-| DNS1 | Default primary domain name server to resolve hostnames (optional). | 10.30.30.31 | 
-| DNS2 | Default secondary domain name server to resolve hostnames (optional). | 10.30.30.23 | 
+| IP Address | Unique IP address assigned to EWC V4.1 by IT. | 10.30.200.247 | 
+| Subnet Mask | Defines the network and host portions of the IP address. | 255.255.0.0 | 
+| Gateway | IP address of the router used to communicate with devices outside the local subnet. | 10.30.0.1 | 
+| DNS1 | Primary DNS server used by EWC V4.1 to resolve hostnames. | 10.30.30.31 | 
+| DNS2 | Secondary DNS server used when the primary server is unavailable. | 10.30.30.23 | 
 
 DNS settings are not required to access EWC V4.1 directly by its IP address. However, they may be needed for EWC V4.1 features that communicate with services by hostname, such as email.
 
