@@ -160,7 +160,7 @@ The GL chamber (GL Controller System) can operate either independently or as par
 
 By default, the GL Controller System operates in standalone mode. The dedicated HMI of the EWC V4.1 (i.e., EWC V4.1 HMI) provides complete control and operation of the instrumentation, as shown in the following diagram.
 
-![GL controller as a standalone system](https://espec.com/ewcimg/gl/figures/921358877-S2_1_1N-standalone-004a.PNG)
+![GL Controller as a standalone system](https://espec.com/ewcimg/gl/figures/921358877-S2_1_1N-standalone-004a.PNG)
 
 When the GL Controller System is connected to a network, the GL chamber can be operated remotely through the Web-based UI (Web display). Authorized users can access the EWC V4.1 UI from a PC running a Web browser to monitor and operate the chamber remotely.
 
@@ -168,7 +168,7 @@ Refer to Section 2.10 for instructions on enabling access to the EWC V4.1 throug
 
 The following figure shows the EWC V4.1 UI accessed through the Google Chrome Web browser using the EWC V4.1’s IP address.
 
-![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)  
+![GL Controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)  
 
 ### 2.1.2 T/EXT Chamber 
 
@@ -493,7 +493,7 @@ The system menu provides full access to the system operation and configuration m
 
 When an operator logs out of the GL Controller System through either the HMI or Web display, all chamber operating controls in the UI are locked. However, the chamber continues operating in its current mode. For example, if the operator starts Constant 2 and then logs out, the chamber continues operating in Constant 2, as shown below. Similarly, if the operator starts Profile 1 and then logs out, the chamber continues running the profile until all programmed steps are completed. During this time, the operating controls remain locked. A diagonal bar over the user icon in the Status Bar indicates that no user is logged in.
 
-![GL controller UI is locked out](https://espec.com/ewcimg/gl/figures/2961643740-S2_6_2N-login-002a.PNG)
+![GL Controller UI is locked out](https://espec.com/ewcimg/gl/figures/2961643740-S2_6_2N-login-002a.PNG)
 
 | No. | Name | Description                |
 |---|------------------|---------------------------------------------------|
@@ -658,7 +658,7 @@ The EWC V4.1 and chamber are factory-configured for the Eastern Time (ET) zone (
 
 ## 2.10 Remote Access and Set Protection 
 
-The **Set Protection** page allows the operator to enable or disable the HMI autologin to protect the system against unauthorized users. It also offers two remote-operation options when the EWC V4.1 is part of a local network, namely, (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL controller's native text commands through TCP/IP (Transmission Control Protocol that uses Internet Protocol) or serial interface. 
+The **Set Protection** page allows the operator to enable or disable the HMI autologin to protect the system against unauthorized users. It also offers two remote-operation options when the EWC V4.1 is part of a local network, namely, (1) remote access via a Web browser on a PC or other web-based device on that local network, and (2) remote access via direct communication with GL Controller's native text commands through TCP/IP (Transmission Control Protocol that uses Internet Protocol) or serial interface. 
 
 These two options are configurable on the HMI display, as shown in the following figure. 
 
@@ -748,11 +748,11 @@ The following figures show the EWC V4.1 UI accessed through Google Chrome using 
 
 Access using the IP address:
 
-![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
+![GL Controller on a Web browser](https://espec.com/ewcimg/gl/figures/2508351595-SN2_10_2-web-access-example1a.png)
 
 Access using the hostname:
 
-![GL controller on a Web browser](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
+![GL Controller on a Web browser](https://espec.com/ewcimg/gl/figures/1183325582-SN2_10_2-web-access-example2a.png)
 
 ## 2.11 Account Recovery E-mail
 
@@ -969,12 +969,12 @@ The number of available constant mode options varies among controllers. The GL a
 
 The following figures show the Constant Mode page of GL and SCP220 controllers, respectively.  
 
-![Constant mode page of GL controller](https://espec.com/ewcimg/gwc/figures/GL-constant-mode-001.png)
+![Constant mode page of GL Controller](https://espec.com/ewcimg/gwc/figures/GL-constant-mode-001.png)
 
 ![Constant mode page of SCP220 controller](https://espec.com/ewcimg/gwc/figures/scp220-constant-mode-001.png)
 
 
-The following procedure explains how to configure the temperature and humidity settings for Constant No. 1 on the GL controller using its HMI. The same general procedure applies to chambers equipped with other controllers, including those without an HMI, by accessing the EWC V4.1 remotely through a Web browser.
+The following procedure explains how to configure the temperature and humidity settings for Constant No. 1 on the GL Controller using its HMI. The same general procedure applies to chambers equipped with other controllers, including those without an HMI, by accessing the EWC V4.1 remotely through a Web browser.
 
 **_Procedure_**:
 
@@ -983,7 +983,7 @@ The following procedure explains how to configure the temperature and humidity s
    * If the chamber is already on, proceed to Step 2.
    * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
 
-   On a GL controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the EWC V4.1 through a Web browser before proceeding to Step 2.
+   On a GL Controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the EWC V4.1 through a Web browser before proceeding to Step 2.
 
     ![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
 
@@ -1009,7 +1009,7 @@ The following procedure explains how to configure the temperature and humidity s
 
 ## 4.3 Refrigeration Setting 
 
-By default, refrigeration operates automatically on controllers that support this feature. On the GL controller, refrigeration can be turned off or set manually to 25%, 50%, 75%, or 100% capacity. On the SCP220 controller, the available settings are Auto, Off, 20%, 50%, and 100% (refer to the figure in Section 4.2). Similar settings are available on the P300. The following procedure explains how to select the desired setting on the GL controller. 
+By default, refrigeration operates automatically on controllers that support this feature. On the GL Controller, refrigeration can be turned off or set manually to 25%, 50%, 75%, or 100% capacity. On the SCP220 and P300 controllers, the available settings are Auto, Off, 20%, 50%, and 100% (refer to the figure in Section 4.2). The following procedure explains how to select the desired setting on the GL Controller.
 
 **_Procedure_**: 
 
@@ -1445,7 +1445,7 @@ To open the Program Setup panel, select **Setup Mode** from the Menu Bar. If no 
 
 The following figure shows the Program Setup panel for a GL or T/EXT  controller. Initially, only Program #1 is available for creating or adding the first program. After a program is stored in this slot, the next slot, Program #2, is added automatically. Additional slots are added sequentially as programs are created. Each program is identified by its assigned program number and unique program name, as described later in this section.
 
-![Initial Program Setup panel of GL controller](https://espec.com/ewcimg/gl/figures/1416653409-S4_2-prog-setup-panel-001.PNG)
+![Initial Program Setup panel of GL Controller](https://espec.com/ewcimg/gl/figures/1416653409-S4_2-prog-setup-panel-001.PNG)
 
 The following figure shows the Program Setup panel for a Watlow F4T controller. Unlike GL and T/EXT  controllers, the Watlow F4T has a predefined number of program slots, all of which are displayed in the panel. The P300, SCP220, ES102, and Watlow F4 controllers use a similar fixed-slot arrangement.
 
@@ -1455,7 +1455,7 @@ Program slots are arranged dynamically for GL and T/EXT  controllers. The Progra
 
 For controllers such as the ESPEC P300, SCP220, ES102, and Watlow F4 and F4T, the slot arrangement is fixed. These controllers support a predefined number of program slots, and the Program Setup panel displays all of them regardless of whether they contain programs.
 
-The following figure illustrates the dynamic arrangement for a GL controller. Programs were initially stored in slots 1 through 4, causing slot 5 to be added for the next program. The program in slot 3 was then deleted. Consequently, slots 1, 2, and 4 contain programs, while slots 3 and 5 display plus symbols.
+The following figure illustrates the dynamic arrangement for a GL Controller. Programs were initially stored in slots 1 through 4, causing slot 5 to be added for the next program. The program in slot 3 was then deleted. Consequently, slots 1, 2, and 4 contain programs, while slots 3 and 5 display plus symbols.
 
 ![Program Setup panel containing ](https://espec.com/ewcimg/gl/figures/3235188799-S4_1_2-exiting-progs-on-list-001.PNG)
 
@@ -1605,7 +1605,7 @@ The following figure shows the layout and components (and parameters) of the sel
 |-------------------------------------|
 | In a counter loop, the number of repetitions of a step or group of steps can be configured. The process consists of: (1) Repeating start step (step that is started from the second time around and continues there after), (2) Repeating end step, (3) Repeat cycle <br><br> When counter setup is enabled, steps from the start step (1) through the end step (2) are repeated until the repeat cycle count (3) is completed. To set up counter, select the start step and end step (with step number 2 and greater) to mark the loop. The loop count sets the condition to repeat these steps until the number of loops is met. The conditions for selecting start step and end step are: <br><br> (A) 1 &le; start step &lt; number of registered steps <br><br> (B) Repeating start step &lt; repeating end step; end step &gt; 1 <br><br> (C) There is no limit set for the number of repeat cycle. <br><br> **_Note:_** The total number of operations resulting from the repeating start step (1) to the repeating end step (2) is the number of repeat cycle (3) plus 1. This means the first loop must be completed before the repeat cycle commences. Therefore, if step 1 and step 3 are to repeat five times, the input number of cycle is four (i.e., 4 + 1). Non-continuous steps can be marked to be executed repeatedly. Multiple loops (or counters) can exist within a program.  <br><br> In the Step-Wise Program editor, each counter loop is marked with a bracket that covers the start step and end step. To mark the start step, select the desired step and invoke the **Details** subpage to configure the counter. <br><br> Refer to Section 5.3.2 for details on counter setup in Table-Wise Programming. |
 
-The following are few examples and guidelines on how to set up counters in a program. **_Note:_** Counter A and Counter B are simply counter labels. The GL controller supports multiple counters in a single program. Thus Counter A, Counter B, Counter C, etc., can be used to identify each individual counter. 
+The following are few examples and guidelines on how to set up counters in a program. **_Note:_** Counter A and Counter B are simply counter labels. The GL Controller supports multiple counters in a single program. Thus Counter A, Counter B, Counter C, etc., can be used to identify each individual counter. 
 
 **Example 1:** Two counters in a program, each contains a group of steps, can be set up such that they perform the loop independently in the order that they appear (from left to right in the diagram). 
 
@@ -1639,7 +1639,7 @@ The following figure depicts the actual markings of these two separate counters 
 
 In actual programming, these two counters are nothing more than the combined number of cycles, thus, using a single loop to achieve the goal by repeating the number cycles 9 (6+3) times.
 
-**Example 4:** Here is an example of an unusual counter setup which should be avoided. Logically, it is an impossible setup in which the start steps and end steps of the two counters intersecting one another. With the GL controller, it is not an impossible but an abnormal setup. To avoid unpredictable program behavior and outcome, no two (or more) counters should be configured with their start steps and end steps intersecting each other, as shown below.    
+**Example 4:** Here is an example of an unusual counter setup which should be avoided. Logically, it is an impossible setup in which the start steps and end steps of the two counters intersecting one another. With the GL Controller, it is not an impossible but an abnormal setup. To avoid unpredictable program behavior and outcome, no two (or more) counters should be configured with their start steps and end steps intersecting each other, as shown below.    
 
 ![An impossible counter nesting](https://espec.com/ewcimg/gl/figures/4175884769-S5_3_1-counter-ex4-001.PNG)
 
@@ -1665,7 +1665,7 @@ With Table-Wise Programming, each program step is displayed as a separate row. T
 
 ![Creating program using table option](https://espec.com/ewcimg/gl/figures/128661161-S4_2_2-create-prgm-table-wise-001a.PNG)
 
-***Note:*** This procedure applies to both the GL controller HMI and the web-based UI. When using the web-based UI, begin with Step 2.
+***Note:*** This procedure applies to both the GL Controller HMI and the web-based UI. When using the web-based UI, begin with Step 2.
 
 **_Procedure_**:
 
@@ -1956,7 +1956,7 @@ Refer to Section 5.3.4 on how to create a program that consists of 10 steps with
 
 ## 5.4 Managing a Program: Export, Import and All That
 
-Several operation options are available for managing programs in the GL controller. They include Import, Export, Copy, Move or Swap, Rename, Edit, Preview and Delete. These operations can be performed during any chamber operating mode. 
+Several operation options are available for managing programs in the GL Controller. They include Import, Export, Copy, Move or Swap, Rename, Edit, Preview and Delete. These operations can be performed during any chamber operating mode. 
 
 The following figure depicts a chamber operating in program mode, currently executing Program 1 (see Section 5.3.4). Technically, when a program is executed, the GL Controller System loads that program into its memory for execution. This means Program 1 (saved in the secondary storage) can be manipulated as shown by the editing options in the pop-up menu. Notice how slot 3 provides only two options (Editor and Import) compared to slots 1 and 2. 
 
@@ -1966,18 +1966,18 @@ The following table lists the available options for managing and handling progra
 
 | Name | Description  |
 |------|----------------------|
-| Import | Copy program from external device (USB) into the GL controller storage   |
-| Export | Export selected program to an external USB device (or stored on a local device that accesses the GL controller remotely). Program can be exported in JSON or MS Excel via the appropriate icon. |
+| Import | Copy program from external device (USB) into the GL Controller storage   |
+| Export | Export selected program to an external USB device (or stored on a local device that accesses the GL Controller remotely). Program can be exported in JSON or MS Excel via the appropriate icon. |
 | Copy   | Program and its contents can be copied into a new location | 
 | Move/Swap | Programs can be moved or swapped in different slots | 
 | Rename | Program name can be quickly edited via this button |
 | Editor | Open selected program in editor mode |
 | Preview | Program can be quickly previewed in trend graph via a step-by-step temp/humi output |
-| Delete | Program can be purged from the GL controller storage |
+| Delete | Program can be purged from the GL Controller storage |
 
 ### 5.4.1 Exporting a Program 
 
-Programs can be exported to a USB device for backup or stored on a local device that accesses the GL controller remotely (via a Web browser). As depicted in the following figure, program can be exported in JSON, MS Excel or ESPEC Corp. GL compatibility mode via the appropriate icon.  
+Programs can be exported to a USB device for backup or stored on a local device that accesses the GL Controller remotely (via a Web browser). As depicted in the following figure, program can be exported in JSON, MS Excel or ESPEC Corp. GL compatibility mode via the appropriate icon.  
 
 ![Three export options are available](https://espec.com/ewcimg/gl/figures/1888251991-S5_4-import-export-003a.PNG)
 
@@ -2012,9 +2012,9 @@ Program filename begins with chamber model and program slot number; e.g., **GL-E
 
 ### 5.4.2 Importing a Program 
 
-Programs can be imported into the GL controller, as long as the format of the program structure is in the JSON format accepted by the GL Controller System. To avoid loading issues, imported programs should be those that were originally exported out of the GL controller. 
+Programs can be imported into the GL Controller, as long as the format of the program structure is in the JSON format accepted by the GL Controller System. To avoid loading issues, imported programs should be those that were originally exported out of the GL Controller. 
 
-Imported programs can be created or edited outside of the GL controller in JSON format, as long as they bear the structure required by the GL controller programming system. For this reason, program(s) created by the GL Controller System should be used as a template or a model to produce new programs for importing into the GL Controller System. 
+Imported programs can be created or edited outside of the GL Controller in JSON format, as long as they bear the structure required by the GL Controller programming system. For this reason, program(s) created by the GL Controller System should be used as a template or a model to produce new programs for importing into the GL Controller System. 
 
 **_Procedure_**: 
 
@@ -2384,7 +2384,7 @@ The following procedure outlines the steps to pin Program 1 to the Home page. St
 
 ### 5.6.4 Manipulating a Program during its Execution
 
-As stated in Section 5.4, when a program is selected for execution, the GL controller loads that program from its secondary memory (i.e., storage) into its primary memory (i.e., RAM) to start the execution. Thus, during execution, that program can still be loaded (from storage) into the program editor for *editing*, but several editing features are forbidden. If the program has been edited or modified, such as with steps being edited, added or removed, it cannot be saved (in the current program slot), as depicted in the following figure. 
+As stated in Section 5.4, when a program is selected for execution, the GL Controller loads that program from its secondary memory (i.e., storage) into its primary memory (i.e., RAM) to start the execution. Thus, during execution, that program can still be loaded (from storage) into the program editor for *editing*, but several editing features are forbidden. If the program has been edited or modified, such as with steps being edited, added or removed, it cannot be saved (in the current program slot), as depicted in the following figure. 
 
 ![Program being executed cannot be edited and saved](https://espec.com/ewcimg/gl/figures/1693827026-S5_6_4-exec-during-op-001.PNG)
 
@@ -2612,7 +2612,7 @@ The following figure shows the layout and components (and parameters) of the sel
 
 **_Procedure_**:
 
-1. Turn on the T/EXT chamber and wait for the EWC V4.1 HMI to become ready. Alternatively, access the EWC V4.1 UI remotely through a Web browser and log in with your user account.
+1. Turn on the T/EXT chamber and wait until the EWC V4.1 HMI is ready for operation. To access the EWC V4.1 UI remotely, open it in a Web browser and log in with your user account.
 
 2. Select **Set Mode** from the Menu Bar or the Home page.
 
@@ -3449,7 +3449,7 @@ The following procedure uses the GL chamber’s HMI as an example. The same gene
    * If the chamber is already on and the GL HMI is in sleep mode, tap the HMI screen to wake it, and then proceed to Step 2.
    * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
 
-   On a GL controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the EWC V4.1 through a web browser before proceeding to Step 2.
+   On a GL Controller, the HMI automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the EWC V4.1 through a web browser before proceeding to Step 2.
 
 2. Select Setup from the Menu Bar (arrow 1), followed by the Alarm/Operation History tab (arrow 2) 
 
@@ -3637,9 +3637,9 @@ Remote communication can be assigned one of the following permission levels list
 
 For the GL Controller System, TCP/IP is the default interface for remote command communication. If the optional serial communication feature is installed, permission levels can be configured separately for TCP/IP and serial communication. For controllers connected to the EWC V4.1 through a serial interface, such as the SCP220, the EWC V4.1 provides a forwarding mechanism between its TCP/IP and serial connections. A remote device sends the controller’s native commands to the EWC V4.1's IP address on TCP port 10001, and the EWC V4.1 forwards them through its serial connection to the controller.
 
-The following procedure shows how to set a remote communication using TCP/IP so that the user can issue native text commands to the GL controller.  
+The following procedure shows how to set a remote communication using TCP/IP so that the user can issue native text commands to the GL Controller.  
 
-**_Procedure:_** Setting remote communication with the GL controller via TCP/IP using both Monitor and Control option on the HMI. 
+**_Procedure:_** Setting remote communication with the GL Controller via TCP/IP using both Monitor and Control option on the HMI. 
 
 1. Log in using an account with administrative privileges. The system’s localhost user account is one option.
 2. Access the Home page, and then select **Set Protection (User Settings)** (see arrow). 
@@ -3680,7 +3680,7 @@ The following procedure explains how to enable Web-browser access locally from t
 
 3. Select **HTTP/HTTPS Access**, and then select **Yes** to confirm the change.
 
-    ![Enabling local network remote access on GL controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
+    ![Enabling local network remote access on GL Controller](https://espec.com/ewcimg/gl/figures/3200028559-SN2_10_2-step3-001a.png)
 
    The GL Controller system will proceed to reboot, which will take a few seocnds to complete. 
 
@@ -3759,7 +3759,7 @@ The **Over-the-Air Update** page displays information about automatic update and
 
 Automatic firmware update is enabled by default with the check mark in the box (depicted in the figure). Over-the-Air update can only happen if the target EWC V4.1 has access to the Internet. This update option can be disabled by the customer by unchecking the box. If a new update package is available, update process will commence when the target chamber is in standby mode. 
 
-The Remote Management Service is a feature that allows ESPEC software engineering team to access and troubleshoot the GL controller remotely through Mender. It is disabled by default indicated by the red triangle status icon, depicted in the figure. 
+The Remote Management Service is a feature that allows ESPEC software engineering team to access and troubleshoot the GL Controller remotely through Mender. It is disabled by default indicated by the red triangle status icon, depicted in the figure. 
 
 Customer and their IT department have complete control and freedom to dictate the use of Mender cloud service and Remote Management Service. Should they decide to use the service, they must proceed as follows:
 
@@ -3832,7 +3832,7 @@ Manual firmware update via a local network is another alternative option. Instea
 
 ### 6.6.5 Rollback Firmware 
 
-The GL controller can rollback its firmware to the previous stable state via the **Rollback** button (depicted in the figure). Rollback can be performed at any time. 
+The EWC V4.1 can rollback its firmware to the previous stable state via the **Rollback** button (depicted in the figure). Rollback can be performed at any time. 
 
 ![Rollback a firmware update](https://espec.com/ewcimg/gl/figures/4148802009-S5_6_5-rollback-001a.PNG)
 
@@ -3966,7 +3966,7 @@ The back trace data can be created manually in case a diagnostic analysis is nee
 
     ![Manually creating back trace data](https://espec.com/ewcimg/gl/figures/873379190-S5_9_2-step1-000a.PNG)
 
-2. The GL controller reads the most recent back trace log and generates the data which may take between 5 to 8 minutes to complete, as indicated by the notification message and the rendering arrow.  
+2. The GL Controller reads the most recent back trace log and generates the data which may take between 5 to 8 minutes to complete, as indicated by the notification message and the rendering arrow.  
 
     ![Rendering back trace data](https://espec.com/ewcimg/gl/figures/694942249-S5_9_2-step2-002a.PNG)
 
@@ -4061,7 +4061,7 @@ Sometimes, certain services of the EWC V4.1 related to the chamber may stop work
 
 Sometimes, a certain setting may require rebooting the GWC. For example, if a firmware update is performed manually via the HMI on a GL chamber, rebooting the system is required. This action will reboot the operating system of the GWC, while the chamber and its components remain powered on. 
 
-During a reboot process, the operating system starts all processes to reconnect communication and verify the configuration on the GL controller and the chamber operation. Within in a minute, the HMI display comes on. The GL Controller System automatically logs the localhost user in for operation.
+During a reboot process, the operating system starts all processes to reconnect communication and verify the configuration on the GL Controller and the chamber operation. Within in a minute, the HMI display comes on. The GL Controller System automatically logs the localhost user in for operation.
 
 ## 6.12 Display Customization: Home and Submonitor Pages 
 
@@ -4343,7 +4343,7 @@ Commands sent from this page use the native command interface configured on the 
 | 2   | Response Data  | Displays responses returned by the GL Controller. A previously submitted command can be selected to submit it again.                                                                                      |
 
 
-The following procedure outlines the steps to open the command prompt to issues raw text commands to the GL controller, locally or remotely from within the GL controller UI.   
+The following procedure outlines the steps to open the command prompt to issues raw text commands to the GL Controller, locally or remotely from within the GL Controller UI.   
 
 **_Procedure_**: LAN Communication Test on HMI or Web Display 
 
@@ -4360,20 +4360,20 @@ The following procedure outlines the steps to open the command prompt to issues 
 
 ### 7.1.6 LAN Communication Test: PuTTY 
 
-The most practical approach is via a terminal emulator, such  as Termite or PuTTY,  where raw text commands can be issued directly to the GL controller.  Refer to GL Controller Communications Manual for details on GL controller native text commands and its instruction set.  
+The most practical approach is via a terminal emulator, such  as Termite or PuTTY,  where raw text commands can be issued directly to the GL Controller.  Refer to GL Controller Communications Manual for details on GL Controller native text commands and its instruction set.  
 
-Examples of GL controller text commands issued on the LAN Communication Test page and via PuTTY terminal emulator are provided as follows.
+Examples of GL Controller text commands issued on the LAN Communication Test page and via PuTTY terminal emulator are provided as follows.
 
 **_Procedure_**:  Remote control via PuTTY 
 
 
 1. Download the executable or installable package for the desired platform from the PuTTY official website: https://www.putty.org. 
 
-2. Look up the IP address of the GL controller on the Set Communication page, indicated by the IPv4 Address field, under the **eth0** column (see arrow).  
+2. Look up the IP address of the GL Controller on the Set Communication page, indicated by the IPv4 Address field, under the **eth0** column (see arrow).  
 
     ![How to locate IP address of GL Controller System](https://espec.com/ewcimg/gl/figures/3188314483-S6_1_5-network-status-001a.PNG)
 
-3. Launch PuTTY on your PC and follow the procedure  in the diagram to connect to the GL controller.
+3. Launch PuTTY on your PC and follow the procedure  in the diagram to connect to the GL Controller.
     - Enter IP address found in (2). Example: 10.30.200.247
     - Enter port number 10001 in the "Port" field (in place of default 22)
     - Select **Raw** for connection type 
@@ -4401,14 +4401,14 @@ The HMI Time Zone must be configured directly from the EWC V4.1 HMI. It cannot b
  
 ### 7.2.1 Set Date/Time on HMI 
 
-On the HMI, date/time information of the GL controller is displayed on the status bar, next to the login status icon. This information is also found on the Set Date/Time page, as depicted in the following figure.  
+On the HMI, date/time information of the GL Controller is displayed on the status bar, next to the login status icon. This information is also found on the Set Date/Time page, as depicted in the following figure.  
 
 ![Date/Time setting on HMI](https://espec.com/ewcimg/gl/figures/138463195-S6_2-datetime-hmi-002aa.PNG)
 
 | No.    | Name          | Description   |
 |---|------------------|---------------------------------------------------|
 | 1      | Set Date/Time | Displays date/time setting options   |
-| 2      | Time Zone | Displays selected time zone currently used by the GL controller; apply radio button to select a desired time zone from the list. | 
+| 2      | Time Zone | Displays selected time zone currently used by the GL Controller; apply radio button to select a desired time zone from the list. | 
 | 3      | NTP Setup | Lists current NTP server |
 | 4      | Add       | Additional NTP can be added via this button | 
 
@@ -4451,7 +4451,7 @@ The following procedure outlines the steps to adjust date and time manually.
 
 ### 7.2.3 NTP Server Setup: Local Time Server
 
-If the GL controller does not have access to the Internet, its clock will drift and eventually be out of sync with the real clock. In order to apply autonomous date/time and synchronization, the GL controller must have access to a local time server. This local time server can be added to the top of the NTP list to take priority.      
+If the EWC V4.1 does not have access to the Internet, its clock will drift and eventually be out of sync with the real clock. In order to apply autonomous date/time and synchronization, the EWC V4.1 must have access to a local time server. This local time server can be added to the top of the NTP list to take priority.      
 
 ![NTP setting and adjustment](https://espec.com/ewcimg/gl/figures/3188116534-S6_2_3-ntp-001a.PNG)
 
@@ -4647,7 +4647,7 @@ The following procedure outlines the steps to customize the time signal names an
 
 ## 7.8 Set Chamber Details 
 
-The **Set Chamber Details** page is not available via the GL controller software system; hence, it is grayed out. 
+The **Set Chamber Details** page is not available via the GL Controller software system; hence, it is grayed out. 
 
 ## 7.9 Display Setup 
 
@@ -4673,17 +4673,17 @@ The label associated with each button indicates its specific setting and behavio
 
 The **Set Option** has a few setting options on proportional band, integral and derivative.  
 
-![GL controller set option](https://espec.com/ewcimg/gl/figures/3355872501-S6_10-set-option-001.PNG)
+![GL Controller set option](https://espec.com/ewcimg/gl/figures/3355872501-S6_10-set-option-001.PNG)
 
 ## 7.11 Set Language 
 
-The GL controller supports multiple languages. The following list outlines the different languages currently available in the GL controller user interface: *English*, *Spanish*, *Italian*, *Korean*, *Portuguese*, *Simplified Chinese*, *Traditional Chinese*, *German*, *French*, *Japanese*, *Polish*, *Vietnamese*. 
+The EWC V4.1 supports multiple languages. The following list outlines the different languages currently available in the EWC V4.1 user interface: *English*, *Spanish*, *Italian*, *Korean*, *Portuguese*, *Simplified Chinese*, *Traditional Chinese*, *German*, *French*, *Japanese*, *Polish*, *Vietnamese*. 
 
-The default language is English. The list of available and supported languages on the GL Controller System is under the **Set Language** submenu, as depicted in the following figure: **Setup** -> **Configuration** -> **Set Language**. 
+The default language is English. The list of available and supported languages on the EWC V4.1 for any Controller System is under the **Set Language** submenu, as depicted in the following figure: **Setup** -> **Configuration** -> **Set Language**. 
 
-![A list of available and supported language on GL Controller System](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
+![List of supported language on ESPEC Web Controller System](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
 
-Several options are available for selecting a language. The following procedures outline the steps to set and select a desired language for the GL controller user interface. Language selection can be set under any user account and via HMI or remote Web access. 
+Several options are available for selecting a language. The following procedures outline the steps to set and select a desired language for the GL Controller System. Language selection can be set under any user account and via HMI or remote Web access. 
 
 ### 7.11.1 Using the Set Language Button
 
@@ -4726,8 +4726,7 @@ Select a language via the Menu button.
 
 ## 7.12 Set Email 
 
-Two most important features in the **Set Email** page, among other things, are the **admin** password recovery (i.e., revert to factory setting) and automatic alert emails to authorized users. Both features require that the GL Controller System has access to the Internet.  
-
+Two most important features in the **Set Email** page, among other things, are the **admin** password recovery (i.e., revert to factory setting) and automatic alert emails sent to authorized users. Both features require that the EWC V4.1 has access to the Internet. 
 
 ![Email configuration page](https://espec.com/ewcimg/gl/figures/1708017426-S6_12-set-email-001ab.PNG)
 
@@ -4748,13 +4747,17 @@ Two most important features in the **Set Email** page, among other things, are t
 
 ### 7.12.1 Account Recovery
 
-The administrator's account (username *admin*) and password play an important role in managing the GL system security and operation. With multiple accounts and users on the system, the admin account must be kept secure so that no unauthorized users have access to it. If the account is compromised or its password is forgotten, a password recovery option can help reset the admin account.
+Account recovery is an EWC V4.1 feature available regardless of the connected chamber controller, including GL, T-Series, P300, SCP220, and other supported controllers.
 
-To protect the GL Controller System, the Account Recovery E-mail field must contain an email address of the administrator (or owner) who manages the GL Controller System. This setup is to ensure that only the administrator who manages the GL controller can proceed with the password reset/recovery for the admin account. A one-time password will be sent to this e-mail address to recover the administrator's account.
+If the administrator password is forgotten or the account is compromised, EWC V4.1 provides a reset option that restores the administrator password to its factory default.
 
-To access the Email setup page, be sure to log in as admin (see Section 2.6.3), then access the Menu button (in the status bar), select Configuration, followed by Email. The figure below depicts the Email page. 
+To configure this feature, enter the email address of the administrator or owner responsible for managing EWC V4.1 in the Account Recovery E-Mail field. When a password reset is requested, EWC V4.1 sends a one-time reset link to this address. Using the link resets the administrator password to its factory default; it does not retrieve or reveal the existing password. The administrator can then log in using the factory-default credentials and set a new password.
 
-**_Note:_** Section 2.11 also addresses this topic in details and provides a step-by-step setup.
+Keep the designated email account secure, as anyone with access to it could use the reset link to gain access to the administrator account.
+
+To open the Email setup page, log in as admin (see Section 2.6.3), select the System Menu button on the Status Bar, and then select Configuration → Email. The figure below shows the Email setup page.
+
+**_Note:_** Section 2.11 discusses account recovery in detail and provides step-by-step setup instructions.
 
 ![Enter the admin email for password recovery](https://espec.com/ewcimg/gl/figures/512749482-S6_12_1-password-recovery-002a.PNG)
 
@@ -4764,27 +4767,29 @@ To access the Email setup page, be sure to log in as admin (see Section 2.6.3), 
 
 2. Select the **Save** icon (callout 2) to save the settings. 
 
-### 7.12.2 Set Email Alert 
+### 7.12.2 Set Email Alerts 
 
-The alert email feature can notify the operator in case the chamber is tripped with an alarm or with other issues. This notification may help to prevent damage to test product or the chamber itself with the operator acting to intervene the problem immediately by stopping the chamber remotely.
+EWC V4.1 can send email notifications to designated recipients when a chamber alarm occurs. These notifications help operators respond promptly, assess the problem, and take appropriate action, such as stopping chamber operation remotely when necessary.
 
-The following procedure outlines the steps to set up e-mail alert to receive notification of the operating conditions of the chamber. 
+Use the following procedure to configure recipients and test email delivery.
 
 **_Procedure_**: 
 
-1. Select **Add** (in the field of **Alarm Recipient**)
+1. Select **Add** in the **Alarm Recipient** field.
 
 2. Enter the recipient's email address. 
 
-3. Additional email can be added by selecting the **Add** button. 
+3. To add more recipients, select **Add* again and enter each additional email address. 
 
     ![Setting alert email options](https://espec.com/ewcimg/gl/figures/40339246-S6_12_2-step4-email-setting-001a.PNG)
  
-4. The **X** button can be used to remove unwanted email address from the list.  
+4. To remove a recipient, select the **X** button next to the email address.  
 
-5. Select Save (see callout 1) and confirm the action in the Yes/No pop-up window. 
+5. Select Save (see callout 1), then select **Yes** in the confirmation dialog. 
 
-6. Select the **Test Email** icon (see callout 2) to test the alert email. A test email message will be sent to all the recipients on the list. If the GL controller fails to reach the Office365 mail server, the test will fail, but the setting can still be saved.  
+6. Select the Test Email icon (callout 2). EWC V4.1 sends a test message to all recipients in the list. Verify that each recipient receives the message.
+
+**_Note:_** If EWC V4.1 cannot connect to the Office 365 mail server, the email test will fail. The settings can still be saved, but successful email delivery should be verified before relying on alarm notifications.
 
 ### 7.12.3 How to Recover Admin Account and Password
 
@@ -5540,21 +5545,22 @@ This submenu provides three subpages, as depicted in the following figure, with 
 
 ![Subpage 1: Software Information of GL Controller](https://espec.com/ewcimg/gl/figures/3200454759-system-menu-firmware-002a.PNG)
 
-## 10.1 EWC V4.1 and Chamber Information
+## 10.1 EWC V4.1 System Information Page
 
-The first page (by default) displays general information of the GL controller software, namely, its current firmware version, installed version, package name and version number, date and time firmware was created/installed, etc.
+The System Information page displays chamber identification details and the installed firmware and software versions. These include the overall firmware version, firmware artifact name, operating system, backend, Front End / HMI, and PLC program. Version control commit identifiers provide additional information for identifying software revisions during troubleshooting. The page also provides a link to the Web Controller Support Page.
 
-![EWC V4.1 and Chamber Information](https://espec.com/ewcimg/gl/figures/2495806591-system-menu-001a.PNG)
+![EWC V4.1 and Chamber Information](https://espec.com/ewcimg/gwc/figures/S10_2-about-page-001a.png)
 
 | No. | Description |
 |----|-------------------------|
-| 1  | Displays the current firmware version of the GL controller software   |
-| 2  | Link to ESPEC online support page to access the GL controller user's manual both online and PDF, and support information on other chamber related requests |
-| 3  | Detailed information of the installed version of the GL controller |
+| 1  | Displays the current firmware version of the GL Controller System.   |
+| 2  | Identifies the chamber type based on its installed controller, such as a GL chamber or P300 chamber.  |
+| 3  | Opens the ESPEC Web Controller Support Page, which provides online and PDF versions of the GL Controller User’s Manual and additional chamber support resources. Note: This link is available only through the Web-based UI on a device with Internet access. It is disabled on the HMI.  |
+| 4  | Lists the installed firmware and software components, including the firmware artifact name, operating system, backend, Front End / HMI, and PLC program, along with their versions and associated version control commit identifiers. |
 
-The firmware version number (see arrow No. 1) can be used to check against the current release of the GL controller software to ensure your system is current and up to date. This firmware can also be used to check against the original version shipped with the chamber to determine whether a firmware update is needed.
+Compare the installed firmware version with the latest available EWC V4.1 release to determine whether a newer version is available. Comparing it with the version originally shipped with the chamber can also help establish the system’s update history. Review the applicable release notes to determine whether an update is needed.
 
-If your GL controller is part of a network system with access to the Internet and the GL controller is accessed via a Web browser from a PC, the *Web Controller Support Page* link (see arrow No. 2), when Selected, points to the support page  on ESPEC website for software download or other support on chamber/software related questions, as depicted in the following figure. Select the back-arrow button (in the upper-left page) to return to the GL Controller System.
+When accessing EWC V4.1 through a Web browser on a PC with Internet access, select the Web Controller Support Page link (No. 3) to open the ESPEC support website shown below. The website provides software downloads and support resources for chamber operation and software-related questions. Use the browser’s Back button to return to the EWC V4.1 interface.
 
 ![ESPEC customer support page](https://espec.com/ewcimg/gl/figures/254095340-system-menu-support-page-001.PNG)
 
@@ -5564,31 +5570,35 @@ If your GL controller is part of a network system with access to the Internet an
 
 By default, subpage 2 opens and displays the overview of the software license, its legal aspect, and its practical application and usage that all end-users must acknowledge and abide to in order to use the product. 
 
-![End-User's Agreement & Copy Right Notice](https://espec.com/ewcimg/gl/figures/2924605868-system-menu-p2-copyright-end-user-001a.PNG)
+![End-User's Agreement & Copy Right Notice](https://espec.com/ewcimg/gwc/figures/2924605868-system-menu-p2-copyright-end-user-001a.PNG)
 
 The main focus of this page is on end-user agreement and terms of service. It lists different modules and functions used in the GL controller software which are governed by various license terms and copyrights. End-users are encouraged to view this page in its entirety, including the respective licenses applied to each of them. This page implies that, by using this software (i.e., GL controller software), end-users have read, understood and accepted all the terms outlined herein.
 
-## 10.3 Embedded GL Operation Manual
+## 10.3 Embedded EWC V4.1 USer's Manual
 
-The GL controller operation manual is available in two different formats: online and PDF. Both formats are available via the support link in Section 10.1 for download (PDF format) or online view via the wiki page. The embedded manual (i.e., PDF format) is made available from within the GL Controller System without having to access the online manual via the ESPEC support page.
+The EWC V4.1 User’s Manual is available online and as a downloadable PDF through the Web Controller Support Page described in Section 10.1. A PDF copy is also stored on the EWC V4.1 system. This embedded copy can be accessed through the Web-based UI without an Internet connection, provided the PC is connected to EWC V4.1.
+
+Note: The embedded PDF manual is displayed by the PC’s Web browser or PDF viewer. It cannot be viewed on the HMI.
 
 **_Procedure_**: 
 
-1. Select the document menu button (see arrow)
-2. Select the **About/License Terms** submenu (see arrow)
-3. Select subpage 3 (see red arrow in the following figure)
+1. Access EWC V4.1 through a Web browser on a PC.
+
+2. Select the document menu button indicated by the arrow.
+
+3. Select the About/License Terms submenu.
+
+4. Select subpage 3, indicated by the red arrow in the following figure.
 
 ![Embedded ESPEC GL Controller Software, User's Manual](https://espec.com/ewcimg/gl/figures/2864348590-system-menu-p3-embedded-manual-001b.PNG)
 
-By default, the first page (or title page) of the document is displayed (see callout No. 1). To access a specific chapter or section, select the table of contents (callout No. 2).   
-
-**_Note:_** The embedded manual is not viewable on the HMI; the GL Controller System does not have a PDF viewer to display the manual. 
+The manual initially opens to its title page (callout No. 1). To navigate to a specific chapter or section, open the table of contents (callout No. 2) and select the desired entry.
 
 # APPENDIX
 
 ## A.1 Program Creation Sheet 
 
-Sometimes, it is helpful to construct a table to outline the steps of the program before entering them into the GL controller program editor (see Section 5.3). The following table illustrates an example how to prepare these steps. This program conducts *test* on temperature fluctuation.
+Sometimes, it is helpful to construct a table to outline the steps of the program before entering them into the program editor (see Section 5.3). The following table illustrates an example how to prepare these steps. This program conducts *test* on temperature fluctuation.
 
 | Step No. | Temp SP | Temp Mode |  Humi SP | Humid Mode |  Time (hr:min) | Refrig  |TS 1 | TS 2 | Counter Step | Counter Count | 
 |----------|------|-----------|-------|-------|--------------|---------|-----|------|----|----| 
@@ -5657,7 +5667,7 @@ Programming optional features.
   </tr>
 </table> 
 
-**_Note:_** GL controller supports multiple counters which therefore will not be limited to just Counter A and Counter B. Each counter and its loop can be invoked by entering the loop number under the *Counter* column (refer to the first table in this Appendix) and then set the start step. Multiple counters can be created by manipulating the start/stop step. The following table illustrates how counters are manipulated in a program. 
+**_Note:_** GL Controller supports multiple counters which therefore will not be limited to just Counter A and Counter B. Each counter and its loop can be invoked by entering the loop number under the *Counter* column (refer to the first table in this Appendix) and then set the start step. Multiple counters can be created by manipulating the start/stop step. The following table illustrates how counters are manipulated in a program. 
 
 | Step No. | Temp SP | Temp Mode |  Humi SP | Humid Mode |  Time (hr:min) | Refrig  |TS 1 | TS 2 | Counter Step | Counter Count | 
 |----------|---------|-----------|-------|-------|--------------|---------|-----|------|----|----| 
