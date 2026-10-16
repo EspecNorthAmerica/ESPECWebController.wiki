@@ -5309,6 +5309,8 @@ The following procedure uses the example values above. Replace them with the set
 
 **Network Monitor** supports ESPEC Web Controller versions 2.4+, 3.x, and 4.1, including subsequent releases of version 4.1. It provides access to supported EWC systems detected on the local network, regardless of their connected chamber controllers. These may include GL Controller Systems and EWC systems connected to SCP220, P300, ES102, Watlow F4/F4T, or T/EXT chamber controllers.
 
+![Network Monitor page displaying all EWC devices on the local network](https://espec.com/ewcimg/gl/figures/3981361552-network-monitor-001aa.PNG)
+
 Throughout this chapter, these systems are referred to as EWC devices, regardless of their software version or connected chamber controller.
 
 In the Web-based UI, the EWC V4.1 hostname on the Status Bar serves as the Network Monitor button. The Network Monitor button of the EWC V3.x system is on the ESPEC E logo on the Status Bar. The Network Monitor button of EWC V2.4+ system is the dedicated Network tab on the Menu Bar. 
@@ -5341,8 +5343,6 @@ The following sections describe the features and use of the Network Monitor page
 ## 9.1 Network Monitor Page
 
 The Network Monitor page provides a centralized interface for monitoring and accessing EWC devices detected on the local network. It displays multiple device panels on a single screen, allowing an authorized operator to monitor chamber status and open each device’s Web-based UI for operation. 
-
-![Network Monitor page displaying all EWC devices on the local network](https://espec.com/ewcimg/gl/figures/3981361552-network-monitor-001aa.PNG)
 
 The following figure identifies the seven main controls and display areas of the Network Monitor page.  
 
