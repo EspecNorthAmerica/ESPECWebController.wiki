@@ -5303,60 +5303,66 @@ The following procedure uses the example values above. Replace them with the set
     - By hostname: Enter the hostname address provided by IT if a DNS record has been configured for EWC V4.1. Where multicast DNS (mDNS) is supported and permitted on the local network, you may also enter http://hostname.local/, replacing hostname with the EWC V4.1 hostname.
 
 
-# 9 Network Monitor (Web-based UI Only)
+# 9 Network Monitor
 
-**_Note:_** **Network Monitor** is available only through the Web-based UI accessed from a computer on the network. It cannot be accessed or operated from the EWC V4.1 HMI, even when the system is connected to the local network.
+**_Note:_** **Network Monitor** is available only through the Web-based UI accessed from a computer on the network. It is not available on the EWC V4.1 HMI or on a monitor connected directly to the EWC V4.1 hardware, even when the system is connected to the local network.
 
-**Network Monitor** provides access to other EWC V4.1 systems detected on the local network, regardless of their connected chamber controllers. These may include GL Controller Systems and EWC V4.1 systems connected to SCP220, P300, ES102, Watlow F4/F4T, or T/EXT chamber controllers.
+**Network Monitor** supports ESPEC Web Controller versions 2.4+, 3.x, and 4.1, including subsequent releases of version 4.1. It provides access to supported EWC systems detected on the local network, regardless of their connected chamber controllers. These may include GL Controller Systems and EWC systems connected to SCP220, P300, ES102, Watlow F4/F4T, or T/EXT chamber controllers.
 
-In the Web-based UI, the EWC V4.1 hostname on the Status Bar serves as the Network Monitor button. Select the hostname to open a drop-down menu containing the Network Monitor link and a list of detected systems. Select a system’s hostname or IP address to open its Web-based UI.
+Throughout this chapter, these systems are referred to as EWC devices, regardless of their software version or connected chamber controller.
 
-![List of GL Controller on the local network](https://espec.com/ewcimg/gl/figures/2210352599-S8-network-monitor-001aa.PNG)
-
-| No. | Name | Description | 
-|---|------------------|---------------------------------------------------|
-| 1   | Network Monitor | Opens a separate page for monitoring and managing EWC V4.1 systems detected on the local network. Access to Network Monitor and its functions depends on the privileges assigned to the logged-in account. |
-| 2   | Detected EWC V4.1 Systems | Lists the hostname and IP address of each detected EWC V4.1 system. Select a hostname or IP address to open the corresponding Web-based UI. If it opens in the same browser tab, use the browser’s Back button to return to the previous system. |
-
-**_Note:_** On the EWC V4.1 HMI, the EWC V4.1 UI runs in a dedicated Electron application with browser navigation disabled. Network Monitor links are therefore unavailable on the HMI to prevent the local display from navigating away from the EWC V4.1 UI.
-
-## 9.1 Network Monitor Page
-
-The Network Monitor page provides a centralized interface for monitoring and accessing EWC systems detected on the local network. It displays multiple chambers on a single screen, allowing an authorized operator to monitor their status and access their operating controls from one location. Throughout this chapter, these systems are referred to as EWC devices, regardless of the connected chamber controller.
-
-![Network Monitor page displaying all EWC devices on the local network](https://espec.com/ewcimg/gl/figures/3981361552-network-monitor-001aa.PNG)
+In the Web-based UI, the EWC V4.1 hostname on the Status Bar serves as the Network Monitor button. The Network Monitor button of the EWC V3.x system is on the ESPEC E logo on the Status Bar. The Network Monitor button of EWC V2.4+ system is the dedicated Network tab on the Menu Bar. 
 
 **_Procedure_**: 
 
-1. Log in through the Web-based UI as admin or as a user with permission to access Network Monitor.
+To access the Network Monitor link and view the list of detected EWC devices:
 
-2. Select the E logo or the EWC hostname on the Status Bar.
+1. Access your EWC device through a Web browser and log in as admin or as a user with permission to access Network Monitor.
 
-3. Select Network Monitor from the drop-down menu.
+2. Open the network drop-down menu using the control for your EWC version:
+
+   * EWC V4.1: Select the EWC hostname on the Status Bar.
+
+   * EWC V3.x: Select the E logo on the Status Bar.
+
+   * EWC V2.4+: Select the Network tab on the Menu Bar. 
+
+The following figure shows the EWC V4.1 network drop-down panel. The numbered callouts identify the Network Monitor link and the list of detected EWC devices, as described in the table below.
+
+![List of GL Controller on the local network](https://espec.com/ewcimg/gwc/figures/S9-status-bar-network-page-002a.png)
+
+| No. | Name | Description | 
+|---|------------------|---------------------------------------------------|
+| 1   | Network Monitor | Opens a separate page displaying detected EWC devices in individual panels. Each panel shows the device’s identification and operating information and provides a link to its Web-based UI. Access depends on the privileges assigned to the logged-in account. |
+| 2   | Detected EWC Systems | Lists the hostname and IP address of each EWC device detected on the local network. Select a hostname or IP address to open that device’s Web-based UI in the current browser tab, replacing the system currently displayed. To return to the previous EWC device, open Network Monitor from the currently displayed system and select the previous device from the list. |
+
+The following sections describe the features and use of the Network Monitor page on EWC V3.x. The operating procedures are the same for EWC V4.1.
+
+## 9.1 Network Monitor Page
+
+The Network Monitor page provides a centralized interface for monitoring and accessing EWC devices detected on the local network. It displays multiple device panels on a single screen, allowing an authorized operator to monitor chamber status and open each device’s Web-based UI for operation. 
+
+![Network Monitor page displaying all EWC devices on the local network](https://espec.com/ewcimg/gl/figures/3981361552-network-monitor-001aa.PNG)
 
 The following figure identifies the seven main controls and display areas of the Network Monitor page.  
 
-![Components and menu options of the Network Monitor page](https://espec.com/ewcimg/gl/figures/3312785380-network-monitor-page-001a1.PNG)
+![Components and menu options of the Network Monitor page](https://espec.com/ewcimg/gwc/figures/S9_1-network-monitor-page-003b.png)
 
-1. **Back button**: This button closes the Network Monitor page and returns to the **Overview** of EWC. 
-2. **Refresh button**: The refresh button updates the display of the Network Monitor page to apply any new configuration. 
-3. **Monitor Tab**: By default, only one tab with default name **ALL CHAMBERS** is active and ready to populate the selected EWC devices (as depicted in the above figure). Multiple tabs with unique and descriptive names can be created to display different groups of EWC devices. 
-4. **EWC on the Network**: By default, each EWC is displayed with its hostname for identification, but a unique name may be created in place of the hostname.  As shown in the above figure, each EWC is displayed based on its operating status, such as Standby, Constant or Program, using it's default color. Each EWC can be accessed directly and displayed inside the Monitor tab as shown in the following figure for F4T-EP-RD.  To close  F4T-EP-RD, select the X button on the top right. To open it entirely in a new Web browser tab, select the expand button next to its hostname.
+| No.  | Name  |   Description                                   |
+|----|------------|------------------------| 
+| 1    | **Home button** | Returns to the Home page of the EWC device used to open Network Monitor. |
+| 2    | **Refresh button** | Refreshes the information displayed on the Network Monitor page.  |
+| 3    | **Monitor Tab** | The default tab, ALL CHAMBERS, displays all detected EWC devices. Additional tabs with descriptive names can be created to display selected groups of devices. |
+| 4 | **EWC Device Panel** | Displays an EWC device’s identification and operating information. By default, the device is identified by its hostname; a custom display name can be assigned. The panel color indicates the chamber’s operating status, such as Standby, Constant, or Program. Select the panel to open the device’s Web-based UI. |
+| 5  | **Available Display Area** | Unoccupied space available for displaying additional EWC device panels. The available space depends on the browser window size and the arrangement of existing panels. |
+| 6  | **Edit Layout** | Opens the layout editor for creating or editing tabs and selecting the EWC devices displayed on each tab. See Section 9.2 for details. |
+| 7  | User | Displays the name of the currently logged-in user. | 
 
-    ![EWC displayed inside the Network Monitor tab](https://espec.com/ewcimg/gl/figures/2622322270-ewc-open-inside-monitor-page-001.PNG)
+Selecting the EWC device panel identified by callout 4 opens that device’s Web-based UI in the current browser tab, replacing the previously displayed EWC system. The selected device becomes the current system for monitoring and operation, subject to the logged-in user’s permissions. To return to the previous EWC device, open the network drop-down panel on the current system and select the previous device from the list of detected EWC devices.
 
-    The color coding scheme allows the operator to quickly identify a chamber with issues, such as the one depicted in the following figure. 
+The following figure shows the selected device’s Web-based UI.
 
-    ![Chamber error identifiable by its color](https://espec.com/ewcimg/gl/figures/1392474873-chamber-error-001.PNG)
-   
-6. **Monitor Area**:  The monitor area is based on the size of the monitor screen which defines the real estate of the display to accommodate EWC devices.  
-7. **Edit Layout**: The **Edit Layout** (pen icon) is a clickable link/button that provides the edit menu with options to create additional tabs to populate EWC devices, as shown below. 
-
-    ![Edit Layout and its menu options](https://espec.com/ewcimg/gl/figures/4269699095-edit-menu-002b.PNG)
-
-    From left to right, the four buttons are: Revert (back button), Save, Add Chamber/Device, Edit/Create Tab. Detailed operations of these buttons will be discussed in the following section.       
-
-8. **User**: Identity of the current user is listed here for reference. 
+![EWC displayed inside the Network Monitor tab](https://espec.com/ewcimg/gwc/figures/ewcv4_1-device-001.png) 
 
 ## 9.2 Managing Network Monitor
 
@@ -5366,9 +5372,16 @@ When Network Monitor page is open for the first time, it has an empty tab with d
 
 The **Edit Layout** (pen icon) button can be used to edit or create new tabs to populate and display EWC devices. The four buttons in the menu (labeled in the figure) can be used to manage and edit the layout. 
 
-![Edit Layout features](https://espec.com/ewcimg/gl/figures/3437174497-edit-menu-002aa.PNG)
+![Edit Layout features](https://espec.com/ewcimg/gwc/figures/ewc-device-edit-menu-001b.png)
 
-These four buttons are described as follows: 
+| No. | Name  | Description | 
+|----|----------|-----------------------|
+| 1 |Revert    | Discards unsaved changes and restores the previously saved layout. |
+| 2  |  Save   |  Saves changes to the current Network Monitor tab. |
+| 3  |  Add Device  | Opens a list of EWC devices to select and add to the current tab.  |
+| 4  |  Create/Edit Tab | Creates a new Network Monitor tab or edits an existing tab. |   
+    
+These four buttons are illustrated as follows: 
 
 1. **Edit Tab**: The default tab name **All Chambers** can be edited via this button. Additional tabs can be added via the **+** button. Any tab on the list can be removed with the trash bin button. The up/down arrows on the right can be used to select a tab to be edited.  
 
@@ -5530,7 +5543,7 @@ This short example illustrates how to remove **TESTS** from the Monitor tab.
 
 # 10 About/License Terms
 
-**About/License Terms** is the submenu accessible only via the system menu in the status bar. It contains important information about the GL controller software version, License and Terms of Agreements for end-users and a link to ESPEC online support page. The following procedure outlines the steps to access **About/License Terms**.
+**About/License Terms** is the submenu accessible only via the System Menu button on the Status Bar. It contains important information about the EWC V4.1 and GL Controller software version, License and Terms of Agreements for end-users and a link to ESPEC online support page. The following procedure outlines the steps to access **About/License Terms**.
 
 **_Procedure_**: 
 
