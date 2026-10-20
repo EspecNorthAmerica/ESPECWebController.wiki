@@ -296,7 +296,7 @@ The Monitor page provides six submenus for monitoring and control: Monitor 1, Mo
 
 The Set Mode page allows the operator to configure constant mode options and to manage programming profiles. Refer to Chapters 4 and 5 for further details. 
 
-![Set Mode page](https://espec.com/ewcimg/gl/figures/3279578874-S4_3_1-set-mode-000a-fig.PNG)
+![Set Mode page](https://espec.com/ewcimg/german/figures/S2_3_4-set-mode-001a.png)
 
 | No. | Name         | Description |
 |---|------------------|---------------------------------------------------|
@@ -308,7 +308,7 @@ The Set Mode page allows the operator to configure constant mode options and to 
 
 The Setup page provides access to twelve submenus for configuring GL Chamber settings and additional functions. To prevent unauthorized changes, the owner or system administrator of the chamber should configure user permissions so that only authorized users can access these submenus and modify their settings. Refer to Chapter 6 for details on user policies and access privileges.
 
-![The Setup page](https://espec.com/ewcimg/gl/figures/1269155203-S4_3_5-setup-menu-001a.png)
+![The Setup page](https://espec.com/ewcimg/german/figures/S2_3_5-setup-001a.png)
 
 | No. | Name         | Description  |
 |---|------------------|---------------------------------------------------|
@@ -333,7 +333,7 @@ The Setup Menu and its submenus can be accessed from the Menu Bar or by selectin
 2. If the floating keyboard is disabled, select the Keyboard button (2) to enable it.
 3. Select Setup (3) to open the list of Setup submenus.
 
-    ![System menu via the Menu button](https://espec.com/ewcimg/gl/figures/3886512048-S4_3_5-system-menu-001c.PNG)
+    ![System menu via the Menu button](https://espec.com/ewcimg/german/figures/S2_3_5-system-menu-001a.png)
 
 **_Note:_** The System Menu via the System Menu button lists **Configuration** and **User** as separate menus for their quick access. This option provides a shortcut to administer the system, such as adding new user accounts or performing a system-wide configuration.  
 
@@ -343,7 +343,7 @@ The Setup Menu and its submenus can be accessed from the Menu Bar or by selectin
 
 The Menu Bar, the menu buttons on the Home page, and the System Menu provide access to chamber operating controls and system functions for the GL Controller System and chambers equipped with EWC V4.1 and other supported controllers. To open the System Menu, select the System Menu button on the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
 
-![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/gl/figures/1373510695-menubar-buttons-002.PNG)
+![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/german/figures/S2_4_1-common-menu-ops-001a.png)
 
 | No.  | Name |  Function |
 |----|--------|------------------------|
