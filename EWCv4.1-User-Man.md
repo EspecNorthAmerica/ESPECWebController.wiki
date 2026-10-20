@@ -343,8 +343,6 @@ The Setup Menu and its submenus can be accessed from the Menu Bar or by selectin
 
 The Menu Bar, the menu buttons on the Home page, and the System Menu provide access to chamber operating controls and system functions for the GL Controller System and chambers equipped with EWC V4.1 and other supported controllers. To open the System Menu, select the System Menu button on the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
 
-![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/gl/figures/1373510695-menubar-buttons-002.PNG)
-
 ![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/gwc/figures/S2_4_1-common-menu-ops-en001a.png)
 
 | No.  | Name |  Function |
