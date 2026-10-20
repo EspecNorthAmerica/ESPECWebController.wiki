@@ -228,7 +228,7 @@ On a GL Chamber or a T/EXT Chamber, the EWC V4.1 operating panel is the 10-inch 
 
 ![EWC V4.1 Operation panel on GL Controller](https://espec.com/ewcimg/gl/figures/3932870397-S1_3-main-monitor-001.jpg)
 
-On chambers equipped with one of the controllers described in Section 2.1.3, the EWC V4.1 operating panel is the Web-based UI accessed over the network through a Web browser using the EWC V4.1’s IP address or hostname. The following figures show the EWC V4.1 Web-based UI for SCP220 and Watlow F4T chambers.
+On chambers equipped with one of the controllers described in Section 2.1.3, the EWC V4.1 operating panel is the Web-based UI accessed over the network through a Web browser using the EWC V4.1’s IP address or hostname. The following figures show the EWC V4.1 Web-based UI for Watlow F4T and SCP220 chambers, respectively.
 
 ![EWC V4.1 Web-base UI for Watlow F4T](https://espec.com/ewcimg/gwc/figures/glweb-f4t-homepage-002.png)
 
@@ -345,13 +345,16 @@ The Menu Bar, the menu buttons on the Home page, and the System Menu provide acc
 
 ![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/gl/figures/1373510695-menubar-buttons-002.PNG)
 
+![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/gwc/figures/S2_4_1-common-menu-ops-en001a.png)
+
 | No.  | Name |  Function |
 |----|--------|------------------------|
-| 1  | **Menu Bar** | Provides access to system operation and configuration menus. **Home** opens the main overview page of the EWC V4.1 UI. **Operation Mode** provides controls to start or stop Constant or Program mode operation. **Monitor** displays details about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode options and create or modify program profiles. **Setup** provides access to system-wide configuration settings. |
-| 2  | **Menu buttons** | Available only on the Home page, these four buttons provide quick access to menus that are also available through the Menu Bar. |
-| 3  | **Secondary buttons** | Provides navigation or dismissal actions, such as Back and Cancel, and additional operations, such as Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor Pages 1 and 2. |
-| 4  | **Operation buttons** | Provides quick access to start or stop Constant mode operation and to start, pause, or stop a profile during Program mode operation. |
-| 5  | **Setting buttons** | Provides quick access to three commonly used settings: date/time, language, and user settings. | 
+| 1  | **Menu Bar** | Provides access to the main operation and configuration menus. **Home** opens the main overview page of the EWC V4.1 UI. **Operation Mode** provides controls for starting or stopping Constant or Program mode operation. **Monitor** displays detailed information about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode settings and create or modify program profiles. **Setup** provides access to system-wide configuration settings. |
+| 2  | **Menu buttons** | Displayed only on the Home page, these four buttons provide quick access to menus also available through the Menu Bar. |
+| 3  | **Secondary buttons** | Provide navigation and task-specific actions, such as Back, Cancel, Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor pages 1 and 2. |
+| 4  | **Operation buttons** | Provide quick access to controls for starting or stopping Constant mode operation and starting, pausing, or stopping a program profile in Program mode. |
+| 5  | **Setting buttons** | Provide quick access to date/time, language, and user settings. | 
+| 6  | **System Menu button** | Opens the System Menu, which provides access to additional functions and submenus not available through the other interface menus. | 
 
 ### 2.4.2 Status Bar
 
