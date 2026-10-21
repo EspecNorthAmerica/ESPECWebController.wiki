@@ -168,7 +168,7 @@ Refer to Section 2.10 for instructions on enabling access to the EWC V4.1 throug
 
 The following figure shows the EWC V4.1 UI accessed through the Google Chrome Web browser using the EWC V4.1’s IP address.
 
-![GL Controller as a networked system](https://espec.com/ewcimg/gl/figures/S2_1_1-gl-ctrl-network-diagram-en001a.png)  
+![GL Controller as a networked system](https://espec.com/ewcimg/gwc/figures/S2_1_1-gl-ctrl-network-diagram-en001a.png)  
 
 ### 2.1.2 T/EXT Chamber 
 
