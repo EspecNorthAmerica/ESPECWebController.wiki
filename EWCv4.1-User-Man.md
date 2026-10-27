@@ -605,7 +605,7 @@ The EWC V4.1 UI provides three ways to access its operation and configuration me
 
 The Menu Bar remains fixed along the left side of the EWC V4.1 UI and is available from every page. It provides access to the four main operation and configuration menus. The Home button at the top of the Menu Bar returns the user to the Home page.
 
-![System Menu via Menu Bar](https://espec.com/ewcimg/gl/figures/3531631476-S1_6_1-menubar-000.PNG)
+![System Menu via Menu Bar](https://espec.com/ewcimg/gwc/figures/S2_7_1-menu-bar-en001.png)
 
 ### 2.7.2 Menus via Menu Buttons 
 
