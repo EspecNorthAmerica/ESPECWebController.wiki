@@ -160,7 +160,7 @@ The GL chamber (GL Controller System) can operate either independently or as par
 
 By default, the GL Controller System operates in standalone mode. The dedicated HMI of the EWC V4.1 (i.e., EWC V4.1 HMI) provides complete control and operation of the instrumentation, as shown in the following diagram.
 
-![GL Controller as a standalone system](https://espec.com/ewcimg/gl/figures/921358877-S2_1_1N-standalone-004a.PNG)
+![GL Controller as a standalone system](https://espec.com/ewcimg/gwc/figures/S2_1_1-GL-ctrl-sys-en001a.png)
 
 When the GL Controller System is connected to a network, the GL chamber can be operated remotely through the Web-based UI (Web display). Authorized users can access the EWC V4.1 UI from a PC running a Web browser to monitor and operate the chamber remotely.
 
@@ -168,7 +168,7 @@ Refer to Section 2.10 for instructions on enabling access to the EWC V4.1 throug
 
 The following figure shows the EWC V4.1 UI accessed through the Google Chrome Web browser using the EWC V4.1’s IP address.
 
-![GL Controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)  
+![GL Controller as a networked system](https://espec.com/ewcimg/gwc/figures/S2_1_1-gl-ctrl-network-diagram-en001a.png)  
 
 ### 2.1.2 T/EXT Chamber 
 
@@ -5071,15 +5071,15 @@ The Web-based UI can be opened from a supported device that has network access t
 
 The following figure shows an example of the EWC V4.1 Web-based UI for a GL chamber accessed through a Web browser using the EWC V4.1 IP address.
 
-![GL Chamber as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)
+![GL Chmaber as a networked system](https://espec.com/ewcimg/gwc/figures/S2_1_1-gl-ctrl-network-diagram-en001a.png)
 
 By default, the EWC V4.1 uses DHCP, as defined in Section 1.6, to obtain its network configuration from a DHCP server. If the EWC V4.1 cannot obtain a DHCP lease, it uses its preconfigured fallback IP address. Alternatively, DHCP can be disabled and a custom static network configuration can be entered. The following table summarizes these network configuration methods.
 
 | Network configuration | Description  |
 |-------|-----------------------|
-| DHCP                  | The EWC V4.1 requests its IP address and other network settings from a DHCP server. This is the default configuration. Refer to Section 8.3. |
-| Fallback IP           | If the EWC V4.1 cannot obtain a DHCP lease, it uses its preconfigured fallback IP address, **192.168.0.83**. Refer to Section 8.4.           |
-| Custom Static         | DHCP is disabled, and an IP address and other network settings are entered manually. Refer to Section 8.5.                              |
+| DHCP  | The EWC V4.1 requests its IP address and other network settings from a DHCP server. This is the default configuration. Refer to Section 8.3. |
+| Fallback IP | If the EWC V4.1 cannot obtain a DHCP lease, it uses its preconfigured fallback IP address, **192.168.0.83**. Refer to Section 8.4.           |
+| Custom Static | DHCP is disabled, and an IP address and other network settings are entered manually. Refer to Section 8.5.                              |
 
 Connecting the EWC V4.1 to a network provides the following capabilities:
 
@@ -5116,7 +5116,7 @@ The following procedure explains how to connect the EWC V4.1 to a DHCP network, 
 
 2. Connect the other end of the cable to a network switch, network wall outlet, or LAN port that provides access to the DHCP network.
 
-    ![DHCP network setup](https://espec.com/ewcimg/gl/figures/1766916705-S8_3N-step2-001a.PNG)
+    ![DHCP network setup](https://espec.com/ewcimg/gwc/figures/S8_3_1-gl-chamber-step2-en001.png)
     
 
 3. Allow approximately 30 seconds for the EWC V4.1 to obtain its network configuration from the DHCP server.
@@ -5185,7 +5185,7 @@ The following procedure explains how to configure a static IPv4 address on a com
 
 2. Connect the other end of the cable directly to the computer, as shown in the following diagram.
 
-    ![Static network configuration](https://espec.com/ewcimg/gl/figures/3958540732-S8_4_1N-gl-static-class-C-network-001a.PNG)
+    ![Static network configuration](https://espec.com/ewcimg/gwc/figures/S8_4_1-gl-chamber-step2-en001.png)
 
 3. On the computer, select Windows+R to open the Run dialog box.
 
@@ -5243,7 +5243,7 @@ Configure each computer with a unique static IP address on the 192.168.0.0/24 ne
 
 The chamber functions available to each user depend on the access privileges assigned to the logged-in account.
 
-![GL controller static network with multiple PCs](https://espec.com/ewcimg/gl/figures/414296829-S8_4_2N-gl-fallback-static-IP-001a.PNG)
+![GL controller static network with multiple PCs](https://espec.com/ewcimg/gwc/figures/S8_4_2-gl-chamber-en001.png)
 
 **_Procedure_**:
 
@@ -5281,7 +5281,7 @@ The following procedure uses the example values above. Replace them with the set
 
 2. Connect EWC V4.1 to the network as shown in the following diagram.
 
-    ![Static network configuration](https://espec.com/ewcimg/gl/figures/2178670663-S8_5N-gl-custom-static-step2-001a.PNG)
+    ![Static network configuration](https://espec.com/ewcimg/gwc/figures/S8_5-gl-chamber-network-step2-en001.png)
 
 3. On the HMI, select the System Menu button on the Status Bar (callout 1). Confirm that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled; select the icon (callout 2) to enable it. Then select Configuration (callout 3), followed by Set Communication (callout 4).
 
