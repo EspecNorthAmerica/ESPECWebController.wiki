@@ -456,17 +456,17 @@ Turning off the GL Controller System requires the opposite procedure of the prev
 
 After the main power breaker is set to ON, the HMI display turns on within approximately one minute. The EWC V4.1 then logs in automatically with the localhost account (defined in Section 1.6). When the Status Bar appears as shown below, the GL Controller System is ready for operation. To enter parameters during operation, the operator must open the system menu indicated by the arrow and enable the floating keyboard/keypad. 
 
-![Login status on HMI; GL system is ready for operation.](https://espec.com/ewcimg/gl/figures/3142074145-S1_6-hmi-login-status-001a.PNG)
+![Login status on HMI; GL system is ready for operation.](https://espec.com/ewcimg/german/figures/S2_6-hmi-login-status-de001.png)
 
 If the EWC V4.1 is accessed remotely through a Web browser, the user must log in before operating the chamber, as shown in the figure. The floating keyboard/keypad can be enabled for on-screen input. Alternatively, the user can operate the chamber with the mouse and keyboard connected to the computer running the Web browser.
 
-![Login status on Web display; GL system is ready for operation.](https://espec.com/ewcimg/gl/figures/1615289703-S1_6-web-login-status-001a.PNG)
+![Login status on Web display; GL system is ready for operation.](https://espec.com/ewcimg/german/figures/S2_6-web-login-status-de001.png)
 
 ### 2.6.1 System Menu
 
 The system menu provides full access to the system operation and configuration menus. When operating from the HMI, the floating keyboard/keypad can be enabled from this menu for login and data entry.
 
-![System Menu](https://espec.com/ewcimg/gwc/figures/gwc-system-new-menu-001b.png)
+![System Menu](https://espec.com/ewcimg/german/figures/S2_6_1-system-menu-de001a.png)
 
 | No.| Name             | Description  |
 |---|------------------|---------------------------------------------------|
@@ -484,17 +484,17 @@ The system menu provides full access to the system operation and configuration m
 
 **System menu** accessed from within the Monitor page 
 
-![System menu accessed from under the Monitor menu](https://espec.com/ewcimg/gl/figures/1621260357-S1_6_1-image2aa.PNG)
+![System menu accessed from under the Monitor menu](https://espec.com/ewcimg/german/figures/S2_6_1-system-menu-mon-de001a.png)
 
 **System menu** accessed from within the Setup page
 
-![System menu accessed from under the Settings menu](https://espec.com/ewcimg/gl/figures/2534120869-S1_6_1-image3aa.PNG)
+![System menu accessed from under the Settings menu](https://espec.com/ewcimg/german/figures/S2_6_1-system-menu-setup-de001a.png)
 
 ### 2.6.2 Login Status and User Accounts
 
 When an operator logs out of the GL Controller System through either the HMI or Web display, all chamber operating controls in the UI are locked. However, the chamber continues operating in its current mode. For example, if the operator starts Constant 2 and then logs out, the chamber continues operating in Constant 2, as shown below. Similarly, if the operator starts Profile 1 and then logs out, the chamber continues running the profile until all programmed steps are completed. During this time, the operating controls remain locked. A diagonal bar over the user icon in the Status Bar indicates that no user is logged in.
 
-![GL Controller UI is locked out](https://espec.com/ewcimg/gl/figures/2961643740-S2_6_2N-login-002a.PNG)
+![GL Controller UI is locked out](https://espec.com/ewcimg/german/figures/S2_6_2-home-page-nologin-de001a.png)
 
 | No. | Name | Description                |
 |---|------------------|---------------------------------------------------|
