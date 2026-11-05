@@ -68,13 +68,13 @@ Controller-specific examples are identified where applicable. Chambers without h
 
 The following figure shows the EWC V4.1 User Interface (EWC V4.1 UI) displayed on the 10-inch touchscreen mounted on a GL chamber configured for temperature and humidity control. The 10-inch touchscreen is called the EWC V4.1 HMI, as defined in Section 1.6.
 
-![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/german/figures/S1_4_1-gl-hmi-001.png)
+![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
 
 The same EWC V4.1 UI is available locally through the EWC V4.1 HMI, remotely as the Web-based UI through a Web browser, or on a touchscreen or conventional monitor connected directly to the EWC V4.1 HDMI or video display port. On a non-GL chamber without an EWC V4.1 HMI, the UI is normally accessed through a Web browser; however, it can also be displayed on a touchscreen or conventional monitor connected directly to either display port.
 
 The following figure shows the EWC V4.1 UI for a chamber equipped with an SCP220 controller, accessed remotely through a Web browser as the Web-based UI.
 
-![EWC V4.1 UI of SCP220 controller system](https://espec.com/ewcimg/german/figures/S1_4_1-scp220-web-ui-001.png)
+![EWC V4.1 UI of SCP220 controller system](https://espec.com/ewcimg/gwc/figures/S1_4_1-GWC-UI-001.png)
 
 The EWC V4.1 UI has the same general layout and method of operation regardless of how it is displayed or accessed. However, the displayed information, controls, and available functions may differ according to the connected controller, chamber model, and chamber configuration.
 
@@ -99,7 +99,7 @@ The following list provides examples of reference materials that may be included
 | **P300 Chamber Manual** | Describes the operation, features, and specifications of an environmental-test chamber equipped with a P300 Controller. |
 | **ESPEC Web Controller: HMI Software, Version 4.1** | Describes how to use the EWC V4.1 to monitor, configure, and operate the chamber. This is the manual you are currently reading. |
 | **P300 Controller Communications Manual** |  Describes the P300 Controller communication commands, protocols, and available communication interfaces. |
-| **P300 Chamber Options Manual** | Describes the optional equipment and features available for an environmental-test chamber equipped with a GL Controller.  |
+| **P300 Chamber Options Manual** | Describes the optional equipment and features available for an environmental-test chamber equipped with a P300 Controller.  |
 
 ### 1.5.3 Reference Manuals for Chambers with Other Supported Controllers
 
@@ -118,15 +118,15 @@ The following table defines the terminology used throughout this manual.
 | **ESPEC Web Controller Version 4.1 (EWC V4.1)** | ESPEC’s next-generation Web Controller platform, developed from EWC V3.3 with user-interface improvements and expanded system capabilities to support the software-based GL  Controller. It provides local chamber operation through the EWC V4.1 HMI, where provided, and remote operation through the Web-based UI. EWC V4.1 was later expanded to accommodate the legacy controllers supported by EWC V3.3. In a GL Controller System, the GL control software runs on the EWC V4.1 and communicates with the GL I/O board through the EWC V4.1 hardware’s I/O ports. With a non-GL controller, the EWC V4.1 operates as a separate system and communicates with the controller through an external serial or Ethernet TCP/IP connection. |
 | **GL Controller** |ESPEC’s flagship chamber controller, consisting of GL control software and separate physical GL I/O board. GL is a software-based programmable logic controller (PLC) implemented using the CODESYS runtime. The software runs on the EWC V4.1 and controls the chamber through the GL I/O board, which communicate with the software through the EWC V4.1 hardware’s I/O ports. In short, GL Controller is GL software and GL I/O board. | 
 | **GL Controller System** (**GL Chamber**) | Complete environmental test chamber with a GL Controller, EWC V4.1, and a dedicated HMI for local operation; remote access is provided through the Web-based UI when the chamber is connected to a network. |
-| **X Controller System (X Chamber)** | A naming convention used in this manual for a P300, SCP220, ES102, Watlow F4, or Watlow F4T chamber equipped with a GWC. The letter X is replaced with the controller name; for example, P300 Controller System, SCP220 Controller System, or Watlow F4T Controller System. These systems do not include a EWC V4.1 HMI mounted on the chamber. The chamber may instead have the controller’s own HMI, where provided. The EWC V4.1 UI is normally accessed remotely through a Web browser, although it can be displayed locally on a monitor connected directly to the EWC V4.1's HDMI port. In this manual, X Controller System does not refer to a GL or T/EXT Controller System. |
+| **X Controller System (X Chamber)** | A naming convention used in this manual for a P300, SCP220, ES102, Watlow F4, or Watlow F4T chamber equipped with EWC V4.1. The letter X is replaced with the controller name; for example, P300 Controller System, SCP220 Controller System, or Watlow F4T Controller System. These systems do not include a EWC V4.1 HMI mounted on the chamber. The chamber may instead have the controller’s own HMI, where provided. The EWC V4.1 UI is normally accessed remotely through a Web browser, although it can be displayed locally on a monitor connected directly to the EWC V4.1's HDMI port. In this manual, X Controller System does not refer to a GL or T/EXT Controller System. |
 | **EWC V4.1 User Interface (EWC V4.1 UI)** | The software interface provided by the EWC V4.1 for monitoring, configuring, and operating the chamber. On a GL or T/EXT chamber, the EWC V4.1 UI is displayed locally on the EWC V4.1 HMI and can also be accessed remotely through a Web browser as the Web-based UI. On a chamber without a EWC V4.1 HMI, the EWC V4.1 UI can be accessed through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the EWC V4.1's HDMI port. An example of the EWC V4.1 UI is shown in Section 1.4.1. |
 | **EWC V4.1 HMI (HMI)**   | The dedicated 10-inch touchscreen mounted on a GL or T/EXT chamber. It displays the EWC V4.1 UI for local chamber monitoring, configuration, and operation. The EWC V4.1 HMI is distinct from the controller-specific HMI mounted on other chambers, such as the HMI supplied with the P300 controller. In short, EWC V4.1 HMI displays the EWC V4.1 UI. Unless otherwise specified, HMI refers to the EWC V4.1 HMI. |
 | **Web-based UI (Web display)**  | EWC V4.1 allows authorized users to access its user interface remotely through a Web browser using the system’s IP address or hostname. This browser-accessed interface is referred to as the Web-based UI. |
 | **Controller HMI**  |The controller-specific touchscreen mounted on a non-GL chamber, such as the touchscreen provided with the P300 controller. It displays the controller’s own user interface for local monitoring, configuration, and operation of the chamber. Unlike the EWC V4.1 HMI, which displays the EWC V4.1 UI, the Controller HMI displays the user interface of the chamber controller. In short, Controller HMI displays the chamber controller’s own UI. |
-| **Standalone system** | A configuration in which the chamber is operated locally through the EWC V4.1 HMI or another display connected directly to the GWC, without a network connection. |
+| **Standalone system** | A configuration in which the chamber is operated locally through the EWC V4.1 HMI without a network connection. |
 | **Networked system** | A configuration in which the chamber is connected to a network and can be accessed through a Web browser. |
 | **Setup** | The Setup button on the Menu Bar opens the Setup menu and provides access to its submenus for system-wide configuration. |
-| **System Menu button** | The button in the Status Bar represented by an icon with three horizontal lines (also called the hamburger button). Selecting it opens the System Menu. |
+| **System Menu button** | The button in the Status Bar represented by an icon with three horizontal lines. Selecting it opens the System Menu. |
 | **System Menu** | The drop-down menu opened by the System Menu button. It provides access to system menus and submenus, including additional items not available through the Setup menu. | 
 | **admin** | The username for the EWC V4.1 administrator account. |
 | **localhost account** | A special user account for operating the EWC V4.1 locally through the EWC V4.1 HMI or another display connected directly to the EWC V4.1's HDMI port. |
@@ -145,7 +145,7 @@ The following table defines the terminology used throughout this manual.
 
 This chapter provides an overview of the EWC V4.1 functions and operating options available for the supported chamber controller systems. It describes standalone and networked operation, how the EWC V4.1 interfaces with each supported controller, and how the available functions may vary according to the controller type and chamber configuration.
 
-## 2.1 EWC V4.1 and Chamber Controller System Configurations
+## 2.1 EWC V4.1 and Chamber Configurations
 
 ### 2.1.1 GL Chamber 
 
@@ -160,7 +160,7 @@ The GL chamber (GL Controller System) can operate either independently or as par
 
 By default, the GL Controller System operates in standalone mode. The dedicated HMI of the EWC V4.1 (i.e., EWC V4.1 HMI) provides complete control and operation of the instrumentation, as shown in the following diagram.
 
-![GL controller as a standalone system](https://espec.com/ewcimg/gl/figures/921358877-S2_1_1N-standalone-004a.PNG)
+![GL Controller as a standalone system](https://espec.com/ewcimg/gwc/figures/S2_1_1-GL-ctrl-sys-en001a.png)
 
 When the GL Controller System is connected to a network, the GL chamber can be operated remotely through the Web-based UI (Web display). Authorized users can access the EWC V4.1 UI from a PC running a Web browser to monitor and operate the chamber remotely.
 
@@ -343,21 +343,22 @@ The Setup Menu and its submenus can be accessed from the Menu Bar or by selectin
 
 The Menu Bar, the menu buttons on the Home page, and the System Menu provide access to chamber operating controls and system functions for the GL Controller System and chambers equipped with EWC V4.1 and other supported controllers. To open the System Menu, select the System Menu button on the Status Bar. The numbered callouts in the figure identify the common interface controls described below.
 
-![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/german/figures/S2_4_1-common-menu-ops-001a.png)
+![Menu Bar, Menu buttons and Secondary buttons](https://espec.com/ewcimg/german/figures/S2_4_1-common-menu-ops-de001a.png)
 
 | No.  | Name |  Function |
 |----|--------|------------------------|
-| 1  | **Menu Bar** | Provides access to system operation and configuration menus. **Home** opens the main overview page of the EWC V4.1 UI. **Operation Mode** provides controls to start or stop Constant or Program mode operation. **Monitor** displays details about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode options and create or modify program profiles. **Setup** provides access to system-wide configuration settings. |
-| 2  | **Menu buttons** | Available only on the Home page, these four buttons provide quick access to menus that are also available through the Menu Bar. |
-| 3  | **Secondary buttons** | Provides navigation or dismissal actions, such as Back and Cancel, and additional operations, such as Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor Pages 1 and 2. |
-| 4  | **Operation buttons** | Provides quick access to start or stop Constant mode operation and to start, pause, or stop a profile during Program mode operation. |
-| 5  | **Setting buttons** | Provides quick access to three commonly used settings: date/time, language, and user settings. | 
+| 1  | **Menu Bar** | Provides access to the main operation and configuration menus. **Home** opens the main overview page of the EWC V4.1 UI. **Operation Mode** provides controls for starting or stopping Constant or Program mode operation. **Monitor** displays detailed information about chamber operating conditions. **Set Mode** allows the operator to configure Constant mode settings and create or modify program profiles. **Setup** provides access to system-wide configuration settings. |
+| 2  | **Menu buttons** | Displayed only on the Home page, these four buttons provide quick access to menus also available through the Menu Bar. |
+| 3  | **Secondary buttons** | Provide navigation and task-specific actions, such as Back, Cancel, Create, Import, and Edit. The Edit button allows the operator to customize the components displayed on the Home page and Monitor pages 1 and 2. |
+| 4  | **Operation buttons** | Provide quick access to controls for starting or stopping Constant mode operation and starting, pausing, or stopping a program profile in Program mode. |
+| 5  | **Setting buttons** | Provide quick access to date/time, language, and user settings. | 
+| 6  | **System Menu button** | Opens the System Menu, which provides access to additional functions and submenus not available through the other interface menus. | 
 
 ### 2.4.2 Status Bar
 
 The UI includes a Menu Bar along the left side and a Status Bar across the top. The following figures show these interface elements on the HMI and Web display. The accompanying table describes the numbered items called out in the figures.
 
-![Task bar showing common operation buttons and components](https://espec.com/ewcimg/gl/figures/1559059139-status-bar-hmi-n-web-001a.PNG)
+![Task bar showing common operation buttons and components](https://espec.com/ewcimg/german/figures/S2_4_2-hmi-web-status-bar-de001.png)
 
 | No.| Name        | Description   |
 |---|--------------|---------------------------------------------------|
@@ -376,13 +377,13 @@ Contents associated with each menu in the Menu Bar are displayed in the standard
 
 **Home** page and Standard Display: 
 
-![Home: Display area and activate menu](https://espec.com/ewcimg/gl/figures/3129471487-S4_4_3-fig1B.PNG)
+![Home: Display area and activate menu](https://espec.com/ewcimg/german/figures/S2_4_3-standard-dsiplay-de001.png )
 
 Refer to Section 2.3.1 for details on the separate elements in the standard display area of the **Home** page. 
 
 **Monitor** page and Standard Display: 
 
-![Monitor: Display area and activate menu](https://espec.com/ewcimg/gl/figures/908849024-S4_4_3-fig2B.PNG)
+![Monitor: Display area and activate menu](https://espec.com/ewcimg/german/figures/S2_4_3-monitor-page-de001.png)
 
 Refer to Section 2.3.3 for details on the separate elements in the standard display area of the **Monitor** page. 
 
@@ -393,7 +394,7 @@ Refer to Section 2.3.3 for details on the separate elements in the standard disp
 The floating keyboard is an on-screen input tool used to enter login credentials, create or edit user accounts, and configure system settings. It can be enabled or disabled from the system menu opened by the Menu button in the Status Bar. By default, the floating keyboard and keypad are disabled when the chamber is powered on. They must be enabled before users can enter login credentials or other text and numeric values.
 
   
-![Floating keyboard](https://espec.com/ewcimg/gl/figures/904356026-keyboard-001b.PNG)
+![Floating keyboard](https://espec.com/ewcimg/german/figures/S2_4_4-keyboard-de001.png)
 
 
 | No. | Name         | Description  |
@@ -410,7 +411,7 @@ The following procedure illustrates how to enable (or disable) the floating keyb
 
 * Select the Menu button(1) on the status bar. Under the system menu, verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled. Select the keyboard icon (2) to enable it, then select the right-angle icon (3) to close the system menu. 
 
-    ![Enable the floating keyboard and keypad](https://espec.com/ewcimg/gl/figures/927228904-S4_4_4-step1.PNG)
+    ![Enable the floating keyboard and keypad](https://espec.com/ewcimg/german/figures/S2_4_4-status-bar-sys-meu-de001.png)
 
 
 ### 2.4.5 Floating Keypad
@@ -419,7 +420,7 @@ The following procedure illustrates how to enable (or disable) the floating keyb
 
 The floating keypad is a numeric input device used to enter parameter values. It is enabled or disabled together with the floating keyboard (see Section 2.4.4). When the floating keyboard is disabled, the keypad is also disabled. To use the keypad, first enable the floating keyboard.
 
-![Floating keypad](https://espec.com/ewcimg/gl/figures/3131468203-keypad-001b.PNG)
+![Floating keypad](https://espec.com/ewcimg/german/figures/S2_4_5-keypad-de001a.png)
 
 | No.  | Name          | Description |
 |---|------------------|---------------------------------------------------|
@@ -443,7 +444,7 @@ Turn on the GL Controller System by performing the following procedure.
 1. Turn on the circuit breaker of the instrumentation by setting the main power breaker in the ON position. 
 2. The GL Controller System starts. Within in a minute, the HMI display comes on. The GL Controller System automatically logs the default user in for operation. 
 
-    ![GL Controller System touch-screen display](https://espec.com/ewcimg/gl/figures/2008961489-S4_3-fig1.PNG)
+    ![GL Controller System touch-screen display](https://espec.com/ewcimg/german/figures/S2_5_1-home-page-001.png)
 
 3. The system is ready for operation. 
 
@@ -604,7 +605,7 @@ The EWC V4.1 UI provides three ways to access its operation and configuration me
 
 The Menu Bar remains fixed along the left side of the EWC V4.1 UI and is available from every page. It provides access to the four main operation and configuration menus. The Home button at the top of the Menu Bar returns the user to the Home page.
 
-![System Menu via Menu Bar](https://espec.com/ewcimg/gl/figures/3531631476-S1_6_1-menubar-000.PNG)
+![System Menu via Menu Bar](https://espec.com/ewcimg/gwc/figures/S2_7_1-menu-bar-en001a.png)
 
 ### 2.7.2 Menus via Menu Buttons 
 
@@ -669,7 +670,7 @@ These two options are configurable on the HMI display, as shown in the following
 |   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
 |   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI. |
 |   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks all remote communication. **Monitor Only** permits monitoring commands, while **Monitor and Control** permits both monitoring and set commands. |
-|   4 | The EWC V4.1 can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the web browser and the GWC; HTTP does not. |
+|   4 | The EWC V4.1 can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the Web browser and the EWC V4.1; HTTP does not. |
 |   5 | The EWC V4.1 supports file sharing through Samba and local network name resolution through Multicast DNS (mDNS). Each feature can be enabled or disabled using its Off/On button.  |
 
 **_Note:_** The EWC V4.1 uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the EWC V4.1 is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
@@ -687,7 +688,7 @@ For complete operation of the **Set Protection** page, refer to Section 6.5.
 
 ### 2.10.1 Remote Communication Option
 
-The remote communication option provides a direct connection between a client device and the controller. This connection allows the client device to communicate with the controller through its command-line interface, bypassing the GWC. TCP/IP is the default communication method because it offers greater speed and convenience than serial communication. Refer to Section 7.1.6 for instructions on communicating remotely with the controller using PuTTY, a terminal emulator.
+The remote communication option provides a direct connection between a client device and the controller. This connection allows the client device to communicate with the controller through its command-line interface, bypassing the EWC V4.1. TCP/IP is the default communication method because it offers greater speed and convenience than serial communication. Refer to Section 7.1.6 for instructions on communicating remotely with the controller using PuTTY, a terminal emulator.
 
 **_Procedure_**: 
 
@@ -732,7 +733,7 @@ The following procedure explains how to enable access to the EWC V4.1 over a loc
 
 5. After the EWC V4.1 reboots, repeat Step 2 to confirm that HTTP/HTTPS Access is enabled.
 
-6. To determine the IP address or hostname used by the GWC, refer to Section 7.1.4.
+6. To determine the IP address or hostname used by the EWC V4.1, refer to Section 7.1.4.
 
 7. On a PC connected to the local network, open a supported Web browser and enter one of the following addresses in the address bar: 
 
@@ -817,7 +818,7 @@ The EWC V4.1 supports multiple languages. The following list outlines the differ
 
 The default language is English. The list of available and supported languages is under the Set Language submenu, shown below. 
 
-![A list of available and supported language on GWC](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
+![A list of available and supported language on EWC V4.1](https://espec.com/ewcimg/gl/figures/380079532-S2_12-language-selection-001.png)
 
 The following procedures explain three methods for selecting a language. 
 
@@ -868,7 +869,7 @@ The following table shows the seven available themes as displayed on the Display
 
 # 3 Convenient Functions 
 
-This chapter describes additional chamber-control functions available through the GWC, including refrigeration-capacity control, manual draining and refilling of the humidity pan, and humidification delay control. These functions support stable temperature and humidity operation and provide access to certain chamber-specific controls.
+This chapter describes additional chamber-control functions available through the EWC V4.1, including refrigeration-capacity control, manual draining and refilling of the humidity pan, and humidification delay control. These functions support stable temperature and humidity operation and provide access to certain chamber-specific controls.
 
 The availability and configuration of these functions depend on the connected chamber controller, chamber model, and installed options. Functions that are not supported by the chamber are not displayed in the EWC V4.1 UI. Where a function requires operation outside the EWC V4.1 UI, refer to the applicable chamber operation manual. 
 
@@ -1329,7 +1330,7 @@ Page 6 of **Monitor**, called _**Trend Graph**_, displays detailed scatter plot 
 
 ![Trend graph of collected data](https://espec.com/ewcimg/gl/figures/1180964563-S3_9_7-trend-graph-const-000.PNG)
 
-By default, the trend graph provides a scatter plot of data points collected during the last hour.  Various options of plot range of data accumulated more than one hour can be selected. Data points collected during operation are stored in the internal memory of the GWC; as a data log, it remains stored in internal memory regardless of a power outage or a system shutdown. Data can be downloaded (in whole or in portion) and stored on an external USB device (if connected) or on the local computer if the EWC V4.1 was accessed remotely. 
+By default, the trend graph provides a scatter plot of data points collected during the last hour.  Various options of plot range of data accumulated more than one hour can be selected. Data points collected during operation are stored in the internal memory of the EWC V4.1; as a data log, it remains stored in internal memory regardless of a power outage or a system shutdown. Data can be downloaded (in whole or in portion) and stored on an external USB device (if connected) or on the local computer if the EWC V4.1 was accessed remotely. 
 
 Trend graph is made up of different components, as depicted in the following figure. Trend graph in program mode displays similar components (discussed in Chapter 5). 
 
@@ -1366,7 +1367,7 @@ The following is a detailed list of the **Manipulation buttons**, item 2 in the 
 
 2. **Plot Range Selectors**: Default plot range is one hour. With this button (and its options), plot range can be configured up to 12 hours or 7 days. Custom set range is also available via the Custom Time Span option. 
 
-3. **Download button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the EWC V4.1 internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the GWC. Refer to Section 6.3 for details how to clear data file. 
+3. **Download button**: Data can be downloaded for backup on an external USB (or local) device and saved in CSV format. Date/time format can be downloaded in UTC or local time, as indicated by the drop-down menu options. Data log is accumulated and stored in the EWC V4.1 internally; it remains stored in internal memory regardless of a power outage or a system shutdown. It is strongly recommended to download and clear data log regularly. Data accumulation increases in size almost exponentially. As a result, storage space may be wasted; large data file may affect the operation and performance of the EWC V4.1. Refer to Section 6.3 for details how to clear data file. 
 
 4. **Plot Configuration**: Elements of the trend graph can be configured via this button. 
 
@@ -1419,7 +1420,7 @@ Complete the following steps:
 
 # 5 Program 
 
-This chapter describes the complete program workflow in the GWC—from creating and configuring a program to running it and monitoring its progress. A program consists of one or more steps that define how chamber conditions change over time. Depending on the chamber configuration, a step can include temperature and humidity set points, duration, ramp or soak control, time signals, refrigeration settings, counters, and other operating parameters.
+This chapter describes the complete program workflow in the EWC V4.1—from creating and configuring a program to running it and monitoring its progress. A program consists of one or more steps that define how chamber conditions change over time. Depending on the chamber configuration, a step can include temperature and humidity set points, duration, ramp or soak control, time signals, refrigeration settings, counters, and other operating parameters.
 
 The program workflow is divided among three areas of the EWC V4.1 UI:
 
@@ -1465,7 +1466,7 @@ If **PAUL4** is deleted, slot 2 becomes the highest occupied slot. Slots 4 and 5
 
 ### 5.2.1 Program Storage Space  
 
-Depending on the chamber system, program storage is managed by either the controller or the GWC.
+Depending on the chamber system, program storage is managed by either the controller or the EWC V4.1.
 
 For GL and T/EXT controller systems, programs are stored in the EWC V4.1's internal storage. The current EWC V4.1 version provides 16 GB of storage shared by programs, configuration files, log files, and other data. A single data log file can occupy up to 1 GB. Therefore, the maximum number of programs that can be stored depends on program size and the space used by other files.
 
@@ -2539,7 +2540,7 @@ An SCP220 program is created by selecting an available user-programmable slot in
 
 ### 5.8.3 Editing and Managing an SCP220 Program
 
-Programs stored in user-programmable slots can be opened and modified through the Program Setup panel. The available program-management operations allow programs to be copied, renamed, previewed, imported, exported, or deleted, as supported by the SCP220 controller and GWC.
+Programs stored in user-programmable slots can be opened and modified through the Program Setup panel. The available program-management operations allow programs to be copied, renamed, previewed, imported, exported, or deleted, as supported by the SCP220 controller and EWC V4.1.
 
 The predefined ROM programs cannot be edited, renamed, deleted, or overwritten in their original slots. To modify a ROM program, first copy it to one of the 20 user-programmable slots and then edit the copied program.
 
@@ -2942,7 +2943,7 @@ The Program Editor includes tools for deleting, moving, inserting, copying, cutt
 
 ### 5.10.7 Executing a T/EXT Program
 
-Programs on a T/EXT chamber are executed through the EWC V4.1 UI in the same manner as on other GWC-equipped Controller Systems. Refer to Section 5.6 for detailed instructions on selecting and running a program.
+Programs on a T/EXT chamber are executed through the EWC V4.1 UI in the same manner as on other EWC V4.1-equipped Controller Systems. Refer to Section 5.6 for detailed instructions on selecting and running a program.
 
 The Operation Mode page is available from the Menu Bar (1), the Operation Mode button on the Home page (2), or the system menu opened with the Menu button (3).
 
@@ -2950,7 +2951,7 @@ If the Home page has been customized, a program can also be started directly by 
 
 The following figure shows the Operation Mode page for a T/EXT chamber. Four operation icons are located between the Menu Bar and the Constant Run and Program Run panels. The door-control icon is specific to T/EXT chambers. It displays the door’s current open or closed position and allows the door to be opened or closed. Because the door must be closed before operation can begin, close it using this icon before starting Constant Mode or Program Mode.
 
-Other GWC-equipped Controller Systems do not display the door-control icon. Their Operation Mode pages include only the three operation-control icons: Stop, Pause/Resume, and Skip. The Program Run panel displays the program created in Section 5.10.3 with additional steps added.
+Other EWC V4.1-equipped Controller Systems do not display the door-control icon. Their Operation Mode pages include only the three operation-control icons: Stop, Pause/Resume, and Skip. The Program Run panel displays the program created in Section 5.10.3 with additional steps added.
 
 ![Operating Mode page](https://espec.com/ewcimg/gwc/figures/S5_10_7-Prog-execute-001.png)
 
@@ -2981,7 +2982,7 @@ The three operation-control icons function as follows:
 
 ### 5.10.8 Monitoring a T/EXT Program
 
-The EWC V4.1 UI provides the same program-monitoring functions for a T/EXT chamber as for other GWC-equipped Controller Systems. During program execution, the status bar displays the operating mode and program status. The Standard Display area and Monitor pages provide information about the running program, including:
+The EWC V4.1 UI provides the same program-monitoring functions for a T/EXT chamber as for other EWC V4.1-equipped Controller Systems. During program execution, the status bar displays the operating mode and program status. The Standard Display area and Monitor pages provide information about the running program, including:
 
 * program name and number;
 * current step and execution progress;
@@ -3548,7 +3549,7 @@ The EWC V4.1 provides two distinct remote-access methods. The Web-based UI provi
 |   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
 |   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI.  |
 |   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks all remote communication. **Monitor Only** permits monitoring commands, while **Monitor and Control** permits both monitoring and set commands. |
-|   4 | The EWC V4.1 can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the web browser and the GWC; HTTP does not. |
+|   4 | The EWC V4.1 can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the Web browser and the EWC V4.1; HTTP does not. |
 |   5 | The EWC V4.1 supports file sharing through Samba and local network name resolution through Multicast DNS (mDNS). Each feature can be enabled or disabled using its Off/On button.  |
 
 **_Note:_** The EWC V4.1 uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the EWC V4.1 is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
@@ -3606,9 +3607,9 @@ To prevent other users from changing chamber settings while you are working on a
 
 *This corresponds to item 4 in the table in Section 6.5.*
 
-The EWC V4.1 communicates with the supported chamber controllers over TCP/IP or a serial connection, as described in Section 2.1.3. The GL Controller System is an exception because its communication interface with the EWC V4.1 is internal. Section 2.1.3 describes how to operate and control the chamber through the GWC, either locally using its HMI or remotely using the web-based UI.
+The EWC V4.1 communicates with the supported chamber controllers over TCP/IP or a serial connection, as described in Section 2.1.3. The GL Controller System is an exception because its communication interface with the EWC V4.1 is internal. Section 2.1.3 describes how to operate and control the chamber through the EWC V4.1, either locally using its HMI or remotely using the web-based UI.
 
-The EWC V4.1 also provides access to the native text-command interface of the supported chamber controllers. Through the EWC V4.1's TCP/IP connection, you can send native text commands directly to the controller. Because the P300 supports multiple serial communication protocols, you can also communicate with it directly through its available serial interface, without using the GWC. Available communication interfaces depend on the controller model.
+The EWC V4.1 also provides access to the native text-command interface of the supported chamber controllers. Through the EWC V4.1's TCP/IP connection, you can send native text commands directly to the controller. Because the P300 supports multiple serial communication protocols, you can also communicate with it directly through its available serial interface, without using the EWC V4.1. Available communication interfaces depend on the controller model.
 
 **_Note:_** Although the P300 controller supports multiple serial communication interfaces, only one can be used at a time. The same rule applies to a Watlow F4T if both its Modbus RTU and Modbus TCP are used. 
 
@@ -3616,7 +3617,7 @@ TCP/IP command communication is provided through the EWC V4.1's port-forwarding 
 
 The following table summarizes the communication paths and command-handling methods for the supported controllers discussed in this manual. 
 
-| Controller | GWC-to-controller connection   | Command handling    |
+| Controller | EWC V4.1-to-controller connection   | Command handling    |
 | -----------|----------------------|----------------------------------|
 | **GL Controller** | Internal | The EWC V4.1 applies the API script to handle the GL commands internally.  |
 | **P300**   | External: RS442, RS232, RS485 | The EWC V4.1 forwards commands through its serial connection to the P300 controller.    |
@@ -3662,7 +3663,7 @@ Details examples of remote communication for various controllers are presented i
 
 *This corresponds to item 4 in the table in Section 6.5, specifically for GL and T-series chambers.* 
 
-The HTTP/HTTPS Access option controls remote access to the EWC V4.1 UI through a Web browser. This option is enabled by default, allowing authorized users on the network to monitor and operate the chamber remotely. Browser access is particularly important for chambers without a EWC V4.1 HMI, where the Web-based UI is the primary interface for operating the GWC.
+The HTTP/HTTPS Access option controls remote access to the EWC V4.1 UI through a Web browser. This option is enabled by default, allowing authorized users on the network to monitor and operate the chamber remotely. Browser access is particularly important for chambers without a EWC V4.1 HMI, where the Web-based UI is the primary interface for operating the EWC V4.1.
 
 The following procedure explains how to enable Web-browser access locally from the EWC V4.1 HMI. The figures show a EWC V4.1 installed on a GL chamber. The same procedure applies to a T-Series chamber.
 
@@ -3720,7 +3721,7 @@ http://gl-epl-3.local/
 
 The Windows File Share/Name option provides two network services: file sharing through Samba and local hostname resolution through Multicast DNS (mDNS).
 
-Samba enables the GWC, which runs GNU/Linux, to share files and folders with Windows computers using the Server Message Block (SMB) protocol. When file sharing is enabled, authorized users can access shared EWC V4.1 files and folders through Windows File Explorer. Samba manages SMB communication and user authentication in the background.
+Samba enables the EWC V4.1, which runs GNU/Linux, to share files and folders with Windows computers using the Server Message Block (SMB) protocol. When file sharing is enabled, authorized users can access shared EWC V4.1 files and folders through Windows File Explorer. Samba manages SMB communication and user authentication in the background.
 
 The Windows File Share/Name option can be configured locally through the EWC V4.1 HMI or a monitor connected directly to the EWC V4.1 HDMI or video port.
 
@@ -3745,7 +3746,7 @@ The ROM/Firmware Information page consists of three tabs (or subpages): Version,
 
 ### 6.6.1 Version
 
-The Version tab, also referred to as Installed Version, displays information about the firmware and software components installed on the GWC. This information includes the package name, operating system ID, control software version, front-end version, and back-end version.
+The Version tab, also referred to as Installed Version, displays information about the firmware and software components installed on the EWC V4.1. This information includes the package name, operating system ID, control software version, front-end version, and back-end version.
 
 ![Version page](https://espec.com/ewcimg/gl/figures/2028707115-S5_6_1-subpage1a.PNG)
 
@@ -3798,7 +3799,7 @@ The following procedure explains how to perform a manual firmware update on a GL
 
 7. Wait while the EWC V4.1 uploads and installs the update package. This process may take several minutes.
 
-8. When the update is complete, select REBOOT to restart the GWC.
+8. When the update is complete, select REBOOT to restart the EWC V4.1.
 
 9. After the system restarts, open the Installed Version page and verify that the new firmware version is displayed.
 
@@ -4051,7 +4052,7 @@ The Controller Power area provides access to EWC V4.1 power-management controls.
 
 ### 6.11.1 HMI Screensaver 
 
-The HMI Screensaver Timeout setting determines how long the EWC V4.1 HMI can remain inactive before the screensaver starts. This setting affects only the HMI display; it does not stop chamber operation or turn off the GWC.
+The HMI Screensaver Timeout setting determines how long the EWC V4.1 HMI can remain inactive before the screensaver starts. This setting affects only the HMI display; it does not stop chamber operation or turn off the EWC V4.1.
 
 The screensaver timeout must be configured directly from the EWC V4.1 HMI. When the Accessory page is accessed through the Web-based UI, the setting is unavailable for modification and the message Must be configured from the HMI directly is displayed.
 
@@ -4059,7 +4060,7 @@ The screensaver timeout must be configured directly from the EWC V4.1 HMI. When 
 
 Sometimes, certain services of the EWC V4.1 related to the chamber may stop working due to a momentary disruption, such as a network was unplugged; and that service refuses to restart automatically. The **Restart Services** button can be used to manually restart those services. 
 
-Sometimes, a certain setting may require rebooting the GWC. For example, if a firmware update is performed manually via the HMI on a GL chamber, rebooting the system is required. This action will reboot the operating system of the GWC, while the chamber and its components remain powered on. 
+Sometimes, a certain setting may require rebooting the EWC V4.1. For example, if a firmware update is performed manually via the HMI on a GL chamber, rebooting the system is required. This action will reboot the operating system of the EWC V4.1, while the chamber and its components remain powered on. 
 
 During a reboot process, the operating system starts all processes to reconnect communication and verify the configuration on the GL Controller and the chamber operation. Within in a minute, the HMI display comes on. The GL Controller System automatically logs the localhost user in for operation.
 
@@ -4199,19 +4200,19 @@ The available options may vary depending on the connected chamber controller, ch
 The **Set Communication** page contains two distinct areas:
 
 - **Communication Type**, which configures direct communication with the GL Controller in a GL Controller System.
-- **LAN/Network Status**, which displays network information for the GWC.
+- **LAN/Network Status**, which displays network information for the EWC V4.1.
 
 **Communication Type:**
 
-The Communication Type area with four available communication options applies only to a GL Controller System. Because the GL Controller is software-based and runs on the GWC, it uses the EWC V4.1 hardware interfaces to communicate directly with external devices. TCP/IP is provided by default. Serial communication through RS-232 or RS-485 is also available when the required serial hardware is installed.
+The Communication Type area with four available communication options applies only to a GL Controller System. Because the GL Controller is software-based and runs on the EWC V4.1, it uses the EWC V4.1 hardware interfaces to communicate directly with external devices. TCP/IP is provided by default. Serial communication through RS-232 or RS-485 is also available when the required serial hardware is installed.
 
 This area does not configure communication interfaces provided directly by a separate chamber controller. For example, the serial communication interfaces of a P300 controller are provided by the serial ports on the P300. Similarly, serial communication with a Watlow F4T is provided through the communication module installed in the F4T. These controller-provided interfaces are configured separately and are not controlled by the Communication Type selections on this page.
 
-The Communication Type area also displays GPIB; however, GPIB is not currently supported by the GWC.
+The Communication Type area also displays GPIB; however, GPIB is not currently supported by the EWC V4.1.
 
 **LAN/Network Status:**
 
-The LAN/Network Status area applies to all supported chamber controllers. It displays network identification and configuration information for the GWC, including:
+The LAN/Network Status area applies to all supported chamber controllers. It displays network identification and configuration information for the EWC V4.1, including:
 
 * IP address
 * Subnet mask
@@ -4512,7 +4513,7 @@ The Users (Register User Password(s)) page is used to create and manage user acc
 The page includes the following predefined entries:
 
 * admin is the administrator account.
-* localhost is the account used for local operation through the EWC V4.1 HMI or a monitor connected directly to the GWC.
+* localhost is the account used for local operation through the EWC V4.1 HMI or a monitor connected directly to the EWC V4.1.
 * Guest (No user logged in) defines the access available when no user is logged in.
 
 The localhost account is available only through the EWC V4.1 HMI or a directly connected monitor. To access the EWC V4.1 remotely through the Web-based UI, an operator must log in with a registered user account. The functions available to the operator depend on the access levels assigned to that account. 
@@ -4532,11 +4533,11 @@ Each entry can be assigned one of the following access levels for each EWC V4.1 
 | 1   | Account Properties   | Provides fields for entering the **User Name**, **Password**, and **Repeat Password**.   |
 | 2   | Access Properties   | Assigns **NA**, **RO**, or **RW** access to **Home Monitor**, **Start Stop**, **Features**, **Set-Mode Constant**, **Set-Mode Program**, and **Setup**. |
 | 3   | admin   | Identifies the administrator account. The default user name and password are both **admin**. By default, this account has access to all EWC V4.1 functions.  |
-| 4   | localhost    | Identifies the account used for local operation through the EWC V4.1 HMI or a monitor connected directly to the GWC.                                         |
+| 4   | localhost    | Identifies the account used for local operation through the EWC V4.1 HMI or a monitor connected directly to the EWC V4.1.                                         |
 | 5   | Add   | Adds a user account.    |
 | 6   | Delete    | Marks the associated user account for deletion. Select **Save** to complete the deletion.    |
 
-**_Note:_**  **Guest (No user logged in)** (not identified in the table) specifies the access levels applied when no user is logged in. In general, this user has no access privilege to operate the GWC. 
+**_Note:_**  **Guest (No user logged in)** (not identified in the table) specifies the access levels applied when no user is logged in. In general, this user has no access privilege to operate the EWC V4.1. 
 
 **_Note:_** Refer to Section 2.6.2 for details on the localhost and how to log in or out of the account. 
 
@@ -5060,25 +5061,25 @@ Here is an example of the use of two logical **Or** conditions of the trigger ty
 
 This chapter explains how to connect the EWC V4.1 to the User Network through its eth0 interface and access the EWC V4.1 UI remotely through a Web browser. It describes compatible Web browsers and explains how to locate and use the EWC V4.1 hostname or IP address.
 
-The chapter also provides procedures for connecting the EWC V4.1 to a DHCP network, using the fallback network configuration when a DHCP lease cannot be obtained, and configuring a custom static network connection. For a direct or private network connection, it explains how to configure a computer to communicate with the GWC.
+The chapter also provides procedures for connecting the EWC V4.1 to a DHCP network, using the fallback network configuration when a DHCP lease cannot be obtained, and configuring a custom static network connection. For a direct or private network connection, it explains how to configure a computer to communicate with the EWC V4.1.
 
 ## 8.1 Network Access Overview
 
 As described in Section 2.1, the EWC V4.1 can operate as part of a standalone or networked system. In a standalone system, the EWC V4.1 UI is accessed locally through the EWC V4.1 HMI or a directly connected monitor. In a networked system, the EWC V4.1 connects to the User Network through its eth0 interface, allowing the EWC V4.1 UI to be accessed remotely through a Web browser.
 
-The Web-based UI can be opened from a supported device that has network access to the EWC V4.1 by entering the EWC V4.1 hostname or IP address in a Web browser. The monitoring, operation, and configuration functions available to the user depend on the access privileges assigned to the logged-in account. These network-access capabilities apply to all supported chamber-controller configurations connected to the GWC.
+The Web-based UI can be opened from a supported device that has network access to the EWC V4.1 by entering the EWC V4.1 hostname or IP address in a Web browser. The monitoring, operation, and configuration functions available to the user depend on the access privileges assigned to the logged-in account. These network-access capabilities apply to all supported chamber-controller configurations connected to the EWC V4.1.
 
 The following figure shows an example of the EWC V4.1 Web-based UI for a GL chamber accessed through a Web browser using the EWC V4.1 IP address.
 
-![GL Chamber as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)
+![GL Chmaber as a networked system](https://espec.com/ewcimg/gwc/figures/S2_1_1-gl-ctrl-network-diagram-en001a.png)
 
 By default, the EWC V4.1 uses DHCP, as defined in Section 1.6, to obtain its network configuration from a DHCP server. If the EWC V4.1 cannot obtain a DHCP lease, it uses its preconfigured fallback IP address. Alternatively, DHCP can be disabled and a custom static network configuration can be entered. The following table summarizes these network configuration methods.
 
 | Network configuration | Description  |
 |-------|-----------------------|
-| DHCP                  | The EWC V4.1 requests its IP address and other network settings from a DHCP server. This is the default configuration. Refer to Section 8.3. |
-| Fallback IP           | If the EWC V4.1 cannot obtain a DHCP lease, it uses its preconfigured fallback IP address, **192.168.0.83**. Refer to Section 8.4.           |
-| Custom Static         | DHCP is disabled, and an IP address and other network settings are entered manually. Refer to Section 8.5.                              |
+| DHCP  | The EWC V4.1 requests its IP address and other network settings from a DHCP server. This is the default configuration. Refer to Section 8.3. |
+| Fallback IP | If the EWC V4.1 cannot obtain a DHCP lease, it uses its preconfigured fallback IP address, **192.168.0.83**. Refer to Section 8.4.           |
+| Custom Static | DHCP is disabled, and an IP address and other network settings are entered manually. Refer to Section 8.5.                              |
 
 Connecting the EWC V4.1 to a network provides the following capabilities:
 
@@ -5115,7 +5116,7 @@ The following procedure explains how to connect the EWC V4.1 to a DHCP network, 
 
 2. Connect the other end of the cable to a network switch, network wall outlet, or LAN port that provides access to the DHCP network.
 
-    ![DHCP network setup](https://espec.com/ewcimg/gl/figures/1766916705-S8_3N-step2-001a.PNG)
+    ![DHCP network setup](https://espec.com/ewcimg/gwc/figures/S8_3_1-gl-chamber-step2-en001.png)
     
 
 3. Allow approximately 30 seconds for the EWC V4.1 to obtain its network configuration from the DHCP server.
@@ -5131,14 +5132,14 @@ The following procedure explains how to connect the EWC V4.1 to a DHCP network, 
 
     ![Set Communication page for the GL Controller System](https://espec.com/ewcimg/gwc/figures/S8_3-step4-001a.png)
 
-6. Confirm that the computer has network access to the GWC, and then open a supported Web browser.
+6. Confirm that the computer has network access to the EWC V4.1, and then open a supported Web browser.
 
 7. Enter either of the following addresses in the browser address bar:
 
    * Using the IP address: http://10.30.200.247/
    * Using the hostname: http://GL-EPL-3-RD.local/
 
-   Replace the example IP address or hostname with the value displayed for the GWC. The EWC V4.1 Login page appears.
+   Replace the example IP address or hostname with the value displayed for the EWC V4.1. The EWC V4.1 Login page appears.
 
 The general address formats are:
 
@@ -5166,7 +5167,7 @@ This dual-purpose configuration allows the EWC V4.1 to remain accessible at 192.
 | 2   | Network configuration | Displays the IP address, subnet mask, gateway, and DNS settings used as the fallback configuration when DHCP is enabled and as the static configuration when DHCP is disabled. The default IP address is **192.168.0.83**. Refer to Section 8.5 to enter custom network settings.   |
 | 3   | Fallback status    | Indicates that DHCP is enabled but a lease could not be obtained and that the EWC V4.1 is using the displayed network configuration.    |
 
-For a direct connection, the computer must be assigned an IP address on the same IPv4 subnet as the GWC. The following settings are used in this procedure:
+For a direct connection, the computer must be assigned an IP address on the same IPv4 subnet as the EWC V4.1. The following settings are used in this procedure:
 
 | Netowrk Setting  | Value    |
 |-----|---------------|
@@ -5184,13 +5185,13 @@ The following procedure explains how to configure a static IPv4 address on a com
 
 2. Connect the other end of the cable directly to the computer, as shown in the following diagram.
 
-    ![Static network configuration](https://espec.com/ewcimg/gl/figures/3958540732-S8_4_1N-gl-static-class-C-network-001a.PNG)
+    ![Static network configuration](https://espec.com/ewcimg/gwc/figures/S8_4_1-gl-chamber-step2-en001.png)
 
 3. On the computer, select Windows+R to open the Run dialog box.
 
 4. Enter ncpa.cpl in the Open field, and then select OK or select Enter.
 
-5. Right-click the network connection connected to the GWC, and then select Properties.
+5. Right-click the network connection connected to the EWC V4.1, and then select Properties.
 
    **_Note:_** Depending on the Windows version, the connection may be identified as Ethernet or Local Area Connection. If the computer has multiple network interfaces, verify that the correct connection is selected.
 
@@ -5242,7 +5243,7 @@ Configure each computer with a unique static IP address on the 192.168.0.0/24 ne
 
 The chamber functions available to each user depend on the access privileges assigned to the logged-in account.
 
-![GL controller static network with multiple PCs](https://espec.com/ewcimg/gl/figures/414296829-S8_4_2N-gl-fallback-static-IP-001a.PNG)
+![GL controller static network with multiple PCs](https://espec.com/ewcimg/gwc/figures/S8_4_2-gl-chamber-en001.png)
 
 **_Procedure_**:
 
@@ -5280,7 +5281,7 @@ The following procedure uses the example values above. Replace them with the set
 
 2. Connect EWC V4.1 to the network as shown in the following diagram.
 
-    ![Static network configuration](https://espec.com/ewcimg/gl/figures/2178670663-S8_5N-gl-custom-static-step2-001a.PNG)
+    ![Static network configuration](https://espec.com/ewcimg/gwc/figures/S8_5-gl-chamber-network-step2-en001.png)
 
 3. On the HMI, select the System Menu button on the Status Bar (callout 1). Confirm that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled; select the icon (callout 2) to enable it. Then select Configuration (callout 3), followed by Set Communication (callout 4).
 
@@ -5703,7 +5704,7 @@ The following figure depicts the loops created by the program in the above table
 
 ## C.1 Specification of AAEON Up2Board 
 
-The EWC V4.1 uses embedded computer hardware based on an x86-64 system board called the AAEON UP2 Board. The hardware runs Debian GNU/Linux as its operating system, which provides the platform for the GWC. The following figure shows a top view of the system board.
+The EWC V4.1 uses embedded computer hardware based on an x86-64 system board called the AAEON UP2 Board. The hardware runs Debian GNU/Linux as its operating system, which provides the platform for the EWC V4.1. The following figure shows a top view of the system board.
 
 ![Top view of the AAEON Up2Square Board](https://espec.com/ewcimg/gl/figures/3394677708-up2board.PNG)
 
