@@ -147,13 +147,13 @@ This chapter provides an overview of the EWC V4.1 functions and operating option
 
 ## 2.1 EWC V4.1 and Chamber Configurations
 
-### 2.1.1 GL Chamber 
+### 2.1.1 GL Controller System (GL Chamber) 
 
-The GL chamber (GL Controller System) can operate either independently or as part of a network. The following table lists the advantages of each configuration in separate columns.
+The GL chamber can operate either independently or as part of a network. The following table lists the advantages of each configuration in separate columns.
 
 | Standalone System | Networked System |
 |---|---|
-| No network connection is required. | The GL Controller System can connect to a DHCP, static, or private network. |
+| No network connection is required. | The GL chamber can connect to a DHCP, static, or private network. |
 | The system can operate in complete isolation. | Only authorized users on the network can remotely access and operate the GL chamber. |
 | The EWC V4.1 HMI provides complete local control and operation of the GL chamber. | Any supported device on the network running a Web browser can access the Web-based UI. |
 | Firmware updates and upgrades can be installed through the external USB port. | Firmware updates can be obtained through the Mender.io cloud service when Internet access is available. |
