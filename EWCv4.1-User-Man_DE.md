@@ -513,7 +513,7 @@ Only authorized users can log in to the system and operate the chamber. Two user
 | localhost | — | Uses a system-managed password that is stored securely and is not accessible or entered by users. This account provides local access through the HMI or a monitor connected directly to the EWC V4.1. |
 | admin | admin | An administrative account with full privileges to control the chamber and manage users and system-wide configuration settings. |
 
-![Default User Account page in Web-based UI](https://espec.com/ewcimg/gwc/figures/localhost-user-account-001.png)
+![Default User Account page in Web-based UI](https://espec.com/ewcimg/german/figures/S2_6_2-user-reg-page-de001.png)
 
 **_Note:_** To protect the EWC V4.1 and chamber, the default admin password must be changed to a strong, unique password.
 
@@ -530,22 +530,22 @@ After logging out of the localhost account on the HMI, you can log back in using
 
 The following procedure describes how to log in to an existing user account on the Home page:
 
-![Home page of GL Controller System](https://espec.com/ewcimg/gwc/figures/ewcv4-s263-001.png)
+![Home page of GL Controller System](https://espec.com/ewcimg/german/figures/S2_6_3-no-user-login-de001.png)
 
 
 **_Procedure_**: Logging back in to the localhost account.  
 
 1. Select the User button in the Status Bar (see arrow).
 
-    ![Access the Login Option](https://espec.com/ewcimg/gwc/figures/ewcv4-auto-log-step1-001a.png)
+    ![Access the Login Option](https://espec.com/ewcimg/german/figures/S2_6_3-step1-logging-in-de001a.png)
 
 2. Select Auto Login (see arrow) to log back in to the localhost user account. If the Auto Login button is unavailable, the HMI Automatic Login option on the Set Protection page has been disabled. Follow the next procedure to log in to the administrator account. After logging in as the administrator, you can enable the HMI Automatic Login option.
 
-    ![Selecting the Auto Login option](https://espec.com/ewcimg/gwc/figures/ewcv4-auto-log-step2-001a.png)
+    ![Selecting the Auto Login option](https://espec.com/ewcimg/german/figures/S2_6_3-step2-auto-login-de001a.png)
 
 3. After logging the localhost user back in, the Home page is displayed. 
  
-    ![Home page of the GL Controller System](https://espec.com/ewcimg/gwc/figures/ewcv4-s263-003.png)
+    ![Home page of the GL Controller System](https://espec.com/ewcimg/german/figures/S2_6_3-step3-logged-in-de001.png)
 
 
 **_Procedure_**: Logging in to the administrator's account. 
