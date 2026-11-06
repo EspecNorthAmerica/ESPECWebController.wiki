@@ -2,7 +2,7 @@
 
 # 1 Introduction
 
-This manual provides instructions for using the ESPEC Web Controller, HMI Software Version 4.1 (EWC V4.1), to monitor, configure, and operate environmental test chambers equipped with the GL Controller or other supported chamber controllers. EWC V4.1 provides a common user interface for local and remote chamber operation. The user interface can be accessed locally through the dedicated HMI, where provided, or through a monitor connected directly to an EWC V4.1 video port. It can be accessed remotely through the Web-based UI using a Web browser.
+This manual provides instructions for using the ESPEC Web Controller, HMI Software Version 4.1 (EWC V4.1), to monitor, configure, and operate environmental test chambers equipped with the GL Controller or other supported chamber controllers. EWC V4.1 provides a common user interface for local and remote chamber operation. The user interface can be accessed locally through the EWC V4.1 dedicated HMI, where provided, or through a monitor connected directly to an EWC V4.1 video port. It can be accessed remotely through the Web-based UI using a Web browser.
 
 In this manual, the term **chamber** refers to the complete environmental test chamber, including its enclosure, sensors, actuators, conditioning equipment, I/O hardware, and installed controller, as defined in Section 1.6. This manual is intended primarily for trained technicians and engineers.
 
@@ -70,7 +70,7 @@ The following figure shows the EWC V4.1 User Interface (EWC V4.1 UI) displayed o
 
 ![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
 
-The same EWC V4.1 UI is available locally through the EWC V4.1 HMI, remotely as the Web-based UI through a Web browser, or on a touchscreen or conventional monitor connected directly to the EWC V4.1 HDMI or video display port. On a non-GL chamber without an EWC V4.1 HMI, the UI is normally accessed through a Web browser; however, it can also be displayed on a touchscreen or conventional monitor connected directly to either display port.
+The same EWC V4.1 UI can also be accessed remotely as the Web-based UI through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the EWC V4.1 HDMI or video display port. On a non-GL chamber without an EWC V4.1 HMI, a Web browser is the usual method of access.
 
 The following figure shows the EWC V4.1 UI for a chamber equipped with an SCP220 controller, accessed remotely through a Web browser as the Web-based UI.
 
@@ -433,7 +433,7 @@ The floating keypad is a numeric input device used to enter parameter values. It
 
 ## 2.5 Turning the Power ON/OFF 
 
-The GL Controller System (defined in Section 1.6) and the test chamber hardware are powered by the same main power switch. The same arrangement applies to chambers in which the EWC V4.1 operates with other types of controllers.
+The main power switch supplies power to the GL Controller System, including the GL Controller, EWC V4.1, HMI, and chamber hardware. The same arrangement applies to chambers equipped with EWC V4.1 and other supported controllers.
 
 ### 2.5.1 Turning On the Power 
 
@@ -668,14 +668,14 @@ These two options are configurable on the HMI display, as shown in the following
 | No. | Description    |
 |-----|------------------------------------------------------------|
 |   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
-|   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI. |
+|   2 | When **On** is select, it prevents users from making changes on the settings. |
 |   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks all remote communication. **Monitor Only** permits monitoring commands, while **Monitor and Control** permits both monitoring and set commands. |
 |   4 | The EWC V4.1 can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the Web browser and the EWC V4.1; HTTP does not. |
 |   5 | The EWC V4.1 supports file sharing through Samba and local network name resolution through Multicast DNS (mDNS). Each feature can be enabled or disabled using its Off/On button.  |
 
 **_Note:_** The EWC V4.1 uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the EWC V4.1 is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
 
-**_Note:_** Configuration options No. 1, 3 and 4 must be performed directly on the HMI. The following figure depicts the **Set Protection** page when accessed via a Web browser. 
+**_Note:_** Configuration options No. 1, 4 and 5 must be performed directly on the HMI. The following figure depicts the **Set Protection** page when accessed via a Web browser. 
 
 ![Set Protection on Web display](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
 
@@ -850,14 +850,21 @@ The following procedures explain three methods for selecting a language.
 
 ## 2.13 UI Theme
 
-EWC V4.1 provides seven user interface themes to suit user preferences and viewing conditions. Each theme changes the colors and overall appearance of the interface.
+EWC V4.1 provides seven user interface themes to suit user preferences and viewing conditions. Each theme changes the colors and overall appearance of the interface. The following procedure outlines to the steps to select a UI theme.
 
-To select a theme, navigate to **Setup → Configuration → Display Setup** and choose an option under **User Interface Theme**. For detailed information about Display Setup settings, refer to **Section 7.9**. 
+**_Procedure:_**
+
+1. Select **Setup**
+
+2. Select **Configuration** 
+
+3. Select **Display Setup**
+
+4. Choose an option under **User Interface Theme**. For detailed information about Display Setup settings, refer to **Section 7.9**. 
 
 The following table shows the seven available themes as displayed on the Display Setup page.
 
-
-| **Theme**  | **Preview**                                             |
+| **Theme Name**  | **Preview**                                |
 |--------|-----------------------------------------------------|
 | Device | ![Device theme](https://espec.com/ewcimg/gwc/figures/ewcv4-device-theme-001.png) |
 | Light  | ![Light theme](https://espec.com/ewcimg/gwc/figures/ewcv4-light-theme-001.png) |
@@ -938,13 +945,13 @@ The following function diagrams explain the behavior and operation of humidity. 
 
 The following diagram depicts the behavior of humidity control when the temperature in the test area is higher than the temperature set point.
 
-![Example 1: Humidification delay control.](https://espec.com/ewcimg/gl/figures/1910060217-S2_3-fig-ex1.PNG)
+![Example 1: Humidification delay control.](https://espec.com/ewcimg/german/figures/S3_3_1-fig-ex1-de001.png)
 
 ### 3.3.2 Example 2
 
 The following diagram depicts the behavior of humidity control when the temperature in the test area is lower than the temperature set point. 
 
-![Example 2: Humidification delay control.](https://espec.com/ewcimg/gl/figures/4227507477-S2_3-fig-ex2.PNG)
+![Example 2: Humidification delay control.](https://espec.com/ewcimg/german/figures/S3_3_2-fig-ex2-de001.png)
 
 | **Reference**|
 |--------------|
@@ -962,7 +969,7 @@ This chapter focuses on the constant mode operation. It describes how to configu
 
 A constant value operation is a method of keeping temperature and humidity in the test area at constant values throughout the operation. Since the operation is performed in constant values for set points, it is called the **_constant value operation_**. The following graph depicts an operation at constant temperature of 30 &deg;C. 
 
-![Graph of constant value operation](https://espec.com/ewcimg/gl/figures/1695782616-S3_1-const-temp-op-01.PNG)
+![Graph of constant value operation](https://espec.com/ewcimg/german/figures/S4-const-graph-de001.png)
 
 ## 4.2 Constant Temperature (& Humidity) Setting
 
@@ -1031,7 +1038,7 @@ By default, refrigeration operates automatically on controllers that support thi
 
 The values set with Absolute High and Absolute Low (Abs High and Abs Low) form the range in which temperature and humidity set point can be entered in Constant Setup or Program Setup. These two values set the extreme high and extreme low set points in a chamber operation. Should a temperature in test area rise above the Abs High set point, alarm will be tripped. The same is true if it goes below the Abs Low set point. The following diagram depicts the behavior of these two situations. 
 
-![High/Low limit setup condition](https://espec.com/ewcimg/gl/figures/1025545634-S3_4-HL-graph.PNG)
+![High/Low limit setup condition](https://espec.com/ewcimg/german/figures/S4_4-high-low-limit-graph-de001.png)
 
 Two different scenarios are described as follows. 
 
@@ -1438,7 +1445,7 @@ During program operation, the controller executes a sequence of programmed steps
 
 The following diagram illustrates a step-wise program in which temperature and humidity change over time according to the settings defined for each step.
 
-![Step-wise program operation](https://espec.com/ewcimg/gl/figures/714097117-S4_1-fig-001a.PNG)
+![Step-wise program operation](https://espec.com/ewcimg/german/figures/S5_1-prog-steps-de001.png)
 
 ## 5.2 Program Setup Panel 
 
@@ -1610,7 +1617,7 @@ The following are few examples and guidelines on how to set up counters in a pro
 
 **Example 1:** Two counters in a program, each contains a group of steps, can be set up such that they perform the loop independently in the order that they appear (from left to right in the diagram). 
 
-![Two separate counters in a program](https://espec.com/ewcimg/gl/figures/1994035793-S5_3_1-counter-ex1-001.PNG)
+![Two separate counters in a program](https://espec.com/ewcimg/german/figures/S5_3_1-counter-ex1-de001.png)
 
 The following figure depicts the actual markings of these two separate counters within the program. 
 
@@ -1628,7 +1635,7 @@ To study the behavior and output of the above program, perform the following ste
 
 **Example 2:** Two counters nested in a program; the inner counter (Counter B) is performed first inside Counter A.
 
-![Two separate counters nested within the program](https://espec.com/ewcimg/gl/figures/2591358377-S5_3_1-counter-ex2-001.PNG)
+![Two separate counters nested within the program](https://espec.com/ewcimg/german/figures/S5_3_1-counter-ex2-de001.png)
 
 The following figure depicts the actual markings of these two separate counters nested inside the program.
 
@@ -1636,13 +1643,13 @@ The following figure depicts the actual markings of these two separate counters 
 
 **Example 3:** On paper, two counters nested inside one another on the same start and end steps can be considered as "combining" the number of cycles.
 
-![Two separate counters combine the total number of cycles](https://espec.com/ewcimg/gl/figures/3037704782-S5_3_1-counter-ex3-001.PNG)
+![Two separate counters combine the total number of cycles](https://espec.com/ewcimg/german/figures/S5_3_1-counter-ex3-de001.png)
 
 In actual programming, these two counters are nothing more than the combined number of cycles, thus, using a single loop to achieve the goal by repeating the number cycles 9 (6+3) times.
 
 **Example 4:** Here is an example of an unusual counter setup which should be avoided. Logically, it is an impossible setup in which the start steps and end steps of the two counters intersecting one another. With the GL Controller, it is not an impossible but an abnormal setup. To avoid unpredictable program behavior and outcome, no two (or more) counters should be configured with their start steps and end steps intersecting each other, as shown below.    
 
-![An impossible counter nesting](https://espec.com/ewcimg/gl/figures/4175884769-S5_3_1-counter-ex4-001.PNG)
+![An impossible counter nesting](https://espec.com/ewcimg/german/figures/S5_3_1-counter-ex4-de001.png)
 
 The following figure depicts the actual markings of these two separate counters intersecting their start steps and end steps which form a strange outcome during program execution.  
 
@@ -1730,7 +1737,7 @@ The **Details** tab contains four separate panels to provide further control and
 
 During ramp operation, the temperature or humidity changes from the previous step’s set point to the current step’s set point at the calculated ramp rate. For Step 1, the previous set point is the value defined by the program start condition.
 
-![Graphs of ramp operation and conditions from Step 1](https://espec.com/ewcimg/gl/figures/1123077062-S5_3_3-start-cond-001.PNG)
+![Graphs of ramp operation and conditions from Step 1](https://espec.com/ewcimg/german/figures/S5_3_3-start-cond-de001.png)
 
 Ramp control is not performed under the following conditions:
 
@@ -1760,7 +1767,7 @@ To start another program after the current program ends, perform the following p
 
 The settings also establish the upper and lower protection limits for chamber operation. If the temperature in the test area rises above Abs. High or falls below Abs. Low, the system issues an alarm and stops operation. The following figure illustrates both conditions.
 
-![High/Low limit setup condition](https://espec.com/ewcimg/gl/figures/1025545634-S3_4-HL-graph.PNG)
+![High/Low limit setup condition](https://espec.com/ewcimg/german/figures/S5_3_3-HL-graph-de001.png)
 
 The protection settings operate as follows:
 
@@ -1826,7 +1833,7 @@ The procedure assumes the chamber has already been turned On, and the GL Control
 
     **_Note:_** The high/low limit values cannot be set to a value greater than the default high/low limit values set at the factory. Refer to the following figure for detail.  
 
-    ![Absolute high/low Limit and UPPER Deviation Limit of Temperature](https://espec.com/ewcimg/gl/figures/1698428879-S6_2_3-figure1.PNG)
+    ![Absolute high/low Limit and UPPER Deviation Limit of Temperature](https://espec.com/ewcimg/german/figures/S5_3_3-abs-hl-graph-de001.png)
 
     **Absolute high/low temperature limits**: These settings are designed to protect the chamber against thermal damage. Set the values to at least 10 &deg;C higher/lower than the target temperature. When tripped, an alarm is generated and the chamber stops running. 
 

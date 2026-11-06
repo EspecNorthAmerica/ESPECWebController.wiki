@@ -2,7 +2,7 @@
 
 # 1 Introduction
 
-This manual provides instructions for using the ESPEC Web Controller, HMI Software Version 4.1 (EWC V4.1), to monitor, configure, and operate environmental test chambers equipped with the GL Controller or other supported chamber controllers. EWC V4.1 provides a common user interface for local and remote chamber operation. The user interface can be accessed locally through the dedicated HMI, where provided, or through a monitor connected directly to an EWC V4.1 video port. It can be accessed remotely through the Web-based UI using a Web browser.
+This manual provides instructions for using the ESPEC Web Controller, HMI Software Version 4.1 (EWC V4.1), to monitor, configure, and operate environmental test chambers equipped with the GL Controller or other supported chamber controllers. EWC V4.1 provides a common user interface for local and remote chamber operation. The user interface can be accessed locally through the EWC V4.1 dedicated HMI, where provided, or through a monitor connected directly to an EWC V4.1 video port. It can be accessed remotely through the Web-based UI using a Web browser.
 
 In this manual, the term **chamber** refers to the complete environmental test chamber, including its enclosure, sensors, actuators, conditioning equipment, I/O hardware, and installed controller, as defined in Section 1.6. This manual is intended primarily for trained technicians and engineers.
 
@@ -70,7 +70,7 @@ The following figure shows the EWC V4.1 User Interface (EWC V4.1 UI) displayed o
 
 ![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
 
-The same EWC V4.1 UI is available locally through the EWC V4.1 HMI, remotely as the Web-based UI through a Web browser, or on a touchscreen or conventional monitor connected directly to the EWC V4.1 HDMI or video display port. On a non-GL chamber without an EWC V4.1 HMI, the UI is normally accessed through a Web browser; however, it can also be displayed on a touchscreen or conventional monitor connected directly to either display port.
+The same EWC V4.1 UI can also be accessed remotely as the Web-based UI through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the EWC V4.1 HDMI or video display port. On a non-GL chamber without an EWC V4.1 HMI, a Web browser is the usual method of access.
 
 The following figure shows the EWC V4.1 UI for a chamber equipped with an SCP220 controller, accessed remotely through a Web browser as the Web-based UI.
 
@@ -433,7 +433,7 @@ The floating keypad is a numeric input device used to enter parameter values. It
 
 ## 2.5 Turning the Power ON/OFF 
 
-The GL Controller System (defined in Section 1.6) and the test chamber hardware are powered by the same main power switch. The same arrangement applies to chambers in which the EWC V4.1 operates with other types of controllers.
+The main power switch supplies power to the GL Controller System, including the GL Controller, EWC V4.1, HMI, and chamber hardware. The same arrangement applies to chambers equipped with EWC V4.1 and other supported controllers.
 
 ### 2.5.1 Turning On the Power 
 
@@ -668,14 +668,14 @@ These two options are configurable on the HMI display, as shown in the following
 | No. | Description    |
 |-----|------------------------------------------------------------|
 |   1 | HMI autologin can be enabled or disabled. Disabling autologin provides additional protection by requiring the user to log in.  |
-|   2 | When multiple users are operating the chamber, select **On** to prevent remote users from making changes through the Web-based UI. |
+|   2 | When **On** is select, it prevents users from making changes on the settings. |
 |   3 | Remote communication through a TCP/IP or serial interface can be set to **Disabled**, **Monitor Only**, or **Monitor and Control**. **Disabled** blocks all remote communication. **Monitor Only** permits monitoring commands, while **Monitor and Control** permits both monitoring and set commands. |
 |   4 | The EWC V4.1 can be accessed remotely through its Web-based UI using HTTP on port 80 or HTTPS on port 443. The default setting, HTTP/HTTPS, permits either protocol. HTTPS encrypts communication between the Web browser and the EWC V4.1; HTTP does not. |
 |   5 | The EWC V4.1 supports file sharing through Samba and local network name resolution through Multicast DNS (mDNS). Each feature can be enabled or disabled using its Off/On button.  |
 
 **_Note:_** The EWC V4.1 uses a self-signed certificate for HTTPS communication. Although the connection between the client device and the EWC V4.1 is encrypted, the certificate is not issued by a certificate authority (CA) trusted by the client device. Consequently, the Web browser displays a security warning because it cannot verify the certificate’s authenticity. This warning does not mean that the communication is unencrypted.
 
-**_Note:_** Configuration options No. 1, 3 and 4 must be performed directly on the HMI. The following figure depicts the **Set Protection** page when accessed via a Web browser. 
+**_Note:_** Configuration options No. 1, 4 and 5 must be performed directly on the HMI. The following figure depicts the **Set Protection** page when accessed via a Web browser. 
 
 ![Set Protection on Web display](https://espec.com/ewcimg/gl/figures/3007255201-S6_5-set-protection-web-002.png)
 
@@ -850,14 +850,21 @@ The following procedures explain three methods for selecting a language.
 
 ## 2.13 UI Theme
 
-EWC V4.1 provides seven user interface themes to suit user preferences and viewing conditions. Each theme changes the colors and overall appearance of the interface.
+EWC V4.1 provides seven user interface themes to suit user preferences and viewing conditions. Each theme changes the colors and overall appearance of the interface. The following procedure outlines to the steps to select a UI theme.
 
-To select a theme, navigate to **Setup → Configuration → Display Setup** and choose an option under **User Interface Theme**. For detailed information about Display Setup settings, refer to **Section 7.9**. 
+**_Procedure:_**
+
+1. Select **Setup**
+
+2. Select **Configuration** 
+
+3. Select **Display Setup**
+
+4. Choose an option under **User Interface Theme**. For detailed information about Display Setup settings, refer to **Section 7.9**. 
 
 The following table shows the seven available themes as displayed on the Display Setup page.
 
-
-| **Theme**  | **Preview**                                             |
+| **Theme Name**  | **Preview**                                             |
 |--------|-----------------------------------------------------|
 | Device | ![Device theme](https://espec.com/ewcimg/gwc/figures/ewcv4-device-theme-001.png) |
 | Light  | ![Light theme](https://espec.com/ewcimg/gwc/figures/ewcv4-light-theme-001.png) |
@@ -4306,7 +4313,12 @@ By default, the EWC V4.1 uses DHCP to obtain its network configuration from a DH
 
 ![Fallback network settings used when a DHCP lease cannot be obtained](https://espec.com/ewcimg/gwc/figures/S7_1_4-GWC-DHCP-fallIP-001.png)
 
-The Communication Setup settings configure access to the native text-command interface of the GL Controller. These settings specify the communication mode, command delimiter, and TCP port. TCP port 57732 is used for direct TCP/IP command communication with the GL Controller. TCP port 10001 is used when the EWC V4.1 provides network access to the GL serial communication interface.
+The Communication Setup settings configure the communication mode, command delimiter, and TCP port used to send native text commands to the GL Controller. EWC V4.1 provides TCP/IP socket communication using either of the following ports:
+
+| Communication Protocol | Port Number |
+|---------------|---------------|
+| TCP/IP        | 10001    | 
+| TCP/IP        | 57732   |
 
 The available Communication Mode settings are Disabled, Monitor Only, and Monitor and Control. Disabled blocks native command communication. Monitor Only permits commands that retrieve chamber information but prevents commands that change chamber settings or operation. Monitor and Control permits both monitoring and control commands.
 
@@ -4314,7 +4326,7 @@ The **Legacy RESTful API** setting specifies the authentication mode for the leg
 
 ***Note:*** For instructions on editing the EWC V4.1 network configuration, refer to Chapter 8.
 
-![Set LAN (Network Setup) page of GL Controller System using static network](https://espec.com/ewcimg/gl/figures/3124032764-S7_1_4N-LAN-network-001a.PNG)
+![Set LAN (Network Setup) page of GL Controller System using static network](https://espec.com/ewcimg/gwc/figures/S7_1_4-setLAN-001ac.png )
 
 | No. | Name | Description |
 |---|-----------|----------------------------------------|
@@ -4326,8 +4338,9 @@ The **Legacy RESTful API** setting specifies the authentication mode for the leg
 | 6 | DNS1 | Displays or specifies the primary DNS server address. |
 | 7 | DNS2 | Displays or specifies the secondary DNS server address. |
 | 8 | Communication Mode | Specifies the operating mode for TCP/IP communication with the native command interface of the GL Controller. |
-| 9 | Delimiter | Specifies the character or character sequence used to terminate each native text command. |
-| 10 | TCP Port | Specifies the TCP port used for native-command communication with the GL Controller. |
+| 9 | Response Formt | Response format can be set as P300 (default) or GL | 
+|10 | Delimiter | Specifies the character or character sequence used to terminate each native text command. |
+| 11 | TCP Port | Specifies the TCP port used for native-command communication with the GL Controller . |
 | 11 | Authentication Mode | Specifies the authentication mode for the legacy RESTful API used with ESPEC North America Web Controller versions 2.1 through 2.5. |
 
 ### 7.1.5 LAN Communication Test: HMI or Web-based UI
