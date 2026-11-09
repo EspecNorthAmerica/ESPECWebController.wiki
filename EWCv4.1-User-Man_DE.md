@@ -552,23 +552,23 @@ The following procedure describes how to log in to an existing user account on t
 
 1. Select the Menu button in the Status Bar (see arrow).
 
-    ![Access the system menu](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step1-001b.png)
+    ![Access the system menu](https://espec.com/ewcimg/german/figures/S2_6_3-procd2-step1-admin-login-de001a.png)
 
 2. Verify that the floating keyboard/keypad is enabled. If a diagonal bar appears over the keyboard icon, select the Keyboard button to enable it (see arrow). Once the keyboard/keypad is enabled, select **User** to open the login prompt (see arrow).  
 
-    ![Enable the keyboard and log in via the User login prompt](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step2-001a.png)
+    ![Enable the keyboard and log in via the User login prompt](https://espec.com/ewcimg/german/figures/S2_6_3-procd2-step2-admin-login-de001a.png)
 
 3. Select the User Name field under the Please Login prompt (see arrow), the keyboard will appear at the bottom; enter **admin** in the User Name field on the keyboard (see arrow) and select the check-mark button (see arrow). Repeat the process for the password. **_Note:_** To cancel login, select the X button at any time while entering the user name or password. 
  
-    ![Log in using the admin user account](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step3-001a.png)
+    ![Log in using the admin user account](https://espec.com/ewcimg/german/figures/S2_6_3-procd2-step3-admin-login-de001a.png)
 
 4. Select **Submit** to log in.  
 
-    ![Select Submit to log in](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step4-001a.png)
+    ![Select Submit to log in](https://espec.com/ewcimg/german/figures/S2_6_3-procd2-step4-recovery-de001a.png)
 
 5. Verify that the admin account is logged in. The system is now ready for operation.
 
-    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step5-007.png)
+    ![Successful login; system is ready for operation](https://espec.com/ewcimg/german/figures/S2_6_3-procd2-step5-admin-login-de001.png)
 
 
 **Note:** This procedure can be used to log in to any existing user account except the localhost account. To return to the localhost account, select **Auto Login**. Auto Login is available only through the HMI and is not available through the remote Web-based UI. Refer to Section 7.4 for
@@ -584,22 +584,22 @@ This section explains how to log in remotely to the EWC V4.1 with the **admin** 
 
 1. Select the user icon on the Status Bar (see arrow).
 
-    ![Access the user login dialog](https://espec.com/ewcimg/gwc/figures/ewc4-S264-step1-000a.png)
+    ![Access the user login dialog](https://espec.com/ewcimg/german/figures/S2_6_4-step1-admin-login-de001a.png)
 
 2. Select the User Name field and enter **admin** (see arrow). Select the Password field and enter the password for **admin** (see arrow), then select Enter or select the Submit button to log in (see arrow).
 
-    ![Entering the admin login credentials](https://espec.com/ewcimg/gwc/figures/ewc4-S264-step2-001a.png)
+    ![Entering the admin login credentials](https://espec.com/ewcimg/german/figures/S2_6_4-step2-admin-login-de001a.png)
 
 3. The system is now ready for operation under the admin user account.
 
-    ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/ewc4-S264-step3-001.png)
+    ![Successful login; system is ready for operation](https://espec.com/ewcimg/german/figures/S2_6_4-step3-admin-login-de001.png)
     
 
-## 2.7 Accessing EWC V4.1 Menus 
+## 2.7 Accessing EWC V4.1 Menus
 
-The EWC V4.1 UI provides three ways to access its operation and configuration menus: the Menu Bar, the Menu buttons on the Home page, and the system menu opened from the Status Bar. The following figure shows these navigation methods. Each method is described in the following sections.
+The EWC V4.1 UI provides three ways to access chamber operating controls and system settings: the Menu Bar, the menu buttons on the Home page, and the System Menu. To open the System Menu, select the System Menu button on the Status Bar. The following figure illustrates these navigation methods, which are described in the following sections. Refer to Section 2.6.2 for details of these menus. 
 
-![GL system menu; viewed from within the main Home page](https://espec.com/ewcimg/gl/figures/2771776335-S1_6_1-system-menus.PNG)
+![GL system menu; viewed from within the main Home page](https://espec.com/ewcimg/german/figures/S2_7-access-menus-de001a.png)
 
 ### 2.7.1 Menus via Menu Bar 
 
@@ -4590,7 +4590,7 @@ The processing of controlling attainment range is active in the following condit
 
 The attainment range must be smaller than the upper and lower deviations, as depicted in the following graph. 
 
-![Temp/Humi attainment range setup](https://espec.com/ewcimg/gl/figures/1645091637-S6_5-attainment-setpoint-graph-001.PNG)
+![Temp/Humi attainment range setup](https://espec.com/ewcimg/german/figures/S7_5-attaintment-setpoint-de001.png)
 
 **_Procedure_**: 
 
