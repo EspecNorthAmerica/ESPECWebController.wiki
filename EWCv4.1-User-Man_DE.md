@@ -562,17 +562,16 @@ The following procedure describes how to log in to an existing user account on t
  
     ![Log in using the admin user account](https://espec.com/ewcimg/german/figures/S2_6_3-procd2-step3-admin-login-de001a.png)
 
-4. Select **Submit** to log in.  
+4. Select **Submit** to log in. **_Note:_** When the admin username is entered, the Admin Account Recovery button appears below the password field. Use this button to reset the admin password if it is forgotten or compromised. Refer to Section 2.11.2 for details.   
 
-    ![Select Submit to log in](https://espec.com/ewcimg/german/figures/S2_6_3-procd2-step4-recovery-de001a.png)
+    ![Select Submit to log in](https://espec.com/ewcimg/german/figures/S2_6_3-procd2-step4-admin-login-de002a.png)
 
 5. Verify that the admin account is logged in. The system is now ready for operation.
 
     ![Successful login; system is ready for operation](https://espec.com/ewcimg/german/figures/S2_6_3-procd2-step5-admin-login-de001.png)
 
 
-**Note:** This procedure can be used to log in to any existing user account except the localhost account. To return to the localhost account, select **Auto Login**. Auto Login is available only through the HMI and is not available through the remote Web-based UI. Refer to Section 7.4 for
-information about managing user accounts.
+**Note:** This procedure applies to all existing user accounts except the localhost account. To return to the localhost account, select **Auto Login**, which is available only through the HMI. Refer to Section 7.4 for information about managing user accounts.
 
 ### 2.6.4 Remote Access: How to Log in via Web-based UI 
 
@@ -605,7 +604,7 @@ The EWC V4.1 UI provides three ways to access chamber operating controls and sys
 
 The Menu Bar remains fixed along the left side of the EWC V4.1 UI and is available from every page. It provides access to the four main operation and configuration menus. The Home button at the top of the Menu Bar returns the user to the Home page.
 
-![System Menu via Menu Bar](https://espec.com/ewcimg/gwc/figures/S2_7_1-menu-bar-en001a.png)
+![System Menu via Menu Bar](https://espec.com/ewcimg/german/figures/S2_7_1-menu-bar-de001a.png)
 
 ### 2.7.2 Menus via Menu Buttons 
 
@@ -613,17 +612,19 @@ The four Menu buttons on the Home page provide access to the same main menus ava
 
 After a cold start—-that is, after the main power breaker is set to ON—-the EWC V4.1 displays the Home page when the system is ready for operation.
 
-![System menu via menu buttons](https://espec.com/ewcimg/gl/figures/3652124681-S1_6_1-system-menu-buttons-001a.PNG)
+![System menu via menu buttons](https://espec.com/ewcimg/german/figures/S2_7_2-home-menu-buttons-de001a.png)
 
 ### 2.7.3 System Menu via the System Menu Button  
 
-The System Menu button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. The button corresponding to the active page is highlighted.
+Selecting the System Menu button in the Status Bar opens a drop-down menu whose appearance depends on the page currently displayed in the EWC V4.1 UI. The button for the active page is highlighted.
 
-In the following figure, the system menu on the left is opened from the Home page, while the system menu on the right is opened from the Setup page.
+The figures below show the System Menu as it appears when opened from the Home page and the Setup page.
 
-![System menu via Menu button](https://espec.com/ewcimg/gl/figures/1496763686-S1_6_3-system-menu-hamburger-butoon-001a.PNG)
+![System menu via Menu button](https://espec.com/ewcimg/german/figures/S2_7_3-home-system-menu-de001a.png)
 
-The system menu also provides access to the EWC V4.1 end-user license agreement and information about the installed firmware version. When the EWC V4.1 is accessed through a Web browser, authorized users can also open the embedded operation manual in the browser’s PDF viewer or access the ESPEC support website.
+![System menu via Menu button](https://espec.com/ewcimg/german/figures/S2_7_3-setup-system-menu-de002a.png)
+
+**_Note:_** The System Menu also provides access to the EWC V4.1 end-user license agreement and the installed firmware version. When accessing the EWC V4.1 UI through a web browser, authorized users can open the embedded operation manual in the browser’s PDF viewer or visit the ESPEC support website.
 
 ## 2.8 Setting Alarm and Warning Buzzer
 
