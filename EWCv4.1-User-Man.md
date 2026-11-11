@@ -562,7 +562,7 @@ The following procedure describes how to log in to an existing user account on t
  
     ![Log in using the admin user account](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step3-001a.png)
 
-4. Select **Submit** to log in.  
+4. Select **Submit** to log in. **_Note:_** When the admin username is entered, the Admin Account Recovery button appears below the password field. Use this button to reset the admin password if it is forgotten or compromised. Refer to Section 2.11.2 for details.   
 
     ![Select Submit to log in](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step4-001a.png)
 
@@ -571,8 +571,7 @@ The following procedure describes how to log in to an existing user account on t
     ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/ewcv4-S263-step5-007.png)
 
 
-**Note:** This procedure can be used to log in to any existing user account except the localhost account. To return to the localhost account, select **Auto Login**. Auto Login is available only through the HMI and is not available through the remote Web-based UI. Refer to Section 7.4 for
-information about managing user accounts.
+**Note:** This procedure applies to all existing user accounts except the localhost account. To return to the localhost account, select **Auto Login**, which is available only through the HMI. Refer to Section 7.4 for information about managing user accounts.
 
 ### 2.6.4 Remote Access: How to Log in via Web-based UI 
 
@@ -595,17 +594,17 @@ This section explains how to log in remotely to the EWC V4.1 with the **admin** 
     ![Successful login; system is ready for operation](https://espec.com/ewcimg/gwc/figures/ewc4-S264-step3-001.png)
     
 
-## 2.7 Accessing EWC V4.1 Menus 
+## 2.7 Accessing EWC V4.1 Menus
 
-The EWC V4.1 UI provides three ways to access its operation and configuration menus: the Menu Bar, the Menu buttons on the Home page, and the system menu opened from the Status Bar. The following figure shows these navigation methods. Each method is described in the following sections.
+The EWC V4.1 UI provides three ways to access chamber operating controls and system settings: the Menu Bar, the menu buttons on the Home page, and the System Menu. To open the System Menu, select the System Menu button on the Status Bar. The following figure illustrates these navigation methods, which are described in the following sections. Refer to Section 2.6.2 for details of these menus. 
 
-![GL system menu; viewed from within the main Home page](https://espec.com/ewcimg/gl/figures/2771776335-S1_6_1-system-menus.PNG)
+![GL system menu; viewed from within the main Home page](https://espec.com/ewcimg/gwc/figures/S2_7-access-menus-001.png)
 
 ### 2.7.1 Menus via Menu Bar 
 
 The Menu Bar remains fixed along the left side of the EWC V4.1 UI and is available from every page. It provides access to the four main operation and configuration menus. The Home button at the top of the Menu Bar returns the user to the Home page.
 
-![System Menu via Menu Bar](https://espec.com/ewcimg/gwc/figures/S2_7_1-menu-bar-en001a.png)
+![System Menu via Menu Bar](https://espec.com/ewcimg/gwc/figures/S2_7_1-menu-bar-en003a.png)
 
 ### 2.7.2 Menus via Menu Buttons 
 
@@ -617,13 +616,13 @@ After a cold start—-that is, after the main power breaker is set to ON—-the 
 
 ### 2.7.3 System Menu via the System Menu Button  
 
-The System Menu button in the Status Bar opens the system menu. The appearance of the system menu depends on the page currently displayed in the EWC V4.1 UI. The button corresponding to the active page is highlighted.
+Selecting the System Menu button in the Status Bar opens a drop-down menu whose appearance depends on the page currently displayed in the EWC V4.1 UI, as described in Section 2.6.1. The button for the active page is highlighted.
 
-In the following figure, the system menu on the left is opened from the Home page, while the system menu on the right is opened from the Setup page.
+The figures below show the System Menu as it appears when opened from the Home page (left) and the Setup page (right).
 
 ![System menu via Menu button](https://espec.com/ewcimg/gl/figures/1496763686-S1_6_3-system-menu-hamburger-butoon-001a.PNG)
 
-The system menu also provides access to the EWC V4.1 end-user license agreement and information about the installed firmware version. When the EWC V4.1 is accessed through a Web browser, authorized users can also open the embedded operation manual in the browser’s PDF viewer or access the ESPEC support website.
+**_Note:_** The System Menu also provides access to the EWC V4.1 end-user license agreement and the installed firmware version. When accessing the EWC V4.1 UI through a web browser, authorized users can open the embedded operation manual in the browser’s PDF viewer or visit the ESPEC support website.
 
 ## 2.8 Setting Alarm and Warning Buzzer
 
@@ -632,22 +631,19 @@ The following procedure outlines the steps to manage the beep volume in the even
 
 **_Procedure_**:
 
-1. From the main Home page, select the Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
+1. From the main Home page, select the System Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
 
     ![Accessing sound setting options](https://espec.com/ewcimg/gl/figures/3588522138-S1_7-step1.PNG)
 
-2. By default, the Alarm volume and Warning volume are at maximum setting, as indicated by the volume slider bar.
+2. The alarm volume is set to maximum by default, as indicated by the volume slider. Three beep sounds are available. Use the Play button to preview each sound, then select the one you prefer.
 
-    ![Alarm and Warning beep level](https://espec.com/ewcimg/gl/figures/1253536369-S1_7-step2-000.PNG)
+    ![Alarm and Warning beep level](https://espec.com/ewcimg/gwc/figures/S2_8-step2-alarm-bar-en001.png)
 
-3. To adjust the beep volume, change the volume level on the slider bar.
-4. To turn off the beep volume, either select the speaker icon (1) or set the volume level on the slider bar to its minimum setting (2). 
+3. To adjust the beep volume, change the volume level on the slider bar (callout 1).
 
-    ![Beep volume adjustment](https://espec.com/ewcimg/gl/figures/2697260505-S1_7-step4a.PNG)
+    ![Beep volume adjustment](https://espec.com/ewcimg/gwc/figures/S2_8-step4-alarm-volume-setting-en001a.png)
 
-5. Select the Save button (3) to save the setting. To cancel the setting, select the Back button (4) and select Yes to confirm the cancel.
-
-    ![Save the beep volume setting](https://espec.com/ewcimg/gl/figures/4264269375-S1_7-step5a.PNG)
+4. Select the Save button (callout 2 in above figure) to save the setting. To cancel the setting, select the Back button. 
 
 | CAUTION |
 |---------|
@@ -4822,25 +4818,27 @@ This section outlines the steps to recover the admin account and password. It sh
 
 ## 7.13 Set Sound 
 
-The **Set Sound** page offers two options to control the Alarm volume and Warning volume. By default, both volumes are set to maximum level.  
+The **Set Sound** page allows you to adjust the alarm volume and select from three beep sounds. The alarm volume is set to maximum by default.
 
-![Alarm and Warning beep level](https://espec.com/ewcimg/gl/figures/2321439942-S6_13-sound-page-001.PNG)
+![Alarm beep level](https://espec.com/ewcimg/gwc/figures/S2_8-step2-alarm-bar-en001.png)
 
-The slider bar on each volume control can be used to adjust volume setting. The speaker icon at each slider bar can be used to turn off the volume or turn it on to maximum level.
+Use the alarm volume slider to adjust the volume. Select the speaker icon beside the slider to mute the alarm sound or restore it to maximum volume.
 
-![Volume control and adjustment](https://espec.com/ewcimg/gl/figures/421474405-S6_13-sound-setting-001aa.PNG)
+![Volume control and adjustment](https://espec.com/ewcimg/gwc/figures/S7_13-alarm-volume-setting-en001a.png)
 
 | No. | Name | Description |
 |---|------------------|---------------------------------------------------|
-| 1   | Slider Bar | Use the slider bar to adjust the volume level to a desired setting. |
-| 2   | On/Off button | Use the speaker On/Off button to turn off the volume or turn it on to maximum level. |
-| 3   | Save | Use the **Save** button to apply and store new settings on alarm or warning beeper. | 
-| 4   | Back | Use the Back button to exit the current page.   |
+| 1   | On/Off button | Select the speaker icon to turn Off/On the volume.  |
+| 2   | Slider Bar | Use the slider bar to adjust the volume level to a desired setting. |
+| 3   | Sound Selection | Three beep sounds are available for selection. | 
+| 4   | Play button | Use the Play button to preview each sound, then select the one you prefer. |
+| 5   | Save | Select the **Save** button to save the setting. | 
+| 6   | Back | Use the Back button to exit the current page.   |
 
 
 | CAUTION |
 |---------|
-|**It is strongly advised to keep the beep on whenever possible to prevent any delay in the detection of an alarm or warning.**  <br><br> If the beep is turned off, alarm and warning are not notified with sound and are indicated only with red blinking of the operation lamp and on warning occurrence screen. <br><br> **Set the beep volume in accordance with the ambient environment.** |
+|**Keep the alarm sound enabled whenever possible to help ensure alarms are noticed promptly.**  <br><br> If the alarm sound is muted, alarms are indicated only by the blinking red operation lamp and the alarm screen. <br><br> **Adjust the alarm volume to suit the ambient noise level.** |
 
 ## 7.14 Service
 

@@ -624,7 +624,7 @@ The figures below show the System Menu as it appears when opened from the Home p
 
 **_Note:_** The System Menu also provides access to the EWC V4.1 end-user license agreement and the installed firmware version. When accessing the EWC V4.1 UI through a web browser, authorized users can open the embedded operation manual in the browser’s PDF viewer or visit the ESPEC support website.
 
-## 2.8 Setting Alarm and Warning Buzzer
+## 2.8 Setting Alarm Buzzer
 
 The following procedure outlines the steps to manage the beep volume in the event of an alarm or a warning. Refer to Section 7.13 for detail. 
 
@@ -635,22 +635,19 @@ The following procedure outlines the steps to manage the beep volume in the even
 
     ![Accessing sound setting options](https://espec.com/ewcimg/gl/figures/3588522138-S1_7-step1.PNG)
 
-2. By default, the Alarm volume and Warning volume are at maximum setting, as indicated by the volume slider bar.
+2. The alarm volume is set to maximum by default, as indicated by the volume slider. Three beep sounds are available. Use the Play button to preview each sound, then select the one you prefer.
 
-    ![Alarm and Warning beep level](https://espec.com/ewcimg/gl/figures/1253536369-S1_7-step2-000.PNG)
+    ![Alarm and Warning beep level](https://espec.com/ewcimg/gwc/figures/S2_8-step2-alarm-bar-en001.png)
 
-3. To adjust the beep volume, change the volume level on the slider bar.
-4. To turn off the beep volume, either select the speaker icon (1) or set the volume level on the slider bar to its minimum setting (2). 
+3. To adjust the beep volume, change the volume level on the slider bar (callout 1).
 
-    ![Beep volume adjustment](https://espec.com/ewcimg/gl/figures/2697260505-S1_7-step4a.PNG)
+    ![Beep volume adjustment](https://espec.com/ewcimg/gwc/figures/S2_8-step4-alarm-volume-setting-en001a.png)
 
-5. Select the Save button (3) to save the setting. To cancel the setting, select the Back button (4) and select Yes to confirm the cancel.
-
-    ![Save the beep volume setting](https://espec.com/ewcimg/gl/figures/4264269375-S1_7-step5a.PNG)
+4. Select the Save button (callout 2 in above figure) to save the setting. To cancel the setting, select the Back button. 
 
 | CAUTION |
 |---------|
-|**It is strongly advised to keep the beep on whenever possible to prevent any delay in the detection of an alarm or warning.**  <br><br> If the beep is turned off, alarm and warning are not notified with sound and are indicated only with red blinking of the operation lamp and on warning occurrence screen. <br><br> **Set the beep volume in accordance with the ambient environment.** |
+|**Keep the alarm sound enabled whenever possible to help ensure alarms are noticed promptly.**  <br><br> If the alarm sound is muted, alarms are indicated only by the blinking red operation lamp and the alarm screen. <br><br> **Adjust the alarm volume to suit the ambient noise level.** |
 
 ## 2.9 EWC V4.1 and Chamber Date/Time 
 
@@ -4821,25 +4818,27 @@ This section outlines the steps to recover the admin account and password. It sh
 
 ## 7.13 Set Sound 
 
-The **Set Sound** page offers two options to control the Alarm volume and Warning volume. By default, both volumes are set to maximum level.  
+The **Set Sound** page allows you to adjust the alarm volume and select from three beep sounds. The alarm volume is set to maximum by default.
 
-![Alarm and Warning beep level](https://espec.com/ewcimg/gl/figures/2321439942-S6_13-sound-page-001.PNG)
+![Alarm beep level](https://espec.com/ewcimg/gwc/figures/S2_8-step2-alarm-bar-en001.png)
 
-The slider bar on each volume control can be used to adjust volume setting. The speaker icon at each slider bar can be used to turn off the volume or turn it on to maximum level.
+Use the alarm volume slider to adjust the volume. Select the speaker icon beside the slider to mute the alarm sound or restore it to maximum volume.
 
-![Volume control and adjustment](https://espec.com/ewcimg/gl/figures/421474405-S6_13-sound-setting-001aa.PNG)
+![Volume control and adjustment](https://espec.com/ewcimg/gwc/figures/S7_13-alarm-volume-setting-en001a.png)
 
 | No. | Name | Description |
 |---|------------------|---------------------------------------------------|
-| 1   | Slider Bar | Use the slider bar to adjust the volume level to a desired setting. |
-| 2   | On/Off button | Use the speaker On/Off button to turn off the volume or turn it on to maximum level. |
-| 3   | Save | Use the **Save** button to apply and store new settings on alarm or warning beeper. | 
-| 4   | Back | Use the Back button to exit the current page.   |
+| 1   | On/Off button | Select the speaker icon to turn Off/On the volume.  |
+| 2   | Slider Bar | Use the slider bar to adjust the volume level to a desired setting. |
+| 3   | Sound Selection | Three beep sounds are available for selection. | 
+| 4   | Play button | Use the Play button to preview each sound, then select the one you prefer. |
+| 5   | Save | Select the **Save** button to save the setting. | 
+| 6   | Back | Use the Back button to exit the current page.   |
 
 
 | CAUTION |
 |---------|
-|**It is strongly advised to keep the beep on whenever possible to prevent any delay in the detection of an alarm or warning.**  <br><br> If the beep is turned off, alarm and warning are not notified with sound and are indicated only with red blinking of the operation lamp and on warning occurrence screen. <br><br> **Set the beep volume in accordance with the ambient environment.** |
+|**Keep the alarm sound enabled whenever possible to help ensure alarms are noticed promptly.**  <br><br> If the alarm sound is muted, alarms are indicated only by the blinking red operation lamp and the alarm screen. <br><br> **Adjust the alarm volume to suit the ambient noise level.** |
 
 ## 7.14 Service
 
