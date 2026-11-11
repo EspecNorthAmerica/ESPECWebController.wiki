@@ -616,7 +616,7 @@ After a cold start—-that is, after the main power breaker is set to ON—-the 
 
 ### 2.7.3 System Menu via the System Menu Button  
 
-Selecting the System Menu button in the Status Bar opens a drop-down menu whose appearance depends on the page currently displayed in the EWC V4.1 UI. The button for the active page is highlighted.
+Selecting the System Menu button in the Status Bar opens a drop-down menu whose appearance depends on the page currently displayed in the EWC V4.1 UI, as described in Section 2.6.1. The button for the active page is highlighted.
 
 The figures below show the System Menu as it appears when opened from the Home page and the Setup page.
 
@@ -633,9 +633,9 @@ The following procedure outlines the steps to manage the beep volume in the even
 
 **_Procedure_**:
 
-1. From the main Home page, select the Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
+1. From the main Home page, select the System Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
 
-    ![Accessing sound setting options](https://espec.com/ewcimg/gl/figures/3588522138-S1_7-step1.PNG)
+    ![Accessing sound setting options](https://espec.com/ewcimg/german/figures/S2_8-step1-system-menu-de001a.png)
 
 2. By default, the Alarm volume and Warning volume are at maximum setting, as indicated by the volume slider bar.
 
