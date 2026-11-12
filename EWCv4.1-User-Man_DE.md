@@ -628,27 +628,35 @@ The figures below show the System Menu as it appears when opened from the Home p
 
 ## 2.8 Setting Alarm Buzzer
 
-The following procedure outlines the steps to manage the beep volume in the event of an alarm or a warning. Refer to Section 7.13 for detail. 
+The following procedure describes how to adjust the alarm volume and select a beep sound. Refer to Section 7.13 for details.
 
 
 **_Procedure_**:
 
-1. From the main Home page, select the System Menu button (1) in the status bar to access the system menu. Select **Configuration** (2), followed by **Set Sound** submenu (3).
+1. From the main Home page, select the System Menu button (1) in the Status Bar. Select **Configuration** (2), followed by **Set Sound** (3).
 
     ![Accessing sound setting options](https://espec.com/ewcimg/german/figures/S2_8-step1-system-menu-de001a.png)
 
-2. The alarm volume is set to maximum by default, as indicated by the volume slider. Three beep sounds are available. Use the Play button to preview each sound, then select the one you prefer.
+2. Locate the alarm volume slider. By default, the alarm volume is set to the maximum level.
 
-    ![Alarm and Warning beep level](https://espec.com/ewcimg/gl/figures/1253536369-S1_7-step2-000.PNG)
+    ![Alarm beep level](https://espec.com/ewcimg/german/figures/S7_13-alarm-volume-options-de001.png)
 
-3. To adjust the beep volume, change the volume level on the slider bar.
-4. To turn off the beep volume, either select the speaker icon (1) or set the volume level on the slider bar to its minimum setting (2). 
+3. Adjust the alarm volume using the slider (2). To mute the alarm, select the speaker icon (1) or move the slider to its minimum setting. Choose from the three available beep sounds (3). Use the Play button (4) to preview each sound before making your selection.
 
-    ![Beep volume adjustment](https://espec.com/ewcimg/gl/figures/2697260505-S1_7-step4a.PNG)
+    ![Volume control and adjustment](https://espec.com/ewcimg/german/figures/S7_13-alarm-volume-setting-de001a.png)
 
-5. Select the Save button (3) to save the setting. To cancel the setting, select the Back button (4) and select Yes to confirm the cancel.
+4. Select the Save button (5) to save your changes. To discard your changes, select the Back button (6), then select Yes to confirm.
 
-    ![Save the beep volume setting](https://espec.com/ewcimg/gl/figures/4264269375-S1_7-step5a.PNG)
+The following table describes the numbered callouts in the figure above.
+
+| No. | Name | Description |
+|---|------------------|---------------------------------------------------|
+| 1   | On/Off button | Select the speaker icon to turn Off/On the volume.  |
+| 2   | Slider Bar | Use the slider bar to adjust the volume level to a desired setting. |
+| 3   | Sound Selection | Three beep sounds are available for selection. | 
+| 4   | Play button | Use the Play button to preview each sound, then select the one you prefer. |
+| 5   | Save | Select the **Save** button to save the setting. | 
+| 6   | Back | Use the Back button to exit the current page.   |
 
 | CAUTION |
 |---------|
