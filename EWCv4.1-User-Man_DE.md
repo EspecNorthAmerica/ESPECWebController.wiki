@@ -68,13 +68,13 @@ Controller-specific examples are identified where applicable. Chambers without h
 
 The following figure shows the EWC V4.1 User Interface (EWC V4.1 UI) displayed on the 10-inch touchscreen mounted on a GL chamber configured for temperature and humidity control. The 10-inch touchscreen is called the EWC V4.1 HMI, as defined in Section 1.6.
 
-![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/gl/figures/1866183695-S4_3-home-page-000.PNG)
+![GL Chamber display with temperature and humidity](https://espec.com/ewcimg/german/figures/S1_4_1-gl-hmi-de001.png)
 
 The same EWC V4.1 UI can also be accessed remotely as the Web-based UI through a Web browser or displayed locally on a touchscreen or conventional monitor connected directly to the EWC V4.1 HDMI or video display port. On a non-GL chamber without an EWC V4.1 HMI, a Web browser is the usual method of access.
 
 The following figure shows the EWC V4.1 UI for a chamber equipped with an SCP220 controller, accessed remotely through a Web browser as the Web-based UI.
 
-![EWC V4.1 UI of SCP220 controller system](https://espec.com/ewcimg/gwc/figures/S1_4_1-GWC-UI-001.png)
+![EWC V4.1 UI of SCP220 controller system](https://espec.com/ewcimg/german/figures/S1_4_1-scp220-web-ui-de001.png)
 
 The EWC V4.1 UI has the same general layout and method of operation regardless of how it is displayed or accessed. However, the displayed information, controls, and available functions may differ according to the connected controller, chamber model, and chamber configuration.
 
@@ -160,7 +160,7 @@ The GL chamber (GL Controller System) can operate either independently or as par
 
 By default, the GL Controller System operates in standalone mode. The dedicated HMI of the EWC V4.1 (i.e., EWC V4.1 HMI) provides complete control and operation of the instrumentation, as shown in the following diagram.
 
-![GL Controller as a standalone system](https://espec.com/ewcimg/gwc/figures/S2_1_1-GL-ctrl-sys-en001a.png)
+![GL Controller as a standalone system](https://espec.com/ewcimg/german/figures/S2_1_1-gl-hmi-de002a.png)
 
 When the GL Controller System is connected to a network, the GL chamber can be operated remotely through the Web-based UI (Web display). Authorized users can access the EWC V4.1 UI from a PC running a Web browser to monitor and operate the chamber remotely.
 
@@ -168,7 +168,7 @@ Refer to Section 2.10 for instructions on enabling access to the EWC V4.1 throug
 
 The following figure shows the EWC V4.1 UI accessed through the Google Chrome Web browser using the EWC V4.1’s IP address.
 
-![GL controller as a networked system](https://espec.com/ewcimg/gl/figures/3796224613-S2_1_2N-gl-homepage-network-003a.PNG)  
+![GL controller as a networked system](https://espec.com/ewcimg/german/figures/S2_1_1-gl-chamber-network-de002a.png)  
 
 ### 2.1.2 T/EXT Chamber 
 
@@ -176,11 +176,11 @@ A T/EXT chamber (T/EXT Controller System), as defined in Section 1.6, includes a
 
 By default, the T/EXT chamber operates as a standalone system. In this configuration, the chamber is monitored and operated locally through the EWC V4.1 HMI mounted on the chamber, as shown in the following figure.
 
-![T/EXT chamber with EWC V4.1 and its touchscreen](https://espec.com/ewcimg/ewc/figures/1106427816-Tseries-and-EWC-standalone-001.PNG)
+![T/EXT chamber with EWC V4.1 and its touchscreen](https://espec.com/ewcimg/german/figures/S2_1_2-EXT-chamber-standalone-de001.png)
 
 When connected to a network, the T/EXT chamber can also be monitored and operated remotely through the Web-based UI. Authorized users can access the Web-based UI from a PC or other supported device running a Web browser.
 
-![T/EXT with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/ewc/figures/1734463638-Tseries-and-EWC-network-001d.PNG)
+![T/EXT with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/german/figures/S2_1_1-ext-web-mobile-ui-de001a.png)
 
 Refer to Section 2.10 for instructions on accessing the EWC V4.1 through a Web browser on the local network. Refer to the table in Section 2.1.1 for the advantages of standalone and networked operation. Chapter 8 provides additional information about network operation, access, and configuration.
 
@@ -198,7 +198,7 @@ The supported communication interface and connection method vary by controller, 
 
 The connection between the EWC V4.1 and the chamber controller is independent of the network connection used to access the EWC V4.1. When the EWC V4.1 is connected to a local network, authorized users can access the Web-based UI from a PC or other supported device running a Web browser, as shown in the following diagram.
 
-![Network connection on a DHCP setup](https://espec.com/ewcimg/ewc/figures/405407627-dhcp-setup-01.PNG)
+![Network connection on a DHCP setup](https://espec.com/ewcimg/german/figures/S2_1_1-chamber-on-network-de001a.png)
 
 Refer to Section 2.10 for instructions on accessing the EWC V4.1 through a Web browser on the local network. Chapter 8 provides additional information about network operation, access, and configuration.
 
@@ -626,7 +626,7 @@ The figures below show the System Menu as it appears when opened from the Home p
 
 **_Note:_** The System Menu also provides access to the EWC V4.1 end-user license agreement and the installed firmware version. When accessing the EWC V4.1 UI through a web browser, authorized users can open the embedded operation manual in the browser’s PDF viewer or visit the ESPEC support website.
 
-## 2.8 Setting Alarm and Warning Buzzer
+## 2.8 Setting Alarm Buzzer
 
 The following procedure outlines the steps to manage the beep volume in the event of an alarm or a warning. Refer to Section 7.13 for detail. 
 
@@ -637,7 +637,7 @@ The following procedure outlines the steps to manage the beep volume in the even
 
     ![Accessing sound setting options](https://espec.com/ewcimg/german/figures/S2_8-step1-system-menu-de001a.png)
 
-2. By default, the Alarm volume and Warning volume are at maximum setting, as indicated by the volume slider bar.
+2. The alarm volume is set to maximum by default, as indicated by the volume slider. Three beep sounds are available. Use the Play button to preview each sound, then select the one you prefer.
 
     ![Alarm and Warning beep level](https://espec.com/ewcimg/gl/figures/1253536369-S1_7-step2-000.PNG)
 
@@ -652,7 +652,7 @@ The following procedure outlines the steps to manage the beep volume in the even
 
 | CAUTION |
 |---------|
-|**It is strongly advised to keep the beep on whenever possible to prevent any delay in the detection of an alarm or warning.**  <br><br> If the beep is turned off, alarm and warning are not notified with sound and are indicated only with red blinking of the operation lamp and on warning occurrence screen. <br><br> **Set the beep volume in accordance with the ambient environment.** |
+|**Keep the alarm sound enabled whenever possible to help ensure alarms are noticed promptly.**  <br><br> If the alarm sound is muted, alarms are indicated only by the blinking red operation lamp and the alarm screen. <br><br> **Adjust the alarm volume to suit the ambient noise level.** |
 
 ## 2.9 EWC V4.1 and Chamber Date/Time 
 
@@ -4815,27 +4815,30 @@ This section outlines the steps to recover the admin account and password. It sh
       
     ![Resetting the admin account based on the three options available to you](https://espec.com/ewcimg/gl/figures/2696323673-S2_11_2-step3-reset-admin-account-002a.png)
 
+
 ## 7.13 Set Sound 
 
-The **Set Sound** page offers two options to control the Alarm volume and Warning volume. By default, both volumes are set to maximum level.  
+The **Set Sound** page allows you to adjust the alarm volume and select from three beep sounds. The alarm volume is set to maximum by default.
 
-![Alarm and Warning beep level](https://espec.com/ewcimg/gl/figures/2321439942-S6_13-sound-page-001.PNG)
+![Alarm beep level](https://espec.com/ewcimg/german/figures/S7_13-alarm-volume-options-de001.png)
 
-The slider bar on each volume control can be used to adjust volume setting. The speaker icon at each slider bar can be used to turn off the volume or turn it on to maximum level.
+Use the alarm volume slider to adjust the volume. Select the speaker icon beside the slider to mute the alarm sound or restore it to maximum volume.
 
-![Volume control and adjustment](https://espec.com/ewcimg/gl/figures/421474405-S6_13-sound-setting-001aa.PNG)
+![Volume control and adjustment](https://espec.com/ewcimg/german/figures/S7_13-alarm-volume-setting-de001a.png)
 
 | No. | Name | Description |
 |---|------------------|---------------------------------------------------|
-| 1   | Slider Bar | Use the slider bar to adjust the volume level to a desired setting. |
-| 2   | On/Off button | Use the speaker On/Off button to turn off the volume or turn it on to maximum level. |
-| 3   | Save | Use the **Save** button to apply and store new settings on alarm or warning beeper. | 
-| 4   | Back | Use the Back button to exit the current page.   |
+| 1   | On/Off button | Select the speaker icon to turn Off/On the volume.  |
+| 2   | Slider Bar | Use the slider bar to adjust the volume level to a desired setting. |
+| 3   | Sound Selection | Three beep sounds are available for selection. | 
+| 4   | Play button | Use the Play button to preview each sound, then select the one you prefer. |
+| 5   | Save | Select the **Save** button to save the setting. | 
+| 6   | Back | Use the Back button to exit the current page.   |
 
 
 | CAUTION |
 |---------|
-|**It is strongly advised to keep the beep on whenever possible to prevent any delay in the detection of an alarm or warning.**  <br><br> If the beep is turned off, alarm and warning are not notified with sound and are indicated only with red blinking of the operation lamp and on warning occurrence screen. <br><br> **Set the beep volume in accordance with the ambient environment.** |
+|**Keep the alarm sound enabled whenever possible to help ensure alarms are noticed promptly.**  <br><br> If the alarm sound is muted, alarms are indicated only by the blinking red operation lamp and the alarm screen. <br><br> **Adjust the alarm volume to suit the ambient noise level.** |
 
 ## 7.14 Service
 
