@@ -180,7 +180,7 @@ By default, the T/EXT chamber operates as a standalone system. In this configura
 
 When connected to a network, the T/EXT chamber can also be monitored and operated remotely through the Web-based UI. Authorized users can access the Web-based UI from a PC or other supported device running a Web browser.
 
-![T/EXT with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/ewc/figures/1734463638-Tseries-and-EWC-network-001d.PNG)
+![T/EXT with ESPEC Web Controller as a networked system](https://espec.com/ewcimg/gwc/figures/S2_1_2-ext-network-ui-en001.png)
 
 Refer to Section 2.10 for instructions on accessing the EWC V4.1 through a Web browser on the local network. Refer to the table in Section 2.1.1 for the advantages of standalone and networked operation. Chapter 8 provides additional information about network operation, access, and configuration.
 
@@ -198,7 +198,7 @@ The supported communication interface and connection method vary by controller, 
 
 The connection between the EWC V4.1 and the chamber controller is independent of the network connection used to access the EWC V4.1. When the EWC V4.1 is connected to a local network, authorized users can access the Web-based UI from a PC or other supported device running a Web browser, as shown in the following diagram.
 
-![Network connection on a DHCP setup](https://espec.com/ewcimg/ewc/figures/405407627-dhcp-setup-01.PNG)
+![Network connection on a DHCP setup](https://espec.com/ewcimg/gwc/figures/S2_1_3-x-chamber-network-ui-en001.png)
 
 Refer to Section 2.10 for instructions on accessing the EWC V4.1 through a Web browser on the local network. Chapter 8 provides additional information about network operation, access, and configuration.
 
