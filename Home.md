@@ -11,7 +11,7 @@ The ESPEC Web Controller, HMI Software Version 4.1.0 (EWC V4.1), is ESPEC’s ne
 
 The following link provides the EWC V4.1 operation manual:
 
-* [GWC Operation Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GWC-User-Manual)
+* [ESPEC Web Controller Operation Manual](https://github.com/EspecNorthAmerica/ESPECWebController/wiki/GWC-User-Manual)
 
 ## EWC V4.1 Development History 
 
