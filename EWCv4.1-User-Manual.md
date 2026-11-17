@@ -742,15 +742,13 @@ The following procedure explains how to enable access to the EWC V4.1 over a loc
 
 6. To determine the IP address or hostname used by the EWC V4.1, refer to Section 7.1.4.
 
-7. On a PC connected to the local network, open a supported Web browser and enter one of the following addresses in the address bar: 
+7. Using a PC connected to the same local network as EWC V4.1, open a supported Web browser and enter one of the following URLs in the URL field: 
 
-    http://IP-address/ 
+    * http://IP-address/ 
 
-    or 
+    * http://hostname.local/ 
 
-    http://hostname.local/ 
-
-    Replace IP-address or hostname with the corresponding value obtained in Step 6.
+    Replace IP-address or hostname with the corresponding value from Step 6.
 
 The following figures show the EWC V4.1 UI accessed through Google Chrome using the EWC V4.1 IP address and hostname, respectively.
 
