@@ -306,7 +306,7 @@ The Set Mode page allows the operator to configure constant mode options and to 
 
 ### 2.3.5 Setup 
 
-The Setup page provides access to twelve submenus for configuring GL Chamber settings and additional functions. To prevent unauthorized changes, the owner or system administrator of the chamber should configure user permissions so that only authorized users can access these submenus and modify their settings. Refer to Chapter 6 for details on user policies and access privileges.
+The Setup page provides access to twelve submenus for configuring GL Chamber settings and additional functions. To prevent unauthorized changes, the owner or system administrator of the chamber should configure user permissions so that only authorized users can access these submenus and modify their settings. Refer to Section 7.4 of the GL Controller Operation Manual for information on managing user accounts and assigning access privileges.
 
 ![The Setup page](https://espec.com/ewcimg/gl/figures/1269155203-S4_3_5-setup-menu-001a.png)
 
@@ -454,11 +454,11 @@ Turning off the GL Controller System requires the opposite procedure of the prev
 
 ## 2.6 User Accounts, System Menu and Login Status
 
-After the main power breaker is set to ON, the HMI display turns on within approximately one minute. The EWC V4.1 then logs in automatically with the localhost account (defined in Section 1.6). When the Status Bar appears as shown below, the GL Controller System is ready for operation. To enter parameters during operation, the operator must open the system menu indicated by the arrow and enable the floating keyboard/keypad. 
+After the main power breaker is set to ON, the HMI display turns on within approximately one minute. The system automatically logs in using the **_localhost_** account (defined in Section 1.6) to operate the chamber. When the Status Bar appears as shown below, the GL Controller System is ready for operation. To enter parameters during operation, the operator must open the system menu indicated by the arrow and enable the floating keyboard/keypad. 
 
 ![Login status on HMI; GL system is ready for operation.](https://espec.com/ewcimg/gl/figures/3142074145-S1_6-hmi-login-status-001a.PNG)
 
-If the EWC V4.1 is accessed remotely through a Web browser, the user must log in before operating the chamber, as shown in the figure. The floating keyboard/keypad can be enabled for on-screen input. Alternatively, the user can operate the chamber with the mouse and keyboard connected to the computer running the Web browser.
+If the GL Chamber UI is accessed remotely through a Web browser, the user must log in before operating the chamber. The localhost user is only available at the HMI. The floating keyboard/keypad can be enabled for on-screen input. Alternatively, the user can operate the chamber with the mouse and keyboard connected to the computer running the Web browser.
 
 ![Login status on Web display; GL system is ready for operation.](https://espec.com/ewcimg/gl/figures/1615289703-S1_6-web-login-status-001a.PNG)
 
@@ -610,7 +610,7 @@ The Menu Bar remains fixed along the left side of the EWC V4.1 UI and is availab
 
 The four Menu buttons on the Home page provide access to the same main menus available from the Menu Bar. These buttons are available only on the Home page.
 
-After a cold start—-that is, after the main power breaker is set to ON—-the EWC V4.1 displays the Home page when the system is ready for operation.
+After a cold start—that is, after the main power breaker is set to ON—the EWC V4.1 displays the Home page when the system is ready for operation.
 
 ![System menu via menu buttons](https://espec.com/ewcimg/gl/figures/3652124681-S1_6_1-system-menu-buttons-001a.PNG)
 
@@ -762,39 +762,39 @@ Access using the hostname:
 
 ## 2.11 Account Recovery E-mail
 
-The administrator account (username admin) provides access to important EWC V4.1 security and operational settings. When multiple user accounts exist, the administrator account must be protected against unauthorized access. If its password is forgotten or the account is compromised, the account recovery option can be used to reset the administrator password.
+The EWC V4.1 administrator account (admin) provides access to security and operating settings. Restrict access to this account to authorized personnel. If you forget the administrator password or suspect it has been compromised, use the Admin Account Recovery page to request a password reset link.
 
-### 2.11.1 Set Account Recovery E-mail 
+Section 2.11.1 explains how to configure the recovery e-mail address and alarm recipients. Section 2.11.2 explains how to request a recovery link from EWC V4.1 or from ESPEC Customer Support.
 
-This section outlines steps to set up an e-mail account recovery. 
+### 2.11.1 Set Account Recovery E-mail and Alarm Recipients
+
+Use the localhost account on the GL chamber’s HMI to open the Email and Notifications page. Here you can set the address that receives the password reset link described in Section 2.11.2 and specify who receives alarm notifications by e-mail.
 
 **_Procedure:_** 
 
-**_Note:_** The following procedure outlines steps starting from a cold start of the GL chamber. If the GL system is already turned On, proceed to Step 2. 
+This procedure uses the GL chamber’s HMI. If the chamber is already on, begin at Step 2.
 
-1. Turn on the circuit breaker of the instrumentation by setting the main power breaker in the ON position (see Section 2.5.1).  
+1. If the GL chamber is off, set the main power breaker to the ON position. See Section 2.5.1.
 
-2. Log out of localhost by selecting the user localhost icon (see arrow) followed by the **Log Out** button (see arrow).
+2. Select the System Menu button (1) in the Status Bar, then select Configuration (2) and Email and Notifications (3).
 
-    ![Logging out of the localhost account](https://espec.com/ewcimg/gl/figures/4222829398-S2_11_1-step2-logout-localhost-001a.png)
+   You can also select Setup on the Home page or in the Menu Bar, then select Configuration and Email.
 
-3. Enable the floating keyboard; see Section 2.4.4. 
+    ![Accessing the Email setup page](https://espec.com/ewcimg/gwc/figures/S2_11_1-step2-system-menu-en001b.png)
 
-4. Log in to the admin account using admin credentials, followed by the **Submit** button (see arrow). Refer to Section 2.6.3 for details.  
 
-    ![Logging in to admin account](https://espec.com/ewcimg/gl/figures/579487506-S2_11_1-step4-logging-into_admin-001a.png)
+3. Under Email Method, select how the chamber sends account recovery and alarm e-mails.
 
-5. Select the Menu button in the status bar (see callout 1), select **Configuration** (see callout 2), followed by **Email** (see callout 3). _**Note:** Alternatively, select **Setup** in the main Home page or **Setup** in the Menu Bar, then select **Configuration**, followed by **Email**._ Our approach here is more direct.
+   - ESPEC Azure is the default. Keep this option selected to send e-mail through ESPEC’s Azure email service. Enter the email address to use for recovery. Select the **Add** button to enter email address of every recipient to receive an email alert. 
 
-    ![Accessing the Email setup page](https://espec.com/ewcimg/gl/figures/1911056020-S2_11_1-step5-system-menu-001ab.png)
+    ![Configuring Azure alert email and recovery](https://espec.com/ewcimg/gwc/figures/S2_11_1-step3-azure-smtp-en001.png)
 
-6. To set up admin account recovery, enter your e-mail address in the **Account Recovery E-Mail** field (see top-right arrow). To set alarm alert via e-mail, enter the recipient e-mail address in the **Alarm Recipients** field (see bottom-right arrow). Additional recipient e-mails may be added using the **Add** button.    
+   - Custom SMTP uses your organization’s existing SMTP server. Select this option and enter the SMTP settings provided by your IT administrator. In the Account Recovery E-Mail field, enter the email address to use for account recovery. Under Alarm Recipients, select Add and enter the recipient’s email address. Repeat this step for each recipient. Select **Save** to save your settings. To send a test email, select the **Email** icon at the bottom of the Menu Bar.  
 
-    ![Entering e-mail address for admin account recovery](https://espec.com/ewcimg/gl/figures/3932164582-S2_11_1-step6-email-setting-001a.png)
+    ![Configuring custom SMTP alert email and recovery](https://espec.com/ewcimg/gwc/figures/S2_11_1-step3-custom-smtp-en001.png)
 
-7. If the GL system is connected the your main network which has access to the Internet, an e-mail test can be done by applying the e-mail button in the bottom of the Menu Bar (see arrow). If e-mail settings are all correct, apply the **Save** button to save the setting. **_Note:_** *To cancel the Email setup procedure, apply the back-arrow button in the Menu Bar.* 
+4. If the GL chamber is connected to a network with Internet access, you can test the e-mail settings using the e-mail button at the bottom of the Menu Bar. Select Save to apply the settings.
 
-8. Log out of the admin account.  
 
 ### 2.11.2 How to Recover Admin Account and Password
 
@@ -865,19 +865,39 @@ EWC V4.1 provides seven user interface themes to suit user preferences and viewi
 
 3. Select **Display Setup**
 
-4. Choose an option under **User Interface Theme**. For detailed information about Display Setup settings, refer to **Section 7.9**. 
+4. Choose an option under **User Interface Theme**. For detailed information about Display Setup settings, refer to Section 7.9 of the GL Controller Operation Manual for details. 
 
-The following table shows the seven available themes as displayed on the Display Setup page.
+The following shows the seven available themes.
 
-| **Theme Name**  | **Preview**                                             |
-|--------|-----------------------------------------------------|
-| Device | ![Device theme](https://espec.com/ewcimg/gwc/figures/ewcv4-device-theme-001.png) |
-| Light  | ![Light theme](https://espec.com/ewcimg/gwc/figures/ewcv4-light-theme-001.png) |
-| Dark   | ![Dark theme](https://espec.com/ewcimg/gwc/figures/ewcv4-dark-theme-001.png) |
-| Night  | ![Night theme](https://espec.com/ewcimg/gwc/figures/ewcv4-night-theme-001.png) |
-| Coporate | ![Coporate theme](https://espec.com/ewcimg/gwc/figures/ewcv4-corporate-theme-001.png) |
-| Aqua   | ![Aqua theme](https://espec.com/ewcimg/gwc/figures/ewcv4-aqua-theme-001.png) |
-| Retro  | ![Retro theme](https://espec.com/ewcimg/gwc/figures/ewcv4-retro-theme-001.png) |
+**Device Theme:** 
+
+![Device theme](https://espec.com/ewcimg/gwc/figures/ewcv4-device-theme-001.png)
+
+
+**Light Theme:** 
+
+![Light theme](https://espec.com/ewcimg/gwc/figures/ewcv4-light-theme-001.png)
+
+**Dark Theme:**
+
+![Dark theme](https://espec.com/ewcimg/gwc/figures/ewcv4-dark-theme-001.png)
+
+
+**Night Theme:**
+
+![Night theme](https://espec.com/ewcimg/gwc/figures/ewcv4-night-theme-001.png)
+
+**Coporate Theme:**
+
+![Coporate theme](https://espec.com/ewcimg/gwc/figures/ewcv4-corporate-theme-001.png)
+
+**Aqua Theme:**
+
+![Aqua theme](https://espec.com/ewcimg/gwc/figures/ewcv4-aqua-theme-001.png)
+
+**Retro Theme:**
+
+![Retro theme](https://espec.com/ewcimg/gwc/figures/ewcv4-retro-theme-001.png)
 
 # 3 Convenient Functions 
 
@@ -904,39 +924,39 @@ If the chamber is not operating, set the main power breaker to ON and allow appr
 
 The following figure shows the EWC V4.1 HMI after startup on a GL chamber.
 
-![Operating Panel at Startup](https://espec.com/ewcimg/gl/figures/3074297625-S6_2_2-p1-step1.PNG)
+![Operating Panel at Startup](https://espec.com/ewcimg/gwc/figures/S3_1_1-home-page-en001a.png)
 
 
 **_Procedure_**:
 
 1. Select the Menu button (1) in the Status Bar. Confirm that the floating keyboard is enabled. A diagonal line across the keyboard button indicates that the keyboard is disabled. If necessary, select the keyboard button (2) to enable it. Select Set Mode (3) to open the Set Mode page.
 
-    ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gl/figures/764530790-S3_2-step2.PNG)
+    ![Enable the floating keyboard in the system menu](https://espec.com/ewcimg/gwc/figures/S3_1_1-step1-sys-menu-en001a.png)
 
 2. Select **Constant 1** in the title bar to open the Constant 1 configuration page. The GL chamber provides three Constant settings: Constant 1, Constant 2, and Constant 3. Although this procedure uses Constant 1, the same procedure applies to the other Constant settings. 
 
-    ![Select and configure Constant 1 Mode](https://espec.com/ewcimg/gl/figures/917521979-S6_2_2-p1-step4a.PNG)
+    ![Select and configure Constant 1 Mode](https://espec.com/ewcimg/gwc/figures/S3_1_1-step2-set-mode-en001b.png)
 
 3. The Constant 1 configuration options are shown in the following figure. These options include the temperature and humidity set points, time signals, Product Temperature Control, and High & Low Limits, when available. Scroll down to access the Product Temperature Control and High & Low Limits settings. The figure shows representative values entered for some of the settings.
 
-    ![Constant 1 configuration options](https://espec.com/ewcimg/gwc/figures/S3_1_1-step3-001.png)
+    ![Constant 1 configuration options](https://espec.com/ewcimg/gwc/figures/S3_1_1-step3-const1-page-en001a.png)
+
 
 4. Select the temperature set-point field (see arrow). Enter the required temperature using the keypad, and then select the checkmark button to apply the value. Alternatively, select an area outside the keypad to close it and apply the value. The new set point takes effect immediately after the keypad closes.    
 
-    ![Adjust temperature set point value](https://espec.com/ewcimg/gl/figures/41414174-S6_3_step6-001b.PNG)
+    ![Adjust temperature set point value](https://espec.com/ewcimg/gwc/figures/S3_1_1-step4-keypad-en001a.png)
 
 5. If humidity control is available, turn it On or Off as required. When humidity control is off, the Off button is selected and the On button is unlit. To enable humidity control, select On. Select the humidity set-point field (see arrow), enter the required value using the keypad, and then select the checkmark button to apply it. The new set point takes effect immediately after the keypad closes.
 
-    ![Setting humidity set point](https://espec.com/ewcimg/gl/figures/1582714919-S5_8_3-step7b.PNG)
+    ![Setting humidity set point](https://espec.com/ewcimg/gwc/figures/3_1_1-step5-keypad-en001a.png)
 
 6. Select Auto to enable automatic control of the refrigeration capacity. On a GL chamber, the available refrigeration-capacity settings are Auto, Off, 25%, 50%, 75%, and 100%, as shown in the following figure. Auto is selected by default. The selected setting is highlighted and takes effect immediately.
 
-    ![Set refrigeration to Auto](https://espec.com/ewcimg/gl/figures/2003532222-S6_5_1-step4a.PNG)
+    ![Set refrigeration to Auto](https://espec.com/ewcimg/gwc/figures/S3_1_1-step6-refrigeration-auto-en001a.png)
 
 7. After completing the settings, select Operation Mode in the Menu Bar (1), or select the operating-mode indicator in the Status Bar (2), to open the Operation Mode page. 
 
-    ![Returning to the Operation Mode page](https://espec.com/ewcimg/gl/figures/1669112367-S6_3-step8-000a.PNG)
-
+    ![Returning to the Operation Mode page](https://espec.com/ewcimg/gwc/figures/S3_1_1-step7-operation-mode-en001a.png)
 
 ## 3.2 Manual Draining/Refill of Humidity Pan 
 
@@ -3010,7 +3030,7 @@ The following figure shows the Monitor page for a T/EXT chamber. The displayed i
 
 The Monitor pages, program preview, parameter summary, trend graph, and trend-graph controls operate as described in Section 5.7. Refer to the applicable subsections of Section 5.7 for detailed information about monitoring program execution and viewing recorded data.
 
-# 6 EWC V4.1 Setup Menu 
+# 6 Setup Menu 
 
 The Setup menu provides configuration options for controlling and operating the controller and chamber. Since changes to these settings can affect system operation, access should be restricted to authorized users. The system owner, supervisor, or administrator should grant access only to users responsible for configuring the EWC V4.1 and controller system.
 
@@ -3296,108 +3316,66 @@ For information about EWC V4.1 firmware versions and updates, refer to Chapter 1
 
 ## 6.3 Set Sampling 
 
-The settings on this page determine which data appear in the trend graph in the Monitor menu. Each data point collected from the chamber is assigned a date and time based on the clock displayed in the HMI status bar (see Section 2.4.2). To ensure accurate timestamps, set the EWC V4.1 to the current date, time, and local time zone. For instructions, refer to Section 7.2.
+Use the Set Sampling page to choose how often the EWC V4.1 records data, when it records data, and which items it logs. You can also configure how the logged data appear in the trend graph in the Monitor menu.
 
-The Set Sampling page contains three main components: (1) data-logging frequency, (2) data-logging mode, and (3) logging items.
+**_Note:_** The Set Sampling page has two subpages. Use the first to set the sampling interval and logging mode. Use the second to select which items to log and configure how they appear in the trend graph.
 
-To prevent excessive data accumulation and maintain sufficient storage space and overall EWC V4.1 responsiveness, regularly delete unneeded log data by selecting **Delete all logged Data**, identified by arrow No. 4 in the following figure. Before deleting the data, it may be downloaded and archived. For download instructions, refer to Section 4.9.8 or 5.7.7.
+The EWC V4.1 timestamps each data point using the clock shown in the HMI Status Bar (see Section 2.4.2). For accurate timestamps, set the system date, time, and local time zone as described in Section 7.2.
 
-![Options of the Set Sampling page](https://espec.com/ewcimg/gl/figures/3644375677-S5_3-set-sampling-001a.PNG)
+![Options of the Set Sampling page](https://espec.com/ewcimg/gwc/figures/S6_3-sampling-options-en001.png)
 
-| No. | Name               |Description  |
+| No. | Setting or control | Description |
 |---|------------------|---------------------------------------------------|
-| 1      | Sampling Frequency | Selects the data-logging interval. |
-| 2      | Logging Mode       | Selects the data-logging mode: Always or Running. |
-| 3      | Logging Item       | Selects the items to include in the data log. |
-| 4      | Clear Data         | Clears the existing data log. |
+| 1 | Sampling Frequency | Sets the time between samples. The default interval is 5 seconds. To change it, enter the desired interval in seconds. |
+| 2 | Logging Mode | **Always** records data in **every operating mode**, including **Standby** and **Alarm**. **Running** records data only in **Constant** or **Program** mode. **Stop** simply stops recording data in any operation mode.  |
+| 3 |  **Delete all logged Data** | Deletes all existing logged data. |
 
-Data logging is controlled by the sampling frequency and logging mode, identified as Items 1 and 2 in the table, respectively. The default sampling interval is 5 seconds. To use a different interval, enter the desired value under Item 1.
+To free storage space, clear the data log periodically. If you need to retain any of the data, download and archive it before selecting Delete all logged Data (callout 4). For download instructions, see Section 4.9.8 or 5.7.7.
 
-Two logging modes are available: Always and Running. When Always is selected, data are logged continuously. When Running is selected, data are logged only while the chamber is operating in Constant or Program mode.
+Open Subpage 2, shown in the following figure, and select the check box for each item you want to include in the selected log. You can assign a color to each item to make its plot easier to identify in the trend graph. To create a separate trend graph, select + to add a new log. Use Y Axis Max and Y Axis Min to adjust the vertical-axis range. The following sections provide step-by-step instructions.
 
-Data points and measurement types, such as temperature and humidity, can be selected for display in the trend graph. To include an item in the data log, select its corresponding check box, as shown in the following figure. Scroll down the page to view and select additional items.
-
-A color can be assigned to each item to distinguish its plot in the trend graph. Additional trend graphs can be created using the + button. The vertical-axis scale can be adjusted using Y Axis Max and Y Axis Min. Detailed instructions for these settings are provided in the following sections.
-
-![Item selection, data type and color options](https://espec.com/ewcimg/gl/figures/3968747127-S6_3-set-sampling-003a.PNG)
+![Item selection, data type and color options](https://espec.com/ewcimg/gwc/figures/S6_3-detailed-sample-setting-en001a.png)
 
 | No. | Description |
 |---|----------------------------------------|
-| 1   | Default log name for trend graph preview. The first log is called *default*.  |
-| 2   | Creates a new log using the + button. The new log is initially named new and can be renamed using Item 4. |
-| 3   | Deletes the selected log using the trash-bin button. |
-| 4   | Specifies or edits the name of the selected log. |
-| 5   | Lists the data items available for inclusion in the selected log. |
-| 6   | Sets the minimum and maximum values of the trend graph’s vertical axis. |
-| 7   | Assigns a display color to each data item for identification in the trend graph. |
-| 8   | Applies the settings using Save. To discard the changes and return to the previous page, select Back from the secondary menu. | 
-
+| 1 | Shows the selected log for the trend graph preview. The first log is named *default*. |
+| 2 | Select **+** to create a log. The new log is initially named *new*. Use the name field (callout 4) to rename it. |
+| 3 | Select the trash-bin button to delete the selected log. |
+| 4 | Enter or edit the name of the selected log. |
+| 5 | Select the check box for each data item you want to include in the selected log. |
+| 6 | Use **Y Axis Max** and **Y Axis Min** to set the range of the trend graph’s vertical axis. |
+| 7 | Assign a color to each data item to identify its plot in the trend graph. |
+| 8 | Select **Save** to apply your changes. To discard your changes and return to the previous page, select **Back** from the secondary menu. |
 
 ### 6.3.1 Set Data Log in any Mode
 
-The following procedure explains how to configure data logging in any operating mode using a 5-second sampling interval. With this setting, data points are logged every five seconds. The procedure uses the GL chamber's HMI as an example. The same general procedure applies to other supported chamber controllers when the EWC V4.1 is accessed remotely through a Web browser.
+Use this procedure to record data every 5 seconds in every operating mode, including Standby and Alarm. You can use the GL chamber’s HMI or access the EWC V4.1 through a Web browser.
 
 **_Procedure_**:
 
-1. Ensure that the chamber is powered on:
+1. If the chamber is off, set the main power breaker to ON and allow about one minute for startup. If the GL HMI is asleep, tap the screen to wake it. For other supported controllers, open the EWC V4.1 in a web browser.
 
-   * If the chamber is already on and the GL HMI is in sleep mode, tap the HMI screen to wake it, and then proceed to Step 2.
-
-   * If the chamber is off, set the main power breaker to ON and allow approximately one minute for startup.
-
-   On a GL chamber, the system automatically logs in to the default localhost account and becomes ready for operation. For other supported controllers, access the EWC V4.1 through a Web browser before proceeding to Step 2.
-
-2. Open the Set Sampling page:
-
-   * On the GL HMI, select the Menu button (1) in the status bar. Confirm that the floating keyboard is enabled. A diagonal bar across the keyboard icon indicates that it is disabled. If necessary, select the keyboard icon (2) to enable it.
-
-   * When accessing the EWC V4.1 through a Web browser, select the Menu button (1). The floating keyboard is not required.
-
-   Select **Setup** (3), followed by Set Sampling (4).
+2. Select the System Menu button (1) in the Status Bar. On the GL HMI, if a diagonal line crosses the keyboard icon (2), select the icon to enable the floating keyboard. Then select Setup (3) and Set Sampling (4).
 
     ![Accessing the Set Sampling page](https://espec.com/ewcimg/gl/figures/2960242964-S5_3_1-step1-001a.PNG)
 
-3. Configure the data-logging settings:
+3. On Subpage 1, enter 10 in the sampling-frequency field (callout 2), select **Always** (callout 3), and then select **Save** (see arrow). Use the pop-up keypad on the GL HMI or the computer keyboard when using a Web browser.
 
-   a. Select **Delete all Logged Data** (callout 1) to clear the existing log data.
-
-   b. Select the sampling-frequency field (callout 2) and enter 5:
-
-      * On the GL HMI, enter the value using the pop-up keypad.
-      * When accessing the EWC V4.1 through a web browser, enter the value using the computer keyboard.
-
-   c. Select Always to enable data logging in all operating modes.
-
-   d. Select Save to apply the settings.
+   If you want to start with an empty log, download any data you want to keep before selecting Delete all Logged Data (callout 1).
  
-   ![Setting up data log file](https://espec.com/ewcimg/gl/figures/3028734154-S5_3_1-step3-001aa.PNG)
+   ![Setting up data log file](https://espec.com/ewcimg/gwc/figures/S6_3_2-step3-frequency-mode-en002a.png)
 
-4. Confirm that the required logging items are selected. A check mark in an item’s check box indicates that the item will be included in the data log. By default, the items shown with check marks in the preceding figure are selected.  
+4. On Subpage 2, verify that the check box is selected for each item you want to record. 
 
-### 6.3.2 Set Data Log in Program Mode 
+   ![Setting up data log file](https://espec.com/ewcimg/gwc/figures/S6_3_1-step4-detailed-sample-setting-en001b.png)
 
-The following procedure explains how to configure data logging during Program operation using a 5-second sampling interval. With this setting, selected data points are logged every five seconds while the chamber is running.
+   Select **Save** to update any changes made on Subpage 2. 
 
-**_Procedure_**:
+### 6.3.2 Log Data While the Chamber Is Running
 
-1. Complete Steps 1 and 2 of Section 6.3.1 to access the **Set Sampling** page. 
+The **Always** setting described in Section 6.3.1 already records data during Program mode or in any mode. To limit logging to periods when the chamber is operating in Constant or Program mode, open Set Sampling, enter 10 in the sampling-frequency field, select **Running**, and select **Save**. The EWC V4.1 then records the selected items every 10 seconds while the chamber is running.
 
-2. Configure the data-logging settings:
-
-   a. Select **Delete all Logged Data** (callout 1) to clear the existing log data.
-
-   b. Select the sampling-frequency field (callout 2) and enter 5:
-
-      * On the GL HMI, enter the value using the pop-up keypad.
-      * When accessing the EWC V4.1 through a Web browser, enter the value using the computer keyboard.
-
-   c. Select Running so that data are logged only while the chamber is operating.
-
-   d. Select Save to apply the settings. 
- 
-    ![Setting up data log file](https://espec.com/ewcimg/gl/figures/3028734154-S5_3_1-step3-001aa.PNG)
-
-3. Confirm that the required logging items are selected. A check mark in an item’s check box indicates that the item will be included in the data log. By default, the items shown with check marks in the preceding figure are selected.
+**_Note:_** When the chamber detects a fault that requires it to stop, the chamber’s safety system triggers an alarm and stops operation. If **Running** is selected, data logging stops when chamber operation stops. Select **Always** (see Section 6.3.1) to continue recording data while the chamber is in the Alarm state.
 
 ### 6.3.3 Example: Creating Custom Log 
 
