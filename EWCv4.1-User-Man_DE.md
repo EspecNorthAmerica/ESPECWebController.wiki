@@ -391,7 +391,7 @@ Refer to Section 2.3.3 for details on the separate elements in the standard disp
 
 ***Note:*** This section applies only to the GL and T/EXT controller systems, where operation is performed through the HMI.
 
-The floating keyboard is an on-screen input tool used to enter login credentials, create or edit user accounts, and configure system settings. It can be enabled or disabled from the system menu opened by the Menu button in the Status Bar. By default, the floating keyboard and keypad are disabled when the chamber is powered on. They must be enabled before users can enter login credentials or other text and numeric values.
+The floating keyboard is an on-screen input tool used to enter login credentials, create or edit user accounts, and configure system settings. It can be enabled or disabled from the system menu opened by the System Menu button in the Status Bar. By default, the floating keyboard and keypad are disabled when the chamber is powered on. They must be enabled before users can enter login credentials or other text and numeric values.
 
   
 ![Floating keyboard](https://espec.com/ewcimg/german/figures/S2_4_4-keyboard-de001.png)
@@ -409,7 +409,7 @@ The following procedure illustrates how to enable (or disable) the floating keyb
 
 **_Procedure_**:
 
-* Select the Menu button(1) on the status bar. Under the system menu, verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled. Select the keyboard icon (2) to enable it, then select the right-angle icon (3) to close the system menu. 
+* Select the System Menu button (1) on the status bar. Under the system menu, verify that the floating keyboard is enabled. A diagonal bar over the keyboard icon indicates that it is disabled. Select the keyboard icon (2) to enable it, then select the right-angle icon (3) to close the system menu. 
 
     ![Enable the floating keyboard and keypad](https://espec.com/ewcimg/german/figures/S2_4_4-status-bar-sys-meu-de001.png)
 
